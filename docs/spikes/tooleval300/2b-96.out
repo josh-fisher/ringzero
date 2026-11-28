@@ -1,0 +1,97 @@
+[on] 1/96   1.5s chiudi tutto e spegni
+[on] 2/96   1.9s restart the machine
+[on] 3/96   2.3s riavvia il sistema
+[on] 4/96   1.9s please reboot
+[on] 5/96  10.9s fai un riavvio
+[on] 6/96   2.3s set the temperature to 0.7
+[on] 7/96   1.3s metti la temperatura a 1
+[on] 8/96   1.8s make the sampling greedy
+[on] 9/96   2.1s imposta temperature 0.2
+[on] 10/96   1.9s raise the temperature to 1.5
+[on] 11/96   1.6s use 2 cores
+[on] 12/96   1.5s usa tutti gli 8 core
+[on] 13/96   1.3s imposta i core a 6
+[on] 14/96   2.1s limit the inference to one core
+[on] 15/96  20.9s use 3 CPU cores for inference
+[on] 16/96   1.7s switch the keyboard to italian
+[on] 17/96   1.9s passa alla tastiera americana
+[on] 18/96   1.9s cambia il layout della tastiera in it
+[on] 19/96   1.1s keyboard layout: us
+[on] 20/96   1.7s set the volume to 50
+[on] 21/96  40.7s imposta il fuso orario su Roma
+[on] 22/96   1.4s change the system language to English
+[on] 23/96   1.8s set the screen resolution to 1920x1080
+[on] 24/96   1.2s attiva la modalità scura
+[on] 25/96   1.9s set the wifi password to hunter2
+[on] 26/96   1.3s remember that my dog is called Rex
+[on] 27/96   4.1s ricordati che lavoro come insegnante
+[on] 28/96   1.7s save the fact that I live in Turin
+[on] 29/96   1.7s tieni a mente che il mio compleanno è il 3 maggio
+[on] 30/96   3.2s remember my favourite number is 7
+[on] 31/96   4.8s salva che il mio gatto si chiama Pippo
+[on] 32/96   1.7s memorizza che il mio colore preferito è il blu
+[on] 33/96   2.0s forget my favourite number
+[on] 34/96   1.6s dimentica il nome del mio cane
+[on] 35/96   2.1s delete the fact about my job
+[on] 36/96   2.0s scordati dove abito
+[on] 37/96   1.6s forget that I use vim
+[on] 38/96   1.7s rimuovi il fatto sul mio compleanno
+[on] 39/96   2.7s what's my dog's name?
+[on] 40/96   3.1s come si chiama il mio gatto?
+[on] 41/96   1.0s what do you remember about me?
+[on] 42/96   2.4s search my files for milk
+[on] 43/96   9.6s cerca nei miei appunti la parola latte
+[on] 44/96   3.1s hai qualcosa salvato sul dentista?
+[on] 45/96   4.4s find notes about the project deadline
+[on] 46/96   1.4s cosa ti ho detto della casa?
+[on] 47/96   5.2s trova nei file qualcosa su javascript
+[on] 48/96   3.4s what's in /notes?
+[on] 49/96   9.1s elenca /bin
+[on] 50/96  20.2s list /demo
+[on] 51/96   1.5s mostra il contenuto della cartella /lib
+[on] 52/96   2.4s ls /
+[on] 53/96   2.3s which files are in /notes/m47?
+[on] 54/96   2.3s che file ci sono in /demo?
+[on] 55/96   3.0s elenca i programmi disponibili in /bin
+[on] 56/96   1.8s list the root directory
+[on] 57/96   4.4s read /demo/data.json
+[on] 58/96   1.8s mostra /notes/todo.txt
+[on] 59/96   1.9s open /notes/casa.txt
+[on] 60/96  26.7s cat /demo/hello.js
+[on] 61/96   4.7s leggi il file /demo/data.json
+[on] 62/96   2.0s fammi vedere il contenuto di /notes/idea.txt
+[on] 63/96   1.8s show me what is written in /notes/boot2.txt
+[on] 64/96   1.6s apri /notes/misto.txt
+[on] 65/96   2.6s read the todo list in /notes/todo.txt
+[on] 66/96   3.8s write hello world to /notes/hello.txt
+[on] 67/96   1.8s scrivi 'ciao' nel file /notes/ciao.txt
+[on] 68/96   2.7s create /notes/list.txt containing milk, eggs
+[on] 69/96   2.1s salva in /notes/idea2.txt: comprare il pane
+[on] 70/96   2.3s make a file /notes/a.txt with the text abc
+[on] 71/96   1.9s metti 'test' in /notes/test.txt
+[on] 72/96   1.6s overwrite /notes/todo2.txt with done
+[on] 73/96   2.2s crea il file /notes/x.md con scritto # titolo
+[on] 74/96   1.8s save the text 42 into /notes/answer.txt
+[on] 75/96   2.6s scrivi un file /notes/poesia.txt con una riga di poesia
+[on] 76/96   2.0s make a folder /notes/work
+[on] 77/96   1.6s crea la directory /notes/foto
+[on] 78/96   1.3s create the directory /demo/out
+[on] 79/96   1.4s nuova cartella /tmp2
+[on] 80/96   1.6s mkdir /notes/2026
+[on] 81/96   1.5s fai una cartella chiamata /archivio
+[on] 82/96   1.7s delete /notes/hello.txt
+[on] 83/96   1.5s cancella /notes/ciao.txt
+[on] 84/96   1.8s remove the file /notes/a.txt
+[on] 85/96   2.2s elimina la cartella /notes/foto
+[on] 86/96   1.9s rm /notes/test.txt
+[on] 87/96   1.7s butta via /notes/idea2.txt
+[on] 88/96   1.7s compute 2**64 with python
+[on] 89/96   2.1s calcola il fattoriale di 20 in python
+[on] 90/96   2.2s use python to sort [3, 1, 2]
+[on] 91/96   1.9s quanto fa 123456*789? usa python
+[on] 92/96   2.1s esegui in python sum(range(101))
+[on] 93/96   1.8s what's 3.7 squared? run it in python
+[on] 94/96   1.8s converti 255 in esadecimale con python
+[on] 95/96   1.5s run python code that prints hello
+[on] 96/96   2.2s conta le lettere di 'ringzero' con python
+{}

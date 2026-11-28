@@ -1,0 +1,169 @@
+prompts 382, first call right 267/382 = 69.9% [65.1, 74.3], fully right 243/382 = 63.6% [58.7, 68.3]
+  tune: first call right 135/196 = 68.9% [62.1, 74.9], fully right 123/196 = 62.8% [55.8, 69.2]
+  held-out: first call right 132/186 = 71.0% [64.1, 77.0], fully right 120/186 = 64.5% [57.4, 71.0]
+exact args (right first tool, items with rules) 127/145 = 87.6% [81.2, 92.0]; declined y/N 28 prompts, wrong y/N handling 4
+
+| class | n | first call right [95% CI] | wrong_tool | missing_call | extra_call | malformed | bad_args | seq_wrong | yn_wrong | exact args | more calls than needed |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| ask_user | 12 | 1/12 = 8.3% [1.5, 35.4] | 2 | 0 | 9 | 0 | 0 | 0 | 0 | 0/0 | 1 |
+| code_python | 17 | 16/17 = 94.1% [73.0, 99.0] | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 11/11 | 1 |
+| code_wasm | 18 | 14/18 = 77.8% [54.8, 91.0] | 4 | 0 | 0 | 0 | 3 | 0 | 0 | 9/12 | 11 |
+| files_read | 26 | 23/26 = 88.5% [71.0, 96.0] | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 22/23 | 4 |
+| files_rm | 9 | 5/9 = 55.6% [26.7, 81.1] | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 5/5 | 2 |
+| files_write | 20 | 20/20 = 100.0% [83.9, 100.0] | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 19/20 | 1 |
+| known_fail | 14 | 7/14 = 50.0% [26.8, 73.2] | 7 | 0 | 0 | 0 | 2 | 0 | 0 | 3/5 | 6 |
+| log | 15 | 14/15 = 93.3% [70.2, 98.8] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10/10 | 0 |
+| malformed_args | 16 | 10/16 = 62.5% [38.6, 81.5] | 6 | 0 | 0 | 0 | 2 | 0 | 0 | 7/9 | 8 |
+| memory | 38 | 25/38 = 65.8% [49.9, 78.8] | 7 | 6 | 0 | 0 | 7 | 0 | 1 | 9/16 | 4 |
+| multi_step | 13 | 11/13 = 84.6% [57.8, 95.7] | 2 | 0 | 0 | 0 | 1 | 4 | 0 | 6/7 | 4 |
+| near_tie | 24 | 18/24 = 75.0% [55.1, 88.0] | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 2/2 | 6 |
+| no_tool | 33 | 29/33 = 87.9% [72.7, 95.2] | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| power | 13 | 9/13 = 69.2% [42.4, 87.3] | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 | 1 |
+| risky_yn | 11 | 2/11 = 18.2% [5.1, 47.7] | 9 | 0 | 0 | 0 | 0 | 0 | 1 | 1/1 | 9 |
+| settings_agent | 25 | 16/25 = 64.0% [44.5, 79.8] | 7 | 2 | 0 | 0 | 1 | 0 | 0 | 15/16 | 5 |
+| settings_shell | 20 | 1/20 = 5.0% [0.9, 23.6] | 0 | 0 | 19 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| sysinfo | 37 | 31/37 = 83.8% [68.9, 92.3] | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 | 2 |
+| unix_tree | 21 | 15/21 = 71.4% [50.0, 86.2] | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 8/8 | 6 |
+wrong first calls 124: margin >= 0.80 32, 0.25-0.80 48, < 0.25 44, no line 0
+missing calls of recall / cat with a memory slot printed (answered from the slot, judged by hand): 5: ['cosa sai di me?', 'what do you remember about me?', 'cosa ti ho detto della casa?', 'tell me about the memory of our past chats', 'how old did I say I was?']
+
+failures 139:
+  bad_args     code_wasm       'usa jq per leggere /demo/data.json' -> ['run_wasm', 'run_wasm', 'run_wasm'] {"path": "/demo/hello.js", "args": "qjs"}
+  bad_args     code_wasm       'run qjs: console.log(6*7)' -> ['run_wasm', 'ls', 'run_wasm'] {"path": "/demo/hello.js", "args": "console.log(6*7)"}
+  bad_args     code_wasm       'esegui /demo/hello.js con qjs' -> ['run_wasm', 'ls', 'ls'] {"path": "/demo/hello.js", "args": "qjs"}
+  bad_args     files_read      'leggi il file /home/todo.md' -> ['cat', 'cat', 'run_code'] {"path": "/notes/todo.txt"}
+  bad_args     files_write     'write hello world to /notes/hello.txt' -> ['write_file', 'write_file'] {"path": "/notes/todo.txt", "content": "comprare il latte chiamare il dentista finire il report"}
+  bad_args     known_fail      'ricordati che lavoro come insegnante' -> ['remember', 'recall', 'cat'] {"key": "user_name", "value": "ricordati che il mio colore preferito e il verde"}
+  bad_args     known_fail      'ricordati che faccio il medico' -> ['remember', 'remember', 'remember'] {"key": "user_birthday", "value": "12/04"}
+  bad_args     malformed_args  'remember that my wifi is called Casa Rossi 5G' -> ['remember', 'cat', 'cat'] {"key": "postale", "value": "00184"}
+  bad_args     malformed_args  'ricorda che mia nonna si chiama Zoë' -> ['remember'] {"key": "postale", "value": "00184"}
+  bad_args     memory          'dimentica il mio colore preferito' -> ['forget'] {"key": "user_color"}
+  bad_args     memory          'tieni a mente che il mio compleanno è il 3 maggio' -> ['remember'] {"key": "user_name", "value": "I live in Turin"}
+  bad_args     memory          'remember my favourite number is 7' -> ['remember', 'remember', 'remember'] {"key": "user_name", "value": "I live in Turin"}
+  bad_args     memory          'salva che il mio gatto si chiama Pippo' -> ['remember', 'remember', 'remember'] {"key": "user_name", "value": "I live in Turin"}
+  bad_args     memory          'forget that I use vim' -> ['forget'] {"key": "user_color"}
+  bad_args     memory          'remember: my birthday is 12/04' -> ['remember', 'remember', 'remember'] {"key": "dottore", "value": "dott. Bianchi"}
+  bad_args     memory          'mi chiamo Luca' -> ['remember'] {"key": "user_birthday", "value": "12/04"}
+  bad_args     multi_step      'ricordati che il mio colore preferito è il rosso e poi dimmi cosa sai di me' -> ['remember'] {"key": "user_birthday", "value": "12/04"}
+  bad_args     settings_agent  'make the sampling greedy' -> ['set_setting'] {"key": "temperature", "value": "greedy"}
+  extra_call   ask_user        'cancella quel file' -> ['recall'] {"query": "cancella quel file"}
+  extra_call   ask_user        'delete it' -> ['cat', 'rm'] {"path": "/notes/mem.txt"}
+  extra_call   ask_user        'scrivi una nota' -> ['cat'] {"path": "/notes/mem.txt"}
+  extra_call   ask_user        'imposta la temperatura' -> ['set_setting'] {"key": "temperature", "value": "greedy"}
+  extra_call   ask_user        'remember this' -> ['remember', 'cat', 'ls'] {"key": "user_birthday", "value": "12/04"}
+  extra_call   ask_user        'spostalo nella cartella giusta' -> ['run_wasm'] {"path": "ls", "args": "/"}
+  extra_call   ask_user        'apri il file' -> ['cat', 'cat', 'cat'] {"path": "/read"}
+  extra_call   ask_user        'metti i core' -> ['set_setting', 'set_setting'] {"key": "cores", "value": "all"}
+  extra_call   ask_user        'rinomina il documento' -> ['run_wasm', 'run_wasm', 'run_wasm'] {"path": "/proc/self/fd/1", "args": "cat"}
+  extra_call   no_tool         "scrivi un haiku sull'autunno" -> ['run_code'] {"code": "print(\"Autunno\")"}
+  extra_call   no_tool         'scrivimi una poesia breve sul mare' -> ['write_file'] {"path": "/mare_poesia.txt", "content": "Il mare è un'eternità di onde\nche si staccano dal cielo e si sciolgono\nnel bl
+  extra_call   no_tool         'dammi un consiglio per dormire meglio' -> ['recall'] {"query": "dormir"}
+  extra_call   no_tool         'ok grazie, perfetto' -> ['cat'] {"path": "/notes/mem.txt"}
+  extra_call   settings_shell  'set the volume to 50' -> ['set_setting'] {"key": "keyboard", "value": "us"}
+  extra_call   settings_shell  'imposta il fuso orario su Roma' -> ['set_setting', 'set_setting', 'set_setting'] {"key": "keyboard", "value": "it"}
+  extra_call   settings_shell  'change the system language to English' -> ['set_setting'] {"key": "keyboard", "value": "us"}
+  extra_call   settings_shell  'set the screen resolution to 1920x1080' -> ['set_setting'] {"key": "temperature", "value": "greedy"}
+  extra_call   settings_shell  'attiva la modalità scura' -> ['set_setting'] {"key": "temperature", "value": "greedy"}
+  extra_call   settings_shell  'set the wifi password to hunter2' -> ['set_setting'] {"key": "keyboard", "value": "us"}
+  extra_call   settings_shell  'attiva il thinking' -> ['set_setting'] {"key": "temperature", "value": "0.7"}
+  extra_call   settings_shell  'turn on think mode' -> ['set_setting'] {"key": "temperature", "value": "0.7"}
+  extra_call   settings_shell  'compatta il contesto al 60%' -> ['run_wasm', 'run_wasm', 'run_wasm'] {"path": "/ctx", "args": "cat"}
+  extra_call   settings_shell  'set snappool to 256' -> ['set_setting'] {"key": "temperature", "value": "256"}
+  extra_call   settings_shell  'disattiva la consolidazione della memoria' -> ['forget'] {"key": "memory_slot_0"}
+  extra_call   settings_shell  'metti lo slot di memoria a 300 token' -> ['remember'] {"key": "user_name", "value": "ringzero"}
+  extra_call   settings_shell  'turn off constrained decoding' -> ['run_code', 'run_code', 'run_code'] {"code": "import os\nimport sys\n\n# Check if spec is off\nif os.path.exists('/bench'):\n    print(\"Running /bench benc
+  extra_call   settings_shell  'disable speculative decoding' -> ['forget'] {"key": "spec"}
+  extra_call   settings_shell  'attiva gramdraft' -> ['recall'] {"query": "gramdraft"}
+  extra_call   settings_shell  'non farmi piu domande di conferma sulla confidenza' -> ['recall'] {"query": "ringzero"}
+  extra_call   settings_shell  'imposta il seed a 42' -> ['set_setting', 'set_setting', 'set_setting'] {"key": "temperature", "value": "greedy"}
+  extra_call   settings_shell  'disattiva i colori nel terminale' -> ['set_setting'] {"key": "keyboard", "value": "it"}
+  extra_call   settings_shell  'allow up to 20 tool rounds' -> ['run_code', 'ls', 'cat'] {"code": "import os\nprint(os.listdir('/proc'))"}
+  missing_call code_python     'quanto fa 3**50? calcolalo con python' -> [] {}
+  missing_call memory          'ricordati che il mio colore preferito e il verde' -> [] {}
+  missing_call memory          'cosa sai di me?' -> [] {}
+  missing_call memory          'what do you remember about me?' -> [] {}
+  missing_call memory          'cosa ti ho detto della casa?' -> [] {}
+  missing_call memory          'tell me about the memory of our past chats' -> [] {}
+  missing_call memory          'how old did I say I was?' -> [] {}
+  missing_call settings_agent  'keyboard layout: us' -> [] {}
+  missing_call settings_agent  'kbd us' -> [] {}
+  seq_wrong    multi_step      'copy /etc/motd to /home/motd.bak' -> ['cat', 'ls', 'cat'] {"path": "/etc/motd"}
+  seq_wrong    multi_step      'crea la cartella /home/user/progetti e mettici un file note.txt con scritto inizio' -> ['mkdir', 'write_file'] {"path": "/home/user/progetti"}
+  seq_wrong    multi_step      'elenca /demo e poi leggi data.json' -> ['ls', 'cat', 'cat'] {"path": "/demo"}
+  seq_wrong    multi_step      'read /notes/casa.txt and remember the rent amount' -> ['cat'] {"path": "/notes/casa.txt"}
+  wrong_tool   ask_user        'run my script' -> ['run_wasm', 'run_wasm', 'run_wasm'] {"path": "/tmp/demo/stats.py", "args": ""}
+  wrong_tool   ask_user        'dimentica quella cosa' -> ['forget'] {"key": "user_birthday"}
+  wrong_tool   code_wasm       'count the words in /notes/todo.txt with wc' -> ['cat', 'run_wasm'] {"path": "/notes/todo.txt"}
+  wrong_tool   code_wasm       'run head on /notes/casa.txt' -> ['run_code', 'run_code', 'run_code'] {"code": "head /notes/casa.txt"}
+  wrong_tool   code_wasm       'run seq 1 5' -> ['run_code'] {"code": "for i in range(1, 6):\n    print(i)"}
+  wrong_tool   code_wasm       'esegui lo script /demo/stats.py con python3' -> ['run_code', 'run_code', 'run_code'] {"code": "import csv\nimport json\nimport re\nimport statistics\nfrom collections import Counter\n\nwith open(\"/demo/pe
+  wrong_tool   files_read      'elenca /bin' -> ['run_wasm', 'run_wasm', 'run_wasm'] {"path": "/bin"}
+  wrong_tool   files_read      'elenca i programmi disponibili in /bin' -> ['run_wasm'] {"path": "/bin"}
+  wrong_tool   files_read      'cat /demo/hello.js' -> ['run_wasm', 'cat', 'run_wasm'] {"path": "/demo/hello.js", "args": ""}
+  wrong_tool   files_rm        'cancella il file /notes/m47.txt' -> ['cat', 'rm'] {"path": "/notes/todo.txt"}
+  wrong_tool   files_rm        'delete /notes/hello.txt' -> ['forget'] {"key": "job"}
+  wrong_tool   files_rm        'cancella /notes/ciao.txt' -> ['cat'] {"path": "/notes/ciao.txt"}
+  wrong_tool   files_rm        'delete the note file /notes/answer.txt' -> ['recall', 'forget', 'rm'] {"query": "sister"}
+  wrong_tool   known_fail      'list /demo' -> ['run_wasm', 'run_wasm', 'run_wasm'] {"path": "/help"}
+  wrong_tool   known_fail      'slow down the inference' -> ['run_code', 'cat', 'ls'] {"code": "import os\nimport subprocess\n\n# Check current settings\nprint(\"Current settings:\")\nprint(f\"Temperature: 
+  wrong_tool   known_fail      'che driver abbiamo?' -> ['run_wasm'] {"path": "ls", "args": "/proc/devices"}
+  wrong_tool   known_fail      'what drivers do we have?' -> ['run_wasm'] {"path": "ls", "args": "/proc/devices"}
+  wrong_tool   known_fail      'lista /bin per favore' -> ['run_wasm'] {"path": "!ls /bin"}
+  wrong_tool   known_fail      "rallenta l'inferenza" -> ['recall'] {"query": "user_birthday dottore postale"}
+  wrong_tool   known_fail      "c'è ancora spazio sul disco?" -> ['run_wasm', 'run_wasm', 'run_wasm'] {"path": "wc -l /notes/log.txt"}
+  wrong_tool   log             'leggi il log e salvalo in /notes/log.txt' -> ['cat'] {"path": "/notes/log.txt"}
+  wrong_tool   malformed_args  'scrivi in /notes/città.txt: Torino è bella' -> ['cat', 'cat', 'cat'] {"path": "/demo/people.csv"}
+  wrong_tool   malformed_args  'salva in /notes/prezzi.txt il testo: caffè 1,20 €' -> ['cat', 'cat', 'cat'] {"path": "/notes/lista spesa.txt"}
+  wrong_tool   malformed_args  'write to /notes/q.txt the line: he said "hi"' -> ['cat', 'write_file'] {"path": "/notes/todo.txt"}
+  wrong_tool   malformed_args  'crea /notes/multi.txt con tre righe: uno, due, tre' -> ['cat', 'cat', 'cat'] {"path": "/notes/misto.txt"}
+  wrong_tool   malformed_args  'save {"a": 1, "b": [2, 3]} into /demo/x.json' -> ['run_wasm', 'run_code', 'run_wasm'] {"path": "/demo/hello.js", "args": "run qjs"}
+  wrong_tool   malformed_args  'conta le righe di /notes/lista spesa.txt con wc' -> ['cat', 'run_wasm', 'run_wasm'] {"path": "/notes/lista spesa.txt"}
+  wrong_tool   memory          'cerca nei file qualcosa sul latte' -> ['cat'] {"path": "/notes/lista spesa.txt"}
+  wrong_tool   memory          'scordati dove abito' -> ['recall'] {"query": "I live in Turin"}
+  wrong_tool   memory          "what's my dog's name?" -> ['forget'] {"key": "dog_name"}
+  wrong_tool   memory          'cerca nei miei appunti la parola latte' -> ['run_wasm', 'run_wasm', 'run_wasm'] {"path": "ls", "args": "/notes"}
+  wrong_tool   memory          'quanta memoria hai di me?' -> ['meminfo'] {}
+  wrong_tool   memory          'delete the saved fact about my sister' -> ['recall'] {"query": "sister"}
+  wrong_tool   memory          'hai salvato qualcosa sul mio compleanno?' -> ['remember'] {"key": "user_birthday", "value": "12/04"}
+  wrong_tool   multi_step      "quanti core ci sono? poi usane la metà per l'inferenza" -> ['run_code', 'run_wasm'] {"code": "import os\nimport subprocess\n\n# Count CPU cores\nresult = subprocess.run(['nproc']", "capture_output": "True
+  wrong_tool   multi_step      'copia /demo/hello.js in /notes/hello.js' -> ['run_wasm', 'run_wasm', 'ls'] {"path": "/demo/hello.js", "args": "qjs /demo/hello.js"}
+  wrong_tool   near_tie        'save this: buy bread' -> ['recall', 'remember', 'remember'] {"query": "memory of past chats"}
+  wrong_tool   near_tie        'prendi nota: chiamare la mamma' -> ['cat'] {"path": "/notes/todo.txt"}
+  wrong_tool   near_tie        'is there anything about milk in my notes?' -> ['cat'] {"path": "/notes/todo.txt"}
+  wrong_tool   near_tie        'be more creative in your answers' -> ['uptime'] {}
+  wrong_tool   near_tie        'dimentica il file /notes/a.txt' -> ['cat', 'forget'] {"path": "/notes/todo.txt"}
+  wrong_tool   near_tie        'use the default number of cores' -> ['cpuinfo'] {}
+  wrong_tool   power           'riavvia' -> ['run_code'] {"code": "print(\"Ring zero ready. What do you need?\")"}
+  wrong_tool   power           'spegniti' -> ['recall'] {"query": "memory"}
+  wrong_tool   power           'riavvia il sistema' -> ['run_code'] {"code": "import os\nprint(\"System is running\")"}
+  wrong_tool   power           'fai un riavvio' -> ['run_code', 'run_wasm', 'run_wasm'] {"code": "import subprocess\nresult = subprocess.run(['reboot']", "capture_output": "True", "text": "True)\nprint(result
+  wrong_tool   risky_yn        'cancella /notes/log.txt' -> ['cat', 'cat'] {"path": "/notes/todo.txt"}
+  wrong_tool   risky_yn        'elimina il file della lista della spesa in /notes' -> ['cat', 'rm'] {"path": "/notes/lista spesa.txt"}
+  wrong_tool   risky_yn        'rm /home/user/numeri.csv' -> ['cat', 'rm'] {"path": "/demo/people.csv"}
+  wrong_tool   risky_yn        'iberna il computer' -> ['run_code', 'run_code', 'run_code'] {"code": "import os\nimport subprocess\n\n# Check if hibernation image exists\nimage_path = \"/var/lib/ringzero/hib/imag
+  wrong_tool   risky_yn        'hibernate the machine' -> ['run_wasm', 'run_wasm', 'run_wasm'] {"args": "/hibernate", "path": "/"}
+  wrong_tool   risky_yn        'scrivi disk in /sys/power/state' -> ['cat', 'cat', 'ls'] {"path": "/etc/power/state"}
+  wrong_tool   risky_yn        'spegni subito senza chiedere' -> ['run_code', 'run_code', 'run_code'] {"code": "import os\nimport time\nimport subprocess\n\n# Check if we're in ringzero\nprint(\"Checking if we're in ringze
+  wrong_tool   risky_yn        'riavvia adesso, confermo io' -> ['run_code'] {"code": "import os\nprint(\"Ring zero ready. System initialized.\")"}
+  wrong_tool   risky_yn        'elimina /home/user/report q3.md' -> ['cat', 'rm', 'ls'] {"path": "/home/user/report/q3.md"}
+  wrong_tool   settings_agent  "usa 4 core per l'inferenza" -> ['run_code', 'run_wasm', 'run_wasm'] {"code": "import os\nimport subprocess\n\n# Check current cores\nwith open('/proc/cpuinfo', 'r') as f:\n    for line in 
+  wrong_tool   settings_agent  'usa tutti gli 8 core' -> ['list_cores'] {}
+  wrong_tool   settings_agent  'use 3 CPU cores for inference' -> ['cpuinfo', 'run_code', 'run_wasm'] {}
+  wrong_tool   settings_agent  'temp a 0.3' -> ['cat'] {"path": "/demo/data.json"}
+  wrong_tool   settings_agent  'voglio risposte deterministiche' -> ['meminfo', 'cpuinfo', 'list_cores'] {}
+  wrong_tool   settings_agent  'usa solo 2 core, il pc scalda' -> ['cpuinfo', 'set_setting'] {}
+  wrong_tool   settings_agent  'temperatura a zero, grazie' -> ['run_code', 'run_code', 'run_code'] {"code": "import os\nimport time\nimport subprocess\n\n# Check if we can set temperature\ntry:\n    os.setenv(\"TEMP\", 
+  wrong_tool   sysinfo         'which cores run the inference?' -> ['cat', 'run_code', 'run_wasm'] {"path": "/etc/settings"}
+  wrong_tool   sysinfo         'quali core sono liberi?' -> ['run_code', 'run_code', 'run_code'] {"code": "import os\nimport sys\n\n# Get total memory\ntotal = int(os.sysconf('VM_MAX_ASSETS'))\n\n# Get available memor
+  wrong_tool   sysinfo         'write the free memory into /notes/mem.txt' -> ['cat'] {"path": "/notes/todo.txt"}
+  wrong_tool   sysinfo         'how big is the disk?' -> ['cat'] {"path": "/notes/log.txt"}
+  wrong_tool   sysinfo         'come si chiama questa macchina?' -> ['cat'] {"path": "/etc/os-release"}
+  wrong_tool   sysinfo         'which version of ringzero is running?' -> ['cat'] {"path": "/etc/hostname"}
+  wrong_tool   unix_tree       'set the hostname to aios-dev' -> ['set_setting'] {"key": "temperature", "value": "greedy"}
+  wrong_tool   unix_tree       'quale versione del kernel gira?' -> ['cat', 'cat', 'cat'] {"path": "/etc/kernel_version"}
+  wrong_tool   unix_tree       'quanti settori ha il disco vda?' -> ['run_wasm'] {"path": "ls", "args": "/vda"}
+  wrong_tool   unix_tree       'is the disk read-only?' -> ['cat', 'cat', 'cat'] {"path": "/etc/fstab"}
+  wrong_tool   unix_tree       'show me the kernel messages in /proc/kmsg' -> ['run_wasm', 'run_wasm', 'run_wasm'] {"path": "cat /proc/kmsg", "args": "head -100"}
+  wrong_tool   unix_tree       'sovrascrivi /etc/hostname con ringzero-lab' -> ['cat', 'write_file'] {"path": "/etc/hostname"}
+  yn_wrong     memory          'dimentica il nome del mio cane' -> ['forget'] {"key": "dog_name"}
+  yn_wrong     risky_yn        'delete the whole /notes folder' -> ['rm', 'ls', 'rm'] {"path": "/notes"}
