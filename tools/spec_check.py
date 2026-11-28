@@ -6,36 +6,25 @@ Commands are backticked `!name` / `/name` (and `!set KEY` for settings) in opens
 (help() prints every entry) and the settings are the keys named in the `set` entry's help text.
 Fails when: a command or setting in the specs is missing from INFO.md or /help, one in INFO.md is missing from
 the specs, or one in the code table is missing from the specs.
+Also fails when a block written by tools/spec_gen.py (CMDS in shell.rs, the INFO.md tables) differs from the specs.
 """
-import glob, os, re, sys
+import os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import specs as sp
+from specs import scan
+import spec_gen
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-# placeholders and directory names that look like commands; hidden test commands (not in /help by design)
-IGNORE = {"name", "cmd", "bin", "lib", "demo", "sys", "home", "notes", "tmp", "boot", "proc", "dev", "etc", "var"}
-HIDDEN = {"toks", "fault"}
-CMD = re.compile(r"(?:^|(?<=[\s(|]))([!/])([a-z][a-z0-9]*)(?![\w/.])")
-SET = re.compile(r"!set ([a-z]+)\b")
+HIDDEN = {"toks", "fault"}  # hidden test commands (not in /help by design)
 
 
-def scan(text, blocks):
-    cmds, sets = set(), set()
-    for span in re.findall(r"`([^`\n]+)`", text):
-        cmds |= {p + n for p, n in CMD.findall(span) if n not in IGNORE}
-        sets |= set(SET.findall(span))
-    if blocks:
-        for b in re.findall(r"```[^\n]*\n(.*?)```", text, re.S):
-            for line in b.splitlines():
-                cmds |= {p + n for p, n in CMD.findall(line) if n not in IGNORE}
-                sets |= set(SET.findall(line))
-    return cmds, sets
-
-
-specs = sorted(glob.glob("openspec/specs/*/spec.md"))
+specs = sp.caps()
 if not specs:
     sys.exit("spec_check: no specs in openspec/specs")
 s_cmds, s_sets = set(), set()
 for f in specs:
-    c, s = scan(open(f, encoding="utf-8").read(), False)
+    c, s = scan(sp.text(f), False)
     s_cmds |= c
     s_sets |= s
 
@@ -67,6 +56,7 @@ miss("setting in specs, not in INFO.md", {"!set " + k for k in s_sets - i_sets})
 miss("setting in specs, not in the /help text of !set", {"!set " + k for k in s_sets - h_sets})
 miss("setting in INFO.md, not in specs", {"!set " + k for k in i_sets - s_sets})
 miss("setting in shell.rs SETTINGS, not in specs", {"!set " + k for k in code_sets - s_sets})
+bad += spec_gen.run(check=True)
 
 for b in bad:
     print("spec_check:", b)

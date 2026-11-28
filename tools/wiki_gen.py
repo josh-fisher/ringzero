@@ -4,9 +4,10 @@ One page per capability, Home.md (index with each spec's purpose), _Sidebar.md a
 The specs are the source of truth: the wiki is regenerated, never edited by hand (tools/publish_wiki.sh)."""
 import os, re, subprocess, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from specs import ROOT, caps as spec_caps, text as spec_text
+
 REPO = "https://github.com/tcsenpai/ringzero"
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SPECS = os.path.join(ROOT, "openspec", "specs")
 # repo paths named in "Source:" lines (kernel/src/x.rs, tools/y.py, docs/MANUAL.md, Makefile ...)
 PATH_RE = re.compile(r"\b((?:kernel|engine|tools|docs|release|site|openspec|wasm)/[\w./-]+\.\w+|Makefile)\b")
 
@@ -51,12 +52,12 @@ def purpose(text):
 
 def main(out):
     os.makedirs(out, exist_ok=True)
-    caps = sorted(d for d in os.listdir(SPECS) if os.path.isfile(os.path.join(SPECS, d, "spec.md")))
+    caps = spec_caps()
     pages = {c: page(c) for c in caps}
     rev = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     rows = []
     for c in caps:
-        text = open(os.path.join(SPECS, c, "spec.md"), encoding="utf-8").read()
+        text = spec_text(c)
         n = len(re.findall(r"^### Requirement:", text, re.M))
         open(os.path.join(out, pages[c] + ".md"), "w", encoding="utf-8").write(convert(c, text))
         rows.append(f"| [{title(c)}]({pages[c]}) | {n} | {purpose(text)} |")
