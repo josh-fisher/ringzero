@@ -14,7 +14,7 @@ same piece of work, then `tools/surfaces_check.sh` must pass.
 | Architecture | `docs/ARCHITECTURE.md` + `docs/ARCHITECTURE_DIAGRAMS.pdf` | GitHub, `tools/arch_pdf.sh` | developers |
 | Roadmap | `docs/ROADMAP.md` | GitHub, `tools/roadmap.sh` | everyone |
 | Built-in manual | `docs/MANUAL.md` | compiled into the kernel (T22, vectors T38) | the agent and `/man` |
-| In-OS help | `/help` text in `kernel/src/shell.rs` | the kernel | users at the prompt |
+| In-OS help | `/help` text in `kernel/src/shell.rs` (CMDS, generated from the specs by `tools/spec_gen.py`) | the kernel | users at the prompt |
 | Website | `site/` | `tools/publish_site.sh` (tcsenpai.github.io/ringzero-site) | everyone |
 | Download page (ISOs) | `release/hf/README.md`, `release/hf/LICENSE.md` | `hf upload` to Pleistocene/ringzero | testers |
 | GitHub release notes | `release/NOTES.md` (per release) | `gh release create` | testers |
@@ -33,3 +33,6 @@ Rules (also in AGENTS.md):
 - `tools/spec_check.py`, run by `tools/surfaces_check.sh`, checks that the commands and `!set` keys in the specs,
   INFO.md and the /help table in kernel/src/shell.rs are the same set; `openspec validate --specs --strict`
   checks the spec format.
+- `tools/spec_gen.py` writes CMDS and SETTINGS in kernel/src/shell.rs (the /help text) and the command and settings
+  tables in INFO.md from the Command table and Settings table requirements of the specs, between generated-block
+  markers. Change the spec table and rerun it, never edit the blocks: spec_check fails when a block differs.
