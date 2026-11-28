@@ -1,0 +1,1193 @@
+[
+ {
+  "q": "so um the slash home drive how much space did it have left last time you checked",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m4"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh what processor is in this box again",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m23"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "ok so when's the um the weekly call with acme",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m12"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um remind me how the backups work like where do they go",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m22"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "where did i put the uh the wifi password no wait not put where is it saved",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m35"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "what's the uh the router model i've got at home",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m47"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "which text editor am i using these days um and with what theme",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m26"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh how do i like freeze everything to disk so i can turn it off and come back later",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "manual",
+  "cls": "para",
+  "gold": [
+   "man:Hibernation"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um so if i've got a python file how do i run it on here",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "manual",
+  "cls": "para",
+  "gold": [
+   "man:Running Python"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "where can i see the uh the kernel messages the boot log thing",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "manual",
+  "cls": "para",
+  "gold": [
+   "man:Kernel log"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "so um what's on the shopping list",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "files",
+  "cls": "para",
+  "gold": [
+   "f:/notes/spesa.txt"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh how do i make the carbonara again like what goes in it",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "files",
+  "cls": "para",
+  "gold": [
+   "f:/home/ricetta_carbonara.txt"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um what's this computer called on the network",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "files",
+  "cls": "para",
+  "gold": [
+   "f:/etc/hostname"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh what phone does my brother have",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "owner",
+  "gold": [
+   "m106"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um what kind of laptop is my sister on",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "owner",
+  "gold": [
+   "m110"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "what's my cat's name again um i blanked",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "owner",
+  "gold": [
+   "m11"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "who's uh my dad's doctor",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "owner",
+  "gold": [
+   "m109"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh which herb do i never want in my food",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "raw",
+  "gold": [
+   "m124"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "if i get locked out um who has the spare keys",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "raw",
+  "gold": [
+   "m130"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um am i allergic to any like antibiotics",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "raw",
+  "gold": [
+   "m128"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh what size shoes do i wear",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "raw",
+  "gold": [
+   "m134"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um what phone am i on right now i switched didn't i",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m56"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh what do i drive at the moment",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m58"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "how much is the rent gonna be um after the increase",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m71"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "when's piano now um did it move",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m73"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh what email should people use for me now",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m75"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "so did the backup on the twentieth actually go through or not",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "contradiction",
+  "gold": [
+   "m77"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um what time's the friday train to milano i keep forgetting",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "contradiction",
+  "gold": [
+   "m83"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh when do i have to bring the library book back",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "contradiction",
+  "gold": [
+   "m91"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um when is marta getting here tonight",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "contradiction",
+  "gold": [
+   "m89"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um where's my best friend living these days",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "multihop",
+  "gold": [
+   "m94"
+  ],
+  "need": [
+   "m93"
+  ],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "when does my sister's dog need its uh its shot",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "multihop",
+  "gold": [
+   "m99"
+  ],
+  "need": [
+   "m40"
+  ],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh what's my girlfriend's job",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "multihop",
+  "gold": [
+   "m101"
+  ],
+  "need": [
+   "m25"
+  ],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um how much did the electricity bill come to this month",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "files",
+  "cls": "table",
+  "gold": [
+   "f:/home/spese_novembre.csv"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um how old is sara gallo in that people list",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "files",
+  "cls": "table",
+  "gold": [
+   "f:/demo/people.csv"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh when do i fly back from japan",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "files",
+  "cls": "pointer",
+  "gold": [
+   "f:/home/viaggio_giappone.md"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um the office printer what ip address does it have",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "files",
+  "cls": "pointer",
+  "gold": [
+   "f:/home/stampante.txt"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh what's my name do you know it",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "hub",
+  "gold": [
+   "m0"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um which language am i studying",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "hub",
+  "gold": [
+   "m36"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh the brother hl l2350dw what's that one",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "exact",
+  "gold": [
+   "f:/home/stampante.txt",
+   "m18"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "um what's my passport number",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "noanswer",
+  "gold": [],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "uh what did the doctor say about my knee",
+  "style": "spoken",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "noanswer",
+  "gold": [],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "allora ehm entro quando devo pagare la luce",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m7"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "ehm che giorni vado in palestra",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m29"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "ehm ho sbagliato a scrivere come rifaccio il turno di prima",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "manual",
+  "cls": "sibling",
+  "gold": [
+   "man:Undo and redo a turn"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "ehm mia madre in che citta' sta",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "owner",
+  "gold": [
+   "m112"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "allora che internet ho adesso a casa ehm che operatore",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m63"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "ehm quando la vedo mia sorella alla fine sabato o domenica",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "contradiction",
+  "gold": [
+   "m81"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "ehm a che ora vado a dormire di solito",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "raw",
+  "gold": [
+   "m125"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "ehm quanti nipoti ho da parte di mia sorella",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "multihop",
+  "gold": [
+   "m102"
+  ],
+  "need": [
+   "m92"
+  ],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "ehm quanto ho speso di benzina a novembre",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "files",
+  "cls": "table",
+  "gold": [
+   "f:/home/spese_novembre.csv"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "ehm il codice del cancello qual era anzi c'e' un codice",
+  "style": "spoken",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "noanswer",
+  "gold": [],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm setting up a new laptop and want to copy my keys over. Before I do, I need the details of the build server. How do I connect to it, and how much memory does it have?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m3"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Big deadline tomorrow and I can't concentrate at all. My headphones are on but the playlist is empty. What did I say I like listening to for focus?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m33"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Someone at work asked for laptop advice. I said I'd send my specs. Which laptop do I have?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m53"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "The answers have been getting slower and I suspect the conversation is huge by now. I don't want to start over yet. How can I check how much of the context is used?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "manual",
+  "cls": "para",
+  "gold": [
+   "man:Context size and compaction"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I want to keep my notes organised by month. First thing is a new directory for December. How do I make one?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "manual",
+  "cls": "para",
+  "gold": [
+   "man:Writing and deleting files"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Someone on a forum asked how fast this thing is. I'd like real numbers. How do I measure the generation speed?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "manual",
+  "cls": "para",
+  "gold": [
+   "man:Speed and benchmarks"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm done for today and leaving the office. Everything is saved. What's the command to shut the machine down?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "manual",
+  "cls": "sibling",
+  "gold": [
+   "man:Power off and reboot"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm writing the weekly summary for my manager. The Acme part is still empty. What did we agree in the last call with them?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "files",
+  "cls": "pointer",
+  "gold": [
+   "f:/home/meeting_acme.md"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I've got a free weekend and want to start a side project. I jotted some ideas down at some point. What were they?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "files",
+  "cls": "pointer",
+  "gold": [
+   "f:/notes/idee.md"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm filling in a bug report and it asks for the exact model versions. Which models does the demo json list?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "files",
+  "cls": "table",
+  "gold": [
+   "f:/demo/data.json"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I need a sick note for work this week. Who's my family doctor again?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "owner",
+  "gold": [
+   "m50"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "My girlfriend is away and I'm feeding her cat. I keep calling it the wrong name. What is her cat called?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "owner",
+  "gold": [
+   "m108"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "We're doing a family tree project at school and I need everyone's job. What does my brother do for work?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "owner",
+  "gold": [
+   "m111"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm going away for a week and the neighbour will water things. Is there a plant on the balcony I usually forget?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "raw",
+  "gold": [
+   "m126"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm booking the flights now and the site wants a seat preference. I can't remember what I usually choose. Window or aisle?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "raw",
+  "gold": [
+   "m129"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "It's half past five and I'm getting sleepy. There's coffee in the kitchen. Can I have a regular one at this hour?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "raw",
+  "gold": [
+   "m132"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "The e-bike battery is flat and my charger is broken. Does anybody nearby have a spare?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "raw",
+  "gold": [
+   "m135"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "We're invited to a seafood restaurant on Saturday. I said yes without thinking. Do I eat fish these days?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m67"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I want to plan my training for the spring. Remind me, what's the race I'm aiming for?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m69"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "There's a parents' evening next week and I need to email the head teacher. Who runs the school now?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m65"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm planning to be out on Thursday. But I'm expecting a delivery. When is the package actually coming?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "contradiction",
+  "gold": [
+   "m79"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I want to order flowers in advance. The shop needs the exact date. When is my mum's birthday?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "contradiction",
+  "gold": [
+   "m85"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm printing the room signs for the parents' meeting. Which room did it end up in?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "contradiction",
+  "gold": [
+   "m87"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I want to surprise my girlfriend this year. Last year I nearly missed it. When is her birthday?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "multihop",
+  "gold": [
+   "m96"
+  ],
+  "need": [
+   "m25"
+  ],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm planning my December and need the school dates. When is the staff meeting the new head set up?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "multihop",
+  "gold": [
+   "m105"
+  ],
+  "need": [
+   "m65"
+  ],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I have to send the export to Acme today. I don't have my contact's email at hand. What is it?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "files",
+  "cls": "multihop",
+  "gold": [
+   "f:/demo/people.csv"
+  ],
+  "need": [
+   "m97"
+  ],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm reading through the demo scripts to learn Python. The stats one writes a file somewhere. Where does it write its output?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "files",
+  "cls": "table",
+  "gold": [
+   "f:/demo/stats.py",
+   "m49"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm checking my budget for books. How much did I spend on books in November?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "files",
+  "cls": "table",
+  "gold": [
+   "f:/home/spese_novembre.csv"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'll be honest, your last answer was a wall of text. Did I tell you how I like explanations?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "hub",
+  "gold": [
+   "m15"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "The NAS is finally back online. Did I write down anything I still need to do with it?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "files",
+  "cls": "pointer",
+  "gold": [
+   "f:/home/todo.md",
+   "f:/notes/todo.txt",
+   "m6"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "My insurance renewal letter came today. I want to compare prices. How much did I pay for car insurance last year?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "noanswer",
+  "gold": [],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "I'm cooking for a few people tonight. One of them is coeliac. Which of my guests have allergies?",
+  "style": "buried",
+  "lang": "en",
+  "pool": "memory",
+  "cls": "noanswer",
+  "gold": [],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Domani ho la mattina libera e vorrei farmi vedere per la schiena. Non ricordo gli orari. Quando riceve il mio medico?",
+  "style": "buried",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "para",
+  "gold": [
+   "m37"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Ho collegato una tastiera nuova e le lettere accentate escono sbagliate. Mi sa che e' impostata in inglese. Come la metto in italiano?",
+  "style": "buried",
+  "lang": "it",
+  "pool": "manual",
+  "cls": "sibling",
+  "gold": [
+   "man:Keyboard layout"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Stasera cucino per due e ho gia' comprato il guanciale. Mi manca solo da sapere le dosi. Quanta pasta devo buttare?",
+  "style": "buried",
+  "lang": "it",
+  "pool": "files",
+  "cls": "pointer",
+  "gold": [
+   "f:/home/ricetta_carbonara.txt"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Devo chiedere un permesso al lavoro e mi servono data e ora. Il dentista alla fine quando mi ha messo?",
+  "style": "buried",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "temporal",
+  "gold": [
+   "m60"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Il gatto oggi e' strano, non mangia. Vorrei portarlo a farlo vedere. Dov'e' il suo veterinario?",
+  "style": "buried",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "multihop",
+  "gold": [
+   "m51"
+  ],
+  "need": [
+   "m11"
+  ],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Sto facendo i conti di novembre. Mi sono ricordato di una cena fuori. Quanto avevo speso?",
+  "style": "buried",
+  "lang": "it",
+  "pool": "files",
+  "cls": "table",
+  "gold": [
+   "f:/home/spese_novembre.csv"
+  ],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ },
+ {
+  "q": "Sto compilando un modulo in comune e chiedono il codice fiscale. Me lo ricordi?",
+  "style": "buried",
+  "lang": "it",
+  "pool": "memory",
+  "cls": "noanswer",
+  "gold": [],
+  "need": [],
+  "old": null,
+  "split": "held-out"
+ }
+]

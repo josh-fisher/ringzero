@@ -1,0 +1,210 @@
+{
+ "new": {
+  "records": 9476,
+  "en": 6796,
+  "it": 2680,
+  "unique_queries": 9051,
+  "unique_positives": 3126,
+  "mean_query_words": 9.37,
+  "query_words_hist": {
+   "0-4": 1176,
+   "5-9": 4318,
+   "10-14": 2725,
+   "15-19": 933,
+   "20+": 324
+  },
+  "distinct1_q": 0.1102,
+  "distinct2_q": 0.4229,
+  "distinct3_q": 0.6602,
+  "distinct1_pos": 0.0765,
+  "distinct2_pos": 0.2295,
+  "distinct3_pos": 0.311,
+  "top_skeleton": [
+   [
+    "where do x live",
+    20,
+    0.21
+   ],
+   [
+    "when is my birthday",
+    17,
+    0.18
+   ],
+   [
+    "what is my surname",
+    14,
+    0.15
+   ],
+   [
+    "what does x do",
+    14,
+    0.15
+   ],
+   [
+    "x",
+    12,
+    0.13
+   ]
+  ],
+  "distinct_skeletons": 8760,
+  "top_prefix2": [
+   [
+    "could you",
+    523,
+    5.52
+   ],
+   [
+    "tell me",
+    359,
+    3.79
+   ],
+   [
+    "i need",
+    325,
+    3.43
+   ],
+   [
+    "i was",
+    311,
+    3.28
+   ],
+   [
+    "what is",
+    286,
+    3.02
+   ]
+  ],
+  "distinct_prefix2s": 1838,
+  "top_prefix3": [
+   [
+    "i was wondering",
+    284,
+    3.0
+   ],
+   [
+    "i need to",
+    284,
+    3.0
+   ],
+   [
+    "could you please",
+    259,
+    2.73
+   ],
+   [
+    "mi sai dire",
+    225,
+    2.37
+   ],
+   [
+    "where does my",
+    157,
+    1.66
+   ]
+  ],
+  "distinct_prefix3s": 3522
+ },
+ "baseline": {
+  "records": 3972,
+  "en": 1956,
+  "it": 2016,
+  "unique_queries": 825,
+  "unique_positives": 1998,
+  "mean_query_words": 5.6,
+  "query_words_hist": {
+   "0-4": 1046,
+   "5-9": 2907,
+   "10-14": 19
+  },
+  "distinct1_q": 0.0572,
+  "distinct2_q": 0.1259,
+  "distinct3_q": 0.1736,
+  "distinct1_pos": 0.0448,
+  "distinct2_pos": 0.1432,
+  "distinct3_pos": 0.1879,
+  "top_skeleton": [
+   [
+    "che piano ha x",
+    198,
+    4.98
+   ],
+   [
+    "when does x plan expire",
+    188,
+    4.73
+   ],
+   [
+    "what s the address of x",
+    124,
+    3.12
+   ],
+   [
+    "che x ha x",
+    113,
+    2.84
+   ],
+   [
+    "a cosa serve x",
+    84,
+    2.11
+   ]
+  ],
+  "distinct_skeletons": 341,
+  "top_prefix2": [
+   [
+    "what s",
+    305,
+    7.68
+   ],
+   [
+    "what does",
+    281,
+    7.07
+   ],
+   [
+    "dove vive",
+    208,
+    5.24
+   ],
+   [
+    "che piano",
+    198,
+    4.98
+   ],
+   [
+    "when does",
+    188,
+    4.73
+   ]
+  ],
+  "distinct_prefix2s": 163,
+  "top_prefix3": [
+   [
+    "dove vive adesso",
+    208,
+    5.24
+   ],
+   [
+    "che piano ha",
+    198,
+    4.98
+   ],
+   [
+    "what does my",
+    192,
+    4.83
+   ],
+   [
+    "what s the",
+    163,
+    4.1
+   ],
+   [
+    "quando e il",
+    145,
+    3.65
+   ]
+  ],
+  "distinct_prefix3s": 256
+ }
+}

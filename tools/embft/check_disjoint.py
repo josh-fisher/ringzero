@@ -3,6 +3,9 @@
 
   check_disjoint.py DATA_DIR      report on DATA_DIR/train.jsonl and dev.jsonl; exit 1 on any hard leak
 
+The eval side is the T69 set (tools/memeval.py) and, since T75, the style-shift questions
+(tools/embft/style_shift.py, written over the same corpus): both count as eval questions below.
+
 Hard leaks (any one fails the check):
   query_exact   a training question equals an eval question (lowercased, words only)
   query_6gram   a training question shares a word 6-gram with an eval question
@@ -18,6 +21,7 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import memeval as M  # noqa: E402
 import rerankeval as rr  # noqa: E402
 
@@ -44,13 +48,18 @@ def eval_texts():
 
 
 def eval_caps():
+    import style_shift as SS
     txt = " ".join(eval_texts() + [r["q"] for r in M.queries()])
-    return {w for w in re.findall(r"\b[A-Z][a-zA-Z]+\b", txt)} - GENERIC
+    ss = {w for r in SS.queries() for w in re.findall(r"(?<![.?!]\s)(?<!^)\b[A-Z][a-zA-Z]+\b", r["q"])}  # not sentence-initial
+    return ({w for w in re.findall(r"\b[A-Z][a-zA-Z]+\b", txt)} | ss) - GENERIC
 
 
 class EvalSide:
-    def __init__(self):
+    def __init__(self, style_shift=True):
         self.q = [r["q"] for r in M.queries()]
+        if style_shift:
+            import style_shift as SS
+            self.q += [r["q"] for r in SS.queries()]
         self.qn = {" ".join(words(q)) for q in self.q}
         self.q6 = set().union(*(grams(q, 6) for q in self.q))
         self.q3 = set().union(*(grams(q, 3) for q in self.q))
