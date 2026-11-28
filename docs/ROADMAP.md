@@ -47,8 +47,10 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-28.
 │                   └── ✓ 🟢 M5b WASI runtime [E1]
 │                       └── ✓ 🟢 M8 Demo apps on ringzero (Python + WASM) [E1]
 │                           └── T34: Beta release gate (circular)
-✓ 🟠 Tool-call eval set 300+ and in-OS baseline (T68 step 1) [E1]
+✓ 🟠 Tool-call fixes round 1: prompt and tool descriptions (T68 step 2) [E1]
 │   └── ✓ 🟠 Tool calling to 99% (goal) [E1]
+✓ 🟠 Tool-call eval set 300+ and in-OS baseline (T68 step 1) [E1]
+│   └── T68: Tool calling to 99% (goal) (circular)
 ✓ 🟠 Evaluate NeoHorse-1-4B and QwenPaw-Flash-4B (Q4) [E1]
 ✓ 🟠 Fixes found by the OpenSpec baseline (before release) [E1]
 │   └── T51: Beta release (today, 2026-11-27) (circular)
@@ -122,5 +124,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-28.
     ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
     └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
 
-ℹ️ 91 task(s) shown
+ℹ️ 92 task(s) shown
 ```
