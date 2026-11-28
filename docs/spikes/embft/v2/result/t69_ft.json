@@ -1,0 +1,4111 @@
+{
+ "vec": "work/eval/vec_t69_ft.json",
+ "designs": {
+  "frozen A (host), floors on the raw cosine": {
+   "summary": {
+    "held-out|para": {
+     "top1": 24,
+     "top3": 25,
+     "n": 27,
+     "ci": [
+      71.9,
+      96.1
+     ]
+    },
+    "held-out|exact": {
+     "top1": 5,
+     "top3": 6,
+     "n": 6,
+     "ci": [
+      43.6,
+      97.0
+     ]
+    },
+    "held-out|pointer": {
+     "top1": 6,
+     "top3": 8,
+     "n": 9,
+     "ci": [
+      35.4,
+      87.9
+     ]
+    },
+    "held-out|sibling": {
+     "top1": 6,
+     "top3": 6,
+     "n": 11,
+     "ci": [
+      28.0,
+      78.7
+     ]
+    },
+    "held-out|hub": {
+     "top1": 5,
+     "top3": 5,
+     "n": 6,
+     "ci": [
+      43.6,
+      97.0
+     ]
+    },
+    "held-out|owner": {
+     "top1": 7,
+     "top3": 9,
+     "n": 10,
+     "ci": [
+      39.7,
+      89.2
+     ]
+    },
+    "held-out|raw": {
+     "top1": 7,
+     "top3": 7,
+     "n": 7,
+     "ci": [
+      64.6,
+      100.0
+     ]
+    },
+    "held-out|table": {
+     "top1": 5,
+     "top3": 6,
+     "n": 7,
+     "ci": [
+      35.9,
+      91.8
+     ]
+    },
+    "held-out|temporal": {
+     "top1": 10,
+     "top3": 11,
+     "n": 12,
+     "ci": [
+      55.2,
+      95.3
+     ]
+    },
+    "held-out|contradiction": {
+     "top1": 5,
+     "top3": 6,
+     "n": 7,
+     "ci": [
+      35.9,
+      91.8
+     ]
+    },
+    "held-out|multihop": {
+     "top1": 4,
+     "top3": 8,
+     "n": 12,
+     "ci": [
+      13.8,
+      60.9
+     ]
+    },
+    "held-out|noanswer": {
+     "top1": 10,
+     "top3": 10,
+     "n": 12,
+     "ci": [
+      55.2,
+      95.3
+     ]
+    },
+    "held-out|answerable": {
+     "top1": 84,
+     "top3": 97,
+     "n": 114,
+     "ci": [
+      64.9,
+      80.9
+     ]
+    },
+    "all|para": {
+     "top1": 50,
+     "top3": 52,
+     "n": 55,
+     "ci": [
+      80.4,
+      96.1
+     ]
+    },
+    "all|exact": {
+     "top1": 10,
+     "top3": 12,
+     "n": 12,
+     "ci": [
+      55.2,
+      95.3
+     ]
+    },
+    "all|pointer": {
+     "top1": 14,
+     "top3": 17,
+     "n": 19,
+     "ci": [
+      51.2,
+      88.2
+     ]
+    },
+    "all|sibling": {
+     "top1": 11,
+     "top3": 11,
+     "n": 22,
+     "ci": [
+      30.7,
+      69.3
+     ]
+    },
+    "all|hub": {
+     "top1": 10,
+     "top3": 12,
+     "n": 13,
+     "ci": [
+      49.7,
+      91.8
+     ]
+    },
+    "all|owner": {
+     "top1": 16,
+     "top3": 19,
+     "n": 20,
+     "ci": [
+      58.4,
+      91.9
+     ]
+    },
+    "all|raw": {
+     "top1": 13,
+     "top3": 14,
+     "n": 14,
+     "ci": [
+      68.5,
+      98.7
+     ]
+    },
+    "all|table": {
+     "top1": 11,
+     "top3": 13,
+     "n": 15,
+     "ci": [
+      48.0,
+      89.1
+     ]
+    },
+    "all|temporal": {
+     "top1": 22,
+     "top3": 23,
+     "n": 24,
+     "ci": [
+      74.2,
+      97.7
+     ]
+    },
+    "all|contradiction": {
+     "top1": 13,
+     "top3": 14,
+     "n": 15,
+     "ci": [
+      62.1,
+      96.3
+     ]
+    },
+    "all|multihop": {
+     "top1": 12,
+     "top3": 15,
+     "n": 25,
+     "ci": [
+      30.0,
+      66.5
+     ]
+    },
+    "all|noanswer": {
+     "top1": 20,
+     "top3": 20,
+     "n": 25,
+     "ci": [
+      60.9,
+      91.1
+     ]
+    },
+    "all|answerable": {
+     "top1": 182,
+     "top3": 202,
+     "n": 234,
+     "ci": [
+      72.0,
+      82.6
+     ]
+    }
+   },
+   "queries": [
+    {
+     "q": "come si chiama il mio animale domestico?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much disk space is left on my home partition?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanta memoria libera aveva la macchina?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when do I have to pay the electricity bill?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which javascript package manager should you use for me?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what CPU does this machine have?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando ho la riunione settimanale col cliente?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is the web server installed?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che tipo di risposte preferisco?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "where is the wifi password stored?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando e' il compleanno dell'utente?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how are my files backed up?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is the network connection working?",
+     "cls": "para",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "che stampante ho in ufficio?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what should I remember to do about the car?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "HL-L2350DW",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "restic Backblaze",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "notes/todo.md",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "casa-wifi",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "JLPT",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama il mio gatto?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "come si chiama mio fratello?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama la mia ragazza?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "qual e' il mio colore preferito?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che lavoro faccio?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "in che citta' vivo?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much free space is left on the ringzero disk?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what router do I have?",
+     "cls": "para",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come faccio il caffe' a casa?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what did the stats script print last time?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama il mio medico?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando riceve il medico?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove porto Pixel dal veterinario?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which language do I like to code in?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che portatile ho?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "did we change the keyboard layout?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "X1 Carbon",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "FritzBox",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how is my partner called?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is our anniversary?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "quando vado in palestra?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I reach the Fedora server?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "do I have a certificate to renew?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what do I listen to when I need to focus?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che editor uso?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come faccio a ibernare?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I save the session to disk before turning off?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come torno indietro di due turni?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I switch the keyboard to Italian?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come eseguo uno script python?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I run a wasm program?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quali programmi sono installati?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I query a sqlite database?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come cambio la temperatura?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I see the kernel log?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "perche' mi chiede Run it y/N?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I turn off the memory slot?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come cerco nei miei file?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how full is the context?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come ricomincio una nuova conversazione?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I create a folder?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how many tokens per second does it do?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what model runs this OS?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come faccio a fargli dimenticare una cosa?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how many tool calls can the agent make for one question?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove tiene ringzero i suoi dati?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "quanto e' grande il disco?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I give the agent a long document to read?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa ha deciso la memoria sul mio ultimo messaggio?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which cores are used for inference?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I make a branch of the conversation?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "/hibernate discard",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "!set spec",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "/agentd log",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa devo comprare al supermercato?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's on my todo list?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "che idee avevo per i progetti?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what's the machine's hostname?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which version of ringzero is installed?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I make carbonara?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa abbiamo deciso alla riunione con Acme?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando parto per il Giappone?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which script computes the mean age?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "who lives in Milano?",
+     "cls": "table",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "people.csv",
+     "cls": "exact",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "fib(22)",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which program counts the words of the quick brown fox?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quali modelli sono elencati nel file json?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "anna.rossi@example.org",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove ho annotato il dentista?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what did Acme ask for in the last call?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's in /notes?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "ryokan Kyoto",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che telefono ho?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what phone am I using now?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che macchina ho?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what car do I drive?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando ho il dentista?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is my dentist appointment?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the deadline for the Acme export?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "entro quando devo consegnare l'export ad Acme?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "chi e' il mio provider internet?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how fast is my home fibre?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "chi e' il mio preside?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "who is the head of my school now?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "do I eat fish?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che dieta seguo?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "qual e' il mio obiettivo di corsa?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what race am I training for?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "quanto pago di affitto?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much will my rent be?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is my piano lesson?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "a che ora ho lezione di piano?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my email address?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "qual e' la mia email?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "have I updated the router firmware?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "devo ancora aggiornare il firmware del router?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "did last night's backup work?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "il backup del 20 novembre e' andato a buon fine?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando arriva il pacco?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is my Amazon package arriving?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when am I seeing my sister?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando vedo mia sorella questo weekend?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what time is my train on Friday?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "a che ora parte il treno per Milano?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "when is my mother's birthday?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando compie gli anni mia mamma?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove si tiene la riunione con i genitori?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which room is the parents' meeting in?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "a che ora arriva Marta?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when does Marta get in?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is the library book due?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "dove porto il gatto dal veterinario?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove si trova il veterinario del gatto allergico al pollo?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "cosa c'e' nella lista della spesa che mi ha mostrato l'agente?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "quando riceve la dottoressa Bianchi?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "in che citta' vive la padrona di Rocco?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "where does my best friend live now?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "when is my best friend's birthday?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "when is my girlfriend's birthday?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what's the email of my contact at Acme?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "che ricetta posso fare con il guanciale della lista della spesa?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che toner usa la stampante dell'ufficio?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what gift did I plan for my mum's birthday?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando fa il vaccino il cane di mia sorella?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "che cosa mi ha prescritto il medico di base?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "which shell do I get when I ssh into buildbox?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what does my partner do for a living?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come si chiamano i figli di mia sorella?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "with whom am I going to Kyoto?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "when does the car I bought in October need its inspection?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "did the build fail in my favourite programming language?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "is the router in the hallway up to date?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "in che lingua vuole le risposte Ada?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "how old is the person in people.csv with my brother's name?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "a che ora arriva la mia collega di matematica?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "when is the staff meeting set by my new head teacher?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "come si chiama mio nonno?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my blood type?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando scade il mio passaporto?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my dog called?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how tall am I?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove ho parcheggiato la macchina?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the PIN of my bank card?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanti figli ho?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what did I have for lunch yesterday?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama il mio dentista?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "what's my flight number to Tokyo?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I connect a bluetooth mouse?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come mando una email dal terminale?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I connect to the wifi?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come alzo il volume dell'audio?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the weather tomorrow?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "chi ha vinto la partita ieri sera?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the license plate of my car?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "when is my brother's birthday?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "qual e' la password del NAS?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "what's in /notes/diario.txt?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "chi e' Federico?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how many km did I run last week?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what time does the pharmacy close?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanto e' costato il JR Pass?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che telefono ha mio fratello?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando e' il compleanno di mia sorella?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when's my birthday again?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which city do I live in?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama il gatto della mia ragazza?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my cat called?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "chi e' il medico di mio padre?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "who's my GP?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "what laptop does my sister use?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che computer portatile uso io?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what does my brother do?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my job?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove vive mia mamma?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what can't my cat eat?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa non puo' mangiare il cane di mia sorella?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanti giorni sto a Tokyo?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanti tuorli ci vogliono per la carbonara?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how old is Giulia Verdi?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "devo comprare le uova?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is the photo backup still on my todo?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "ci va la panna nella carbonara?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what does the lua demo write to lua-out.txt?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the printer's IP address?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "avevo un'idea per un gioco?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what format does Acme want for the export?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is sqlite3 in the list of apps?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa devo fare per il report M4?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come spengo il computer?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I pick up where I left off after a reboot?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come vedo quanta RAM ho?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quali driver sono caricati?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I set the temperature with !set?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come attivo il thinking?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I clear the screen?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come annullo l'ultima risposta?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I save a point in the chat to come back to later?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove sono salvati i miei ricordi?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I make it forget my address?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come disattivo la memoria?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I edit a file?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come lancio ls?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how should you talk to me?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "cosa ho detto sulle spiegazioni lunghe?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "marco@example.com",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "hai qualche promemoria per me?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "che lingua sto imparando?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "do I have a pet?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che hardware ha questa macchina?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is anything installed for serving web pages?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "sara@example.com",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my name?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa sai di me?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "is there a herb I can't stand?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what time do I go to sleep?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che piante ho sul balcone?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what team do I support?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ho allergie a qualche medicina?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which seat do I want on the flight to Tokyo?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove sono le chiavi di riserva?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when do I usually go running?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "posso prendere un caffe' normale stasera?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what book am I reading?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my shoe size?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "chi ha il caricabatterie della bici?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much did I spend on petrol in November?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanto ho pagato la bolletta della luce?",
+     "cls": "table",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "when did I eat out this month?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "who in people.csv is from Torino?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanti anni ha Marco Bianchi?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which people live in Roma?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what does fib compute in the JavaScript demo?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what does stats.py count by city?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "come gestisce gli errori il demo lua?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what quantization is the embedding model in data.json?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanto pesa il modello Qwen3.5-2B?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which demo computes the average age of Anna, Luca and Sara?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove scrive il report lo script python?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    }
+   ]
+  },
+  "A as ported": {
+   "summary": {
+    "held-out|para": {
+     "top1": 24,
+     "top3": 25,
+     "n": 27,
+     "ci": [
+      71.9,
+      96.1
+     ]
+    },
+    "held-out|exact": {
+     "top1": 6,
+     "top3": 6,
+     "n": 6,
+     "ci": [
+      61.0,
+      100.0
+     ]
+    },
+    "held-out|pointer": {
+     "top1": 6,
+     "top3": 8,
+     "n": 9,
+     "ci": [
+      35.4,
+      87.9
+     ]
+    },
+    "held-out|sibling": {
+     "top1": 6,
+     "top3": 6,
+     "n": 11,
+     "ci": [
+      28.0,
+      78.7
+     ]
+    },
+    "held-out|hub": {
+     "top1": 5,
+     "top3": 5,
+     "n": 6,
+     "ci": [
+      43.6,
+      97.0
+     ]
+    },
+    "held-out|owner": {
+     "top1": 7,
+     "top3": 9,
+     "n": 10,
+     "ci": [
+      39.7,
+      89.2
+     ]
+    },
+    "held-out|raw": {
+     "top1": 7,
+     "top3": 7,
+     "n": 7,
+     "ci": [
+      64.6,
+      100.0
+     ]
+    },
+    "held-out|table": {
+     "top1": 5,
+     "top3": 6,
+     "n": 7,
+     "ci": [
+      35.9,
+      91.8
+     ]
+    },
+    "held-out|temporal": {
+     "top1": 10,
+     "top3": 11,
+     "n": 12,
+     "ci": [
+      55.2,
+      95.3
+     ]
+    },
+    "held-out|contradiction": {
+     "top1": 5,
+     "top3": 6,
+     "n": 7,
+     "ci": [
+      35.9,
+      91.8
+     ]
+    },
+    "held-out|multihop": {
+     "top1": 4,
+     "top3": 8,
+     "n": 12,
+     "ci": [
+      13.8,
+      60.9
+     ]
+    },
+    "held-out|noanswer": {
+     "top1": 10,
+     "top3": 10,
+     "n": 12,
+     "ci": [
+      55.2,
+      95.3
+     ]
+    },
+    "held-out|answerable": {
+     "top1": 85,
+     "top3": 97,
+     "n": 114,
+     "ci": [
+      65.9,
+      81.7
+     ]
+    },
+    "all|para": {
+     "top1": 49,
+     "top3": 51,
+     "n": 55,
+     "ci": [
+      78.2,
+      94.9
+     ]
+    },
+    "all|exact": {
+     "top1": 11,
+     "top3": 12,
+     "n": 12,
+     "ci": [
+      64.6,
+      98.5
+     ]
+    },
+    "all|pointer": {
+     "top1": 13,
+     "top3": 16,
+     "n": 19,
+     "ci": [
+      46.0,
+      84.6
+     ]
+    },
+    "all|sibling": {
+     "top1": 11,
+     "top3": 11,
+     "n": 22,
+     "ci": [
+      30.7,
+      69.3
+     ]
+    },
+    "all|hub": {
+     "top1": 10,
+     "top3": 12,
+     "n": 13,
+     "ci": [
+      49.7,
+      91.8
+     ]
+    },
+    "all|owner": {
+     "top1": 15,
+     "top3": 18,
+     "n": 20,
+     "ci": [
+      53.1,
+      88.8
+     ]
+    },
+    "all|raw": {
+     "top1": 13,
+     "top3": 14,
+     "n": 14,
+     "ci": [
+      68.5,
+      98.7
+     ]
+    },
+    "all|table": {
+     "top1": 11,
+     "top3": 13,
+     "n": 15,
+     "ci": [
+      48.0,
+      89.1
+     ]
+    },
+    "all|temporal": {
+     "top1": 22,
+     "top3": 23,
+     "n": 24,
+     "ci": [
+      74.2,
+      97.7
+     ]
+    },
+    "all|contradiction": {
+     "top1": 13,
+     "top3": 14,
+     "n": 15,
+     "ci": [
+      62.1,
+      96.3
+     ]
+    },
+    "all|multihop": {
+     "top1": 11,
+     "top3": 14,
+     "n": 25,
+     "ci": [
+      26.7,
+      62.9
+     ]
+    },
+    "all|noanswer": {
+     "top1": 20,
+     "top3": 20,
+     "n": 25,
+     "ci": [
+      60.9,
+      91.1
+     ]
+    },
+    "all|answerable": {
+     "top1": 179,
+     "top3": 198,
+     "n": 234,
+     "ci": [
+      70.7,
+      81.5
+     ]
+    }
+   },
+   "queries": [
+    {
+     "q": "come si chiama il mio animale domestico?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much disk space is left on my home partition?",
+     "cls": "para",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "quanta memoria libera aveva la macchina?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when do I have to pay the electricity bill?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which javascript package manager should you use for me?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what CPU does this machine have?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando ho la riunione settimanale col cliente?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is the web server installed?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che tipo di risposte preferisco?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "where is the wifi password stored?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando e' il compleanno dell'utente?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how are my files backed up?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is the network connection working?",
+     "cls": "para",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "che stampante ho in ufficio?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what should I remember to do about the car?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "HL-L2350DW",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "restic Backblaze",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "notes/todo.md",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "casa-wifi",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "JLPT",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama il mio gatto?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "come si chiama mio fratello?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama la mia ragazza?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "qual e' il mio colore preferito?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che lavoro faccio?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "in che citta' vivo?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much free space is left on the ringzero disk?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what router do I have?",
+     "cls": "para",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come faccio il caffe' a casa?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what did the stats script print last time?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama il mio medico?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando riceve il medico?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove porto Pixel dal veterinario?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which language do I like to code in?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che portatile ho?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "did we change the keyboard layout?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "X1 Carbon",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "FritzBox",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how is my partner called?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is our anniversary?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "quando vado in palestra?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I reach the Fedora server?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "do I have a certificate to renew?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what do I listen to when I need to focus?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che editor uso?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come faccio a ibernare?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I save the session to disk before turning off?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come torno indietro di due turni?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I switch the keyboard to Italian?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come eseguo uno script python?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I run a wasm program?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quali programmi sono installati?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I query a sqlite database?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come cambio la temperatura?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I see the kernel log?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "perche' mi chiede Run it y/N?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I turn off the memory slot?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come cerco nei miei file?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how full is the context?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come ricomincio una nuova conversazione?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I create a folder?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how many tokens per second does it do?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what model runs this OS?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come faccio a fargli dimenticare una cosa?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how many tool calls can the agent make for one question?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove tiene ringzero i suoi dati?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "quanto e' grande il disco?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I give the agent a long document to read?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa ha deciso la memoria sul mio ultimo messaggio?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which cores are used for inference?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I make a branch of the conversation?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "/hibernate discard",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "!set spec",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "/agentd log",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa devo comprare al supermercato?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's on my todo list?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "che idee avevo per i progetti?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what's the machine's hostname?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which version of ringzero is installed?",
+     "cls": "para",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I make carbonara?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa abbiamo deciso alla riunione con Acme?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando parto per il Giappone?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which script computes the mean age?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "who lives in Milano?",
+     "cls": "table",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "people.csv",
+     "cls": "exact",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "fib(22)",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which program counts the words of the quick brown fox?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quali modelli sono elencati nel file json?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "anna.rossi@example.org",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove ho annotato il dentista?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what did Acme ask for in the last call?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's in /notes?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "ryokan Kyoto",
+     "cls": "exact",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che telefono ho?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what phone am I using now?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che macchina ho?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what car do I drive?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando ho il dentista?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is my dentist appointment?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the deadline for the Acme export?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "entro quando devo consegnare l'export ad Acme?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "chi e' il mio provider internet?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how fast is my home fibre?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "chi e' il mio preside?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "who is the head of my school now?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "do I eat fish?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che dieta seguo?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "qual e' il mio obiettivo di corsa?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what race am I training for?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "quanto pago di affitto?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much will my rent be?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is my piano lesson?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "a che ora ho lezione di piano?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my email address?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "qual e' la mia email?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "have I updated the router firmware?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "devo ancora aggiornare il firmware del router?",
+     "cls": "temporal",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "did last night's backup work?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "il backup del 20 novembre e' andato a buon fine?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando arriva il pacco?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is my Amazon package arriving?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when am I seeing my sister?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando vedo mia sorella questo weekend?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what time is my train on Friday?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "a che ora parte il treno per Milano?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "when is my mother's birthday?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando compie gli anni mia mamma?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove si tiene la riunione con i genitori?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which room is the parents' meeting in?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "a che ora arriva Marta?",
+     "cls": "contradiction",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when does Marta get in?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when is the library book due?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "dove porto il gatto dal veterinario?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove si trova il veterinario del gatto allergico al pollo?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "cosa c'e' nella lista della spesa che mi ha mostrato l'agente?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "quando riceve la dottoressa Bianchi?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "in che citta' vive la padrona di Rocco?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "where does my best friend live now?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "when is my best friend's birthday?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "when is my girlfriend's birthday?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what's the email of my contact at Acme?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "che ricetta posso fare con il guanciale della lista della spesa?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che toner usa la stampante dell'ufficio?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "what gift did I plan for my mum's birthday?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando fa il vaccino il cane di mia sorella?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "che cosa mi ha prescritto il medico di base?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "which shell do I get when I ssh into buildbox?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what does my partner do for a living?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come si chiamano i figli di mia sorella?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "with whom am I going to Kyoto?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "when does the car I bought in October need its inspection?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "did the build fail in my favourite programming language?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "is the router in the hallway up to date?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": true,
+     "t3": false
+    },
+    {
+     "q": "in che lingua vuole le risposte Ada?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "how old is the person in people.csv with my brother's name?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "a che ora arriva la mia collega di matematica?",
+     "cls": "multihop",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "when is the staff meeting set by my new head teacher?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "come si chiama mio nonno?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my blood type?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando scade il mio passaporto?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my dog called?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how tall am I?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove ho parcheggiato la macchina?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the PIN of my bank card?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanti figli ho?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what did I have for lunch yesterday?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama il mio dentista?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "what's my flight number to Tokyo?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I connect a bluetooth mouse?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come mando una email dal terminale?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I connect to the wifi?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come alzo il volume dell'audio?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the weather tomorrow?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "chi ha vinto la partita ieri sera?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the license plate of my car?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "when is my brother's birthday?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "qual e' la password del NAS?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "what's in /notes/diario.txt?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "chi e' Federico?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how many km did I run last week?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what time does the pharmacy close?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanto e' costato il JR Pass?",
+     "cls": "noanswer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che telefono ha mio fratello?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quando e' il compleanno di mia sorella?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when's my birthday again?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which city do I live in?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come si chiama il gatto della mia ragazza?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my cat called?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "chi e' il medico di mio padre?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "who's my GP?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "what laptop does my sister use?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che computer portatile uso io?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "what does my brother do?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "what's my job?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove vive mia mamma?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what can't my cat eat?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa non puo' mangiare il cane di mia sorella?",
+     "cls": "owner",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanti giorni sto a Tokyo?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanti tuorli ci vogliono per la carbonara?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how old is Giulia Verdi?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "devo comprare le uova?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is the photo backup still on my todo?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "ci va la panna nella carbonara?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what does the lua demo write to lua-out.txt?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the printer's IP address?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "avevo un'idea per un gioco?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what format does Acme want for the export?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is sqlite3 in the list of apps?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa devo fare per il report M4?",
+     "cls": "pointer",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come spengo il computer?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I pick up where I left off after a reboot?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come vedo quanta RAM ho?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quali driver sono caricati?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I set the temperature with !set?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come attivo il thinking?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I clear the screen?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come annullo l'ultima risposta?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how do I save a point in the chat to come back to later?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove sono salvati i miei ricordi?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I make it forget my address?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "come disattivo la memoria?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how do I edit a file?",
+     "cls": "sibling",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "come lancio ls?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "how should you talk to me?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "cosa ho detto sulle spiegazioni lunghe?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "marco@example.com",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "hai qualche promemoria per me?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "che lingua sto imparando?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "do I have a pet?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che hardware ha questa macchina?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "is anything installed for serving web pages?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "sara@example.com",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my name?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "cosa sai di me?",
+     "cls": "hub",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "is there a herb I can't stand?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what time do I go to sleep?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "che piante ho sul balcone?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what team do I support?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ho allergie a qualche medicina?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which seat do I want on the flight to Tokyo?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove sono le chiavi di riserva?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when do I usually go running?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "posso prendere un caffe' normale stasera?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what book am I reading?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my shoe size?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "chi ha il caricabatterie della bici?",
+     "cls": "raw",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much did I spend on petrol in November?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanto ho pagato la bolletta della luce?",
+     "cls": "table",
+     "split": "tune",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "when did I eat out this month?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "who in people.csv is from Torino?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanti anni ha Marco Bianchi?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which people live in Roma?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what does fib compute in the JavaScript demo?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what does stats.py count by city?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "come gestisce gli errori il demo lua?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what quantization is the embedding model in data.json?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "quanto pesa il modello Qwen3.5-2B?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which demo computes the average age of Anna, Luca and Sara?",
+     "cls": "table",
+     "split": "tune",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "dove scrive il report lo script python?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    }
+   ]
+  }
+ }
+}

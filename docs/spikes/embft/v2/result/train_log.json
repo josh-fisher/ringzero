@@ -1,0 +1,493 @@
+{
+ "args": {
+  "data": "docs/spikes/embft/v2",
+  "out": "ckpt/embft-v2",
+  "base": "Qwen/Qwen3-Embedding-0.6B",
+  "r": 16,
+  "lr": 0.0001,
+  "epochs": 3,
+  "batch": 32,
+  "tau": 0.05,
+  "max_len": 256,
+  "seed": 7,
+  "val_every": 90,
+  "max_minutes": 50.0,
+  "resume": true,
+  "dry_run": false,
+  "check_model": false
+ },
+ "best": {
+  "top1": 0.559,
+  "mrr10": 0.6729,
+  "para": 0.075,
+  "exact": 0.944,
+  "pointer": 0.587,
+  "sibling": 0.948,
+  "hub": 0.07,
+  "owner": 0.24,
+  "raw": 0.845,
+  "table": 0.69,
+  "temporal": 0.255,
+  "contradiction": 0.653,
+  "multihop": 0.553,
+  "step": 540
+ },
+ "log": [
+  {
+   "step": 0,
+   "val": {
+    "top1": 0.3009,
+    "mrr10": 0.4063,
+    "para": 0.112,
+    "exact": 0.694,
+    "pointer": 0.217,
+    "sibling": 0.879,
+    "hub": 0.0,
+    "owner": 0.173,
+    "raw": 0.207,
+    "table": 0.488,
+    "temporal": 0.032,
+    "contradiction": 0.053,
+    "multihop": 0.059
+   }
+  },
+  {
+   "step": 20,
+   "loss": 1.0872,
+   "s": 63
+  },
+  {
+   "step": 40,
+   "loss": 0.6839,
+   "s": 122
+  },
+  {
+   "step": 60,
+   "loss": 0.6542,
+   "s": 184
+  },
+  {
+   "step": 80,
+   "loss": 0.5949,
+   "s": 246
+  },
+  {
+   "step": 90,
+   "epoch": 0.34,
+   "val": {
+    "top1": 0.5465,
+    "mrr10": 0.6553,
+    "para": 0.075,
+    "exact": 0.907,
+    "pointer": 0.598,
+    "sibling": 0.948,
+    "hub": 0.093,
+    "owner": 0.293,
+    "raw": 0.776,
+    "table": 0.702,
+    "temporal": 0.213,
+    "contradiction": 0.663,
+    "multihop": 0.459
+   },
+   "s": 288,
+   "vram_gb": 2.82,
+   "best": true
+  },
+  {
+   "step": 100,
+   "loss": 0.788,
+   "s": 321
+  },
+  {
+   "step": 120,
+   "loss": 0.5664,
+   "s": 384
+  },
+  {
+   "step": 140,
+   "loss": 0.4859,
+   "s": 451
+  },
+  {
+   "step": 160,
+   "loss": 0.3785,
+   "s": 517
+  },
+  {
+   "step": 180,
+   "loss": 0.411,
+   "s": 581
+  },
+  {
+   "step": 180,
+   "epoch": 0.67,
+   "val": {
+    "top1": 0.5434,
+    "mrr10": 0.6574,
+    "para": 0.056,
+    "exact": 0.926,
+    "pointer": 0.565,
+    "sibling": 0.957,
+    "hub": 0.023,
+    "owner": 0.267,
+    "raw": 0.741,
+    "table": 0.655,
+    "temporal": 0.266,
+    "contradiction": 0.684,
+    "multihop": 0.494
+   },
+   "s": 591,
+   "vram_gb": 2.82
+  },
+  {
+   "step": 200,
+   "loss": 0.4667,
+   "s": 656
+  },
+  {
+   "step": 220,
+   "loss": 0.4112,
+   "s": 720
+  },
+  {
+   "step": 240,
+   "loss": 0.6872,
+   "s": 787
+  },
+  {
+   "step": 260,
+   "loss": 0.2877,
+   "s": 853
+  },
+  {
+   "step": 267,
+   "epoch": 1.0,
+   "val": {
+    "top1": 0.534,
+    "mrr10": 0.6543,
+    "para": 0.075,
+    "exact": 0.917,
+    "pointer": 0.554,
+    "sibling": 0.94,
+    "hub": 0.047,
+    "owner": 0.253,
+    "raw": 0.638,
+    "table": 0.679,
+    "temporal": 0.255,
+    "contradiction": 0.632,
+    "multihop": 0.529
+   },
+   "s": 883,
+   "vram_gb": 2.82
+  },
+  {
+   "step": 270,
+   "epoch": 1.01,
+   "val": {
+    "top1": 0.5371,
+    "mrr10": 0.6557,
+    "para": 0.075,
+    "exact": 0.917,
+    "pointer": 0.543,
+    "sibling": 0.94,
+    "hub": 0.07,
+    "owner": 0.28,
+    "raw": 0.638,
+    "table": 0.667,
+    "temporal": 0.245,
+    "contradiction": 0.621,
+    "multihop": 0.576
+   },
+   "s": 902,
+   "vram_gb": 2.82
+  },
+  {
+   "step": 280,
+   "loss": 0.2385,
+   "s": 935
+  },
+  {
+   "step": 300,
+   "loss": 0.2585,
+   "s": 1003
+  },
+  {
+   "step": 320,
+   "loss": 0.604,
+   "s": 1072
+  },
+  {
+   "step": 340,
+   "loss": 0.3997,
+   "s": 1139
+  },
+  {
+   "step": 360,
+   "loss": 0.4845,
+   "s": 1205
+  },
+  {
+   "step": 360,
+   "epoch": 1.35,
+   "val": {
+    "top1": 0.5465,
+    "mrr10": 0.6604,
+    "para": 0.037,
+    "exact": 0.954,
+    "pointer": 0.543,
+    "sibling": 0.948,
+    "hub": 0.047,
+    "owner": 0.213,
+    "raw": 0.793,
+    "table": 0.714,
+    "temporal": 0.223,
+    "contradiction": 0.653,
+    "multihop": 0.576
+   },
+   "s": 1215,
+   "vram_gb": 2.82,
+   "best": true
+  },
+  {
+   "step": 380,
+   "loss": 0.3762,
+   "s": 1284
+  },
+  {
+   "step": 400,
+   "loss": 0.2049,
+   "s": 1349
+  },
+  {
+   "step": 420,
+   "loss": 0.5469,
+   "s": 1417
+  },
+  {
+   "step": 440,
+   "loss": 0.3382,
+   "s": 1485
+  },
+  {
+   "step": 450,
+   "epoch": 1.69,
+   "val": {
+    "top1": 0.5496,
+    "mrr10": 0.6622,
+    "para": 0.056,
+    "exact": 0.954,
+    "pointer": 0.565,
+    "sibling": 0.948,
+    "hub": 0.023,
+    "owner": 0.253,
+    "raw": 0.793,
+    "table": 0.679,
+    "temporal": 0.223,
+    "contradiction": 0.705,
+    "multihop": 0.518
+   },
+   "s": 1529,
+   "vram_gb": 2.82,
+   "best": true
+  },
+  {
+   "step": 460,
+   "loss": 0.408,
+   "s": 1563
+  },
+  {
+   "step": 480,
+   "loss": 0.3152,
+   "s": 1630
+  },
+  {
+   "step": 500,
+   "loss": 0.4764,
+   "s": 1695
+  },
+  {
+   "step": 520,
+   "loss": 0.2667,
+   "s": 1764
+  },
+  {
+   "step": 534,
+   "epoch": 2.0,
+   "val": {
+    "top1": 0.5559,
+    "mrr10": 0.6718,
+    "para": 0.065,
+    "exact": 0.944,
+    "pointer": 0.62,
+    "sibling": 0.94,
+    "hub": 0.047,
+    "owner": 0.227,
+    "raw": 0.845,
+    "table": 0.69,
+    "temporal": 0.255,
+    "contradiction": 0.642,
+    "multihop": 0.541
+   },
+   "s": 1818,
+   "vram_gb": 2.82,
+   "best": true
+  },
+  {
+   "step": 540,
+   "loss": 0.2899,
+   "s": 1839
+  },
+  {
+   "step": 540,
+   "epoch": 2.02,
+   "val": {
+    "top1": 0.559,
+    "mrr10": 0.6729,
+    "para": 0.075,
+    "exact": 0.944,
+    "pointer": 0.587,
+    "sibling": 0.948,
+    "hub": 0.07,
+    "owner": 0.24,
+    "raw": 0.845,
+    "table": 0.69,
+    "temporal": 0.255,
+    "contradiction": 0.653,
+    "multihop": 0.553
+   },
+   "s": 1849,
+   "vram_gb": 2.82,
+   "best": true
+  },
+  {
+   "step": 560,
+   "loss": 0.3576,
+   "s": 1916
+  },
+  {
+   "step": 580,
+   "loss": 0.3739,
+   "s": 1985
+  },
+  {
+   "step": 600,
+   "loss": 0.3163,
+   "s": 2053
+  },
+  {
+   "step": 620,
+   "loss": 0.3941,
+   "s": 2117
+  },
+  {
+   "step": 630,
+   "epoch": 2.36,
+   "val": {
+    "top1": 0.5486,
+    "mrr10": 0.6622,
+    "para": 0.047,
+    "exact": 0.944,
+    "pointer": 0.62,
+    "sibling": 0.948,
+    "hub": 0.047,
+    "owner": 0.213,
+    "raw": 0.81,
+    "table": 0.702,
+    "temporal": 0.213,
+    "contradiction": 0.642,
+    "multihop": 0.541
+   },
+   "s": 2161,
+   "vram_gb": 2.82
+  },
+  {
+   "step": 640,
+   "loss": 0.2575,
+   "s": 2194
+  },
+  {
+   "step": 660,
+   "loss": 0.2268,
+   "s": 2261
+  },
+  {
+   "step": 680,
+   "loss": 0.3499,
+   "s": 2328
+  },
+  {
+   "step": 700,
+   "loss": 0.7016,
+   "s": 2395
+  },
+  {
+   "step": 720,
+   "loss": 0.2404,
+   "s": 2461
+  },
+  {
+   "step": 720,
+   "epoch": 2.7,
+   "val": {
+    "top1": 0.5496,
+    "mrr10": 0.6647,
+    "para": 0.065,
+    "exact": 0.944,
+    "pointer": 0.609,
+    "sibling": 0.948,
+    "hub": 0.0,
+    "owner": 0.267,
+    "raw": 0.828,
+    "table": 0.69,
+    "temporal": 0.223,
+    "contradiction": 0.632,
+    "multihop": 0.518
+   },
+   "s": 2471,
+   "vram_gb": 2.82
+  },
+  {
+   "step": 740,
+   "loss": 0.4335,
+   "s": 2538
+  },
+  {
+   "step": 760,
+   "loss": 0.2096,
+   "s": 2606
+  },
+  {
+   "step": 780,
+   "loss": 0.4929,
+   "s": 2674
+  },
+  {
+   "step": 800,
+   "loss": 0.36,
+   "s": 2740
+  },
+  {
+   "step": 801,
+   "epoch": 3.0,
+   "val": {
+    "top1": 0.559,
+    "mrr10": 0.671,
+    "para": 0.075,
+    "exact": 0.944,
+    "pointer": 0.62,
+    "sibling": 0.94,
+    "hub": 0.0,
+    "owner": 0.253,
+    "raw": 0.845,
+    "table": 0.69,
+    "temporal": 0.245,
+    "contradiction": 0.684,
+    "multihop": 0.529
+   },
+   "s": 2751,
+   "vram_gb": 2.82
+  }
+ ],
+ "train_s": 2753,
+ "peak_vram_gb": 2.82
+}

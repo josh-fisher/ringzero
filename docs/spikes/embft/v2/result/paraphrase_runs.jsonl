@@ -1,0 +1,4 @@
+{"model": "Qwen/Qwen3.5-4B", "asks": {"done": 19296, "ok": 19191, "tokens": 227836, "s": 3145}, "notes": {"done": 0, "ok": 0, "tokens": 0, "s": 0}, "judge": {"done": 0, "ok": 0, "tokens": 0, "s": 0}, "peak_vram_gb": 12.58}
+{"model": "Qwen/Qwen3.5-4B", "asks": {"done": 12096, "ok": 12051, "tokens": 148118, "s": 1977}, "peak_vram_gb": 14.07}
+{"model": "Qwen/Qwen3.5-4B", "judge": {"done": 31242, "ok": 26008, "tokens": 123412, "s": 994}, "peak_vram_gb": 14.67}
+{"model": "Qwen/Qwen3.5-4B", "notes": {"done": 4402, "ok": 3233, "tokens": 73842, "s": 468}, "peak_vram_gb": 12.23}
