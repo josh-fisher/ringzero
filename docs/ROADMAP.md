@@ -47,7 +47,8 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-28.
 │                   └── ✓ 🟢 M5b WASI runtime [E1]
 │                       └── ✓ 🟢 M8 Demo apps on ringzero (Python + WASM) [E1]
 │                           └── T34: Beta release gate (circular)
-○ 🟠 Tool calling to 99% (goal) [E1]
+✓ 🟠 Tool-call eval set 300+ and in-OS baseline (T68 step 1) [E1]
+│   └── ✓ 🟠 Tool calling to 99% (goal) [E1]
 ✓ 🟠 Evaluate NeoHorse-1-4B and QwenPaw-Flash-4B (Q4) [E1]
 ✓ 🟠 Fixes found by the OpenSpec baseline (before release) [E1]
 │   └── T51: Beta release (today, 2026-11-27) (circular)
@@ -97,14 +98,14 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-28.
 │   │   └── T67: Decide the memory design (from T66) (circular)
 │   └── ✓ 🟢 Host test: design C (kernel-validated wiki written by the 2B) [E2]
 │       └── T67: Decide the memory design (from T66) (circular)
-○ 🟢 Embedder fine-tune run 2: cleaner data v3 + general pairs, stay close to base [E2]
 ✓ 🟢 Embedder fine-tune: training run + gate (user go) [E2]
 ✓ 🟢 Embedder fine-tune for recall: scaffold + data (training later) [E2]
+○ 🔵 Embedder fine-tune run 2: cleaner data v3 + general pairs, stay close to base [E2]
 ○ 🔵 USB input for real PCs: xHCI + HID (keyboard, mouse) [E3]
 ○ 🔵 GUI spike: /dev/fb0 + /dev/input/mice + a WASI window with the agent chat (QEMU) [E3]
 │   └── ○ 🔵 GUI basic desktop: windows, file manager, editor, /proc gauges [E3] [blocked by T76]
 ○ 🔵 ARM engine: batched prefill, tokenizer, sampler, CPU feature checks, Android build and phone run [E4]
 ✓ 🔵 ARM spike: NEON Q4_0/Q8_0 matmul, then a full 2B forward on Apple Silicon [E4]
 
-ℹ️ 81 task(s) shown
+ℹ️ 82 task(s) shown
 ```
