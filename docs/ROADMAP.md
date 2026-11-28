@@ -104,8 +104,23 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-28.
 ○ 🔵 USB input for real PCs: xHCI + HID (keyboard, mouse) [E3]
 ○ 🔵 GUI spike: /dev/fb0 + /dev/input/mice + a WASI window with the agent chat (QEMU) [E3]
 │   └── ○ 🔵 GUI basic desktop: windows, file manager, editor, /proc gauges [E3] [blocked by T76]
-○ 🔵 ARM engine: batched prefill, tokenizer, sampler, CPU feature checks, Android build and phone run [E4]
+✓ 🔵 ARM engine: batched prefill, tokenizer, sampler, CPU feature checks, Android build and phone run [E4]
 ✓ 🔵 ARM spike: NEON Q4_0/Q8_0 matmul, then a full 2B forward on Apple Silicon [E4]
+○ 🔵 SME kernels for prefill/batches (M4-class hardware) [E5]
+○ 🔵 ARM forward pass in assembly (transformer.asm equivalent), orchestration out of C [E5]
+○ 🔵 Apple Silicon decode speed: P/E core row chunks, fewer barriers, prefetch (goal 50+ tok/s 2B Q8 on M1) [E5]
+○ 🔵 ARM core: runtime CPU feature check (dotprod) on macOS and Linux [E5]
+│   ├── ○ 🔵 Android: NDK build, run test_matmul and rzfwd on a phone, mmap 1.3/3.4 GB models [E6] [blocked by T83, T84, T85]
+│   ├── ○ 🔵 Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores [E6] [blocked by T83, T84, T85]
+│   └── ○ 🔵 Android: i8mm batch kernel (smmla) for prefill and multi-stream [E6] [blocked by T83, T84, T85]
+○ 🔵 ARM core: tokenizer (BPE, chat template) and top-p sampler, no x86 tool needed [E5]
+│   ├── T89: Android: NDK build, run test_matmul and rzfwd on a phone, mmap 1.3/3.4 GB models (circular)
+│   ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
+│   └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
+○ 🔵 ARM core: batched prefill (prefill.asm, matmul_q8_0_batch_range), bit exact vs x86 [E5]
+    ├── T89: Android: NDK build, run test_matmul and rzfwd on a phone, mmap 1.3/3.4 GB models (circular)
+    ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
+    └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
 
-ℹ️ 82 task(s) shown
+ℹ️ 91 task(s) shown
 ```
