@@ -2,6 +2,10 @@
 #ifndef RZ_H
 #define RZ_H
 #include <stdint.h>
+#include <stdlib.h>
+
+// 64-byte aligned allocation; posix_memalign because Android's Bionic has aligned_alloc only from API 28
+static inline void *rz_alloc64(size_t n) { void *p = 0; return posix_memalign(&p, 64, (n + 63) & ~(size_t)63) ? 0 : p; }
 
 // arm/matmul.S (x86: engine/matmul.asm quantize_x_q8_0_to, matmul_q8_0_range / matmul_q4_0_range)
 void rz_quantize_q8_0(const float *x, uint64_t K, int8_t *xq, float *xs);
@@ -20,6 +24,11 @@ void rz_saxpy_f16(float *o, const uint16_t *v, uint64_t n, float a);
 // one Gated DeltaNet value head: S = dec * S; S += k (x) ((v - S^T k) * beta); o = S^T q   (S: [D][D] f32)
 void rz_deltanet_head(float *S, const float *q, const float *k, const float *v, float dec, float beta, float *o,
                       uint64_t D);
+
+// xmath.c: engine/math.asm exp_f64, log_f64, fast_sincos_f64 (scalar f64, explicit fma)
+double rz_exp_f64(double x);
+double rz_log_f64(double x);
+void rz_sincos_f64(double x, double *s, double *c);
 
 // ref.c: the x86 kernels' arithmetic in scalar C, written from engine/matmul.asm
 float rz_f16(uint16_t h);

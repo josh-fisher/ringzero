@@ -6,7 +6,7 @@ CC      ?= clang
 ARCH    := -march=armv8.2-a+dotprod
 CFLAGS  := -O2 -ffp-contract=off -Wall -Wno-unused-result $(ARCH)
 ASM     := matmul.S math.S
-OBJ     := $(ASM:.S=.o) ref.o pool.o
+OBJ     := $(ASM:.S=.o) ref.o pool.o xmath.o
 B       ?= build
 
 all: $(B)/test_matmul $(B)/rzfwd

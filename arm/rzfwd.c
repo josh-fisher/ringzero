@@ -146,9 +146,9 @@ static void deltanet(uint32_t l, uint32_t di) {
     }
     for (uint32_t h = 0; h < lv; h++) {
         double sp = (double)aa[h] + dtb[h];
-        double g = (double)negA[h] * (sp > 20 ? sp : log1p(exp(sp)));
-        dec[h] = (float)exp(g);
-        beta[h] = (float)(1.0 / (1.0 + exp(-(double)bb[h])));
+        double g = (double)negA[h] * (sp > 20 ? sp : rz_log_f64(rz_exp_f64(sp) + 1.0));
+        dec[h] = (float)rz_exp_f64(g);
+        beta[h] = (float)(1.0 / (rz_exp_f64(-(double)bb[h]) + 1.0));
     }
     struct dj j = {di, q, k, v, dec, beta, att};
     rz_pool_run(dn_job, &j);
@@ -167,10 +167,12 @@ static void forward(uint32_t tok, uint32_t pos, int want_logits) {
     const uint8_t *er = F + off_emb + (uint64_t)tok * est;
     const uint16_t *es = (const uint16_t *)(er + dim);
     for (uint32_t i = 0; i < dim; i++) x[i] = (float)(int8_t)er[i] * rz_f16(es[i / 32]);
-    uint32_t half = rot / 2;  // RoPE cos / sin of this position: inv_freq = theta^(-2i/rot) in f64
+    uint32_t half = rot / 2;  // RoPE cos / sin of this position (init_rope_freqs + compute_rope_cs)
+    double step = -(rz_log_f64((double)theta) / (double)rot);
     for (uint32_t i = 0; i < half; i++) {
-        double inv = exp((2.0 * i) * (-log((double)theta) / rot)), a = (double)pos * inv;
-        rope_c[i] = (float)cos(a); rope_s[i] = (float)sin(a);
+        double s, c;
+        rz_sincos_f64((double)pos * rz_exp_f64((double)(2 * i) * step), &s, &c);
+        rope_c[i] = (float)c; rope_s[i] = (float)s;
     }
     uint64_t mask = RD64(136);
     for (uint32_t l = 0, fi = 0, di = 0; l < L; l++) {
@@ -231,7 +233,7 @@ int main(int argc, char **argv) {
     att = zalloc((nh * hd > lv * ld ? nh * hd : lv * ld) * 4); logits = zalloc((uint64_t)vocab * 4);
     rope_c = zalloc(rot * 2); rope_s = zalloc(rot * 2);
     uint32_t kmax = ffn > dim ? ffn : dim; if (lv * ld > kmax) kmax = lv * ld;
-    xq = aligned_alloc(64, kmax); xq2 = aligned_alloc(64, kmax); xs = zalloc(kmax / 8); xs2 = zalloc(kmax / 8);
+    xq = rz_alloc64(kmax); xq2 = rz_alloc64(kmax); xs = zalloc(kmax / 8); xs2 = zalloc(kmax / 8);
     kc = zalloc(L * sizeof *kc); vc = zalloc(L * sizeof *vc); dn_S = zalloc(L * sizeof *dn_S); dn_conv = zalloc(L * sizeof *dn_conv);
     uint64_t mask = RD64(136), ch = 2 * lk * ld + lv * ld, mem = 0;
     for (uint32_t l = 0, fi2 = 0, di = 0; l < L; l++) {

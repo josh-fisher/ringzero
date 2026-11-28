@@ -41,7 +41,7 @@ static uint16_t rand_f16_scale(void) {  // positive normal fp16 in roughly [2^-1
 
 static uint8_t *make_w(uint64_t M, uint64_t K, int q4) {
     uint64_t wb = q4 ? K / 2 : K, stride = wb + K / 16;
-    uint8_t *w = aligned_alloc(64, (M * stride + 63) & ~63ull);
+    uint8_t *w = rz_alloc64((M * stride + 63) & ~63ull);
     for (uint64_t r = 0; r < M; r++) {
         uint8_t *row = w + r * stride;
         for (uint64_t i = 0; i < wb; i++) row[i] = q4 ? (uint8_t)next() : (uint8_t)(int8_t)((int)(next() % 255) - 127);
@@ -65,7 +65,7 @@ static int check(void) {
     for (int ki = 0; ki < 4; ki++) {
         uint64_t K = Ks[ki], M = 517;  // odd row count: exercises the last single row of the row-pair loop
         float *x = malloc(K * 4), *xs = malloc(K / 8), *rxs = malloc(K / 8);
-        int8_t *xq = aligned_alloc(64, K), *rxq = aligned_alloc(64, K);
+        int8_t *xq = rz_alloc64(K), *rxq = rz_alloc64(K);
         make_x(x, K);
         k_quant(x, K, xq, xs); ref_quantize_q8_0(x, K, rxq, rxs);
         int qok = !memcmp(xq, rxq, K) && !memcmp(xs, rxs, K / 8);
@@ -102,7 +102,7 @@ static void bjob(int tid, int n, void *a) {
 static void bench_one(const char *name, uint64_t M, uint64_t K, int q4, int NM, int thr) {
     uint8_t *w[64]; uint64_t stride = (q4 ? K / 2 : K) + K / 16;
     for (int i = 0; i < NM; i++) w[i] = make_w(M, K, q4);
-    float *x = malloc(K * 4), *xs = malloc(K / 8), *o = malloc(M * 4); int8_t *xq = aligned_alloc(64, K);
+    float *x = malloc(K * 4), *xs = malloc(K / 8), *o = malloc(M * 4); int8_t *xq = rz_alloc64(K);
     make_x(x, K); rz_quantize_q8_0(x, K, xq, xs);
     rz_pool_init(thr);
     double best = 1e9;
