@@ -1,0 +1,15 @@
+eval side: 350 questions, 197 entries, 44 paths, 121 entity words
+| class | records | shares a 3-gram with an eval question | shares a 4-gram |
+|---|---|---|---|
+| owner | 963 | 337 (35%) | 56 (6%) |
+| exact | 970 | 163 (17%) | 9 (1%) |
+| multihop | 962 | 386 (40%) | 42 (4%) |
+| temporal | 975 | 274 (28%) | 57 (6%) |
+| contradiction | 963 | 314 (33%) | 70 (7%) |
+| table | 969 | 151 (16%) | 7 (1%) |
+| pointer | 961 | 164 (17%) | 18 (2%) |
+| para | 975 | 305 (31%) | 71 (7%) |
+| hub | 513 | 79 (15%) | 1 (0%) |
+| sibling | 832 | 255 (31%) | 38 (5%) |
+| raw | 393 | 85 (22%) | 9 (2%) |
+hard leaks: 0 of 9476 records {}

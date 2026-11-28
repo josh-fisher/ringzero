@@ -5,6 +5,8 @@ Date: 2026-11-28. Task T74, step (a) of the T67 decision for E2 (memory recall 9
 
 ## Summary
 
+- **T75 follow-up**: data v2, the training run and the gate are in docs/research/EMBEDDER_FT_RESULT.md (no-go).
+
 - **Data generated**: 3,972 synthetic (question, positive, 3 hard negatives) records, 3,551 train and 421 dev,
   for the 11 answerable T69 classes, Italian and English, 1.5 MB in `docs/spikes/embft/` (committed).
   Pure Python, no model, deterministic (seed 7: the same bytes on every run).

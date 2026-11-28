@@ -1,0 +1,23 @@
+| metric | new | baseline |
+|---|---|---|
+| records | 9476 | 3972 |
+| en | 6796 | 1956 |
+| it | 2680 | 2016 |
+| unique_queries | 9051 | 825 |
+| unique_positives | 3126 | 1998 |
+| mean_query_words | 9.37 | 5.6 |
+| distinct1_q | 0.1102 | 0.0572 |
+| distinct2_q | 0.4229 | 0.1259 |
+| distinct3_q | 0.6602 | 0.1736 |
+| distinct1_pos | 0.0765 | 0.0448 |
+| distinct2_pos | 0.2295 | 0.1432 |
+| distinct3_pos | 0.311 | 0.1879 |
+| distinct_skeletons | 8760 | 341 |
+| distinct_prefix2s | 1838 | 163 |
+| distinct_prefix3s | 3522 | 256 |
+new top_skeleton: 'where do x live' 0.21%; 'when is my birthday' 0.18%; 'what is my surname' 0.15%; 'what does x do' 0.15%; 'x' 0.13%
+new top_prefix3: 'i was wondering' 3.0%; 'i need to' 3.0%; 'could you please' 2.73%; 'mi sai dire' 2.37%; 'where does my' 1.66%
+new top_prefix2: 'could you' 5.52%; 'tell me' 3.79%; 'i need' 3.43%; 'i was' 3.28%; 'what is' 3.02%
+baseline top_skeleton: 'che piano ha x' 4.98%; 'when does x plan expire' 4.73%; 'what s the address of x' 3.12%; 'che x ha x' 2.84%; 'a cosa serve x' 2.11%
+baseline top_prefix3: 'dove vive adesso' 5.24%; 'che piano ha' 4.98%; 'what does my' 4.83%; 'what s the' 4.1%; 'quando e il' 3.65%
+baseline top_prefix2: 'what s' 7.68%; 'what does' 7.07%; 'dove vive' 5.24%; 'che piano' 4.98%; 'when does' 4.73%

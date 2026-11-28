@@ -1,0 +1,117 @@
+{
+ "seed": 7,
+ "items": 5232,
+ "counts": {
+  "candidates": 31476,
+  "rejected": {
+   "second_person": 410,
+   "multi_sentence": 136,
+   "spoken": 15,
+   "answer_in_query": 5,
+   "must": 280,
+   "meta": 20,
+   "length": 1,
+   "not_short": 136
+  },
+  "leak": {
+   "entity": 887,
+   "query_6gram": 94,
+   "query_exact": 57,
+   "entry_8gram": 54
+  },
+  "exact_dup": 3973,
+  "near_dup": 376,
+  "template_cap": 304,
+  "item_cap": 10693,
+  "class_cap": 4559,
+  "rewrites_available": 2846,
+  "judge_no": 5234
+ },
+ "classes": {
+  "para": {
+   "train": 868,
+   "dev": 107,
+   "it": 279,
+   "en": 696,
+   "llm": 973
+  },
+  "exact": {
+   "train": 862,
+   "dev": 108,
+   "it": 311,
+   "en": 659,
+   "llm": 957
+  },
+  "pointer": {
+   "train": 869,
+   "dev": 92,
+   "it": 257,
+   "en": 704,
+   "llm": 961
+  },
+  "sibling": {
+   "train": 716,
+   "dev": 116,
+   "it": 227,
+   "en": 605,
+   "llm": 832
+  },
+  "hub": {
+   "train": 470,
+   "dev": 43,
+   "it": 174,
+   "en": 339,
+   "llm": 513
+  },
+  "owner": {
+   "train": 888,
+   "dev": 75,
+   "it": 255,
+   "en": 708,
+   "llm": 961
+  },
+  "raw": {
+   "train": 335,
+   "dev": 58,
+   "it": 106,
+   "en": 287,
+   "llm": 393
+  },
+  "table": {
+   "train": 885,
+   "dev": 84,
+   "it": 305,
+   "en": 664,
+   "llm": 969
+  },
+  "temporal": {
+   "train": 881,
+   "dev": 94,
+   "it": 259,
+   "en": 716,
+   "llm": 973
+  },
+  "contradiction": {
+   "train": 868,
+   "dev": 95,
+   "it": 248,
+   "en": 715,
+   "llm": 963
+  },
+  "multihop": {
+   "train": 877,
+   "dev": 85,
+   "it": 259,
+   "en": 703,
+   "llm": 962
+  }
+ },
+ "train.jsonl": {
+  "bytes": 4412886,
+  "sha256": "378f8703a7fd3d92577a17c2f0d129dd32c325dc939f335c30507690db6d8759"
+ },
+ "dev.jsonl": {
+  "bytes": 515448,
+  "sha256": "95071fc6776659e6d984e72eff2528c37e834320269bd283e142ef0e7441077a"
+ }
+}

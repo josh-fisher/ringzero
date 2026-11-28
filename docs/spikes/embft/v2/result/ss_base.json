@@ -1,0 +1,1759 @@
+{
+ "vec": "work/eval/vec_ss_base.json",
+ "designs": {
+  "frozen A (host), floors on the raw cosine": {
+   "summary": {
+    "held-out|para": {
+     "top1": 20,
+     "top3": 21,
+     "n": 22,
+     "ci": [
+      72.2,
+      97.5
+     ]
+    },
+    "held-out|exact": {
+     "top1": 1,
+     "top3": 1,
+     "n": 1,
+     "ci": [
+      20.7,
+      100.0
+     ]
+    },
+    "held-out|pointer": {
+     "top1": 4,
+     "top3": 5,
+     "n": 6,
+     "ci": [
+      30.0,
+      90.3
+     ]
+    },
+    "held-out|sibling": {
+     "top1": 2,
+     "top3": 2,
+     "n": 3,
+     "ci": [
+      20.8,
+      93.9
+     ]
+    },
+    "held-out|hub": {
+     "top1": 1,
+     "top3": 3,
+     "n": 3,
+     "ci": [
+      6.1,
+      79.2
+     ]
+    },
+    "held-out|owner": {
+     "top1": 6,
+     "top3": 8,
+     "n": 8,
+     "ci": [
+      40.9,
+      92.9
+     ]
+    },
+    "held-out|raw": {
+     "top1": 9,
+     "top3": 9,
+     "n": 9,
+     "ci": [
+      70.1,
+      100.0
+     ]
+    },
+    "held-out|table": {
+     "top1": 6,
+     "top3": 7,
+     "n": 7,
+     "ci": [
+      48.7,
+      97.4
+     ]
+    },
+    "held-out|temporal": {
+     "top1": 8,
+     "top3": 9,
+     "n": 10,
+     "ci": [
+      49.0,
+      94.3
+     ]
+    },
+    "held-out|contradiction": {
+     "top1": 5,
+     "top3": 7,
+     "n": 8,
+     "ci": [
+      30.6,
+      86.3
+     ]
+    },
+    "held-out|multihop": {
+     "top1": 1,
+     "top3": 4,
+     "n": 8,
+     "ci": [
+      2.2,
+      47.1
+     ]
+    },
+    "held-out|noanswer": {
+     "top1": 5,
+     "top3": 5,
+     "n": 6,
+     "ci": [
+      43.6,
+      97.0
+     ]
+    },
+    "held-out|answerable": {
+     "top1": 63,
+     "top3": 76,
+     "n": 85,
+     "ci": [
+      63.9,
+      82.2
+     ]
+    },
+    "all|para": {
+     "top1": 20,
+     "top3": 21,
+     "n": 22,
+     "ci": [
+      72.2,
+      97.5
+     ]
+    },
+    "all|exact": {
+     "top1": 1,
+     "top3": 1,
+     "n": 1,
+     "ci": [
+      20.7,
+      100.0
+     ]
+    },
+    "all|pointer": {
+     "top1": 4,
+     "top3": 5,
+     "n": 6,
+     "ci": [
+      30.0,
+      90.3
+     ]
+    },
+    "all|sibling": {
+     "top1": 2,
+     "top3": 2,
+     "n": 3,
+     "ci": [
+      20.8,
+      93.9
+     ]
+    },
+    "all|hub": {
+     "top1": 1,
+     "top3": 3,
+     "n": 3,
+     "ci": [
+      6.1,
+      79.2
+     ]
+    },
+    "all|owner": {
+     "top1": 6,
+     "top3": 8,
+     "n": 8,
+     "ci": [
+      40.9,
+      92.9
+     ]
+    },
+    "all|raw": {
+     "top1": 9,
+     "top3": 9,
+     "n": 9,
+     "ci": [
+      70.1,
+      100.0
+     ]
+    },
+    "all|table": {
+     "top1": 6,
+     "top3": 7,
+     "n": 7,
+     "ci": [
+      48.7,
+      97.4
+     ]
+    },
+    "all|temporal": {
+     "top1": 8,
+     "top3": 9,
+     "n": 10,
+     "ci": [
+      49.0,
+      94.3
+     ]
+    },
+    "all|contradiction": {
+     "top1": 5,
+     "top3": 7,
+     "n": 8,
+     "ci": [
+      30.6,
+      86.3
+     ]
+    },
+    "all|multihop": {
+     "top1": 1,
+     "top3": 4,
+     "n": 8,
+     "ci": [
+      2.2,
+      47.1
+     ]
+    },
+    "all|noanswer": {
+     "top1": 5,
+     "top3": 5,
+     "n": 6,
+     "ci": [
+      43.6,
+      97.0
+     ]
+    },
+    "all|answerable": {
+     "top1": 63,
+     "top3": 76,
+     "n": 85,
+     "ci": [
+      63.9,
+      82.2
+     ]
+    }
+   },
+   "queries": [
+    {
+     "q": "so um the slash home drive how much space did it have left last time you checked",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what processor is in this box again",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ok so when's the um the weekly call with acme",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um remind me how the backups work like where do they go",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "where did i put the uh the wifi password no wait not put where is it saved",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the uh the router model i've got at home",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which text editor am i using these days um and with what theme",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh how do i like freeze everything to disk so i can turn it off and come back later",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um so if i've got a python file how do i run it on here",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "where can i see the uh the kernel messages the boot log thing",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "so um what's on the shopping list",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "uh how do i make the carbonara again like what goes in it",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um what's this computer called on the network",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what phone does my brother have",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um what kind of laptop is my sister on",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's my cat's name again um i blanked",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "who's uh my dad's doctor",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh which herb do i never want in my food",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "if i get locked out um who has the spare keys",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um am i allergic to any like antibiotics",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what size shoes do i wear",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um what phone am i on right now i switched didn't i",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what do i drive at the moment",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much is the rent gonna be um after the increase",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when's piano now um did it move",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what email should people use for me now",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "so did the backup on the twentieth actually go through or not",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "um what time's the friday train to milano i keep forgetting",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh when do i have to bring the library book back",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um when is marta getting here tonight",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um where's my best friend living these days",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "when does my sister's dog need its uh its shot",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "uh what's my girlfriend's job",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "um how much did the electricity bill come to this month",
+     "cls": "table",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "um how old is sara gallo in that people list",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh when do i fly back from japan",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um the office printer what ip address does it have",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "uh what's my name do you know it",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "um which language am i studying",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "uh the brother hl l2350dw what's that one",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um what's my passport number",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what did the doctor say about my knee",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "allora ehm entro quando devo pagare la luce",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm che giorni vado in palestra",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm ho sbagliato a scrivere come rifaccio il turno di prima",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "ehm mia madre in che citta' sta",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "allora che internet ho adesso a casa ehm che operatore",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm quando la vedo mia sorella alla fine sabato o domenica",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm a che ora vado a dormire di solito",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm quanti nipoti ho da parte di mia sorella",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "ehm quanto ho speso di benzina a novembre",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm il codice del cancello qual era anzi c'e' un codice",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm setting up a new laptop and want to copy my keys over. Before I do, I need the details of the build server. How do I connect to it, and how much memory does it have?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Big deadline tomorrow and I can't concentrate at all. My headphones are on but the playlist is empty. What did I say I like listening to for focus?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Someone at work asked for laptop advice. I said I'd send my specs. Which laptop do I have?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "The answers have been getting slower and I suspect the conversation is huge by now. I don't want to start over yet. How can I check how much of the context is used?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I want to keep my notes organised by month. First thing is a new directory for December. How do I make one?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Someone on a forum asked how fast this thing is. I'd like real numbers. How do I measure the generation speed?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I'm done for today and leaving the office. Everything is saved. What's the command to shut the machine down?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm writing the weekly summary for my manager. The Acme part is still empty. What did we agree in the last call with them?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I've got a free weekend and want to start a side project. I jotted some ideas down at some point. What were they?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I'm filling in a bug report and it asks for the exact model versions. Which models does the demo json list?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I need a sick note for work this week. Who's my family doctor again?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "My girlfriend is away and I'm feeding her cat. I keep calling it the wrong name. What is her cat called?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "We're doing a family tree project at school and I need everyone's job. What does my brother do for work?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm going away for a week and the neighbour will water things. Is there a plant on the balcony I usually forget?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm booking the flights now and the site wants a seat preference. I can't remember what I usually choose. Window or aisle?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "It's half past five and I'm getting sleepy. There's coffee in the kitchen. Can I have a regular one at this hour?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "The e-bike battery is flat and my charger is broken. Does anybody nearby have a spare?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "We're invited to a seafood restaurant on Saturday. I said yes without thinking. Do I eat fish these days?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I want to plan my training for the spring. Remind me, what's the race I'm aiming for?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "There's a parents' evening next week and I need to email the head teacher. Who runs the school now?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm planning to be out on Thursday. But I'm expecting a delivery. When is the package actually coming?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "I want to order flowers in advance. The shop needs the exact date. When is my mum's birthday?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm printing the room signs for the parents' meeting. Which room did it end up in?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I want to surprise my girlfriend this year. Last year I nearly missed it. When is her birthday?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "I'm planning my December and need the school dates. When is the staff meeting the new head set up?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I have to send the export to Acme today. I don't have my contact's email at hand. What is it?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I'm reading through the demo scripts to learn Python. The stats one writes a file somewhere. Where does it write its output?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm checking my budget for books. How much did I spend on books in November?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'll be honest, your last answer was a wall of text. Did I tell you how I like explanations?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "The NAS is finally back online. Did I write down anything I still need to do with it?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "My insurance renewal letter came today. I want to compare prices. How much did I pay for car insurance last year?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm cooking for a few people tonight. One of them is coeliac. Which of my guests have allergies?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "Domani ho la mattina libera e vorrei farmi vedere per la schiena. Non ricordo gli orari. Quando riceve il mio medico?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Ho collegato una tastiera nuova e le lettere accentate escono sbagliate. Mi sa che e' impostata in inglese. Come la metto in italiano?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Stasera cucino per due e ho gia' comprato il guanciale. Mi manca solo da sapere le dosi. Quanta pasta devo buttare?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Devo chiedere un permesso al lavoro e mi servono data e ora. Il dentista alla fine quando mi ha messo?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "Il gatto oggi e' strano, non mangia. Vorrei portarlo a farlo vedere. Dov'e' il suo veterinario?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Sto facendo i conti di novembre. Mi sono ricordato di una cena fuori. Quanto avevo speso?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Sto compilando un modulo in comune e chiedono il codice fiscale. Me lo ricordi?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    }
+   ]
+  },
+  "A as ported": {
+   "summary": {
+    "held-out|para": {
+     "top1": 19,
+     "top3": 21,
+     "n": 22,
+     "ci": [
+      66.7,
+      95.3
+     ]
+    },
+    "held-out|exact": {
+     "top1": 1,
+     "top3": 1,
+     "n": 1,
+     "ci": [
+      20.7,
+      100.0
+     ]
+    },
+    "held-out|pointer": {
+     "top1": 3,
+     "top3": 3,
+     "n": 6,
+     "ci": [
+      18.8,
+      81.2
+     ]
+    },
+    "held-out|sibling": {
+     "top1": 3,
+     "top3": 3,
+     "n": 3,
+     "ci": [
+      43.8,
+      100.0
+     ]
+    },
+    "held-out|hub": {
+     "top1": 0,
+     "top3": 2,
+     "n": 3,
+     "ci": [
+      0.0,
+      56.2
+     ]
+    },
+    "held-out|owner": {
+     "top1": 5,
+     "top3": 7,
+     "n": 8,
+     "ci": [
+      30.6,
+      86.3
+     ]
+    },
+    "held-out|raw": {
+     "top1": 9,
+     "top3": 9,
+     "n": 9,
+     "ci": [
+      70.1,
+      100.0
+     ]
+    },
+    "held-out|table": {
+     "top1": 6,
+     "top3": 7,
+     "n": 7,
+     "ci": [
+      48.7,
+      97.4
+     ]
+    },
+    "held-out|temporal": {
+     "top1": 8,
+     "top3": 9,
+     "n": 10,
+     "ci": [
+      49.0,
+      94.3
+     ]
+    },
+    "held-out|contradiction": {
+     "top1": 5,
+     "top3": 7,
+     "n": 8,
+     "ci": [
+      30.6,
+      86.3
+     ]
+    },
+    "held-out|multihop": {
+     "top1": 1,
+     "top3": 3,
+     "n": 8,
+     "ci": [
+      2.2,
+      47.1
+     ]
+    },
+    "held-out|noanswer": {
+     "top1": 5,
+     "top3": 5,
+     "n": 6,
+     "ci": [
+      43.6,
+      97.0
+     ]
+    },
+    "held-out|answerable": {
+     "top1": 60,
+     "top3": 72,
+     "n": 85,
+     "ci": [
+      60.2,
+      79.2
+     ]
+    },
+    "all|para": {
+     "top1": 19,
+     "top3": 21,
+     "n": 22,
+     "ci": [
+      66.7,
+      95.3
+     ]
+    },
+    "all|exact": {
+     "top1": 1,
+     "top3": 1,
+     "n": 1,
+     "ci": [
+      20.7,
+      100.0
+     ]
+    },
+    "all|pointer": {
+     "top1": 3,
+     "top3": 3,
+     "n": 6,
+     "ci": [
+      18.8,
+      81.2
+     ]
+    },
+    "all|sibling": {
+     "top1": 3,
+     "top3": 3,
+     "n": 3,
+     "ci": [
+      43.8,
+      100.0
+     ]
+    },
+    "all|hub": {
+     "top1": 0,
+     "top3": 2,
+     "n": 3,
+     "ci": [
+      0.0,
+      56.2
+     ]
+    },
+    "all|owner": {
+     "top1": 5,
+     "top3": 7,
+     "n": 8,
+     "ci": [
+      30.6,
+      86.3
+     ]
+    },
+    "all|raw": {
+     "top1": 9,
+     "top3": 9,
+     "n": 9,
+     "ci": [
+      70.1,
+      100.0
+     ]
+    },
+    "all|table": {
+     "top1": 6,
+     "top3": 7,
+     "n": 7,
+     "ci": [
+      48.7,
+      97.4
+     ]
+    },
+    "all|temporal": {
+     "top1": 8,
+     "top3": 9,
+     "n": 10,
+     "ci": [
+      49.0,
+      94.3
+     ]
+    },
+    "all|contradiction": {
+     "top1": 5,
+     "top3": 7,
+     "n": 8,
+     "ci": [
+      30.6,
+      86.3
+     ]
+    },
+    "all|multihop": {
+     "top1": 1,
+     "top3": 3,
+     "n": 8,
+     "ci": [
+      2.2,
+      47.1
+     ]
+    },
+    "all|noanswer": {
+     "top1": 5,
+     "top3": 5,
+     "n": 6,
+     "ci": [
+      43.6,
+      97.0
+     ]
+    },
+    "all|answerable": {
+     "top1": 60,
+     "top3": 72,
+     "n": 85,
+     "ci": [
+      60.2,
+      79.2
+     ]
+    }
+   },
+   "queries": [
+    {
+     "q": "so um the slash home drive how much space did it have left last time you checked",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "uh what processor is in this box again",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ok so when's the um the weekly call with acme",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um remind me how the backups work like where do they go",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "where did i put the uh the wifi password no wait not put where is it saved",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "what's the uh the router model i've got at home",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "which text editor am i using these days um and with what theme",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh how do i like freeze everything to disk so i can turn it off and come back later",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um so if i've got a python file how do i run it on here",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "where can i see the uh the kernel messages the boot log thing",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "so um what's on the shopping list",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "uh how do i make the carbonara again like what goes in it",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um what's this computer called on the network",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what phone does my brother have",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um what kind of laptop is my sister on",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "what's my cat's name again um i blanked",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "who's uh my dad's doctor",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh which herb do i never want in my food",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "if i get locked out um who has the spare keys",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um am i allergic to any like antibiotics",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what size shoes do i wear",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um what phone am i on right now i switched didn't i",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what do i drive at the moment",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "how much is the rent gonna be um after the increase",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "when's piano now um did it move",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what email should people use for me now",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "so did the backup on the twentieth actually go through or not",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "um what time's the friday train to milano i keep forgetting",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh when do i have to bring the library book back",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um when is marta getting here tonight",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um where's my best friend living these days",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "when does my sister's dog need its uh its shot",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "uh what's my girlfriend's job",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "um how much did the electricity bill come to this month",
+     "cls": "table",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "um how old is sara gallo in that people list",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh when do i fly back from japan",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um the office printer what ip address does it have",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "uh what's my name do you know it",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "um which language am i studying",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "uh the brother hl l2350dw what's that one",
+     "cls": "exact",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "um what's my passport number",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "uh what did the doctor say about my knee",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "allora ehm entro quando devo pagare la luce",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm che giorni vado in palestra",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm ho sbagliato a scrivere come rifaccio il turno di prima",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm mia madre in che citta' sta",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "allora che internet ho adesso a casa ehm che operatore",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm quando la vedo mia sorella alla fine sabato o domenica",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm a che ora vado a dormire di solito",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm quanti nipoti ho da parte di mia sorella",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "ehm quanto ho speso di benzina a novembre",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "ehm il codice del cancello qual era anzi c'e' un codice",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm setting up a new laptop and want to copy my keys over. Before I do, I need the details of the build server. How do I connect to it, and how much memory does it have?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "Big deadline tomorrow and I can't concentrate at all. My headphones are on but the playlist is empty. What did I say I like listening to for focus?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Someone at work asked for laptop advice. I said I'd send my specs. Which laptop do I have?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "The answers have been getting slower and I suspect the conversation is huge by now. I don't want to start over yet. How can I check how much of the context is used?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I want to keep my notes organised by month. First thing is a new directory for December. How do I make one?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Someone on a forum asked how fast this thing is. I'd like real numbers. How do I measure the generation speed?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm done for today and leaving the office. Everything is saved. What's the command to shut the machine down?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm writing the weekly summary for my manager. The Acme part is still empty. What did we agree in the last call with them?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I've got a free weekend and want to start a side project. I jotted some ideas down at some point. What were they?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I'm filling in a bug report and it asks for the exact model versions. Which models does the demo json list?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I need a sick note for work this week. Who's my family doctor again?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "My girlfriend is away and I'm feeding her cat. I keep calling it the wrong name. What is her cat called?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "We're doing a family tree project at school and I need everyone's job. What does my brother do for work?",
+     "cls": "owner",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm going away for a week and the neighbour will water things. Is there a plant on the balcony I usually forget?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm booking the flights now and the site wants a seat preference. I can't remember what I usually choose. Window or aisle?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "It's half past five and I'm getting sleepy. There's coffee in the kitchen. Can I have a regular one at this hour?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "The e-bike battery is flat and my charger is broken. Does anybody nearby have a spare?",
+     "cls": "raw",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "We're invited to a seafood restaurant on Saturday. I said yes without thinking. Do I eat fish these days?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I want to plan my training for the spring. Remind me, what's the race I'm aiming for?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "There's a parents' evening next week and I need to email the head teacher. Who runs the school now?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm planning to be out on Thursday. But I'm expecting a delivery. When is the package actually coming?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": true
+    },
+    {
+     "q": "I want to order flowers in advance. The shop needs the exact date. When is my mum's birthday?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm printing the room signs for the parents' meeting. Which room did it end up in?",
+     "cls": "contradiction",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I want to surprise my girlfriend this year. Last year I nearly missed it. When is her birthday?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I'm planning my December and need the school dates. When is the staff meeting the new head set up?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I have to send the export to Acme today. I don't have my contact's email at hand. What is it?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "I'm reading through the demo scripts to learn Python. The stats one writes a file somewhere. Where does it write its output?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm checking my budget for books. How much did I spend on books in November?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'll be honest, your last answer was a wall of text. Did I tell you how I like explanations?",
+     "cls": "hub",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "The NAS is finally back online. Did I write down anything I still need to do with it?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "My insurance renewal letter came today. I want to compare prices. How much did I pay for car insurance last year?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "I'm cooking for a few people tonight. One of them is coeliac. Which of my guests have allergies?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "Domani ho la mattina libera e vorrei farmi vedere per la schiena. Non ricordo gli orari. Quando riceve il mio medico?",
+     "cls": "para",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Ho collegato una tastiera nuova e le lettere accentate escono sbagliate. Mi sa che e' impostata in inglese. Come la metto in italiano?",
+     "cls": "sibling",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Stasera cucino per due e ho gia' comprato il guanciale. Mi manca solo da sapere le dosi. Quanta pasta devo buttare?",
+     "cls": "pointer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Devo chiedere un permesso al lavoro e mi servono data e ora. Il dentista alla fine quando mi ha messo?",
+     "cls": "temporal",
+     "split": "held-out",
+     "t1": false,
+     "t3": false
+    },
+    {
+     "q": "Il gatto oggi e' strano, non mangia. Vorrei portarlo a farlo vedere. Dov'e' il suo veterinario?",
+     "cls": "multihop",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Sto facendo i conti di novembre. Mi sono ricordato di una cena fuori. Quanto avevo speso?",
+     "cls": "table",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    },
+    {
+     "q": "Sto compilando un modulo in comune e chiedono il codice fiscale. Me lo ricordi?",
+     "cls": "noanswer",
+     "split": "held-out",
+     "t1": true,
+     "t3": true
+    }
+   ]
+  }
+ }
+}

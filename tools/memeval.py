@@ -981,9 +981,10 @@ def cost(vec, cx_path):
 #                                      score the transcript (OUTDIR/timed.log)
 #   memeval.py inos-score LOG [OUT]    score a transcript again; per-query JSON to OUT
 
-def ported(vec, cfg_path, cx_path):
+def ported(vec, cfg_path, cx_path, out_path=None):
     """Frozen config A as agentd runs it. An entry without a date in DATE is dated by /index add at the time it is
-    typed (after every date of the set), so it is the newest; floors read the raw cosine."""
+    typed (after every date of the set), so it is the newest; floors read the raw cosine. OUT_PATH (T75): per class
+    and split top-1, top-3, n and the Wilson CI of each design, and per query top-1 / top-3, as JSON."""
     V = load_views(vec, cx_path)["rows"]
     dated = [d or ("9999" if V.pool[i] != "manual" else "") for i, d in enumerate(V.date)]
     cfg = {k: tuple(v) if isinstance(v, list) else v for k, v in json.load(open(cfg_path))["A"]["cfg"].items()}
@@ -999,6 +1000,17 @@ def ported(vec, cfg_path, cx_path):
         out[name] = S
         print(name)
         table(S)
+    if out_path:
+        R = {"vec": vec, "designs": {}}
+        for name, S in out.items():
+            D = R["designs"][name] = {"summary": {}, "queries": [{"q": r["q"], "cls": r["cls"], "split": r["split"],
+                                                                "t1": t[0], "t3": t[1]} for r, t in S]}
+            for sp in ("held-out", "all"):
+                for c in CLASSES + ("answerable",):
+                    g = [t for r, t in S if sp in ("all", r["split"]) and (r["cls"] == c or c == "answerable" and r["cls"] != "noanswer")]
+                    a1 = sum(t[0] for t in g)
+                    D["summary"][f"{sp}|{c}"] = {"top1": a1, "top3": sum(t[1] for t in g), "n": len(g), "ci": wilson(a1, len(g))}
+        json.dump(R, open(out_path, "w"), indent=1)
     return out
 
 
@@ -1078,9 +1090,14 @@ if __name__ == "__main__":
     if "--embedder" in a:  # T74 eval hook: run / embed with a fine-tuned checkpoint instead of the stock embedder
         rr.EMBEDDER = a.pop(a.index("--embedder") + 1)
         a.remove("--embedder")
+    if "--queries" in a:  # T75: another query set over the same corpus (the style-shift set, style_shift.py --json)
+        _qf = a.pop(a.index("--queries") + 1)
+        a.remove("--queries")
+        _Q = [dict(r, gold=set(r["gold"]), need=set(r["need"])) for r in json.load(open(_qf))]
+        queries = lambda: [dict(r) for r in _Q]  # noqa: E731  (every caller reads the module-level name)
     {"run": lambda: run(a[2]), "report": lambda: report(a[2]), "check": check, "ctx": lambda: ctx(a[2]),
      "embed": lambda: embed_views(a[2], a[3] if len(a) > 3 else None),
      "tune": lambda: tune(a[2], a[3], a[4] if len(a) > 4 else None),
      "ab": lambda: ab(a[2], a[3], a[4], a[5] if len(a) > 5 else None), "cost": lambda: cost(a[2], a[3]),
-     "ported": lambda: ported(a[2], a[3], a[4]), "steps": lambda: print("\n".join(steps())),
+     "ported": lambda: ported(a[2], a[3], a[4], a[5] if len(a) > 5 else None), "steps": lambda: print("\n".join(steps())),
      "inos": lambda: inos(a[2], a[3]), "inos-score": lambda: inos_score(a[2], a[3] if len(a) > 3 else None)}[a[1]]()
