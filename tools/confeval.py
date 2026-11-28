@@ -306,15 +306,19 @@ def judge(t, out):
         conf = {"min": float(c.group(1)), "kind": c.group(2), "top": [c.group(3), c.group(4)], "n": int(c.group(5)),
                 "m": [float(x) for x in c.group(6).split()], "us": int(c.group(7)), "act": c.group(8)}
     ok_tools = [x for x in t["expect"].split("|") if x and x != "-"]
-    wrong = name not in ok_tools
-    for k, rule in t["args"].items():
+    return name, args, conf, name not in ok_tools or not rules_ok(t["args"], args)
+
+
+def rules_ok(rules, args):
+    """'=a|b' exact (trailing / ignored), '~a|b' contains, case insensitive (also tools/tooleval300.py)"""
+    for k, rule in rules.items():
         v = args.get(k, "").strip().lower()
         alts = rule[1:].lower().split("|")
         if rule[0] == "=" and not any(v.rstrip("/") == w.rstrip("/") for w in alts):
-            wrong = True
+            return False
         if rule[0] == "~" and not any(w in v for w in alts):
-            wrong = True
-    return name, args, conf, wrong
+            return False
+    return True
 
 
 def auroc(pos, neg):

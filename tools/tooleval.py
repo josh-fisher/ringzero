@@ -17,7 +17,8 @@ T54: `round_limit` counts the turns that hit the tool round limit and answered w
 T55: an expected entry "cat /proc/uptime" is the tool cat (or ls) with a path that starts with that path, so reading
 the right file counts as a right call; `alias` counts the calls of the hidden aliases (meminfo, cpuinfo, list_cores,
 uptime: not in the prompt since T55); INFO is the 8 system-information prompts of the T55 gate (also in inos).
-SETS: comma list of spike, inos, it (default spike,inos). `it`: 10 short Italian knowledge / reasoning questions
+SETS: comma list of spike, inos, it, t300 (default spike,inos). t300 (T82): the 380 prompts of tools/tooleval300.py,
+T300=A:B (env) runs items A..B-1 (a chunk); scored by `tooleval300.py report`, not here. `it`: 10 short Italian knowledge / reasoning questions
 (docs/MODEL_CHOICE.md); `auto` is a substring pre-check of the answer, the verdict is by hand."""
 import json, os, re, socket, sys, time
 
@@ -213,12 +214,21 @@ def run(host, port, mode, sets):
         res["it"] = drive(host, port, mode, [(q, []) for q, _ in IT])
         for r, (_, acc) in zip(res["it"], IT):
             r["accept"] = acc
+    if "t300" in sets:
+        from tooleval300 import items
+        a, b = (int(x) for x in os.environ.get("T300", "0:100000").split(":"))
+        its = items()[a:b]
+        res["t300"] = drive(host, port, mode, [(i["text"], []) for i in its])
+        for r, i in zip(res["t300"], its):
+            r["item"] = i
     return res
 
 
 def summarize(res, mode, path):
     summ = {}
     for k, rs in res.items():
+        if k == "t300":
+            continue
         sc = [score(r) for r in rs]
         for r, x in zip(rs, sc):
             r.update(x); r["expect"] = [sorted(e) for e in r["expect"]]
