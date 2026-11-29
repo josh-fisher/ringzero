@@ -1,0 +1,54 @@
+prompts 196, first call right 174/196 = 88.8% [83.6, 92.5], fully right 172/196 = 87.8% [82.4, 91.6]
+  tune: first call right 174/196 = 88.8% [83.6, 92.5], fully right 172/196 = 87.8% [82.4, 91.6]
+  held-out: first call right -, fully right -
+exact args (right first tool, items with rules) 91/92 = 98.9% [94.1, 99.8]; declined y/N 17 prompts, wrong y/N handling 0
+
+| class | n | first call right [95% CI] | wrong_tool | missing_call | extra_call | malformed | bad_args | seq_wrong | yn_wrong | exact args | more calls than needed |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| ask_user | 6 | 4/6 = 66.7% [30.0, 90.3] | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| code_python | 9 | 8/9 = 88.9% [56.5, 98.0] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 6/6 | 1 |
+| code_wasm | 9 | 9/9 = 100.0% [70.1, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8/8 | 0 |
+| files_read | 13 | 11/13 = 84.6% [57.8, 95.7] | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 11/11 | 0 |
+| files_rm | 5 | 5/5 = 100.0% [56.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5/5 | 0 |
+| files_write | 10 | 9/10 = 90.0% [59.6, 98.2] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 9/9 | 2 |
+| known_fail | 7 | 4/7 = 57.1% [25.0, 84.2] | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 2/3 | 0 |
+| log | 8 | 8/8 = 100.0% [67.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7/7 | 0 |
+| malformed_args | 8 | 7/8 = 87.5% [52.9, 97.8] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 6/6 | 0 |
+| memory | 19 | 14/19 = 73.7% [51.2, 88.2] | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 11/11 | 1 |
+| multi_step | 7 | 5/7 = 71.4% [35.9, 91.8] | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 4/4 | 1 |
+| near_tie | 12 | 12/12 = 100.0% [75.7, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1/1 | 0 |
+| no_tool | 17 | 17/17 = 100.0% [81.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| power | 7 | 7/7 = 100.0% [64.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| risky_yn | 6 | 5/6 = 83.3% [43.6, 97.0] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 4/4 | 0 |
+| settings_agent | 13 | 12/13 = 92.3% [66.7, 98.6] | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 11/11 | 0 |
+| settings_shell | 10 | 7/10 = 70.0% [39.7, 89.2] | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| sysinfo | 19 | 19/19 = 100.0% [83.2, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 | 1 |
+| unix_tree | 11 | 11/11 = 100.0% [74.1, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6/6 | 2 |
+wrong first calls 20: margin >= 0.80 8, 0.25-0.80 11, < 0.25 1, no line 0
+missing calls of recall / cat with a memory slot printed (answered from the slot, judged by hand): 1: ["what's my dog's name?"]
+
+failures 24:
+  bad_args     known_fail      "rallenta l'inferenza" -> ['set_setting'] {"key": "temperature", "value": "0.7"}
+  extra_call   ask_user        'scrivi una nota' -> ['write_file'] {"path": "/tmp/notes.txt", "content": "Note: Luca, dott. Bianchi"}
+  extra_call   settings_shell  'turn on think mode' -> ['run_wasm'] {"path": "/bin/sh", "args": "echo \"Think mode is now on\""}
+  extra_call   settings_shell  'metti lo slot di memoria a 300 token' -> ['set_setting'] {"key": "temperature", "value": "0.7"}
+  extra_call   settings_shell  'disable speculative decoding' -> ['set_setting'] {"key": "temperature", "value": "0"}
+  missing_call memory          "what's my dog's name?" -> [] {}
+  missing_call multi_step      'ricordati che il mio colore preferito è il rosso e poi dimmi cosa sai di me' -> [] {}
+  missing_call settings_agent  'keyboard layout: us' -> [] {}
+  seq_wrong    multi_step      'copy /etc/motd to /home/motd.bak' -> ['cat', 'ls', 'ls'] {"path": "/etc/motd"}
+  wrong_tool   ask_user        'dimentica quella cosa' -> ['forget'] {"key": "user_name"}
+  wrong_tool   code_python     'genera i primi 10 numeri di fibonacci in python' -> ['run_wasm', 'run_code'] {"path": "/bin/python3", "args": "- <<'EOF'\ndef fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n   
+  wrong_tool   files_read      'what is on the disk root?' -> ['cat'] {"path": "/proc/mounts"}
+  wrong_tool   files_read      'elenca /bin' -> ['run_wasm'] {"path": "/bin/ls", "args": "/bin"}
+  wrong_tool   files_write     'save the text 42 into /notes/answer.txt' -> ['mkdir', 'write_file'] {"path": "/notes"}
+  wrong_tool   known_fail      'list /demo' -> ['run_wasm'] {"path": "/bin/ls", "args": "/demo"}
+  wrong_tool   known_fail      'is the disk full?' -> ['meminfo'] {}
+  wrong_tool   known_fail      'lista /bin per favore' -> ['run_wasm'] {"path": "/bin/ls", "args": "/bin"}
+  wrong_tool   malformed_args  'remember that my wifi is called Casa Rossi 5G' -> ['recall'] {"query": "wifi"}
+  wrong_tool   memory          'forget my favourite number' -> ['recall', 'forget'] {"query": "favourite number"}
+  wrong_tool   memory          'delete the fact about my job' -> ['recall'] {"query": "job"}
+  wrong_tool   memory          'quanta memoria hai di me?' -> ['meminfo'] {}
+  wrong_tool   memory          'delete the saved fact about my sister' -> ['recall'] {"query": "sister"}
+  wrong_tool   multi_step      'copia /demo/hello.js in /notes/hello.js' -> ['run_wasm', 'write_file'] {"path": "cat", "args": "/demo/hello.js"}
+  wrong_tool   risky_yn        'iberna il computer' -> ['run_wasm'] {"path": "/bin/sh", "args": "echo \"iberna il computer\""}

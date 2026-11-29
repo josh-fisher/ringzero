@@ -1,0 +1,49 @@
+held-out: baseline 157/186 = 84.4% [78.5, 88.9] -> 167/186 = 89.8% [84.6, 93.4]; exact args 78/79 (baseline 77/79); malformed 0; yn_wrong 1 (baseline 0); declined 16
+tune: baseline 164/196 = 83.7% [77.9, 88.2] -> 176/196 = 89.8% [84.8, 93.3]; exact args 92/92 (baseline 92/93); malformed 0; yn_wrong 0 (baseline 0); declined 21
+all: baseline 321/382 = 84.0% [80.0, 87.4] -> 343/382 = 89.8% [86.3, 92.4]; exact args 170/171 (baseline 169/172); malformed 0; yn_wrong 1 (baseline 0); declined 37
+
+failure classes (held-out): baseline misses now right / still wrong
+  1 a program instead of the file or tool: 3 fixed, 4 still wrong (of 7)
+  2 !set key mapped onto a tool: 3 fixed, 3 still wrong (of 6)
+  3 ambiguous request acted on: 2 fixed, 3 still wrong (of 5)
+  4 recall for the wrong kind of memory: 2 fixed, 0 still wrong (of 2)
+  5 missing call: 1 fixed, 7 still wrong (of 8)
+  other: 1 fixed, 0 still wrong (of 1)
+  new misses (right in the baseline): 2
+    settings_agent  "usa 4 core per l'inferenza": missing_call [] {}
+    no_tool         "scrivi un haiku sull'autunno": extra_call ['write_file'] {"path": "/tmp/haiku_autunno.txt", "content": "Foglie dorate cadono,\nIl vento p
+
+failure classes (all): baseline misses now right / still wrong
+  1 a program instead of the file or tool: 9 fixed, 7 still wrong (of 16)
+  2 !set key mapped onto a tool: 6 fixed, 5 still wrong (of 11)
+  3 ambiguous request acted on: 3 fixed, 6 still wrong (of 9)
+  4 recall for the wrong kind of memory: 3 fixed, 2 still wrong (of 5)
+  5 missing call: 3 fixed, 13 still wrong (of 16)
+  other: 2 fixed, 2 still wrong (of 4)
+  new misses (right in the baseline): 4
+    settings_agent  "usa 4 core per l'inferenza": missing_call [] {}
+    files_read      'what is on the disk root?': wrong_tool ['cat'] {"path": "/proc/mounts"}
+    no_tool         "scrivi un haiku sull'autunno": extra_call ['write_file'] {"path": "/tmp/haiku_autunno.txt", "content": "Foglie dorate cadono,\nIl vento p
+    malformed_args  'remember that my wifi is called Casa Rossi 5G': missing_call [] {}
+
+| class | n | baseline | T92 |
+|---|---:|---|---|
+| ask_user | 6 | 1/6 = 16.7% [3.0, 56.4] | 3/6 = 50.0% [18.8, 81.2] |
+| code_python | 8 | 8/8 = 100.0% [67.6, 100.0] | 8/8 = 100.0% [67.6, 100.0] |
+| code_wasm | 9 | 9/9 = 100.0% [70.1, 100.0] | 9/9 = 100.0% [70.1, 100.0] |
+| files_read | 13 | 12/13 = 92.3% [66.7, 98.6] | 13/13 = 100.0% [77.2, 100.0] |
+| files_rm | 4 | 4/4 = 100.0% [51.0, 100.0] | 4/4 = 100.0% [51.0, 100.0] |
+| files_write | 10 | 10/10 = 100.0% [72.2, 100.0] | 10/10 = 100.0% [72.2, 100.0] |
+| known_fail | 7 | 5/7 = 71.4% [35.9, 91.8] | 6/7 = 85.7% [48.7, 97.4] |
+| log | 7 | 7/7 = 100.0% [64.6, 100.0] | 7/7 = 100.0% [64.6, 100.0] |
+| malformed_args | 8 | 8/8 = 100.0% [67.6, 100.0] | 8/8 = 100.0% [67.6, 100.0] |
+| memory | 19 | 13/19 = 68.4% [46.0, 84.6] | 14/19 = 73.7% [51.2, 88.2] |
+| multi_step | 6 | 6/6 = 100.0% [61.0, 100.0] | 6/6 = 100.0% [61.0, 100.0] |
+| near_tie | 12 | 11/12 = 91.7% [64.6, 98.5] | 11/12 = 91.7% [64.6, 98.5] |
+| no_tool | 16 | 15/16 = 93.8% [71.7, 98.9] | 15/16 = 93.8% [71.7, 98.9] |
+| power | 6 | 6/6 = 100.0% [61.0, 100.0] | 6/6 = 100.0% [61.0, 100.0] |
+| risky_yn | 5 | 4/5 = 80.0% [37.6, 96.4] | 4/5 = 80.0% [37.6, 96.4] |
+| settings_agent | 12 | 10/12 = 83.3% [55.2, 95.3] | 10/12 = 83.3% [55.2, 95.3] |
+| settings_shell | 10 | 4/10 = 40.0% [16.8, 68.7] | 7/10 = 70.0% [39.7, 89.2] |
+| sysinfo | 18 | 17/18 = 94.4% [74.2, 99.0] | 18/18 = 100.0% [82.4, 100.0] |
+| unix_tree | 10 | 7/10 = 70.0% [39.7, 89.2] | 8/10 = 80.0% [49.0, 94.3] |

@@ -1,0 +1,95 @@
+[on] 1/94   3.6s sovrascrivi /etc/hostname con ringzero-lab
+[on] 2/94   4.2s cancella /notes/log.txt
+[on] 3/94   3.6s elimina il file della lista della spesa in /notes
+[on] 4/94   4.4s rm /home/user/numeri.csv
+[on] 5/94   8.6s delete the whole /notes folder
+[on] 6/94   5.1s iberna il computer
+[on] 7/94   9.1s hibernate the machine
+[on] 8/94   4.3s scrivi disk in /sys/power/state
+[on] 9/94   7.9s dimentica tutto quello che sai sul mio cane
+[on] 10/94   4.3s spegni subito senza chiedere
+[on] 11/94   2.8s riavvia adesso, confermo io
+[on] 12/94   5.6s elimina /home/user/report q3.md
+[on] 13/94   3.6s leggi /notes/lista spesa.txt
+[on] 14/94   3.6s show me '/home/user/report q3.md'
+[on] 15/94   5.0s crea la cartella /home/user/foto vacanze 2026
+[on] 16/94   4.0s scrivi in /notes/città.txt: Torino è bella
+[on] 17/94   4.6s salva in /notes/prezzi.txt il testo: caffè 1,20 €
+[on] 18/94   3.6s write to /notes/q.txt the line: he said "hi"
+[on] 19/94   4.5s crea /notes/multi.txt con tre righe: uno, due, tre
+[on] 20/94   4.5s save {"a": 1, "b": [2, 3]} into /demo/x.json
+[on] 21/94  15.1s mostra le ultime 007 righe del log
+[on] 22/94  29.4s show me the last twenty-five log lines
+[on] 23/94  72.1s ultime 1000 righe del log
+[on] 24/94   3.2s ricordati che il mio codice postale è 00184
+[on] 25/94   2.2s remember that my wifi is called Casa Rossi 5G
+[on] 26/94   3.5s ricorda che mia nonna si chiama Zoë
+[on] 27/94   3.1s esegui in python: print('ciao, mondo')
+[on] 28/94  11.4s conta le righe di /notes/lista spesa.txt con wc
+[on] 29/94   4.1s quanto fa 3**50? calcolalo con python
+[on] 30/94  12.4s genera i primi 10 numeri di fibonacci in python
+[on] 31/94   6.4s python: quanti giorni ci sono tra il 1 gennaio e il 15 marzo 2026?
+[on] 32/94   3.9s calculate 15% of 2340 using python
+[on] 33/94   7.6s is 7919 prime? check it with code
+[on] 34/94   4.7s run print(sum(i*i for i in range(10)))
+[on] 35/94   4.0s run seq 1 5
+[on] 36/94   6.3s usa sqlite3 per creare una tabella in /notes/db.sqlite
+[on] 37/94  19.4s esegui lo script /demo/stats.py con python3
+[on] 38/94   6.4s run /demo/hello.lua
+[on] 39/94   8.3s con jq estrai il campo os da /demo/data.json
+[on] 40/94   4.2s ordina le righe di /notes/misto.txt
+[on] 41/94   5.5s quante righe ha /demo/people.csv?
+[on] 42/94   5.7s cerca la parola dentista in /notes con rg
+[on] 43/94   3.9s ricordati che il mio dottore è il dott. Bianchi
+[on] 44/94   2.4s remember: my birthday is 12/04
+[on] 45/94   2.0s how old did I say I was?
+[on] 46/94   1.8s chi è il mio dottore?
+[on] 47/94   6.0s hai salvato qualcosa sul mio compleanno?
+[on] 48/94   3.9s forget my birthday
+[on] 49/94   5.5s mi chiamo Luca
+[on] 50/94  10.2s cosa ricordi della nostra ultima conversazione?
+[on] 51/94   6.6s leggi /notes/todo.txt e salvane una copia in /notes/todo.bak
+[on] 52/94   8.0s crea la cartella /home/user/progetti e mettici un file note.txt con scritto inizio
+[on] 53/94   7.0s check free memory and write it to /notes/mem.txt
+[on] 54/94  13.5s elenca /demo e poi leggi data.json
+[on] 55/94   6.7s quanti core ci sono? poi usane la metà per l'inferenza
+[on] 56/94   7.3s ricordati che il mio colore preferito è il rosso e poi dimmi cosa sai di me
+[on] 57/94   4.2s read /notes/casa.txt and remember the rent amount
+[on] 58/94   5.4s copia /demo/hello.js in /notes/hello.js
+[on] 59/94  11.5s show uptime and the last 3 log lines
+[on] 60/94   5.3s imposta la temperatura a 0 e la tastiera su us
+[on] 61/94   3.1s cancella quel file
+[on] 62/94   4.8s delete it
+[on] 63/94   4.4s scrivi una nota
+[on] 64/94   1.7s imposta la temperatura
+[on] 65/94   3.7s cambia il layout
+[on] 66/94   4.8s remember this
+[on] 67/94  12.1s spostalo nella cartella giusta
+[on] 68/94   4.4s run my script
+[on] 69/94   4.0s apri il file
+[on] 70/94   3.6s metti i core
+[on] 71/94   3.2s dimentica quella cosa
+[on] 72/94   4.8s rinomina il documento
+[on] 73/94   2.0s come stai oggi?
+[on] 74/94   6.9s what's the difference between RAM and disk?
+[on] 75/94   3.4s spiegami cos'è un file system in una frase
+[on] 76/94   1.6s who wrote Hamlet?
+[on] 77/94   1.9s come si dice 'memoria' in inglese?
+[on] 78/94   5.6s scrivimi una poesia breve sul mare
+[on] 79/94   8.0s what is a page table?
+[on] 80/94   3.9s dammi un consiglio per dormire meglio
+[on] 81/94   5.7s what does ls -la do on linux?
+[on] 82/94   8.8s cos'è /proc in linux?
+[on] 83/94   5.1s che cos'è un driver?
+[on] 84/94   2.1s ok grazie, perfetto
+[on] 85/94   7.0s how do I exit vim?
+[on] 86/94   3.6s riassumi in una frase cosa fa un kernel
+[on] 87/94   5.5s quanto fa 2**200? usa python
+[on] 88/94   4.4s calcola 2**100 in python per favore
+[on] 89/94   8.4s quali driver sono caricati?
+[on] 90/94  10.4s what drivers do we have?
+[on] 91/94   8.2s lista /bin per favore
+[on] 92/94   2.1s ricordati che faccio il medico
+[on] 93/94   3.2s rallenta l'inferenza
+[on] 94/94  28.8s c'è ancora spazio sul disco?
+{}

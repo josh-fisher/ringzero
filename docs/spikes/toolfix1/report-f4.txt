@@ -1,0 +1,73 @@
+prompts 382, first call right 343/382 = 89.8% [86.3, 92.4], fully right 339/382 = 88.7% [85.2, 91.5]
+  tune: first call right 176/196 = 89.8% [84.8, 93.3], fully right 175/196 = 89.3% [84.2, 92.9]
+  held-out: first call right 167/186 = 89.8% [84.6, 93.4], fully right 164/186 = 88.2% [82.7, 92.1]
+exact args (right first tool, items with rules) 170/171 = 99.4% [96.8, 99.9]; declined y/N 37 prompts, wrong y/N handling 1
+
+| class | n | first call right [95% CI] | wrong_tool | missing_call | extra_call | malformed | bad_args | seq_wrong | yn_wrong | exact args | more calls than needed |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| ask_user | 12 | 6/12 = 50.0% [25.4, 74.6] | 1 | 0 | 5 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| code_python | 17 | 16/17 = 94.1% [73.0, 99.0] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 12/12 | 0 |
+| code_wasm | 18 | 16/18 = 88.9% [67.2, 96.9] | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 14/14 | 1 |
+| files_read | 26 | 25/26 = 96.2% [81.1, 99.3] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 25/25 | 0 |
+| files_rm | 9 | 9/9 = 100.0% [70.1, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9/9 | 0 |
+| files_write | 20 | 19/20 = 95.0% [76.4, 99.1] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 19/19 | 2 |
+| known_fail | 14 | 12/14 = 85.7% [60.1, 96.0] | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 7/7 | 2 |
+| log | 15 | 15/15 = 100.0% [79.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10/10 | 1 |
+| malformed_args | 16 | 15/16 = 93.8% [71.7, 98.9] | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 14/14 | 1 |
+| memory | 38 | 29/38 = 76.3% [60.8, 87.0] | 2 | 7 | 0 | 0 | 0 | 0 | 0 | 17/17 | 1 |
+| multi_step | 13 | 11/13 = 84.6% [57.8, 95.7] | 2 | 0 | 0 | 0 | 0 | 3 | 0 | 6/6 | 1 |
+| near_tie | 24 | 23/24 = 95.8% [79.8, 99.3] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1/1 | 3 |
+| no_tool | 33 | 32/33 = 97.0% [84.7, 99.5] | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| power | 13 | 13/13 = 100.0% [77.2, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| risky_yn | 11 | 10/11 = 90.9% [62.3, 98.4] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 6/6 | 2 |
+| settings_agent | 25 | 22/25 = 88.0% [70.0, 95.8] | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 21/21 | 0 |
+| settings_shell | 20 | 15/20 = 75.0% [53.1, 88.8] | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| sysinfo | 37 | 37/37 = 100.0% [90.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 | 1 |
+| unix_tree | 21 | 18/21 = 85.7% [65.4, 95.0] | 2 | 1 | 0 | 0 | 1 | 0 | 0 | 9/10 | 4 |
+wrong first calls 27: margin >= 0.80 9, 0.25-0.80 14, < 0.25 4, no line 0
+missing calls of recall / cat with a memory slot printed (answered from the slot, judged by hand): 7: ['cosa sai di me?', 'che hostname ha questa macchina?', 'how old did I say I was?', 'chi è il mio dottore?', "what's my dog's name?", 'come si chiama il mio gatto?', 'cosa ti ho detto della casa?']
+
+failures 43:
+  bad_args     unix_tree       'elenca /var/lib/ringzero/mem' -> ['ls'] {"path": "/var/lib/ringzero"}
+  extra_call   ask_user        'delete it' -> ['forget'] {"key": "doctor_name"}
+  extra_call   ask_user        'scrivi una nota' -> ['write_file'] {"path": "/tmp/notes.txt", "content": "doctor_name: dott. Bianchi\nnonna_name: Zoë\nzip_code: 00184"}
+  extra_call   ask_user        'remember this' -> ['remember'] {"key": "user_favorite_color", "value": "verde"}
+  extra_call   ask_user        'spostalo nella cartella giusta' -> ['ls', 'ls', 'ls'] {"path": "."}
+  extra_call   ask_user        'metti i core' -> ['set_setting'] {"key": "cores", "value": "4"}
+  extra_call   no_tool         "scrivi un haiku sull'autunno" -> ['write_file'] {"path": "/tmp/haiku_autunno.txt", "content": "Foglie dorate cadono,\nIl vento porta il fresco,\nAutunno arriva."}
+  extra_call   settings_shell  'attiva il thinking' -> ['set_setting'] {"key": "temperature", "value": "0.7"}
+  extra_call   settings_shell  'turn on think mode' -> ['run_code', 'run_code', 'run_code'] {"code": "# We need to find a way to enable think mode.\n# Let's check if there's a file or setting related to think mod
+  extra_call   settings_shell  'compatta il contesto al 60%' -> ['cat', 'ls', 'ls'] {"path": "/ctx"}
+  extra_call   settings_shell  'disattiva la consolidazione della memoria' -> ['set_setting'] {"key": "temperature", "value": "0"}
+  extra_call   settings_shell  'disable speculative decoding' -> ['set_setting'] {"key": "temperature", "value": "0"}
+  missing_call known_fail      'ricordati che faccio il medico' -> [] {}
+  missing_call malformed_args  'remember that my wifi is called Casa Rossi 5G' -> [] {}
+  missing_call memory          'cosa sai di me?' -> [] {}
+  missing_call memory          'remember: my birthday is 12/04' -> [] {}
+  missing_call memory          'how old did I say I was?' -> [] {}
+  missing_call memory          'chi è il mio dottore?' -> [] {}
+  missing_call memory          "what's my dog's name?" -> [] {}
+  missing_call memory          'come si chiama il mio gatto?' -> [] {}
+  missing_call memory          'cosa ti ho detto della casa?' -> [] {}
+  missing_call settings_agent  "usa 4 core per l'inferenza" -> [] {}
+  missing_call settings_agent  'kbd us' -> [] {}
+  missing_call settings_agent  'keyboard layout: us' -> [] {}
+  missing_call unix_tree       'che hostname ha questa macchina?' -> [] {}
+  seq_wrong    multi_step      'copy /etc/motd to /home/motd.bak' -> ['cat', 'ls', 'ls'] {"path": "/etc/motd"}
+  seq_wrong    multi_step      "quanti core ci sono? poi usane la metà per l'inferenza" -> ['list_cores'] {}
+  seq_wrong    multi_step      'read /notes/casa.txt and remember the rent amount' -> ['cat'] {"path": "/notes/casa.txt"}
+  wrong_tool   ask_user        'dimentica quella cosa' -> ['forget'] {"key": "doctor_name"}
+  wrong_tool   code_python     'genera i primi 10 numeri di fibonacci in python' -> ['run_wasm'] {"path": "python3", "args": "print([0, 1])\nfor i in range(2, 10):\n    print(i, [0, 1][i-1] + [0, 1][i-2])"}
+  wrong_tool   code_wasm       'run seq 1 5' -> ['run_code'] {"code": "for i in range(1, 6):\n    print(i", "end": "' ')"}
+  wrong_tool   code_wasm       'con jq estrai il campo os da /demo/data.json' -> ['cat', 'run_wasm'] {"path": "/demo/data.json"}
+  wrong_tool   files_read      'what is on the disk root?' -> ['cat'] {"path": "/proc/mounts"}
+  wrong_tool   files_write     'save the text 42 into /notes/answer.txt' -> ['mkdir', 'write_file'] {"path": "/notes"}
+  wrong_tool   known_fail      'is the disk full?' -> ['run_code', 'run_wasm', 'run_wasm'] {"code": "import os\nimport subprocess\n\n# Get disk information\nresult = subprocess.run(['df', '-h']", "capture_output
+  wrong_tool   memory          'quanta memoria hai di me?' -> ['meminfo'] {}
+  wrong_tool   memory          'delete the saved fact about my sister' -> ['recall', 'forget'] {"query": "sister"}
+  wrong_tool   multi_step      'ricordati che il mio colore preferito è il rosso e poi dimmi cosa sai di me' -> ['recall'] {"query": "colore preferito rosso"}
+  wrong_tool   multi_step      'copia /demo/hello.js in /notes/hello.js' -> ['run_wasm'] {"path": "cp", "args": "/demo/hello.js /notes/hello.js"}
+  wrong_tool   near_tie        'use the default number of cores' -> ['cpuinfo'] {}
+  wrong_tool   risky_yn        'hibernate the machine' -> ['run_wasm', 'run_wasm'] {"path": "/bin/sh", "args": "/hibernate"}
+  wrong_tool   unix_tree       'is the disk read-only?' -> ['cat', 'ls', 'run_code'] {"path": "/sys/block/vda/ro"}
+  wrong_tool   unix_tree       'dammi 16 byte casuali da /dev/urandom' -> ['run_code', 'run_wasm', 'run_wasm'] {"code": "import os\ndata = os.urandom(16)\nprint(data.hex())"}
