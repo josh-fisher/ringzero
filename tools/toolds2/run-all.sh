@@ -11,7 +11,7 @@ case $set_ in
   full) files=$D/eval_dev.jsonl,$D/eval_test.jsonl; fast=0 ;;
   *) echo "set: fast|dev|test|full"; exit 2 ;;
 esac
-sha256sum -c $D/SHA256SUMS --ignore-missing || exit 1  # the sealed split must be the committed one
+(cd $D && sha256sum -c --quiet SHA256SUMS) || exit 1  # run from the data dir: names in SHA256SUMS are bare, and a missing file must fail
 n=$(python3 -c "import sys; sys.path.insert(0, 'tools/toolds2'); import ds2eval as E; print(len(E.items('$files'.split(','), fast=$fast == 1)))")
 for ((a = 0; a < n; a += chunk)); do
   flock ~/.ringzero-vm.lock tools/toolds2/run-eval.sh $m-$set_-$a $m $mem $files $a:$((a + chunk)) $fast

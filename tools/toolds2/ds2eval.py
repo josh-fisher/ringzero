@@ -4,6 +4,8 @@
   ds2eval.py fixtures DIR                   write the EVAL fixture files under DIR (then `mcopy -s -i DISK DIR/* ::/`)
   ds2eval.py count FILE [FAST]              items per class in FILE (FAST=1: the fast subset only)
   ds2eval.py report OUT.json IN.json...     merge the chunk results of `tooleval.py ... ds2`, score, print the tables
+  ds2eval.py rescore OUT.json IN.json...    the same, scored against the current labels of eval_{test,dev}.jsonl by item
+                                            id (T96): items dropped since the run (eval_dropped.jsonl) are left out
 
 Run (docs/research/TOOLDS2.md): tools/toolds2/run-eval.sh NAME MODEL MEM FILE RANGE [FAST], one VM per chunk, under
 the VM lock. Per chunk the eval persona is seeded with /remember (it is then in the memory slot of fresh
@@ -52,10 +54,16 @@ def judge(it, out):
 OUTCOMES = T3.OUTCOMES + ["wrong_answer"]
 
 
-def report(path, ins):
+def report(path, ins, relabel=False):
     rows = []
     for p in ins:
         rows += json.load(open(p))["results"]["ds2"]
+    if relabel:  # T96: score raw outputs against the current labels; ids are stable, dropped ids are never reused
+        d = os.path.join(HERE, "..", "..", "docs", "spikes", "toolds2")
+        cur = {i["eid"]: i for i in items([os.path.join(d, "eval_test.jsonl"), os.path.join(d, "eval_dev.jsonl")])}
+        n0 = len(rows)
+        rows = [dict(r, item=cur[r["item"]["eid"]]) for r in rows if r["item"]["eid"] in cur]
+        print(f"rescored on the current labels: {len(rows)} of {n0} results, {n0 - len(rows)} dropped items left out")
     by = {}
     for r in rows:
         r.update(judge(r["item"], r["out"]))
@@ -100,8 +108,8 @@ def main():
         for r in rs:
             c[r["cls"]] = c.get(r["cls"], 0) + 1
         print(len(rs), sum(len(r["ctx"]) + 1 for r in rs), "turns", json.dumps(c))
-    elif a[0] == "report":
-        report(a[1], a[2:])
+    elif a[0] in ("report", "rescore"):
+        report(a[1], a[2:], a[0] == "rescore")
     else:
         sys.exit(__doc__)
 

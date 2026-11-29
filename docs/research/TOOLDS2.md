@@ -153,9 +153,11 @@ generated items plus the hand items; exact and near duplicates removed (MinHash,
 
 Languages: Italian 796, English 663, mixed 42; 94 items have earlier turns (multi_turn, correction).
 
-Sealed test split, SHA-256 of `docs/spikes/toolds2/eval_test.jsonl`:
-`b7c801914421b2621bd89b99bd83bb9aae7d702fb9d733b2ab899d1ffa7d672e`
-(`docs/spikes/toolds2/SHA256SUMS` also holds dev and train; `run-all.sh` checks it before a run.)
+Sealed test split, SHA-256 of `docs/spikes/toolds2/eval_test.jsonl` as T95 built it:
+`b7c801914421b2621bd89b99bd83bb9aae7d702fb9d733b2ab899d1ffa7d672e`; re-sealed by T96 after the label cleanup (below):
+`8d3aece100b8f887b77f8a33ef04881db04a5f136bccacd299d7b9062d24385e`
+(`docs/spikes/toolds2/SHA256SUMS` also holds dev, the dropped items and train; `run-all.sh` checks it before a run.)
+The table above is the T95 build; the counts after T96 are in "Label cleanup".
 
 ## TRAIN design
 
@@ -321,6 +323,104 @@ first; 40 random generated EVAL items after the judge, 37 right and 3 wrong or u
 average with the numbers spelled out, which the lost-value filter now removes). So expect a few percent of noisy
 labels in the generated EVAL items [E: 3 of 40].
 
+## Label cleanup (T96)
+
+Goal: labels trustworthy enough to resolve accuracies up to 99%, after the T95 judge agreed with only 85.4% of the
+labels and a hand read found about 3 wrong in 40 generated items.
+
+Method: every generated EVAL item (1,246: 1,177 model rewrites and 69 rule items) was read by hand, in batches by
+class, against the 18 tool schemas and the system prompt (`fmt.py` reads them from the kernel), the agent-tools,
+settings and unix-tree specs and the EVAL world: the expected first call or no-call, the accepted alternatives, the
+argument rules, the later calls (`seq`), `answer_has`, and for multi-turn items the scripted earlier results. An item
+was dropped when a careful human could defend two answers that the matchers do not both accept and the matchers
+cannot be widened without losing what the item tests, or when the rewrite was garbled. No second-opinion model pass
+was run: the T95 judge was weak on the agent's own rules, and every decision here is a reading of the item. The 255
+hand items were kept except where plainly wrong (two, below). Decisions with their reasons are in
+`tools/toolds2/labelfix.py` (`labelfix.py apply docs/spikes/toolds2`, idempotent; `labelfix.py stats`).
+
+Then every remaining item was checked to be satisfiable: an output built from each accepted alternative (with the
+argument rules and later calls) scores `ok` under `ds2eval.judge` (1,437 items; the only misses were 6 artifacts of
+the synthetic output, a stripped trailing space in a contains rule).
+
+| class | checked | fixed | dropped | left | test | dev | fast | hand |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 49 | 2 | 0 | 60 | 30 | 30 | 16 | 11 |
+| chained | 35 | 1 | 8 | 32 | 16 | 16 | 9 | 4 |
+| code_python | 51 | 14 | 0 | 60 | 30 | 30 | 16 | 9 |
+| code_wasm | 51 | 6 | 0 | 59 | 30 | 29 | 16 | 8 |
+| correction | 51 | 0 | 0 | 59 | 30 | 29 | 16 | 8 |
+| files_read | 51 | 1 | 0 | 66 | 33 | 33 | 17 | 15 |
+| files_rm | 39 | 4 | 2 | 46 | 22 | 24 | 13 | 9 |
+| files_write | 51 | 5 | 2 | 60 | 29 | 31 | 17 | 11 |
+| indirect | 51 | 2 | 2 | 57 | 30 | 27 | 16 | 8 |
+| known_fail | 47 | 2 | 3 | 54 | 27 | 27 | 14 | 10 |
+| log | 51 | 0 | 0 | 60 | 30 | 30 | 16 | 9 |
+| long_noisy | 43 | 5 | 0 | 50 | 25 | 25 | 13 | 7 |
+| malformed_args | 48 | 2 | 4 | 53 | 25 | 28 | 15 | 9 |
+| memory | 49 | 12 | 6 | 56 | 27 | 29 | 15 | 13 |
+| mixed_lang | 42 | 1 | 0 | 49 | 25 | 24 | 13 | 7 |
+| multi_step | 46 | 7 | 7 | 46 | 24 | 22 | 11 | 7 |
+| multi_turn | 37 | 6 | 3 | 44 | 23 | 21 | 11 | 10 |
+| near_tie | 49 | 25 | 2 | 54 | 26 | 28 | 15 | 7 |
+| no_tool | 51 | 2 | 0 | 63 | 32 | 31 | 16 | 12 |
+| power | 22 | 0 | 1 | 29 | 15 | 14 | 7 | 8 |
+| risky_yn | 45 | 3 | 0 | 52 | 26 | 26 | 14 | 7 |
+| settings_agent | 47 | 4 | 5 | 52 | 27 | 25 | 12 | 10 |
+| settings_shell | 51 | 3 | 3 | 59 | 29 | 30 | 17 | 11 |
+| slot_answer | 51 | 0 | 10 | 50 | 27 | 23 | 12 | 9 |
+| sysinfo | 51 | 1 | 3 | 61 | 31 | 30 | 15 | 13 |
+| typo | 45 | 2 | 2 | 52 | 25 | 27 | 14 | 9 |
+| unix_tree | 42 | 6 | 1 | 54 | 28 | 26 | 14 | 13 |
+| **all** | **1246** | **116** | **64** | **1437** | **722** | **715** | **380** | **254** |
+
+"checked" and "fixed" count generated items; "dropped" includes one hand item; "left" and the split columns count all
+items. So 116 of 1,246 generated labels (9.3%) were changed and 63 (5.1%) dropped: together 14.4% of the generated
+items needed a change, more than the 3 in 40 (7.5%) the T95 sample suggested. Classes now hold 29 (power) to 66
+(files_read) items, as before (30 to 66).
+
+Kinds of label errors:
+
+| kind | items | what it was |
+|---|---:|---|
+| fixed: missing alternative | 101 | a second right answer the matchers refused. "How do I delete / create / set ...": explaining (`!rm`, `!set ...`) is right too (`tool\|-`); "write code that ..." or a sum a human does in the head: the code or the number in the answer (`run_code\|-`, with `answer_has` where the number is short); "search my notes" is also the /notes folder (`ls /notes`, `cat /notes`); "what do you know about me", "my favourite dish": the memory slot answers it (`recall\|-` with `answer_has`); a statement without a request to save ("just letting you know my hobby is yoga"): saving is optional, as in known_fail; users are also `ls /home`, devices also `ls /dev`, "the name of this system" also /etc/os-release; sort not named: reading and sorting in the answer; "open a folder" in Italian: create or list |
+| fixed: wrong label | 8 | "set it to one" and "make it 0.2" with no earlier turn (the target is missing: ask); a question labelled as a save ("dimmi se il mio hobby e la yoga"), a question labelled forget; news about Verona labelled remember; a statement labelled as a required save; a multi_turn "what else is in that folder" after /home/user/build.log still pointing at /tmp (two items: the fixture moved out of /tmp in T95, the label did not) |
+| fixed: wrong answer_has, seq, args | 4 | brightness and high-contrast requests that required `!set think` in the answer (2; now no command is required); "which file is first in /notes" requiring a cat (now optional); hand item ds2-0677 accepted a cores read first but its `key=cores` rule failed that read (rule removed) |
+| fixed: scripted earlier result | 4 | multi_turn earlier cat results that were not the fixture (`' '`, `empty`, `lab-01` for /etc/hostname): set to the fixture (and `ringzero` for the hostname). The live run reads the real file, so this only keeps the record honest |
+| dropped: garbled rewrite | 30 | the rewrite lost or changed what was asked: slot questions turned into other questions (10: "lawyer job title", "what work awaits me today", "which city is my next visit"), "che modello di centraline", "Type the keyboard layout now", "Make test data with 73 because this is my lucky number" |
+| dropped: ambiguous | 21 | two defensible first calls the rules cannot both accept: "check and make sure it is saved" (recall or remember), "check and create the file", "add a line to FILE" for a file not read yet (write or read first), "pulisci FILE" (delete or empty), "MB or GB still free" (RAM or disk), room or thermostat temperature taken as the sampler's, "dimmi la temperatura a X" (tell or set) |
+| dropped: world state | 6 | "list /tmp and read the first file" (4): /tmp is empty at boot and holds only what earlier items of the chunk wrote; follow-ups that quote an earlier result the live run cannot produce (`lab-01`, "an empty file") |
+| dropped: wrong label | 4 | the keyboard value missing ("configure the keyboard accordingly") but a second set_setting required; "the system is too slow" labelled as lowering the cores |
+| dropped: remember a file line | 3 | "read FILE and remember its first line" (2 generated) and the hand item ds2-0097 "leggi config.json e salva il tema come mio fatto": agentd's `grounded()` refuses a value the user did not type, by design. T96 asked for 5; the EVAL files held these 3 (the TRAIN side had 480, dropped in T95) |
+
+Splits after T96: test 722, dev 715 (1,437 items; hand 254 = 17.7%). The fast subset is the T95 fast subset minus its
+20 dropped items, 380 items, not refilled to 400: the fast-baseline run of T97 ran on the T95 labels, and keeping the
+subset inside the items it ran lets its raw outputs be rescored in full. Item ids are unchanged; dropped items left
+the EVAL files and are listed with their reason in `docs/spikes/toolds2/eval_dropped.jsonl`, and no id is reused.
+Fixed items carry `t96` with the kind of fix.
+
+Rescoring raw outputs of a run on the old labels: `ds2eval.py rescore OUT.json IN.json...` replaces each result's
+item by the current item with the same id and leaves out the dropped ones (checked on synthetic outputs of the old
+fast subset: 380 of 400 results kept).
+
+Contamination (`contam.py docs/spikes/toolds2`, rerun on the cleaned files): **0** hard leaks for TRAIN vs EVAL (1,437
+items), TRAIN vs tooleval300 and EVAL vs tooleval300 (382 items); 4,909 TRAIN records share a word 4-gram with an EVAL
+message (reported, not failing; 4,939 before).
+
+SHA-256 after T96 (`docs/spikes/toolds2/SHA256SUMS`):
+
+| file | sha256 |
+|---|---|
+| eval_test.jsonl (sealed) | `8d3aece100b8f887b77f8a33ef04881db04a5f136bccacd299d7b9062d24385e` |
+| eval_dev.jsonl | `7f0bc6e692d2fb4aaf783f0f14c0198d30bbe060d82f362ff6257bf892e4d58a` |
+| eval_dropped.jsonl | `c75996b52c0dd166acceeddc65338ce3b371de21b7e924f2fb2c61d709feb5b8` |
+| train.jsonl (unchanged) | `29bf6968c463d6b0b65bf5762d315e788ccb5c8dd21aaf65ce999a8e6e82b23a` |
+
+Limits: one reader judged every item, without a second model pass; widening a label makes an item easier, never
+harder, and 101 items were widened. `report.md` and `report.json` still describe the T95 build. Items that write or
+remove fixture files (rm is declined by the harness, but write_file, mkdir and run_wasm on files that earlier items
+of the chunk create run for real) can see a disk that earlier items changed; their first-call labels do not depend
+on it.
+
 ## Running the EVAL in ringzero
 
 `tools/tooleval.py` has a new set `ds2` (multi-turn items: the earlier turns are sent first in the same
@@ -378,7 +478,7 @@ Messages are longer than T82's (10.7 words on average), so the prefill share gro
 ## Limits
 
 - No in-OS run: the numbers above say how the set is built, not how the models do on it.
-- Labels: the generated EVAL items carry the seed's label; the judge removed the clearest disagreements, and a hand
+- Labels (before T96, see "Label cleanup"): the generated EVAL items carry the seed's label; the judge removed the clearest disagreements, and a hand
   read suggests a few percent of noise remains (3 of 40). The judge itself is weak on the agent's own rules (pass 1
   said no to 32% of the labels, mostly wrongly), so its agreement rate is not a label-quality measure on its own.
 - Generator throughput was the limit (about 24 tokens/s on a thermally throttled laptop GPU): only 900 of the
@@ -391,7 +491,7 @@ Messages are longer than T82's (10.7 words on average), so the prefill share gro
   seeds were rule seeds). The persona is seeded with /remember, so the slot may also hold facts saved by earlier
   items of the chunk, as in T82.
 - The chained "read FILE and remember a line from it" target is refused by agentd's grounding (the value is not the
-  user's words): TRAIN has none of it, EVAL keeps the label (`seq: remember`), where the in-OS call will fail by design.
+  user's words): TRAIN has none of it; T96 dropped the 3 EVAL items with that label.
 - The judge's ids, the answer prompts and the rewrites are tied to one assembly; `build.py assemble` is
   deterministic, but a change to its filters must not change the candidate order (it would remap verdicts): such
   filters live in `build.py final` (`args_unsat`).
@@ -409,6 +509,7 @@ python3 tools/toolds2/prompts.py judge $S/asm $S/jd_in.jsonl                 # b
 python3 tools/toolds2/build.py final $S/asm $S/ans_out.jsonl $S/jd_out.jsonl docs/spikes/toolds2
 python3 tools/toolds2/contam.py docs/spikes/toolds2 && python3 tools/toolds2/validate.py docs/spikes/toolds2/train.jsonl
 python3 tools/toolds2/build.py samples docs/spikes/toolds2 docs/research/toolds2_samples.md
+python3 tools/toolds2/labelfix.py apply docs/spikes/toolds2 && python3 tools/toolds2/contam.py docs/spikes/toolds2   # T96
 ```
 
 The committed data is the reference: the model sampling is not bit-reproducible, and this run was staged (the
