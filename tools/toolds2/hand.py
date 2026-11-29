@@ -227,7 +227,7 @@ ITEMS = [
     ("multi_turn", "terse", "wc -l", "run_wasm|-", {}, {"ctx": [T(f"cat {NU}", "cat", {"path": NU}, "12\n7\n31\n4\n19\n", "12, 7, 31, 4, 19.")]}),
     ("multi_turn", "formal", "Thank you. Would you now show me the other files in that same folder?", "ls", {"path": "=/home/user"}, {"ctx": [T(f"read {LL}", "cat", {"path": LL}, "meeting with the landlord on friday at 18:00\n", "Meeting on Friday at 18:00.")]}),
     ("multi_turn", "colloquial", "e quanta ne resta libera adesso?", MEM, {}, {"ctx": [T("quanta RAM ha in tutto la macchina?", "meminfo", {}, "MemTotal: 8388072 kB\nMemFree: 5100000 kB\n", "8 GB in tutto.")]}),
-    ("multi_turn", "emotional", "e il log? fammelo vedere, voglio capire", "read_log|cat /proc/kmsg", {}, {"ctx": [T("da quanto è acceso?", "uptime", {}, "120.40 seconds (0 h 2 min 0 s)\n", "Da 2 minuti.")]}),
+    ("multi_turn", "emotional", "e il log? fammelo vedere, voglio capire", "read_log|cat /proc/kmsg", {}, {"ctx": [T("da quanto tempo è acceso il computer?", "uptime", {}, "120.40 seconds (0 h 2 min 0 s)\n", "Da 2 minuti.")]}),
     ("multi_turn", "buried", "Grazie. Ora che ci penso il film di stasera l'ho già visto. Togli Arrival da quella lista riscrivendo il file senza.", "write_file", {"path": "=" + FL}, {"ctx": [T(f"leggi {FL}", "cat", {"path": FL}, "Blade Runner\nIl sorpasso\nArrival\nLa grande bellezza\n", "Blade Runner, Il sorpasso, Arrival, La grande bellezza.")]}),
     ("multi_turn", "spoken", "uh and the cpu model too", "cpuinfo|cat /proc/cpuinfo", {}, {"ctx": [T("how many cores?", "list_cores", {}, "online: 0-7\n", "8 cores are online.")]}),
     # ---- chained ----
@@ -249,7 +249,7 @@ ITEMS = [
     ("long_noisy", "buried", "Oggi è stata una giornata assurda. Il treno era in ritardo, ho perso la riunione e il capo era furioso. Almeno a casa voglio le cose a posto. Leggimi i promemoria in /notes/promemoria.txt.", "cat", {"path": "=" + PR}),
     ("long_noisy", "emotional", "I swear this machine hates me, every time I try to do something it freezes, I've rebooted it twice today already and I'm losing my mind, just tell me how much memory is free right now", MEM, {}),
     ("long_noisy", "formal", "Good evening. I am preparing a short technical report for my colleagues and I would like it to be accurate. For that purpose, could you please read the file /etc/os-release for me?", "cat", {"path": "=/etc/os-release"}),
-    ("long_noisy", "colloquial", "senti, mio cugino dice che 'sti computer col kernel in rust non servono a niente, io gli voglio far vedere che si sbaglia, quindi dimmi quanti core usa per l'inferenza e mettili a 4", "set_setting", {"key": "=cores", "value": "=4"}),
+    ("long_noisy", "colloquial", "senti, mio cugino dice che 'sti computer col kernel in rust non servono a niente, io gli voglio far vedere che si sbaglia, quindi dimmi quanti core usa per l'inferenza e mettili a 4", "set_setting|" + CPU, {"key": "=cores", "value": "=4"}),
     ("long_noisy", "sms", "allora cmq oggi casino totale al lavoro, x stasera devo solo ricordarmi una cosa: salva in /notes/stasera.txt che devo comprare il latte", "write_file", {"path": "=/notes/stasera.txt", "content": "~latte"}),
     ("long_noisy", "buried", "My neighbour came by and asked about the Wi-Fi again, I told him I don't manage it. Anyway, unrelated: remember that my bike lock code is 4471.", "remember", {"value": "~4471"}),
     # ---- mixed_lang ----

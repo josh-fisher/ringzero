@@ -267,6 +267,8 @@ def main(paths):
     for p in paths:
         for line in open(p):
             r = json.loads(line)
+            if "conv" not in r:  # an EVAL item: its scripted earlier turns
+                r = {"id": r["eid"], "conv": {"turns": r["ctx"]}}
             n += 1
             calls += sum(len(t.get("steps", [])) for t in r["conv"]["turns"])
             fails += [(r["id"], w, y) for w, y in check_record(r)]

@@ -6,6 +6,8 @@
   build.py final OUT_DIR ANSWERS.jsonl JUDGE.jsonl DATA_DIR
                                                         answers in, judge verdicts in, final selection, splits, data and
                                                         DATA_DIR/report.json + report.md
+  build.py judge_no OUT_DIR JUDGE.jsonl                 the pass-1 no's for the blind second pass (prompts.py rejudge;
+                                                        its output goes to OUT_DIR/rejudge_out.jsonl)
   build.py export TRAIN.jsonl OUT.jsonl                 the LoRA file: {"prompt", "completion"} in the exact in-OS text
   build.py samples DATA_DIR OUT.md                      30 eval and 30 train samples for a human
 
@@ -34,6 +36,7 @@ from gen_data import lang_of, minhash_dups, YOUR  # noqa: E402
 import gen_data as GD  # noqa: E402
 import quality as QL  # noqa: E402
 from prompts import clean  # noqa: E402
+import prompts as PR  # noqa: E402
 from world import World, EVAL_PERSONA, EVAL_MOVED  # noqa: E402
 import gen as G  # noqa: E402
 from tooleval300 import accepts  # noqa: E402
@@ -71,6 +74,13 @@ def reject(seed, t):
     if BANNED.search(t):
         return "register"
     return None
+
+
+def args_unsat(c, t):
+    """A '~contains' rule (not a path) that no word of the rewrite can satisfy: the rewrite lost the value (digits
+    spelled out, a program not named). Checked in final, so the judged ids of assemble stay valid."""
+    return any(rule[0] == "~" and k != "path" and not any(a in t.lower() for a in rule[1:].lower().split("|") if "(" not in a)
+               for k, rule in c["args"].items())
 
 
 def noise(t, r, must):
@@ -193,6 +203,11 @@ def assemble(seeds_dir, rw_path, out):
         if not eval_paths_ok(c):
             st["eval_seed_not_on_disk"] += 1
             continue
+        st["eval_seed_target_calls_checked"] += len(c["target"]["steps"][:1])
+        if c["target"]["steps"] and V.check_call(c["target"]["steps"][0]["call"]["name"], strip_private(c["target"]["steps"][0]["call"]["args"]),
+                                                 " ".join([t["user"] for t in c["ctx"]] + [c["text"]])):
+            st["eval_seed_target_invalid"] += 1  # the label's own canonical call would fail in ringzero
+            continue
         for t in RW.get(c["id"], []):
             why = reject(c, t)
             st[f"rewrite_{why or 'kept'}"] += 1
@@ -308,18 +323,48 @@ def answer_bad(x, a):
     return None
 
 
-def final(out, ans_path, judge_path, data):
-    r = random.Random(23)
-    os.makedirs(data, exist_ok=True)
-    st = Counter(json.load(open(os.path.join(out, "assemble.json"))))
-    # ---- judge verdicts ----
+def judge_verdicts(path):
     J = {}
-    for x in load(judge_path):
+    for x in load(path):
         ids = x["id"][3:].split(",")
         v = {int(m.group(1)) - 1: m.group(2).lower() == "yes" for m in re.finditer(r"(?m)^\D{0,12}(\d+)\D{0,6}\b(yes|no)\b", x["out"], re.I)}
         for i, k in enumerate(ids):
             if i in v:
                 J[k] = v[i]
+    return J
+
+
+def judge_no(out, judge_path):
+    """The items of judge_in.jsonl that pass 1 said no to (input of prompts.py rejudge)."""
+    J = judge_verdicts(judge_path)
+    n = 0
+    with open(os.path.join(out, "judge_no.jsonl"), "w") as f:
+        for x in load(os.path.join(out, "judge_in.jsonl")):
+            if J.get(x["id"]) is False:
+                f.write(json.dumps(x, ensure_ascii=False) + "\n")
+                n += 1
+    print(f"{len(J)} judged, {n} no -> judge_no.jsonl")
+
+
+def final(out, ans_path, judge_path, data):
+    r = random.Random(23)
+    os.makedirs(data, exist_ok=True)
+    st = Counter(json.load(open(os.path.join(out, "assemble.json"))))
+    # ---- judge verdicts: pass 1 (yes / no on the label), pass 2 on the no's (the judge predicts the action blind) ----
+    J1 = judge_verdicts(judge_path)
+    J2 = {}
+    rj = os.path.join(out, "rejudge_out.jsonl")
+    if os.path.exists(rj):
+        rows = {r["id"]: r for r in load(os.path.join(out, "judge_no.jsonl"))}
+        for x in load(rj):
+            k = x["id"][3:]
+            if k in rows:
+                v = PR.rejudge_ok(rows[k], x["out"])
+                if v is not None:
+                    J2[k] = v
+    J = {k: v or J2.get(k, False) for k, v in J1.items()}
+    st["judge_pass1_yes"], st["judge_pass1_no"] = sum(J1.values()), sum(not v for v in J1.values())
+    st["judge_pass2_judged"], st["judge_pass2_agree"] = len(J2), sum(J2.values())
     # ---- EVAL ----
     cands = load(os.path.join(out, "eval_cands.jsonl"))
     hs = hand.items()
@@ -329,8 +374,11 @@ def final(out, ans_path, judge_path, data):
     t3 = contam.T300()
     rows = []
     for c in cands:
+        if c["src"] == "llm" and args_unsat(c, c["text"]):
+            st["eval_rewrite_lost_value"] += 1
+            continue
         c["judge"] = J.get(c["id"])
-        why = t3.leak(c["text"])
+        why = t3.leak(c["text"]) or next((t3.leak(t["user"]) for t in c["ctx"] if t3.leak(t["user"])), None)
         if why:
             st[f"eval_dropped_t300_{why}"] += 1
             continue
@@ -352,7 +400,7 @@ def final(out, ans_path, judge_path, data):
     for c in keep:
         by.setdefault(c["cls"], []).append(c)
     EV = []
-    target = 48
+    target = 51
     for cls, cs in sorted(by.items()):
         r.shuffle(cs)
         cs.sort(key=lambda c: (c["judge"] is False, c["src"] == "rule"))
@@ -369,7 +417,7 @@ def final(out, ans_path, judge_path, data):
         EV += pick
     for h in hs:
         h["judge"] = J.get(h["id"])
-        why = t3.leak(h["text"])
+        why = t3.leak(h["text"]) or next((t3.leak(t["user"]) for t in h["ctx"] if t3.leak(t["user"])), None)
         if why:
             st["hand_t300_" + why] += 1
             continue
@@ -392,6 +440,9 @@ def final(out, ans_path, judge_path, data):
         if bad:
             st["train_invalid_call_dropped"] += 1
             st["invalid_" + bad[0][1].split(":")[0]] += 1
+            continue
+        if x["src"] == "llm" and x["kind"] == "call" and args_unsat(x, x["q"]):
+            st["train_rewrite_lost_value"] += 1
             continue
         if x["src"] == "llm" and J.get(x["id"]) is False:
             st["train_judge_no_dropped"] += 1
@@ -453,6 +504,9 @@ def final(out, ans_path, judge_path, data):
             c["fast"] = True
     n_fast = sum(bool(c.get("fast")) for c in EV)
     # fix the fast subset to 400 exactly by adding the next dev items of the largest classes
+    if n_fast > 400:  # rounding: drop the surplus from the largest classes
+        for cls in sorted(byc, key=lambda k: -len(byc[k]))[:n_fast - 400]:
+            next(c for c in reversed(byc[cls]) if c.get("fast"))["fast"] = False
     if n_fast < 400:
         extra = [c for c in EV if c["split"] == "dev" and not c.get("fast")]
         for c in extra[:400 - n_fast]:
@@ -615,6 +669,8 @@ if __name__ == "__main__":
         assemble(a[1], a[2], a[3])
     elif a[0] == "final":
         final(a[1], a[2], a[3], a[4])
+    elif a[0] == "judge_no":
+        judge_no(a[1], a[2])
     elif a[0] == "export":
         export(a[1], a[2])
     elif a[0] == "samples":

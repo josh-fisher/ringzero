@@ -125,6 +125,33 @@ def judge_prompt(items):
             f"Answer with one line per item: the item number, then yes or no, then at most 8 words why.")
 
 
+def rejudge_prompt(c):
+    """Second pass on the items the first pass said no to: the judge predicts the first action without seeing the label."""
+    return (f"You decide the first action of the assistant of a small operating system. Its tools:\n{TOOLS_BRIEF}\n"
+            f"Rules of the assistant: answer questions about the machine from its files or tools; when the request does not say which "
+            f"file, value or target, call nothing and ask; settings other than temperature, cores and keyboard: call nothing, tell the "
+            f"user the !set command; chat and knowledge questions: answer without tools; facts about the user: remember / recall.\n\n"
+            f"{ctx_text(c)}Message: {c['text']}\n\nWhat is the assistant's first action? Answer with one line only: `CALL tool_name` "
+            f"(the first tool it calls) or `NOCALL` (it answers, asks the user, or names the !set command without calling a tool).")
+
+
+def rejudge_ok(c, out):
+    """The second pass agrees with the label: its predicted tool is accepted, or NOCALL where no call is right."""
+    m = re.search(r"\b(CALL\s+([a-z_]+)|NOCALL)\b", out)
+    bare = re.match(r"\s*`?([a-z_]+)\b", out)  # the judge sometimes writes the call itself: read_log(10)
+    if not m and not (bare and bare.group(1) in fmt.SCHEMA):
+        return None
+    alts = [a for a in c["expect"].split("|") if a]
+    if m and m.group(1) == "NOCALL":
+        return not alts or "-" in alts
+    tool = m.group(2) if m else bare.group(1)
+    names = {a.split(" ")[0] for a in alts if a != "-"}
+    names |= {"cpuinfo", "list_cores", "cat"} if names & {"cpuinfo", "list_cores"} else set()  # tooleval EQUIV: an alias = its file
+    names |= {"cat"} if names & {"uptime", "meminfo"} else set()
+    names |= {"read_log"} if "cat" in names and "/proc/kmsg" in c["expect"] else set()
+    return tool in names
+
+
 def parse_lines(o, n):
     return [clean(l) for l in o.splitlines() if clean(l)][:n]
 
@@ -161,6 +188,11 @@ def main():
         for l in open(os.path.join(a[1], "need_answer.jsonl")):
             r = json.loads(l)
             out.write(json.dumps({"id": "ans:" + r["id"], "prompt": answer_prompt(r), "max_tok": 160, "temp": 0.3}, ensure_ascii=False) + "\n")
+            n += 1
+    elif a[0] == "rejudge":
+        for l in open(os.path.join(a[1], "judge_no.jsonl")):
+            c = json.loads(l)
+            out.write(json.dumps({"id": "rj:" + c["id"], "prompt": rejudge_prompt(c), "max_tok": 20, "temp": 0.0}, ensure_ascii=False) + "\n")
             n += 1
     elif a[0] == "judge":
         rows = [json.loads(l) for l in open(os.path.join(a[1], "judge_in.jsonl"))]
