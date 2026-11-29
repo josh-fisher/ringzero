@@ -414,6 +414,31 @@ fn onoff(v: &str) -> Option<bool> {
 }
 
 /// Settings shared by the `!set`/`!kbd`/`!cores`/`/temp`/`/think` commands and the agent's set_setting tool.
+/// T98: for an agent key (agent::AGENT_KEYS), whether w is (whole) or can still become (prefix) a value set_setting
+/// below accepts; the tool-call grammar masks every other value. A subset: temperature only in decimal notation
+/// ("0.7", "2", ".5"), cores only as digits. Other keys: anything.
+pub fn agent_value(key: &str, w: &[u8], whole: bool) -> bool {
+    let digits = |x: &[u8]| x.iter().all(u8::is_ascii_digit);
+    match key {
+        "temperature" => {
+            let (i, f) = match w.iter().position(|&b| b == b'.') {
+                Some(d) => (&w[..d], &w[d + 1..]),
+                None => (w, &[][..]),
+            };
+            // one integer digit 0..2, after a 2 only zeros
+            let shape = i.len() <= 1 && digits(i) && digits(f) && i <= &b"2"[..] && (i != b"2" || f.iter().all(|&b| b == b'0'));
+            shape && (!whole || w.iter().any(u8::is_ascii_digit))
+        }
+        "cores" => {
+            let v = core::str::from_utf8(w).ok().and_then(|s| s.parse::<u64>().ok());
+            let max = smp::MAX_THREADS.load(Relaxed);
+            digits(w) && w.len() <= 3 && v.map_or(!whole, |v| v <= max && (!whole || v >= 1))
+        }
+        "keyboard" => kbd::LAYOUTS.iter().any(|l| if whole { l.name.as_bytes() == w } else { l.name.as_bytes().starts_with(w) }),
+        _ => true,
+    }
+}
+
 pub fn set_setting<const N: usize>(key: &str, val: &str, o: &mut SBuf<N>) -> bool {
     let ok = match key {
         "think" | "constrain" | "confidence" | "gramdraft" | "color" if onoff(val).is_none() => {

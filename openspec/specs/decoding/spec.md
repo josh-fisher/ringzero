@@ -109,6 +109,22 @@ Source: kernel/src/gram.rs SPECIAL_MIN, MAXLEN, step, accept
 - **WHEN** the model writes `colour` as the key of set_setting
 - **THEN** the grammar rejects it; only `temperature`, `cores`, `keyboard` are allowed
 
+### Requirement: Tool-call grammar paths
+A path value of ls, cat, write_file, mkdir and rm SHALL start with `/` after its leading whitespace; the forced `/` SHALL not count as a steer (the agent has no working directory).
+Source: kernel/src/gram.rs step, fix; kernel/src/agent.rs SPECS
+
+#### Scenario: relative path
+- **WHEN** the model writes `notes.txt` as the path of write_file
+- **THEN** the grammar rejects the first byte and the path starts with `/`
+
+### Requirement: Tool-call grammar setting values
+When set_setting's key came before its value, the value SHALL be one that set_setting accepts for that key (shell::agent_value): temperature a decimal from 0 to 2 (`0.7`, `2`, `.5`), cores an integer from 1 to the cores online, keyboard one of the layouts. A value before its key SHALL stay free. A masked value SHALL count as a steer.
+Source: kernel/src/gram.rs step, fix; kernel/src/shell.rs agent_value; kernel/src/agent.rs AGENT_KEYS
+
+#### Scenario: setting value outside its range
+- **WHEN** 8 cores are online and the model writes key `cores`, then value `16`
+- **THEN** the grammar rejects the `6`, the value ends as `1`, the call is steered and set_setting does not run
+
 ### Requirement: Grammar masking
 The system SHALL keep the sampler's pick when the grammar accepts it; otherwise it SHALL set every rejected token's logit to -inf and pick again with the same sampler, forcing the only allowed token when there is one. With `!set constrain off` the grammar SHALL only report where the call leaves it, without changing any pick.
 Source: kernel/src/gram.rs walk, fix; kernel/src/shell.rs set_setting
