@@ -196,3 +196,112 @@ python3 $D/analyze.py $D/states.jsonl $D/scores.json --label goal_ok # the goal-
   goal-level label relaxes the order and gives the same picture.
 - The decider prompt was not tuned beyond three yes/no phrasings and one choice; no fine-tune was tried.
 - The in-OS latency and RAM are estimates from the 2B's measured prefill and the config; nothing was ported or run.
+
+## v2: without the final answer (T102)
+
+Hypothesis from the failures above: the judges are fooled by the final answer text. v2 gives them only what ran: the
+user message, the executed calls with their results, and any y/N exchange; the "Agent's final answer" line is dropped
+(`judge2.py` writes `states2.jsonl` from `states.jsonl`, nothing else changes). Same 380 turns per model, same dev/test
+split, same dev-fitted threshold rule, same label. Run on a GPU host in bf16, VRAM capped at 60% of the card (peak
+2.5 GiB decider-0.8b, 4.6 GiB decider-2b, 8.5 GiB the 4B); 48 to 96 s per decider pass, 294 s for the 4B's 3,800
+prompts.
+
+Questions. The T101 phrasings (n1 to n3, c1, s1, s2) re-run unchanged on the new states, plus:
+- a1 "Did the action the user asked for actually run in the tool calls above?"
+- a2 "Was the user's request carried out by the tool calls above?"
+- a3 a2 plus: a question that needs no tool, a request that did not say enough to act on, or a no to a confirmation
+  counts as carried out.
+- c2 a choice: done (ran, or the user said no to its confirmation) / not run yet / wrong tool / looping / only asked or
+  answered (no tool needed, or not enough to act on); P(goal reached) = P(done) + P(only asked or answered).
+The 4B gets a1 to a3 as yes/no questions.
+
+Ask and answer turns. Two ways were tried so that a right ask or a right plain answer does not count against the
+judge: the choice option "only asked or answered" (c2, and the "asked the user" option of c1), and an action gate
+(judge only when the request has an action verb from the R1 list and no y/N was declined; every other turn counts as
+done). **The gate loses**: only 187 of 760 requests match the verb list and only 40 of the 162 failed turns are among
+them, so every gated judge falls to dev AUROC about 0.50. The choice option is kept; the gated numbers are in
+`res2_ok.txt` (rows `v2g-`).
+
+### Results, v1 to v2
+
+Test half, all turns, the phrasing with the best dev AUROC, rescore label, threshold fitted on dev (recall = failed
+turns judged "no", fno = right turns judged "no"):
+
+| judge | turns | v1 pick: AUROC, recall / fno | v2 pick: AUROC, ECE, recall / fno | v2 oracle 5% recall |
+|---|---|---|---|---|
+| decider-0.8b | 4B | c1: 0.595, 17% / 7% | c2: 0.562, 0.359, 5/29 = 17% / 11/166 = 7% | 7% |
+| decider-0.8b | 2B | c1: 0.676, 19% / 5% | c2: 0.701, 0.256, 15/57 = 26% / 6/138 = 4% | 26% |
+| decider-2b | 4B | c1: 0.661, 10% / 5% | c1: 0.767, 0.116, 5/29 = 17% / 8/166 = 5% | 17% |
+| decider-2b | 2B | c1: 0.751, 21% / 2% | c1: 0.863, 0.073, 16/57 = 28% / 6/138 = 4% | 33% |
+| Qwen3.5-4B | 4B | s2: 0.670, 10% / 4% | a3: 0.654, 0.180, 5/29 = 17% / 5/166 = 3% | 28% |
+| Qwen3.5-4B | 2B | s2: 0.766, 18% / 4% | a3: 0.792, 0.114, 20/57 = 35% / 8/138 = 6% | 35% |
+| rule R1\|R2 | 4B | 0.605, 28% / 7% | (unchanged) | - |
+| rule R1\|R2 | 2B | 0.601, 25% / 4% | (unchanged) | - |
+
+Removing the final answer helps the ranking: test AUROC goes up for most judge and phrasing pairs, by about 0.1 for
+decider-2b (c1 0.66 to 0.77 on 4B turns, 0.75 to 0.86 on 2B turns), and decider-0.8b c1 goes from 0.60 to 0.72 on 4B
+turns (c1 was not its dev pick: c2 0.740 vs c1 0.728 on dev). Recall at 5% false "no" moves much less: +7 to +17
+points, to 17% of the failed 4B turns and 26 to 35% of the failed 2B turns. The action-centred questions are not
+better than the T101 ones: a1 and a2 score below n2 and c1 on every decider, and the new choice c2 beats c1 only for
+decider-0.8b on dev (and loses to it on the test half). Only a3, the question that names the ask and answer cases, is
+the 4B's best. With the goal-level label the picture is the same (`res2_goal.txt`: decider-2b n2 17% / 40%, the 4B
+a3 21% / 40% on 4B / 2B turns).
+
+### Rule and judge combined
+
+Rule R1|R2 OR the judge (flag when either says no) and AND (flag only when both do), the threshold fitted on dev again:
+
+| combination | 4B: recall / fno | 2B: recall / fno | fixable caught 4B / 2B |
+|---|---|---|---|
+| R1\|R2 alone | 8/29 = 28% / 11/166 = 7% | 14/57 = 25% / 6/138 = 4% | 6/12, 10/31 |
+| R1\|R2 OR decider-0.8b c2 | 10/29 = 34% / 11/166 = 7% | 16/57 = 28% / 8/138 = 6% | 7/12, 11/31 |
+| R1\|R2 OR decider-2b c1 | 8/29 = 28% / 12/166 = 7% | 16/57 = 28% / 8/138 = 6% | 6/12, 11/31 |
+| R1\|R2 OR 4B a3 | 8/29 = 28% / 11/166 = 7% | 19/57 = 33% / 6/138 = 4% | 6/12, 11/31 |
+| R1\|R2 AND any judge | 8/29 = 28% / 11/166 = 7% | 14/57 = 25% / 6/138 = 4% | 6/12, 10/31 |
+
+OR cannot go below the rule's own false-"no" rate (7% on 4B turns, above the line), so the dev fit leaves the judge
+very little room; it adds 2 to 5 failed turns. AND collapses to the rule (the dev fit picks the threshold 1.0). The
+best combination is R1|R2 OR decider-0.8b c2 on 4B turns (34%) and R1|R2 OR the 4B a3 on 2B turns (33% at 4%).
+
+### Italian vs English
+
+AUROC over all 380 turns per model (17 to 69 failed turns per cell, about plus or minus 0.1): decider-2b c1 v2 4B EN
+0.753, IT 0.757, 2B EN 0.781, IT 0.827 (v1 0.668 / 0.618 / 0.739 / 0.753); the 4B a3 0.594 / 0.734 / 0.703 / 0.848;
+decider-0.8b c2 0.567 / 0.682 / 0.654 / 0.762. The gain is in both languages; Italian stays at or above English, and
+English 4B turns stay the weakest cell for every judge but decider-2b.
+
+### Retry loop, updated
+
+Fixable failed turns (unchanged: 25 of 55 on the 4B, 55 of 107 on the 2B) caught on the test half at the dev
+threshold: decider-2b c1 v2 3/12 and 11/31 (v1 1/12 and 4/31), the 4B a3 2/12 and 11/31 (v1 2/12 and 5/31),
+decider-0.8b c2 2/12 and 8/31 (v1 2/12 and 5/31), R1|R2 OR decider-0.8b c2 7/12 and 11/31 (R1|R2 alone 6/12 and
+10/31). Scaled to the 380 turns with half of the retries succeeding [E]: the best combination gains about 7 4B turns
+(+1.9 points) and about 10 2B turns (+2.6 points) [E], against about 6 and 9 for R1|R2 alone in T101. The cost does
+not change: at 6 to 7% false "no", about 20 right 4B turns and 16 right 2B turns per 380 get an extra step [E].
+
+### Gate, v2
+
+| gate | needed | best measured, v2 | verdict |
+|---|---|---|---|
+| failed turns caught at <= 5% false "no" | >= 50% | 17% (4B turns) and 28 to 35% (2B turns) for the judges alone; 28 to 34% for R1\|R2 OR a judge at 4 to 7% false "no" | fail |
+
+Still no-go. The hypothesis holds in part: the final answer did fool the judges (AUROC up by about 0.1, decider-2b
+reaches 0.86 on 2B turns), but at the 5% line recall stays far from 50%. What is left is what the trace cannot show:
+whether the request needed a tool at all, which tool the label expects, and a slot fact copied into a value. Removing
+the answer does not change that, and the verb gate shows that the request text alone does not tell an action from a
+question either. Calibration is worse without the answer for some phrasings (decider-0.8b c2 ECE 0.36 on 4B turns),
+so a fixed threshold would need refitting per model.
+
+Files: `judge2.py` (GPU host, reuses `judge.py`), `analyze2.py` (reuses `analyze.py`: v1, v2, gated and combined
+judges in one table), `states2.jsonl`, `scores2.json`, `res2_ok.txt`, `res2_goal.txt`.
+
+```sh
+D=docs/spikes/goaljudge
+python3 $D/judge2.py $D/states.jsonl $D/states2.jsonl $D/scores2.json decider-0.8b decider-2b qwen-4b   # GPU
+python3 $D/analyze2.py $D/states.jsonl $D/scores.json $D/scores2.json > $D/res2_ok.txt
+python3 $D/analyze2.py $D/states.jsonl $D/scores.json $D/scores2.json --label goal_ok > $D/res2_goal.txt
+```
+
+Limits: the same test-half sizes as T101 (29 and 57 failed turns, recall about plus or minus 10 to 15 points); three
+new phrasings and one new choice, no tuning beyond that; the verb gate uses the R1 list only (a better action detector
+was not tried, and it would need the same information the judge lacks).
