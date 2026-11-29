@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""T95: run and score the tool-call EVAL v2 in ringzero (tools/tooleval.py set `ds2`, the M45 protocol of T82).
+
+  ds2eval.py fixtures DIR                   write the EVAL fixture files under DIR (then `mcopy -s -i DISK DIR/* ::/`)
+  ds2eval.py count FILE [FAST]              items per class in FILE (FAST=1: the fast subset only)
+  ds2eval.py report OUT.json IN.json...     merge the chunk results of `tooleval.py ... ds2`, score, print the tables
+
+Run (docs/research/TOOLDS2.md): tools/toolds2/run-eval.sh NAME MODEL MEM FILE RANGE [FAST], one VM per chunk, under
+the VM lock. Per chunk the eval persona is seeded with /remember (it is then in the memory slot of fresh
+conversations, as in daily use), then each item runs from /clear: the earlier turns of a multi-turn item first
+(live: the model makes its own calls), then the scored message. Scoring of the scored turn is tools/tooleval300.judge
+(first call, arguments, later calls, y/N), plus `wrong_answer`: a right no-call answer that lacks every answer_has
+word (memory-slot answers, the !set command for a setting the agent cannot change). The earlier turns are not scored;
+`ctx_as_scripted` counts how many of them made the scripted first call."""
+import json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
+from world import EVAL_FIX, EVAL_PERSONA  # noqa: E402
+import tooleval300 as T3  # noqa: E402
+
+TURN = "\n<<turn>>\n"
+
+
+def items(files, rng="0:100000", fast=False):
+    rows = [json.loads(l) for f in files for l in open(f) if l.strip()]
+    a, b = (int(x) for x in rng.split(":"))
+    return [r for r in rows if not fast or r.get("fast")][a:b]
+
+
+def persona_lines():
+    return [f"/remember {k} {v}" for k, v in EVAL_PERSONA]
+
+
+def answer_text(out):
+    return "\n".join(l for l in out.splitlines() if not l.startswith("[") and l.strip()).lower()
+
+
+def judge(it, out):
+    parts = out.split(TURN)
+    last = parts[-1]
+    r = T3.judge(it, last)
+    if r["outcome"] == "ok" and not r["calls"] and it.get("answer_has"):
+        if not any(w.lower() in answer_text(last) for w in it["answer_has"]):
+            r["outcome"] = "wrong_answer"
+    r["ctx_as_scripted"] = sum(bool(T3.calls(p)) and bool(t["steps"]) and T3.calls(p)[0][0] == t["steps"][0]["call"]["name"]
+                               for p, t in zip(parts[:-1], it["ctx"]))
+    return r
+
+
+OUTCOMES = T3.OUTCOMES + ["wrong_answer"]
+
+
+def report(path, ins):
+    rows = []
+    for p in ins:
+        rows += json.load(open(p))["results"]["ds2"]
+    by = {}
+    for r in rows:
+        r.update(judge(r["item"], r["out"]))
+        by.setdefault(r["item"]["cls"], []).append(r)
+    n = len(rows)
+    pct = T3.pct
+    print(f"prompts {n}, first call right {pct(sum(r['first_right'] for r in rows), n)}, fully right {pct(sum(r['outcome'] == 'ok' for r in rows), n)}")
+    for k, f in (("split", lambda r: r["item"]["split"]), ("src", lambda r: r["item"]["src"]), ("lang", lambda r: r["item"]["lang"])):
+        for v in sorted({f(r) for r in rows}):
+            s = [r for r in rows if f(r) == v]
+            print(f"  {k} {v}: first call right {pct(sum(r['first_right'] for r in s), len(s))}, fully right {pct(sum(r['outcome'] == 'ok' for r in s), len(s))}")
+    ax = [r for r in rows if r["args_exact"] is not None]
+    print(f"exact args {pct(sum(r['args_exact'] for r in ax), len(ax))}; declined y/N {sum(r['declined'] > 0 for r in rows)} prompts, "
+          f"wrong y/N handling {sum(r['yn_wrong'] for r in rows)}; earlier turns as scripted {sum(r['ctx_as_scripted'] for r in rows)}/"
+          f"{sum(len(r['item']['ctx']) for r in rows)}")
+    print("\n| class | n | first call right [95% CI] | " + " | ".join(OUTCOMES[1:]) + " | exact args |")
+    print("|---|---:|---|" + "---:|" * (len(OUTCOMES) - 1) + "---|")
+    for c in sorted(by):
+        rs = by[c]
+        a = [r for r in rs if r["args_exact"] is not None]
+        print(f"| {c} | {len(rs)} | {pct(sum(r['first_right'] for r in rs), len(rs))} | " +
+              " | ".join(str(sum(r["outcome"] == o for r in rs)) for o in OUTCOMES[1:]) + f" | {sum(r['args_exact'] for r in a)}/{len(a)} |")
+    fails = [r for r in rows if r["outcome"] != "ok"]
+    print(f"\nfailures {len(fails)}:")
+    for r in sorted(fails, key=lambda r: (r["outcome"], r["item"]["cls"])):
+        print(f"  {r['outcome']:12} {r['item']['cls']:15} {r['item']['text']!r} -> {r['calls'][:3]} {json.dumps(r['first_args'], ensure_ascii=False)[:100]}")
+    json.dump({"prompts": n, "results": rows}, open(path, "w"), indent=1, ensure_ascii=False)
+
+
+def main():
+    a = sys.argv[1:]
+    if a[0] == "fixtures":
+        for p, c in EVAL_FIX.items():
+            f = a[1] + p
+            if c is None:
+                continue  # an empty folder: run-eval.sh makes it with mmd (mcopy skips empty folders)
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            open(f, "w").write(c)
+    elif a[0] == "count":
+        rs = items([a[1]], fast=len(a) > 2 and a[2] == "1")
+        c = {}
+        for r in rs:
+            c[r["cls"]] = c.get(r["cls"], 0) + 1
+        print(len(rs), sum(len(r["ctx"]) + 1 for r in rs), "turns", json.dumps(c))
+    elif a[0] == "report":
+        report(a[1], a[2:])
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

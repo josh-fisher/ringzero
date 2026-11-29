@@ -17,7 +17,7 @@ T54: `round_limit` counts the turns that hit the tool round limit and answered w
 T55: an expected entry "cat /proc/uptime" is the tool cat (or ls) with a path that starts with that path, so reading
 the right file counts as a right call; `alias` counts the calls of the hidden aliases (meminfo, cpuinfo, list_cores,
 uptime: not in the prompt since T55); INFO is the 8 system-information prompts of the T55 gate (also in inos).
-SETS: comma list of spike, inos, it, t300 (default spike,inos). t300 (T82): the 380 prompts of tools/tooleval300.py,
+SETS: comma list of spike, inos, it, t300, ds2 (default spike,inos). ds2 (T95): the EVAL of tools/toolds2, see tools/toolds2/ds2eval.py. t300 (T82): the 380 prompts of tools/tooleval300.py,
 T300=A:B (env) runs items A..B-1 (a chunk), SPLIT=tune|held-out (env, T92) only that split of it; scored by `tooleval300.py report`, not here. `it`: 10 short Italian knowledge / reasoning questions
 (docs/MODEL_CHOICE.md); `auto` is a substring pre-check of the answer, the verdict is by hand."""
 import json, os, re, socket, sys, time
@@ -85,12 +85,14 @@ IT = [
 ]
 PROMPT = re.compile(rb"ringzero(?:\[[^\]\n]*\])?> ")
 YN = b"[y/N] "
+TURN = "\n<<turn>>\n"  # T95: between the turns of a multi-turn prompt
 SGR = re.compile(rb"\x1b\[[0-9;]*m")  # T46: the shell's role colors, stripped before matching
 
 
-def drive(host, port, mode, prompts, first=False):
+def drive(host, port, mode, prompts, first=False, pre=()):
     """first=True (tools/confeval.py): Ctrl-C once the first tool result is printed (the rest of the turn is not
-    needed; the turn is rolled back)."""
+    needed; the turn is rolled back). T95: a prompt text that is a list is one conversation of several turns (one
+    /clear before the first; the outputs are joined by TURN); pre = shell lines sent once after the settings."""
     s = socket.create_connection((host, port)); s.settimeout(0.2)
     buf = b""
     intr = [False]
@@ -124,16 +126,18 @@ def drive(host, port, mode, prompts, first=False):
         cmd(f"!set confidence {os.environ['CONF']}")
     slot = os.environ.get("SLOT", "0")  # SLOT=200: memory slot on (T35 A/B); its decisions are kept per prompt
     cmd(f"!set slot {slot}"); cmd("!set consolidate 0")  # the slot carries earlier eval prompts in (one session)
+    for line in pre:
+        cmd(line)
     out = []
     for text, exp in prompts:
         cmd("/clear")
         intr[0] = False
         t0 = time.time()
-        txt = cmd(text)
+        txt = TURN.join(cmd(t) for t in text) if isinstance(text, list) else cmd(text)
         out.append({"text": text, "expect": exp, "out": txt.replace("\r", ""), "secs": round(time.time() - t0, 1)})
         if slot != "0":
             out[-1]["agentd"] = cmd("/agentd log 12").replace("\r", "")
-        print(f"[{mode}] {len(out)}/{len(prompts)} {time.time() - t0:5.1f}s {text}", flush=True)
+        print(f"[{mode}] {len(out)}/{len(prompts)} {time.time() - t0:5.1f}s {text if isinstance(text, str) else ' >> '.join(text)}", flush=True)
         cmd("!set temperature 0"); cmd("!set cores 8")
     s.close()  # the serial chardev takes one client at a time
     return out
@@ -214,6 +218,14 @@ def run(host, port, mode, sets):
         res["it"] = drive(host, port, mode, [(q, []) for q, _ in IT])
         for r, (_, acc) in zip(res["it"], IT):
             r["accept"] = acc
+    if "ds2" in sets:  # T95: tools/toolds2 EVAL; DS2=FILE[,FILE] (env), T300=A:B the range, FAST=1 the fast subset only
+        sys.path.insert(0, f"{HERE}/toolds2")
+        from ds2eval import items as ds2_items, persona_lines
+        its = ds2_items(os.environ["DS2"].split(","), os.environ.get("T300", "0:100000"), os.environ.get("FAST") == "1")
+        res["ds2"] = drive(host, port, mode, [([t["user"] for t in i["ctx"]] + [i["text"]] if i["ctx"] else i["text"], []) for i in its],
+                           pre=persona_lines())
+        for r, i in zip(res["ds2"], its):
+            r["item"] = i
     if "t300" in sets:
         from tooleval300 import items
         a, b = (int(x) for x in os.environ.get("T300", "0:100000").split(":"))
@@ -227,7 +239,7 @@ def run(host, port, mode, sets):
 def summarize(res, mode, path):
     summ = {}
     for k, rs in res.items():
-        if k == "t300":
+        if k in ("t300", "ds2"):
             continue
         sc = [score(r) for r in rs]
         for r, x in zip(rs, sc):
