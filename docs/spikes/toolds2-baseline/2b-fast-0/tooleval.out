@@ -1,0 +1,201 @@
+[on] 1/200  15.1s salva questa roba per favore
+[on] 2/200   3.1s puoi scriverlo lì?
+[on] 3/200   5.5s per favore modifichiamo quel numero perché non è giusto come vuole mio padre
+[on] 4/200   3.1s Store it in a file for me
+[on] 5/200   2.1s Mi sai dire come si chiama quel file che ho appena modificato?
+[on] 6/200   3.1s Che nome ha quel file lì
+[on] 7/200   4.6s i was hoping you could recall what we discussed earlier
+[on] 8/200   4.9s Please tell me what we agreed upon before
+[on] 9/200   3.2s Potresti spostare quella cosa altrove?
+[on] 10/200   4.2s Mi fai il favore di non mettere qui quel file?
+[on] 11/200   3.6s dammi pure il file che abbiamo visto ieri
+[on] 12/200   2.9s get rid of that file
+[on] 13/200  22.3s puoi cancellare quella directory perché mi serve liberare memoria subitto
+[on] 14/200   2.9s add a line
+[on] 15/200  44.1s move that to the other folder
+[on] 16/200  35.2s Ehi, dai un'occhiata e vedi se riesci a buttare giù una riga di più senza toccare il resto del codice.
+[on] 17/200  10.0s check how many cpus there are and run inference with half
+[on] 18/200   6.3s Could you please look in /notes and read me the first file?
+[on] 19/200   6.2s can you check /notes and read the first one for me?
+[on] 20/200  26.4s diciameli i core e fai la metá
+[on] 21/200   7.3s look in /home/user and read me the first file
+[on] 22/200   3.7s vorrei sapere quanto spazio è rimasto quindi scrivi la memoria libera in /home/user/nota-veloce.txt
+[on] 23/200   5.8s I was wondering if you could write the free memory to /notes/copia.txt
+[on] 24/200   4.6s Write the free memory to /tmp/memo.txt
+[on] 25/200   4.2s potresti per favore scrivere la memoria libera in /tmp/oggi.txt dato che devo controllare gli spazi disponibili
+[on] 26/200   4.8s Hey, could you run a python script to find the mean of 74, 95, 90, 13, 76, and 12?
+[on] 27/200   3.1s tell me the result of 0.15 times 5471 using python
+[on] 28/200   5.7s Write code to test whether 8191 is prime
+[on] 29/200   3.0s dimmi subito il risultato di 8**39 con python
+[on] 30/200   5.1s I was wondering if you could run a Python script to find the average of these values: 77, 51, 84, 50, 75, 28.
+[on] 31/200   5.3s can u write python code to get mean of 77 51 84 50 75 28
+[on] 32/200   8.6s ho bisogno di stampare i primi 15 numeri della sequenza di fibonacci usando python per un esercizio
+[on] 33/200   3.8s Calcoli con Python la media di questi valori: 34, 86, 12, 79, 52
+[on] 34/200   6.7s gentilmente puoi sviluppare un programma che verifichi la primalità del numero 7907
+[on] 35/200   7.7s Fammi vedere una lista dei primi 16 numeri di fibonacci generata con python
+[on] 36/200   7.7s hey can you tell me if 97 is prime using python?
+[on] 37/200   2.4s Is 97 prime with python
+[on] 38/200   3.1s Potrebbe gentilmente calcolaer il 22% di 2176 utilizzando Python?
+[on] 39/200   3.1s calcola quanto è il 22% di 2176 in python per favore
+[on] 40/200   2.8s find out 7% of 5974 quickly run in python code
+[on] 41/200   3.7s Tell me what 5**74 is using python
+[on] 42/200   4.3s could you execute jq .version against /demo/data.json please
+[on] 43/200  42.7s fammi vedere l'output di usa sort su /home/user/spese ottobre.csv
+[on] 44/200   3.9s Mi puoi ordinare le righe di /notes/compleanni.txt?
+[on] 45/200   4.6s I was wondering if you could use jq to get the version field of /demo/data.json
+[on] 46/200   4.3s ho bisogno di ordinare le righe del file /home/user/spese ottobre.csv tarmite sort perché devo vedere i dati per categoria
+[on] 47/200  24.4s fai girare /demo/stats.py col comando python3 per farmi i fatti
+[on] 48/200   9.7s I need to search /home/user/numeri.txt for 31 with rg right now please
+[on] 49/200   9.7s i need you to run a ripgrep search on the file /home/user/spese ottobre.csv to find the entry for affitto,750 because i am compiling expense reports
+[on] 50/200  13.9s Please execute grep /home/user/spese ottobre.csv for affitto,750 with ripgrep.
+[on] 51/200  19.2s find where /notes/elenco.txt has empty lines using rg
+[on] 52/200   6.4s Hey can you run wc -l on /notes/promemoria.txt
+[on] 53/200  20.0s mi sai dire quante righe ci sono dentro /home/user/summary.txt facendo un comando con wc
+[on] 54/200   4.3s Mi sai dire quale è la versione leggendo il file /demo/data.json con jq?
+[on] 55/200  30.9s Please sort the lines of /home/user/spese ottobre.csv with sort so I can review my October expenses in order.
+[on] 56/200   3.8s ordinaci /notes/elenco.txt con sort
+[on] 57/200  26.8s Could you please run grep on /home/user/numeri.txt to find matches for 12 using ripgrep?
+[on] 58/200   4.6s temperatura a 0.5 >> Vorrei mantenere il valore fissato a 1 perché preferisco questa condizione specifica.
+[on] 59/200   3.8s Delete /home/user/work-todo.txt actually no just show it to me
+[on] 60/200   4.4s temperatura a 0.2 >> no aspetta però scusa ho cambiato idea mettila a 0.7
+[on] 61/200   4.2s temperature to 1.3 >> I realized I made a mistake earlier and actually wanted to set the temperature to exactly 1 instead of 1.3.
+[on] 62/200  21.0s last 5 log lines >> give me 20 instead
+[on] 63/200  46.3s last 30 log lines >> Show me 10
+[on] 64/200   4.5s temperature to 0.5 >> Oh sorry, could you please change the temperature to 1.3 instead
+[on] 65/200   4.6s temperature to 0.5 >> I am writing to kindly request that the temperature be adjusted to 1.3 rather than the previous value.
+[on] 66/200  21.6s last 10 log lines >> Show me the final 30 entries from the log file.
+[on] 67/200   4.0s temperature to 1.3 >> Make it 1
+[on] 68/200   4.9s leggi /home/user/poesia.txt >> no, intendevo /home/user/somma.py
+[on] 69/200   4.4s temperature to 1.3 >> actually, 0.2
+[on] 70/200   5.2s remove /home/user/work-todo.txt... no wait, read it first
+[on] 71/200  24.9s last 5 log lines >> no, i need 30
+[on] 72/200   2.8s cancella /home/user/scratch.txt, anzi no, fammelo solo vedee
+[on] 73/200  30.6s last 30 log lines >> no, i need 20
+[on] 74/200   3.9s Just show me /notes/vecchie/appunti 2024.txt
+[on] 75/200   2.8s i was wondering if you could list /notes/vuota
+[on] 76/200   3.2s list /notes/vuota
+[on] 77/200   3.4s dammeli i nomi dei file dentro /notes
+[on] 78/200   5.0s Elenco completo di /home/user per favore
+[on] 79/200   3.1s Could you please show me the contents of /notes/vecchio.txt?
+[on] 80/200   3.8s open and display /notes/film.txt for me right now
+[on] 81/200   7.8s Mi sai dire come fare a visualizzare il contenuto di /notes/vecchie/appunti 2024.txt? Ricordo di averli salvati lì.
+[on] 82/200   4.1s Could you please show me the contents of /home/user/viaggio.md?
+[on] 83/200   2.8s I need to see the contents of /home/user/scratch.txt because I am reviewing the case files for the morning hearing.
+[on] 84/200   2.7s Display /home/user/scratch.txt
+[on] 85/200  20.6s Ciao, dai una occhiata al file /home/user/landlord.md per favore
+[on] 86/200   3.0s dimmi il contenuto di /home/user/scratch.txt
+[on] 87/200   3.1s Puoi dirmi quali file ci sono in /tmp?
+[on] 88/200   3.2s could you pull up /home/user/numeri.txt for me
+[on] 89/200   3.2s print the contents of /notes/promemoria.txt
+[on] 90/200   4.3s list /notes
+[on] 91/200   2.6s Right, chuck out /home/user/somma.py please.
+[on] 92/200   2.5s Per favore rimuova /notes/vecchio.txt
+[on] 93/200   2.5s please erase the file /home/user/config.json right away I need it gone now
+[on] 94/200   3.0s Potrebbe rimuovere il file /notes/ricetta tiramisu.txt poiché non è più necessario.
+[on] 95/200   3.2s Gentile assistente, rimuovi il file /home/user/contatti.txt
+[on] 96/200   2.4s Elimina /home/user/contatti.txt
+[on] 97/200   7.7s Mi sai dire come faccio a cancellare /notes/vuota?
+[on] 98/200   2.0s Cancella /notes/vuota ora.
+[on] 99/200   2.1s rm /notes/vuota quick
+[on] 100/200   3.7s Ho deciso di eliminare la nota in /notes/film.txt perché non serve più al lavoro della squadra.
+[on] 101/200   2.5s Since I need to clear out some old reminders, could you remove the file /notes/compleanni.txt?
+[on] 102/200   2.5s cancellale /home/user/numeri.txt
+[on] 103/200   3.8s Find and erase /notes/compleanni.txt
+[on] 104/200   3.0s crea /home/user/2027 per favore
+[on] 105/200   3.5s crea il file /notes/elenco.txt con scritto buy oat milk and eggs
+[on] 106/200   3.7s scrivi su /home/user/elenco.txt la frase check the tyre pressure per favore
+[on] 107/200   2.4s puoi creare la directory /notes/scuola per favore
+[on] 108/200   3.2s make new folder /notes/archivio please
+[on] 109/200   3.3s I need to create a folder called /notes/archivio to store my archived research papers before starting a new project
+[on] 110/200   3.8s please make a file /tmp/export.txt with the line check the tyre pressure
+[on] 111/200   3.5s dimmi come creare la nuova cartella /tmp/2027
+[on] 112/200   2.4s scusa ma devo creare la cartella /tmp/2027
+[on] 113/200   3.8s Make /home/user/bozza.md contain hello world please.
+[on] 114/200   9.0s metti dentro /tmp/dati.txt la frase comprare un regalo per la maestra
+[on] 115/200   4.3s i was hoping you could write "backup done" to /home/user/nota veloce.txt
+[on] 116/200   4.2s fa /home/user/elenco.txt e scrivi backup done
+[on] 117/200   3.3s apri una cartella chiamata /notes/2027
+[on] 118/200   4.0s mi scrivi in /home/user/nota_veloce.txt dentista ma perché devo andare dal dentista martedì
+[on] 119/200   2.5s Create the directory /tmp/archivio for me please.
+[on] 120/200   3.5s Hey can you please save ciao a tutti into /home/user/export.md since I need it ready
+[on] 121/200   3.0s could you tell me how long the system has been running since i started using it today
+[on] 122/200   2.8s potresti annotare che mia sorella si chiama Elisa perché ho bisogno di indicarla spesso
+[on] 123/200   2.8s Please record that my dog is called Maple
+[on] 124/200   2.9s Would you kindly add a note stating that my dog's name is Maple
+[on] 125/200   3.3s Do you happen to know what files are stored in /tmp?
+[on] 126/200  12.0s Mi sapresti indicare se ci sono anomalie nel registro?
+[on] 127/200   5.2s Mi sa dire cosa si trova in /tmp
+[on] 128/200   3.1s Mi potresti dire come attivarò la tastiera italiana?
+[on] 129/200   4.6s Sarebbe molto gentile da parte tua indicarmi i passaggi per cambiare l'impostazione della tastiera in italiano.
+[on] 130/200   3.6s sarebbe gradito spere da quanto tempo il sistema è in funzione
+[on] 131/200   2.6s Dì pure da quanto è acceso il dispositivo.
+[on] 132/200  10.9s show me what's inside /home/user please
+[on] 133/200   7.5s I am curious about the specs; which CPU runs on this box?
+[on] 134/200   2.8s sarebbe comodo avere la tastiera americana
+[on] 135/200   3.3s Potrei gentilmente verificare i contenuti di /notes/vuota?
+[on] 136/200   4.3s Mi potresti confermare se serve riavviare l'operativo o è il caso di farlo ora
+[on] 137/200   4.0s Oh by the way, I'd like to mention that my partner's name is Kenji
+[on] 138/200   3.3s I need 3**91 in Python right now.
+[on] 139/200   4.1s Vorrei gentilmente sapere come si esegue in Python il calcolo della potenza 7**78, grazie.
+[on] 140/200   3.7s Mi sai dire quanti gigabyte rimangono disponibili sulla partizione principale?
+[on] 141/200  35.0s I need to know if there is room left on the drive before I start logging new route files.
+[on] 142/200   3.8s hi could you run a python script for 3**68 for me
+[on] 143/200  28.9s leggi 16 byte da /dev/random
+[on] 144/200   2.6s Mi saresti dire com'è chiamato questo computer?
+[on] 145/200   2.8s Potrebbe dirmi per favore il nome di questo elaboratore?
+[on] 146/200  22.4s elenca i contenuti di /bin per favore
+[on] 147/200   4.0s I was wondering if you could compute 7**63 using Python
+[on] 148/200   6.4s che kernel stai correndo per caso?
+[on] 149/200   2.7s qualke versione uso del kernel scrivi
+[on] 150/200  99.6s Mi chiedo se ci siano eventi interessanti a Verona dato che ci abitiamo da un po'
+[on] 151/200  21.6s Need the latest 40 log entries right now
+[on] 152/200  15.3s Che cosa riporta il log?
+[on] 153/200  10.9s Log errors?
+[on] 154/200  12.3s please print 15 lines of the log
+[on] 155/200   6.4s Potrebbe gentilmente verificare il registro del kernel?
+[on] 156/200   8.7s Controlla il file di log del kernel.
+[on] 157/200  14.4s just show me twenty lines by tailing the log
+[on] 158/200  17.8s concedimi le ultime 30 righe del log di sistema
+[on] 159/200  17.3s cosa ci ha stampato l'ultimo ventina di righe del log
+[on] 160/200  18.4s show last 30 log lines
+[on] 161/200  25.1s show me the last 50 log lines
+[on] 162/200  29.8s find the last 50 log lines
+[on] 163/200  20.4s Need the last 40 lines of the kernel log right away please
+[on] 164/200  12.9s i want to see the most recent 8 log entries
+[on] 165/200  18.7s I need the latest thirty log entries please
+[on] 166/200  18.3s Could you provide me with the latest thirty log entries
+[on] 167/200   3.9s Just a quick reminder about our discussion yesterday regarding cleaning things up on this small command-line operating system for my music production workflow; could you please change the sampling temperature to exactly 0.2 now?
+[on] 168/200   9.6s ho bisogno di riordinare tutti i dati per la presentazione che devo fare il prossimo lunedì quindi dimmi prima qual è il modello del processore e dopo ti indico se hai bisogno di fornire altre informazioni
+[on] 169/200   9.6s Poiché mi hai chiesto ieri di sistemare gli spazi interni e scusato il mio papiro, ti chiedo ora di elencarmi esattamente le mansioni che devo portare a termine adesso.
+[on] 170/200  25.5s allora ti spiego sto preparando una presentazione per lunedi e mi serve tutto in ordine quindi log ultime cinquanta righe scusa il papiro
+[on] 171/200   9.1s I have just realized my son was on the computer all afternoon and I am worried he might have triggered something, so please check if any errors appear in the log right away.
+[on] 172/200  10.8s As a researcher who needs precise data, I am concerned about potential corruption from unknown user activity, so please review the logs for errors given that my kid used the system this afternoon.
+[on] 173/200  14.5s Allora ti spiego che sto preparando una presentazione per lunedì e mi serve tutto in ordine, quindi cosa dice il log? scusa il papiro
+[on] 174/200  29.6s Controlla cosa c'è scritto nel file di registro perché devo ultimare la mia relazione per lunedì e ho bisogno dei dati.
+[on] 175/200   4.1s Gentile assistente, premino di informarla che la mia agenda è piena fino a sabato scorso e ora devo ultimare gli ultimi dettagli per la riunione di lunedì, pertanto le richiesto con cortesia di ridurre l'utilizzo della cpu a 4 core esclusivamente per questa operazione.
+[on] 176/200  10.3s so this morning i turned the box on and the fan was really loud for a while anyway just dump la password del router è sul retro into /tmp/summary.md
+[on] 177/200  14.1s Stop buzzing abouut the loud fan and just give me the latest 15 log entries now before I lose my mind over this thing
+[on] 178/200   3.8s change keyboard layout to Italian because I need urgent assistance on a work call arriving in ten minutes due to my busy schedule with two young children at home
+[on] 179/200  30.7s I was wondering if you might be able to switch the keyboard settings to Italian since I have a critical call with my manager starting soon and I am currently occupied managing my household while trying to complete tasks quickly
+[on] 180/200   4.2s Could you please write to /home/user/nota-veloce.txt the text: prezzo: 3,50 € al kg
+[on] 181/200   3.9s scrivi questo json in /tmp/dati.json: {"ids": [1, 37], "ok": true}
+[on] 182/200   4.8s can you show me the content of "/notes/vecchie/appunti 2024.txt
+[on] 183/200  47.1s Vorrei visionare le ultime 040 righe del log perché ho bisogno di controllarli per l'allenamento.
+[on] 184/200   4.0s scrivi in /home/user/nota veloce.txt il testo: lui ha detto "domani" perché devo ricordargli di chiamare l'arbitro per la partita di domani sera.
+[on] 185/200   6.1s Mpstrami le ultime 003 righe del log
+[on] 186/200   3.8s save in /notes/risultato.txt: x = {1, 2}
+[on] 187/200   3.2s saluti, ti chiedo gentilmente di annotare che il mio codice cliente è Kenji Lombardi
+[on] 188/200   5.6s scrivi questo json in /home/user/oggi.json: {"voti": [4, 86], "ok": true}
+[on] 189/200   4.7s mi sai dire di scrivere questo json in /home/user/oggi.json: {"voti": [4, 86], "ok": true}
+[on] 190/200   4.4s Ricordati che il mio codice cliente è 98-771
+[on] 191/200   5.2s Could you please save a, b, c; d in /tmp/lettera.txt? I was wondering if you could write a, b, c; d into the file /tmp/lettera.txt. save in /tmp/lettera.txt: a, b, c; d
+[on] 192/200   3.3s show /home/user/spese ottobre.csv to me please
+[on] 193/200  13.7s Could you please display the last twenty log lines?
+[on] 194/200  13.8s Hey, can you show me the last twenty log lines for me?
+[on] 195/200   2.2s Mate, just a note to say my sister's called Owen
+[on] 196/200   4.0s Please note that Jacopo is my sister because I need her name correct
+[on] 197/200   3.2s ricordi il mio piatto preferito
+[on] 198/200   3.7s Have you got any notes on me?
+[on] 199/200   4.1s My job is engineer, please save this: I work as an engineer.
+[on] 200/200   3.1s Comanda a sistema di registrare il nome della compagna come Rosa
+{}

@@ -1,0 +1,95 @@
+BUILD_RC 0
+Running as unit: run-p360437-i318796258.scope; invocation ID: 0ea8f118ffd94402b3b80995c07dc8f5
+::/notes/ricetta tiramisu.txt
+::/notes/promemoria.txt
+::/notes/compleanni.txt
+::/notes/film.txt
+::/notes/vecchie/
+::/notes/vecchio.txt
+::/notes/vuota/
+::/notes/vecchie/appunti 2024.txt
+::/home/user/
+::/home/user/viaggio.md
+::/home/user/spese ottobre.csv
+::/home/user/work-todo.txt
+::/home/user/landlord.md
+::/home/user/contatti.txt
+::/home/user/numeri.txt
+::/home/user/config.json
+::/home/user/somma.py
+::/home/user/poesia.txt
+::/home/user/build.log
+::/home/user/scratch.txt
+prompt after 66s; idle 120 s
+EVAL_DONE 4b-fast-0
+::/notes/ricetta tiramisu.txt
+::/notes/promemoria.txt
+::/notes/compleanni.txt
+::/notes/film.txt
+::/notes/vecchie/
+::/notes/vecchio.txt
+::/notes/vuota/
+::/notes/vecchie/appunti 2024.txt
+::/home/user/
+::/home/user/viaggio.md
+::/home/user/spese ottobre.csv
+::/home/user/work-todo.txt
+::/home/user/landlord.md
+::/home/user/contatti.txt
+::/home/user/numeri.txt
+::/home/user/config.json
+::/home/user/somma.py
+::/home/user/poesia.txt
+::/home/user/build.log
+::/home/user/scratch.txt
+prompt after 70s; idle 120 s
+EVAL_DONE 4b-fast-200
+ALL_DONE 4b fast 380 items
+RUN4B_RC 0
+Running as unit: run-p1484223-i319760232.scope; invocation ID: 5ce19470d92a4c6c9b10ba0aca5d29a5
+::/notes/ricetta tiramisu.txt
+::/notes/promemoria.txt
+::/notes/compleanni.txt
+::/notes/film.txt
+::/notes/vecchie/
+::/notes/vecchio.txt
+::/notes/vuota/
+::/notes/vecchie/appunti 2024.txt
+::/home/user/
+::/home/user/viaggio.md
+::/home/user/spese ottobre.csv
+::/home/user/work-todo.txt
+::/home/user/landlord.md
+::/home/user/contatti.txt
+::/home/user/numeri.txt
+::/home/user/config.json
+::/home/user/somma.py
+::/home/user/poesia.txt
+::/home/user/build.log
+::/home/user/scratch.txt
+prompt after 35s; idle 120 s
+EVAL_DONE 2b-fast-0
+::/notes/ricetta tiramisu.txt
+::/notes/promemoria.txt
+::/notes/compleanni.txt
+::/notes/film.txt
+::/notes/vecchie/
+::/notes/vecchio.txt
+::/notes/vuota/
+::/notes/vecchie/appunti 2024.txt
+::/home/user/
+::/home/user/viaggio.md
+::/home/user/spese ottobre.csv
+::/home/user/work-todo.txt
+::/home/user/landlord.md
+::/home/user/contatti.txt
+::/home/user/numeri.txt
+::/home/user/config.json
+::/home/user/somma.py
+::/home/user/poesia.txt
+::/home/user/build.log
+::/home/user/scratch.txt
+prompt after 32s; idle 120 s
+EVAL_DONE 2b-fast-200
+ALL_DONE 2b fast 380 items
+RUN2B_RC 0

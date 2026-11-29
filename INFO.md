@@ -111,6 +111,9 @@ the boot prefix is 1917 tokens. A no to a tool's own y/N (rm, forget, poweroff, 
 `Not done: you answered no, so TOOL did not run. Nothing was changed.` and the model writes nothing after the no (the
 2B q8 had answered "Ho dimenticato ..." after a declined forget). A no to a `[confidence]` question still goes back
 to the model, which may try another call (docs/research/TOOLCALL_FIX2_RESULT.md).
+T94: the run_wasm description no longer says "from /bin" and its path parameter reads "the program, like
+lua" (the 4B q4 had called `run_wasm` with path `/bin` and `lua ...` as the arguments); the boot prefix stays at 1917
+tokens.
 
 Disk layout migration (T55). ringzero 0.1 kept its data in FAT `/sys` (`/sys/mem`, `/sys/hib/image.bin`,
 `/sys/bootsnap.bin`). The first boot of a newer kernel moves it, before agentd, the agent and hibernation touch

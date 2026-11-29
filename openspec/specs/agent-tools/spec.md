@@ -258,9 +258,13 @@ Source: kernel/src/agent.rs ask
 - **THEN** the model gets the NOT RUN response and the turn goes on
 
 ### Requirement: Python code goes to run_code
-The run_wasm description SHALL say that its programs run on a file, SHALL list python3 last among them as `python3 (only a .py file)` and SHALL say that Python code without a file goes to run_code; its list of coreutils SHALL start with sort, not wc.
+The run_wasm description SHALL say that its programs run on a file, SHALL list python3 last among them as `python3 (only a .py file)` and SHALL say that Python code without a file goes to run_code; its list of coreutils SHALL start with sort, not wc. It SHALL NOT say that the programs come from /bin, and its path parameter SHALL read `the program, like lua`, so the model passes the program as path and not the directory.
 Source: kernel/src/agent.rs TOOLS
 
 #### Scenario: Calculation in Python
 - **WHEN** the user asks "quanto fa 2**100? usa python"
 - **THEN** the boot prefix points the model to run_code, not to run_wasm with path python3
+
+#### Scenario: A program by name
+- **WHEN** the user asks "run /demo/hello.lua"
+- **THEN** the model calls run_wasm with path lua (or /bin/lua) and the file in args, not with path /bin

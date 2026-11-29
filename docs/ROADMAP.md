@@ -47,6 +47,10 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │                   └── ✓ 🟢 M5b WASI runtime [E1]
 │                       └── ✓ 🟢 M8 Demo apps on ringzero (Python + WASM) [E1]
 │                           └── T34: Beta release gate (circular)
+✓ 🟠 LoRA pilot on the 2B q8 with TRAIN v2.1 (T68 step 4d) [E1]
+✓ 🟠 Grammar constraints for deterministic tool-call classes (T68 step 4c) [E1]
+✓ 🟠 EVAL v2 label cleanup (T68 step 4a) [E1]
+│   └── ✓ 🟠 Fast baseline on EVAL v2, 4B q4 and 2B q8 in-OS (T68 step 4b) [E1]
 ✓ 🟠 Tool-call dataset v2: large sealed eval + LoRA-ready training set (4B/2B) [E1]
 ✓ 🟠 Tool-call fix: exact args lost on the 4B ('from /bin' wording, T93 follow-up) [E1]
 ✓ 🟠 Tool-call fixes round 2: 2B python routing and declined-y/N honesty (T68 step 3) [E1]
@@ -89,6 +93,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │   └── T16: Embedder in kernel: Qwen3-Embedding-0.6B next to Qwen3.5-2B (circular)
 ✓ 🟢 Spike: 2B tool-calling reliability on Linux [E1]
 │   └── T4: M3 agent loop and system tools (circular)
+✓ 🔵 Neuron-steering spike: Qwen3.5-4B L14 N8949 +1, L13 N7956 -1 ('evil qwen') [E1]
 ○ 🔵 Boot-time model pick by usable RAM (2B or 4B) [E1]
 ○ 🔵 Live logit view on the framebuffer [E1]
 ○ 🔵 Shareable mind-state files [E1]
@@ -128,5 +133,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
     ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
     └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
 
-ℹ️ 95 task(s) shown
+ℹ️ 100 task(s) shown
 ```
