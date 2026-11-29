@@ -47,6 +47,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │                   └── ✓ 🟢 M5b WASI runtime [E1]
 │                       └── ✓ 🟢 M8 Demo apps on ringzero (Python + WASM) [E1]
 │                           └── T34: Beta release gate (circular)
+○ 🟠 Kernel page fault on binary tool output + unfinished write_file (found by T99) [E1]
 ✓ 🟠 Goal-check judge spike: decider-0.8b vs 4B self-check on EVAL v2 turns (T49 use case) [E1]
 ✓ 🟠 LoRA pilot on the 2B q8 with TRAIN v2.1 (T68 step 4d) [E1]
 │   └── ○ 🟢 GRPO on the 2B tool-call LoRA with the in-OS verifier as reward [E1]
@@ -145,5 +146,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 ✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
 ○ 🔵 Jetson bare-metal: parked (stage 0 QEMU test, then USB boot) [E7]
 
-ℹ️ 112 task(s) shown
+ℹ️ 113 task(s) shown
 ```
