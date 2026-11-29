@@ -1,0 +1,16 @@
+{"event": "data", "train": 3768, "val": 408, "test": 760, "sanity": 20, "train_tok": 989608}
+{"event": "eval", "epoch": 0, "val_auroc": 0.7167, "val_acc": 0.375, "sanity_acc": 1.0, "peak_vram_gib": 5.59}
+{"event": "lora", "modules": 186, "params": 10822656, "rank": 16, "lr": 0.0002, "epochs": 3}
+{"event": "train", "step": 50, "total": 375, "ce": 0.9273, "min": 2.1}
+{"event": "train", "step": 100, "total": 375, "ce": 0.6204, "min": 4.2}
+{"event": "eval", "epoch": 1, "val_auroc": 0.887, "val_acc": 0.8162, "sanity_acc": 0.95, "peak_vram_gib": 5.74}
+{"event": "train", "step": 150, "total": 375, "ce": 0.3371, "min": 6.8}
+{"event": "train", "step": 200, "total": 375, "ce": 0.2677, "min": 9.0}
+{"event": "train", "step": 250, "total": 375, "ce": 0.2453, "min": 11.1}
+{"event": "eval", "epoch": 2, "val_auroc": 0.9203, "val_acc": 0.8382, "sanity_acc": 1.0, "peak_vram_gib": 5.78}
+{"event": "train", "step": 300, "total": 375, "ce": 0.1044, "min": 13.7}
+{"event": "train", "step": 350, "total": 375, "ce": 0.1111, "min": 16.0}
+{"event": "eval", "epoch": 3, "val_auroc": 0.9319, "val_acc": 0.8431, "sanity_acc": 1.0, "peak_vram_gib": 5.78}
+{"event": "pick", "epoch": 3, "val_auroc": 0.9319, "train_min": 17.5}
+{"event": "saved", "path": "out/model"}
+{"event": "done", "peak_vram_gib": 5.78}
