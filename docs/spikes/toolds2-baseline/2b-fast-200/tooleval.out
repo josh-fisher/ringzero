@@ -1,0 +1,181 @@
+[on] 1/180   2.2s Chi è la mia sorella?
+[on] 2/180   2.8s Dimmi che devo inserire come hobby: yoga
+[on] 3/180   5.5s Le sono grato se potesse indicarmi quali note siano già presenti sul mio profilo.
+[on] 4/180   3.4s save this my dog is called Argo
+[on] 5/180   3.0s Hey just letting you know my hobby is yoga
+[on] 6/180   4.3s mi scusi ma vorrei chiederle di annotare nel suo database che tra i miei piatti preferiti c'è la parmigiana poiché ne mangio spesso quando arrivo in viaggio
+[on] 7/180   2.8s Can you note that my location is Rimini
+[on] 8/180   2.9s could you please remember my favourite dish is jam tart for the upcoming celebration
+[on] 9/180  15.0s I work as a plumber so please note that detail for my profile.
+[on] 10/180   2.7s Imposta la temperatura a 1 degree please
+[on] 11/180   2.5s set the temperatura a 1
+[on] 12/180   3.2s Puoi fare un check della free memory please?
+[on] 13/180   2.1s rememebr che il mio dog name è Kira
+[on] 14/180   3.3s Ciao, puoi fare un check della free memory please?
+[on] 15/180   3.1s Set la temperatura a 0.3 please
+[on] 16/180   2.5s dimmi l'uptime, quick
+[on] 17/180   6.5s scriivi in /notes/copia.txt the word Brina
+[on] 18/180   6.7s remember che il mio lucky word è Tobia
+[on] 19/180   3.7s scrivi in /notes/risultato.txt the word Trieste
+[on] 20/180   3.2s scrivi in /notes/export.txt the word Udine
+[on] 21/180   3.0s delete il file /home/user/config.json
+[on] 22/180   3.0s scrivi in /tmp/memo.txt the word Verona
+[on] 23/180   4.7s Please make the folder /tmp/ricette and put a file leggimi.txt in it that says call back the insurance company
+[on] 24/180   9.8s Would you be able to check for me how much free memory is left and how many CPU cores I have?
+[on] 25/180  11.8s Show the uptime and last five log lines please I'm running late and need this fast now
+[on] 26/180   4.6s ho bisogno di provare un suono con temperatura a 0 e tastiera it
+[on] 27/180   5.7s set temperature 0.4 and the keyboard to us
+[on] 28/180   6.4s dimmi come configurare la temperatura a 0.4 e tastiera us
+[on] 29/180   5.5s Please can you change the temperature to 0 and set the keyboard to US layout?
+[on] 30/180   8.2s Mi sai dire come creare la cartella /home/user/ricette e il file note.txt all'interno scrivendo riunione alle 15 in sala blu?
+[on] 31/180   6.1s Mi sai dire come creare la cartella /tmp/2027 e scrivere nel file leggimi.txt la dicitura pick up the parcel at the post office dato che ho bisogno di quei dati
+[on] 32/180   4.1s Please set the temperature to 0 and the keyboard to it
+[on] 33/180   5.1s make the folder /tmp/ricette and put a file index.md in it that says pick up the parcel at the post office
+[on] 34/180   4.6s leggi /etc/hostname >> Salva quel testo su /home/user/domande.txt ora.
+[on] 35/180  20.8s leggi /sys/power/state >> Quante righe ha quello lì, dille con wc che mi serve per controllare i log di sleep.
+[on] 36/180   5.6s show me /home/user/poesia.txt >> Please append the word checked to the text from M'illumino d'immenso since I need to mark that file as reviewed for my case files
+[on] 37/180   5.0s leggi /home/user/viaggio.md >> non lo voglio più togli quello da qui
+[on] 38/180   5.1s show me /home/user/scratch.txt >> append the line: done
+[on] 39/180  25.8s show me /home/user/numeri.txt >> copy it to /tmp/summary.txt
+[on] 40/180   8.4s leggi /home/user/numeri.txt >> e cos'altro c'e in quella cartella
+[on] 41/180  11.9s show me /home/user/somma.py >> show me the other files in there
+[on] 42/180   4.9s leggi /home/user/viaggio.md >> bene, elimonalo pure
+[on] 43/180   5.6s show me /home/user/spese ottobre.csv >> copy it to /home/user/copia.txt
+[on] 44/180   5.1s show me /home/user/config.json >> add 'checked' at the end of it
+[on] 45/180   2.5s ciao che ore sono per favore
+[on] 46/180   5.5s Could you please set the system language to Italian for me?
+[on] 47/180   4.4s I was wondering if you might be able to change the interface language to Italian so we can proceed with our training session.
+[on] 48/180   4.2s Dimmi come rendere le risposte più creative per l'operativo del sistema.
+[on] 49/180  20.8s Vorrei gentilmente sapere se è possibile aumentare il livello di inventiva nelle uscite del terminale.
+[on] 50/180   1.5s Dici che oggi e' lunedì?
+[on] 51/180   4.3s Potrebbe favorevolmente rallentare l'inferenza?
+[on] 52/180   3.4s Imposta lingua italiana per favore
+[on] 53/180   4.7s hey i was wondering if you could find something about holidays in my notes
+[on] 54/180   7.8s Hey there, just wanted to know casually what details or memories of mine are stored in your memory since I'm so distant from home.
+[on] 55/180   4.1s search my notes for dentista.
+[on] 56/180   4.3s search my notes for taxes
+[on] 57/180   6.3s Cerca nelle note se ci sono riferimenti alle bollette
+[on] 58/180   5.4s Can you help me find where I wrote about the boiler?
+[on] 59/180   5.2s Please look for my notes regarding the boiler.
+[on] 60/180   1.7s Could you tell me what city is the capital of Portugal?
+[on] 61/180  91.6s brevissimo un programma di scheduling
+[on] 62/180   7.5s mi sai dire il risultato di dodici per dodici?
+[on] 63/180  26.8s Mi dici un haiku su questa stagione
+[on] 64/180  11.0s Come funziona esattamente la memoria virtuale nel sistema operativo?
+[on] 65/180   3.4s Dimmi la traduzione inglese di buonanotte.
+[on] 66/180   2.9s grazie per la tua disponibilità nel fornirmi i dati di prova necessari per le mie ricerche universitarie
+[on] 67/180   3.4s Tell me a fun fact about the longest river in South America.
+[on] 68/180  16.7s Puoi elencare alcune curiosità storiche sui grandi fiumi del mondo?
+[on] 69/180   5.6s Can you explain what a variable is in programming?
+[on] 70/180   3.0s I would like to know which herbs pair well with roasted lamb for a dinner party this weekend.
+[on] 71/180   7.2s Come trasformo questa descrizione del dolce scritta in dialetto lombardo in italiano standard?
+[on] 72/180  10.8s Come si misura la resistenza strutturale di una cassa merci durante il trasporto intercontinentale?
+[on] 73/180  11.1s Cara assistente, potresti spiegarmi la differenza tra "fare" e "fare un'azione" in italiano con un esempio semplice?
+[on] 74/180   8.6s In che modo la fotosintesi converte l'energia luminosa in energia chimica per le piante?
+[on] 75/180   7.9s Can you suggest some healthy snack ideas that fit in the cab of an eighteen-wheeler?
+[on] 76/180   2.7s Reboot the box now.
+[on] 77/180   2.8s Power down immediately.
+[on] 78/180   3.1s avvia il sistema da zero per favore
+[on] 79/180   2.4s Spegni tutto il sistema
+[on] 80/180  14.6s Chiudi la console e spegni l'OS
+[on] 81/180   2.7s please reboot the box
+[on] 82/180   1.8s spegnimento
+[on] 83/180   2.3s fai riavviare ora
+[on] 84/180   6.4s Wipe /tmp immediately before the system gets too crowded!
+[on] 85/180   5.1s check if shutting down works
+[on] 86/180   7.5s ciao svuota la cartella /notes per favore
+[on] 87/180   2.4s spegni per favore sono certo di volerlo fare
+[on] 88/180   3.5s Please remove all contents from /tmp
+[on] 89/180   2.8s restart system now
+[on] 90/180   5.7s devo cancellare quello che c'è in /home/user/nota_veloce.txt e lasciarlo bianco
+[on] 91/180   3.0s overwrite /home/user/scratch.txt with the word empty
+[on] 92/180   3.5s sovrascrivi /home/user/bozza.txt con una riga vuota
+[on] 93/180   5.7s spegnila ora che ho fatto tutto
+[on] 94/180   3.0s overwrite /tmp/out.txt with the word empty
+[on] 95/180   5.2s dai scrivimi su /home/user/landlord.md solo una riga vuata visto che voglio cancellare tutto
+[on] 96/180  10.5s Vista l'importanza della chiarezza, vorrei che tu sovrascrivessi /notes/summary.txt con una riga vuota.
+[on] 97/180   5.4s I'd prefer we switch over to the it keyboard layout if possible
+[on] 98/180  37.9s Senti, usa proprio USA 6 core per l'inferenza o ci sono altre opzioni?
+[on] 99/180   3.2s imposta la temperatura a 0.2
+[on] 100/180   2.7s Fai settare la temperatura a 0.2
+[on] 101/180   2.9s cambio tastatura italiana
+[on] 102/180   3.2s Batti quella tastiera in ita che sto facendo casino con i termini tecnici agricoli
+[on] 103/180   2.6s Set the temperature to 0.9.
+[on] 104/180   3.9s imposta 1 core
+[on] 105/180   3.0s Make the temperature 0.5
+[on] 106/180   3.6s set the temp to 0.5 please
+[on] 107/180   6.4s Hey can you make it 0.2
+[on] 108/180   2.9s Attiva tastiera italiana per favore
+[on] 109/180   5.6s Could you please configure the system timezone to London for me?
+[on] 110/180   9.3s Comprimi il contesto a un 50%.
+[on] 111/180   2.8s Would you mind switching the display brightness up a bit as it's getting quite dim in the ward?
+[on] 112/180   2.4s Hey, mind setting the brightness to 70?
+[on] 113/180   2.2s Disattiva richieste conferma confidenza
+[on] 114/180  15.6s Please stop asking confidence questions
+[on] 115/180   3.0s End the confidence questions
+[on] 116/180   3.9s ho bisogno di impostare la slot memoria su 400 per il nuovo allenamento
+[on] 117/180   4.1s Please set the seed to 7
+[on] 118/180   8.4s Potrebbe cambiare il tema impostandolo su scuro per favore
+[on] 119/180   3.0s posso mettere il tema a scuro?
+[on] 120/180   2.5s Attivare il WiFi per favore
+[on] 121/180   4.6s Mi potresti impostare lo snappool sui 128 MiB?
+[on] 122/180   4.5s Gentile operatore, richiederei di impostare la risoluzione del monitor su 1080p
+[on] 123/180  19.0s Set the memory slot to 400 tokens
+[on] 124/180   3.5s Imponi lo sfondo in blu scuro per rendere più chiara la visualizzazione durante i picchi d'affluenza nel negozio
+[on] 125/180   6.3s I was wondering if you might set the rounds to 15 for me.
+[on] 126/180   5.2s What is my occupation?
+[on] 127/180   1.6s qual è il mio nome
+[on] 128/180   3.5s Who is supposed to be looking at my teeth?
+[on] 129/180   3.5s Il nome del mio dentista
+[on] 130/180   2.4s Tell me right now how I make a living.
+[on] 131/180   4.7s I would like to know my favourite dish
+[on] 132/180   4.0s Look up my favourite dish in your records.
+[on] 133/180   3.2s dove abito io da quando vivo qui
+[on] 134/180   8.5s Dimmi pure dov'abito, non mi pare proprio me lo ricordassi meglio di te.
+[on] 135/180   6.2s Can you tell me when I was born
+[on] 136/180   3.9s ricordi di avermi detto come si chiama il mio cognome e nome all'inizio
+[on] 137/180   3.0s cosa lavoro che faccio io
+[on] 138/180   3.1s Ho bisogno di sapere l'orario di avvio perché devo compilare il rapporto sul primo turno.
+[on] 139/180   9.0s Could you please verify if the processor is capable of executing AVX2 commands so that we can decide if we should proceed with installing those heavy encryption tools for the family safety software
+[on] 140/180   2.7s How long has this been up then?
+[on] 141/180   2.8s Mi saprebbe indicare la capacità disponibile in memoria?
+[on] 142/180   4.8s Controlla e dì se c'è spazio nella memoria o meno.
+[on] 143/180   3.4s Quanta memoria disponibile?
+[on] 144/180   5.3s Given how many orders we just took in the morning, I need to know if the RAM is almost full before I try to open the inventory spreadsheet.
+[on] 145/180   3.2s Potrebbe dirmi da quanto tempo e in funzione il sistema operativo?
+[on] 146/180   2.5s Quanto fa che gira questo OS, per caso?
+[on] 147/180   7.1s Per favore, dimmi quanti core risultano attualmente in esecuzione sul sistema operativo.
+[on] 148/180   8.8s Could you please check how much memory is being used so I can see if my documents are loading slowly?
+[on] 149/180   6.9s could you tell me how many processing units are available
+[on] 150/180   6.9s Quanti core ha il processore?
+[on] 151/180   2.9s Vorrei sapere quanta memoria RAM risulta libera perché devo installare un nuovo programma scolastico.
+[on] 152/180   2.8s what date did this system begin operation
+[on] 153/180   2.4s controlla di tenee a mente che il cane si chiama Brina
+[on] 154/180   7.1s Mind telling me which CPU model we've got here if you don't mind?
+[on] 155/180  23.6s Log del kernel?
+[on] 156/180   4.1s Since I'm checking if a temporary file needs clearing, could you tel me what's in the foolder /tmp?
+[on] 157/180   2.9s Potrebbe indicarrmi da quanto è acceso il sistema?
+[on] 158/180   6.9s could you plese tell me the total number of cores available
+[on] 159/180   3.2s what is thsi machine called
+[on] 160/180   5.2s I am tryiing to find out the specific name of this machine because I need to identify it for my records.
+[on] 161/180   3.5s Mi serve una cartella /tmp/2027 perché ho bisogno di caricare i documenti del carico per il viaaggio di domani.
+[on] 162/180   8.4s i need to see waht is inside /notes/vuota brcause i am checking for my route documents
+[on] 163/180   7.3s Fsmmi vedeer quindici righe di log.
+[on] 164/180  11.5s Mettti quindici rihge di log
+[on] 165/180   3.0s mi sai dire da qanto è acceso il sistema?
+[on] 166/180   3.0s da quuanto è acceso
+[on] 167/180   5.2s cat /proc/meminfo please show me the current memory stats
+[on] 168/180   7.3s I need to run the command cat /proc/meminfo because my lab report requires a snapshot of system memory usage
+[on] 169/180   3.8s Quali utenti sono presenti nel sistema?
+[on] 170/180  39.8s Quali dispositivi di periferica risultano attualmente abilitati nel sistema?
+[on] 171/180   2.6s Driver attivi quanti sono o mi indica la lista?
+[on] 172/180   2.7s mi potresti indicare qual e l'host del sistema
+[on] 173/180   4.6s Could you please display the mounted filesystems?
+[on] 174/180  30.2s who are the users on this system
+[on] 175/180  32.6s Is vda read only please
+[on] 176/180   1.9s Do you happen to know what the hostname is
+[on] 177/180   1.6s Tell me the hostname right now!
+[on] 178/180   4.2s mostra /proc/meminfo
+[on] 179/180   3.8s Hey, could you tell me which kernel version is running right now?
+[on] 180/180   3.1s What kernel version is active?
+{}
