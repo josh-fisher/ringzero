@@ -96,8 +96,14 @@ program, e.g. head -c 16 /dev/urandom`), so an endless /dev/zero never reaches a
 skips /var/lib/ringzero, /tmp, /lib and the virtual trees. The agent's `meminfo`, `cpuinfo`, `uptime` and
 `list_cores` tools answer with /proc/meminfo, /proc/cpuinfo, /proc/uptime and /sys/devices/system/cpu, and their
 descriptions name the file (taking them out of the prompt failed the T55 tooleval gate); the system prompt says the
-tree is Unix-like and names /proc/devices for the drivers, the `ls` and `cat` descriptions name /proc, /sys
-(`ls`: /proc/devices the drivers) and /etc, and run_code is described as the sandbox for calculations.
+tree is Unix-like, names the files that answer common questions (/proc/meminfo, cpuinfo, uptime, version, mounts,
+devices, /sys/class/block/vda/size and ro, /sys/bus/pci/devices, /sys/power/state, /etc/hostname, /etc/os-release)
+and says to answer questions about the machine from them, not with run_code or run_wasm; the `cat` description names
+/proc, /sys and /etc, and run_code is described as the sandbox for calculations. T92 added three more rules to the
+system prompt and the tool descriptions: when a request does not say which file, value or target, the agent asks
+instead of calling a tool; set_setting changes only temperature, cores and keyboard, and for every other setting the
+agent answers with the `!set` command; recall is the user's memory, not the machine's state (read /proc, /sys or
+/etc). The boot prefix grew from 1652 to 1901 tokens (docs/research/TOOLCALL_FIX1_RESULT.md).
 
 Disk layout migration (T55). ringzero 0.1 kept its data in FAT `/sys` (`/sys/mem`, `/sys/hib/image.bin`,
 `/sys/bootsnap.bin`). The first boot of a newer kernel moves it, before agentd, the agent and hibernation touch
