@@ -47,6 +47,8 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │                   └── ✓ 🟢 M5b WASI runtime [E1]
 │                       └── ✓ 🟢 M8 Demo apps on ringzero (Python + WASM) [E1]
 │                           └── T34: Beta release gate (circular)
+✓ 🟠 Tool-call dataset v2: large sealed eval + LoRA-ready training set (4B/2B) [E1]
+✓ 🟠 Tool-call fix: exact args lost on the 4B ('from /bin' wording, T93 follow-up) [E1]
 ✓ 🟠 Tool-call fixes round 2: 2B python routing and declined-y/N honesty (T68 step 3) [E1]
 │   └── ✓ 🟠 Tool calling to 99% (goal) [E1]
 ✓ 🟠 Tool-call fixes round 1: prompt and tool descriptions (T68 step 2) [E1]
@@ -126,5 +128,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
     ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
     └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
 
-ℹ️ 93 task(s) shown
+ℹ️ 95 task(s) shown
 ```
