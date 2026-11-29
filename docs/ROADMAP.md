@@ -93,6 +93,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │   └── T16: Embedder in kernel: Qwen3-Embedding-0.6B next to Qwen3.5-2B (circular)
 ✓ 🟢 Spike: 2B tool-calling reliability on Linux [E1]
 │   └── T4: M3 agent loop and system tools (circular)
+✓ 🔵 Neuron-steering spike: Qwen3.5-4B L14 N8949 +1, L13 N7956 -1 ('evil qwen') [E1]
 ○ 🔵 Boot-time model pick by usable RAM (2B or 4B) [E1]
 ○ 🔵 Live logit view on the framebuffer [E1]
 ○ 🔵 Shareable mind-state files [E1]
@@ -132,5 +133,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
     ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
     └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
 
-ℹ️ 99 task(s) shown
+ℹ️ 100 task(s) shown
 ```
