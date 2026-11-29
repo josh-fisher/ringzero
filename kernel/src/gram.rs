@@ -4,6 +4,8 @@
 // : a known tool name, its parameter names (each at most once), enum values, integers, every required
 // parameter before </function>, then </tool_call>. Free string values stay free, except that they cannot
 // contain </function> or <parameter= (the lenient parser would end the value there) and no special token.
+// T98: values whose rule is exact also follow it: a path starts with '/', and set_setting's value, once its key is
+// given, has the type set_setting parses for that key (shell::agent_value; ranges stay with set_setting).
 // The grammar is a byte automaton (G); a token is allowed when the automaton accepts all its bytes.
 //
 // Fast path: the token the sampler picked is checked (a few bytes) and kept when it is allowed. Only
@@ -16,7 +18,7 @@
 // Vocab trie: token ids sorted by their bytes plus each one's common-prefix length with the previous
 // one (an implicit trie, 5 bytes per token, built once at boot). The walk keeps the automaton state per
 // depth, starts every token at its shared prefix and skips every token under a rejected prefix.
-use crate::agent::{Ty, SPECS};
+use crate::agent::{Ty, AGENT_KEYS, SPECS};
 use crate::engine::ctx;
 use crate::log::SBuf;
 use crate::{llm, println, smp};
@@ -52,6 +54,8 @@ enum St {
     Enum,  // ws, one of the enum values, then Close
     Int,   // ws, -?digits, then Close
     Close, // ws, then "</parameter>"
+    Path,  // ws, then '/' and Free (T98)
+    Val,   // ws, a value of the chosen key's type (shell::agent_value), then Close (T98)
     Done,  // ws, then the </tool_call> token
 }
 
@@ -64,8 +68,9 @@ pub struct G {
     tool: u8,
     key: u8,
     used: u8, // bit j = parameter j given
+    sel: u8,  // the index of the last enum value given (set_setting: the key, in AGENT_KEYS)
 }
-const G0: G = G { st: St::Func, buf: [0; 24], n: 0, ws: 0, tool: 0, key: 0, used: 0 };
+const G0: G = G { st: St::Func, buf: [0; 24], n: 0, ws: 0, tool: 0, key: 0, used: 0, sel: 0 };
 
 fn is_ws(b: u8) -> bool {
     matches!(b, b' ' | b'\n' | b'\t' | b'\r')
@@ -128,10 +133,15 @@ impl G {
                     }
                     self.key = j as u8;
                     self.used |= 1 << j;
-                    self.to(match self.params()[j].1 {
+                    let p = self.params();
+                    self.to(match p[j].1 {
                         Ty::Int => St::Int,
                         Ty::Str(a) if !a.is_empty() => St::Enum,
                         Ty::Str(_) => St::Free,
+                        Ty::Path => St::Path,
+                        // the key must come first: a value given before it stays free
+                        Ty::Setting if (0..p.len()).any(|k| p[k].0 == "key" && self.used & 1 << k != 0) => St::Val,
+                        Ty::Setting => St::Free,
                     });
                     return true;
                 }
@@ -182,15 +192,29 @@ impl G {
                 }
                 true
             }
-            St::Enum | St::Int => {
+            St::Path => {
+                if is_ws(b) {
+                    return self.space();
+                }
+                self.to(St::Free);
+                b == b'/'
+            }
+            St::Enum | St::Int | St::Val => {
                 if is_ws(b) || b == b'<' {
                     if self.n == 0 {
                         return b != b'<' && self.space();
                     }
                     let w = &self.buf[..self.n as usize];
                     let ok = match self.params()[self.key as usize].1 {
-                        Ty::Str(a) => a.iter().any(|v| v.as_bytes() == w),
+                        Ty::Str(a) => match a.iter().position(|v| v.as_bytes() == w) {
+                            Some(i) => {
+                                self.sel = i as u8;
+                                true
+                            }
+                            None => false,
+                        },
                         Ty::Int => w != &b"-"[..],
+                        _ => crate::shell::agent_value(AGENT_KEYS[self.sel as usize], w, true),
                     };
                     if !ok {
                         return false;
@@ -200,6 +224,9 @@ impl G {
                 }
                 if self.st == St::Int {
                     return (b.is_ascii_digit() || (b == b'-' && self.n == 0)) && self.n < 18 && self.push(b);
+                }
+                if self.st == St::Val {
+                    return self.push(b) && crate::shell::agent_value(AGENT_KEYS[self.sel as usize], &self.buf[..self.n as usize], false);
                 }
                 let Ty::Str(a) = self.params()[self.key as usize].1 else { return false };
                 self.push(b) && a.iter().any(|v| v.as_bytes().starts_with(&self.buf[..self.n as usize]))
@@ -395,7 +422,8 @@ pub fn fix(t: u64) -> u64 {
         unsafe { ACTIVE = false };
         return t;
     }
-    x.steer |= matches!(g.st, St::Name | St::Key | St::Enum | St::Int);
+    // a path's forced '/' is not a steer: the path the model wrote, from the root (the agent has no other directory)
+    x.steer |= matches!(g.st, St::Name | St::Key | St::Enum | St::Int | St::Val);
     let (count, last) = mask(g);
     let pick = if count == 1 { last as u64 } else { llm::pick_next() };
     let c = smp::rdtsc() - t1;
@@ -535,7 +563,7 @@ fn open(x: &G) -> u32 {
         St::Key => bits(&mut x.params().iter().enumerate().map(|(j, p)| (j, x.used & 1 << j == 0 && p.0.as_bytes().starts_with(w)))),
         St::Enum => match x.params()[x.key as usize].1 {
             Ty::Str(a) => bits(&mut a.iter().enumerate().map(|(j, v)| (j, v.as_bytes().starts_with(w)))),
-            Ty::Int => 0,
+            _ => 0,
         },
         _ => 0,
     }
@@ -575,7 +603,7 @@ fn outcome(g: &G, t: usize) -> Option<u64> {
                         let name = match st0 {
                             St::Name => SPECS[j].0,
                             St::Key => x.params()[j].0,
-                            _ => match x.params()[x.key as usize].1 { Ty::Str(a) => a[j], Ty::Int => "" },
+                            _ => match x.params()[x.key as usize].1 { Ty::Str(a) => a[j], _ => "" },
                         };
                         if name.as_bytes() == w {
                             e |= 1 << j;
@@ -776,7 +804,8 @@ fn canon(g: &G, o: &mut SBuf<48>) -> Next {
             nl(o); // then </tool_call>: not drafted, it comes as the pick after a fully accepted draft
             Next::Choice
         }
-        St::Free | St::Int => Next::Choice,
+        // a path: drafting only its '/' would split the model's own first token ("/notes")
+        St::Free | St::Int | St::Val | St::Path => Next::Choice,
     }
 }
 
@@ -856,13 +885,19 @@ pub fn selftest() -> bool {
         let mut g = G0;
         s.iter().all(|&b| g.step(b)) && g.st == St::Done
     };
-    let good: [&[u8]; 4] = [
+    let good: [&[u8]; 9] = [
         b"\n<function=read_log>\n<parameter=n>\n5\n</parameter>\n</function>\n",
         b"\n<function=meminfo>\n</function>\n",
         b"\n<function=set_setting>\n<parameter=value>\n4\n</parameter>\n<parameter=key>\ncores\n</parameter>\n</function>",
         b"<function=write_file>\n<parameter=path>\n/a.txt\n</parameter>\n<parameter=content>\nx < y </p\n</parameter>\n</function>\n",
+        // T98: values of the setting's type (out of range too: set_setting reports the limits), a value before its key stays free
+        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\n0.7\n</parameter>\n</function>",
+        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\n42\n</parameter>\n</function>",
+        b"\n<function=set_setting>\n<parameter=key>\nkeyboard\n</parameter>\n<parameter=value>\nde\n</parameter>\n</function>",
+        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\n16\n</parameter>\n</function>",
+        b"\n<function=set_setting>\n<parameter=value>\non\n</parameter>\n<parameter=key>\ntemperature\n</parameter>\n</function>",
     ];
-    let bad: [&[u8]; 7] = [
+    let bad: [&[u8]; 16] = [
         b"\n<function=mem_info>\n</function>\n",                                                     // unknown tool
         b"\n<function=set_setting>\n<parameter=key>\ncolour\n</parameter>\n",                        // not in the enum
         b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n</function>",              // value missing
@@ -870,6 +905,16 @@ pub fn selftest() -> bool {
         b"\n<function=cat>\n<parameter=path>\n/a\n</parameter>\n<parameter=path>\n/b\n</parameter>", // twice
         b"\n<function=cat>\n<parameter=path>\n/a</function>",                                        // value not closed
         b"\n<function=cat>\n\n\n\n\n\n<parameter=path>",                                             // whitespace run
+        // T98: set_setting values of the wrong type (all seen in tooleval runs), relative and empty paths
+        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\non\n",
+        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\nkeyboard\n",
+        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\n0.7.1\n",
+        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\noff\n",
+        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\n2.5\n",
+        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\n</parameter>",
+        b"\n<function=write_file>\n<parameter=path>\nnotes.txt\n",
+        b"\n<function=ls>\n<parameter=path>\n.\n",
+        b"\n<function=cat>\n<parameter=path>\n</parameter>",
     ];
     // T39: the canonical pieces from a few states (no tokenizer involved)
     let chain = |pre: &[u8]| {

@@ -1,0 +1,83 @@
+[   5.06s] 
+[   5.06s]   |  |  |  |  
+[   5.06s]  .+--+--+--+.          _
+[   5.06s] -|   ____   |-   _ __ (_)_ __   __ _ _______ _ __ ___
+[   5.06s] -|  | R0 |  |-  | '__|| | '_ \ / _` |_  / _ \ '__/ _ \
+[   5.06s] -|  |____|  |-  | |   | | | | | (_| |/ /  __/ | | (_) |
+[   5.06s]  '+--+--+--+'   |_|   |_|_| |_|\__, /___\___|_|  \___/
+[   5.07s]   |  |  |  |                   |___/
+[   5.07s] 
+[   5.07s]   version  0.1.1 beta   ringzero Qwen35@2b-Qwen3@0.6b (QweQwe)
+[   5.07s]   models   agent Qwen35@2b (1922 MiB), embedder Qwen3@0.6b (613 MiB)
+[   5.07s]   machine  8 cores, 6143 MiB RAM, BIOS, framebuffer 1280x800
+[   5.07s]   Rust no_std kernel + NASM LLM engine in ring 0. Boot log below and in !log.
+[   5.07s] 
+[   5.07s] boot: Limine 11.2.1, base revision Some(3)
+[   5.07s] boot: firmware BIOS
+[   5.07s] fb:   1280x800 32 bpp
+[   5.07s] cpu:  AMD Ryzen AI 9 HX 370 w/ Radeon 890M
+[   5.07s] cpu:  AVX=true AVX2=true FMA=true F16C=true XSAVE=true
+[   5.07s] cpu:  enabled: CR4.OSXSAVE=true XCR0=0x7 (want 0x7)
+[   5.09s] time: TSC 1997.414 MHz (PIT ch2, 20 ms window), entry TSC=10044439960 (~5028 ms after TSC 0)
+[   5.09s] mmap: 0x000100000-0x00564d000    85 MiB usable
+[   5.09s] mmap: 0x005754000-0x07d9b2000  1922 MiB kernel+modules
+[   5.09s] mmap: 0x07d9bd000-0x07ebb5000    17 MiB kernel+modules
+[   5.09s] mmap: 0x07ebb5000-0x07ffdf000    20 MiB bootloader-reclaimable
+[   5.09s] mmap: 0x0b0000000-0x0c0000000   256 MiB reserved
+[   5.09s] mmap: 0x0fd000000-0x0fd3e8000     3 MiB framebuffer
+[   5.09s] mmap: 0x100000000-0x1d9a9d000  3482 MiB usable
+[   5.09s] mmap: 0x1d9a9d000-0x200000000   613 MiB kernel+modules
+[   5.09s] mmap: 0xfd00000000-0x10000000000 12288 MiB reserved
+[   5.09s] mem:  24 entries, usable 3568 MiB, bootloader-reclaimable 20 MiB, kernel+modules 2553 MiB, top 0x200000000
+[   5.09s] mem:  largest usable run 0x100000000 + 3482 MiB, HHDM offset 0xffff800000000000
+[   5.09s] mem:  engine arena identity-mapped at 0x100200000 (3482 MiB), page size 2048 KiB (HHDM view: 1048576 KiB)
+[   5.09s] smp:  8 CPUs reported by Limine MP, BSP LAPIC id 0
+[   5.10s] smp:  7 of 7 APs online in the worker loop, x2APIC=true, TSC-deadline idle timer=true
+[   5.10s] mod:  2 module(s)
+[   5.10s] mod:  /boot/model.asmbin size 2015746176 B (1922 MiB) at virt 0xffff800005754000 phys 0x5754000
+[   5.10s] mod:  magic "ASML" header version 3 dim 2048 layers 24 vocab 248320
+[   5.10s] mod:  /boot/embed.asmbin size 643181888 B (613 MiB) at virt 0xffff8001d9a9d000 phys 0x1d9a9d000
+[   5.10s] mod:  magic "ASML" header version 3 dim 1024 layers 28 vocab 151669
+[   5.51s] mem:  kernel heap 192 MiB (linked_list_allocator, from the arena)
+[   5.51s] disk: no virtio-blk device (make disk, then a run target attaches build/disk.img); file commands are off
+[   5.52s] upy:  MicroPython 1.29.0 (embed port, freestanding), GC heap 8 MiB + stack 1024 KiB from the arena
+[   6.30s] wasm: wasmi 2.0.3 (WASI preview1), memory cap 256 MiB per instance, random_get from RDRAND
+[   6.30s] wasm: command-line splitter self-test PASS
+[   6.30s] proc: /proc path table self-test PASS
+[   6.30s] engine: silu_mul_avx2 n=64 max_rel_err=155e-9 -> PASS
+[   6.30s] engine: argmax_f32 = 62 (rust 62) -> PASS
+[   6.30s] engine: M0 ABI self-test PASS
+[   6.30s] mem:  model identity-mapped at 0x5754000, page size 2048 KiB (HHDM view: 2048 KiB)
+[   7.14s] model: speculative decoding (prompt lookup): 19 logits rows 18430 KiB, DeltaNet state copy 19728 KiB
+[   7.16s] model: model_init ok in 842 ms, max_seq 32768, KV cache fp16, arena 406 MiB, vocab sample_n 248077, prefill block 32
+[   7.17s] model: batched prefill matmul AVX-VNNI
+[   7.18s] mem:  embedder identity-mapped at 0x1d9a9d000 (613 MiB)
+[   7.42s] embed: model_init ok in 222 ms, dim 1024, max_seq 1024, arena 113 MiB (own g_ctx, swapped per call)
+[   7.48s] embed: boot check "ringzero boots": 4 tok in 43.993 ms, v[0..4] = 0.0360 -0.0294 -0.0153 -0.0746
+[   7.49s] index: memory index self-test (fp16, Q8_0 rows, ln, identifier gate, retain) PASS
+[   7.50s] index: file indexer self-test (chunker, path checks) PASS
+[   7.52s] agentd: self-test (record codec + torn tail, fact validation, grounding, calendar) PASS
+[   7.53s] [agentd] no disk: memory stores and index persistence are off (RAM only)
+[   7.54s] [agentd] hub: 54 probe questions from the vectors in the kernel
+[   7.56s] [agentd] manual: 32 sections, 0 already in the index, 32 from the vectors in the kernel (no embedder work), 0 queued, 0 old entries dropped
+[   7.57s] selftest: prompt "Say hi in 5 words." (golden_2b.json), greedy, 8 threads
+[   7.59s] PROMPT_TOKENS 248045,846,198,44240,15131,303,220,20,4105,13,248046,198,248045,74455,198,248068,271,248069,271
+[   7.78s] Hello there!
+[   7.80s] GEN_TOKENS 9419,1017,0
+[   7.81s] [prefill] 19 tok in 99.75 ms (190.46 tok/s)  [decode] 3 tok in 84.63 ms (23.63 tok/s, output 0 ms)  cores 8  ctx 22/32768 (0%)
+[   7.82s] SELFTEST PASS (prompt ids match, generated ids match vs golden 9419,1017,0 + <|im_end|>)
+[   7.84s] bench: 64-token decode, prompt "Explain how a CPU cache works in 3 concise sentences."
+[   9.67s] A CPU cache is a small, high-speed memory chip located directly inside the processor that stores frequently accessed data and instructions. When the CPU needs information, it first checks this cache before accessing the slower main memory, significantly speeding up performance. If the data is not found in the cache, the processor retrieves it from the main
+[   9.68s] [prefill] 25 tok in 121.78 ms (205.28 tok/s)  [decode] 64 tok in 1693.81 ms (37.19 tok/s, output 17 ms)  cores 8  ctx 88/32768 (0%)
+[   9.70s] agent: tool-call parser self-test PASS
+[   9.79s] gram: vocab trie 248044 of 248320 tokens sorted in 75 ms, 1211 KiB (ids + prefix lengths), 0 tokens over 128 B never allowed in a call
+[   9.80s] gram: tool-call grammar self-test PASS
+[   9.83s] gram: full mask cost (allowed tokens): call start 389 us (70), tool name 311 us (15), after name 257 us (70), free value 6299 us (248044), enum value 360 us (69)
+[   9.84s] kbd:  PS/2 layout it (change with '!kbd us|it')
+[   9.86s] agent: system prompt + 18 tools = 1917 tokens (fnv 0x659ea14b8429c600)
+[   9.87s] [agentd] boot cache: miss (no disk), prefilling 1915 tokens
+[  20.45s] agent: prefix prefill 1915 tok in 10.570 s (181 tok/s)
+[  22.23s] agent: snapshot #0 41 MiB in a 1024 MiB pool, saved in 1763 ms (pool touched)
+[  22.24s] ringzero shell. Type a message for the system agent, !cmd for the machine, /cmd for the session. /help lists them.
+[  22.26s] 
+[  22.27s] ringzero[main]> [0

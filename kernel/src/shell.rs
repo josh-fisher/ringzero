@@ -414,6 +414,19 @@ fn onoff(v: &str) -> Option<bool> {
 }
 
 /// Settings shared by the `!set`/`!kbd`/`!cores`/`/temp`/`/think` commands and the agent's set_setting tool.
+/// T98: for an agent key (agent::AGENT_KEYS), whether w is (whole) or can still become (prefix) a value of the type
+/// set_setting below parses for that key; the tool-call grammar masks every other value. Only the type: a value out
+/// of range ("cores 16" on 8 cores, "temperature 3") is the user's own request and gets set_setting's error with the
+/// limits. temperature: a decimal number ("0.7", "2", ".5"), cores: digits; other keys: anything.
+pub fn agent_value(key: &str, w: &[u8], whole: bool) -> bool {
+    let has_digit = !whole || w.iter().any(u8::is_ascii_digit);
+    match key {
+        "temperature" => w.iter().all(|&b| b.is_ascii_digit() || b == b'.') && w.iter().filter(|&&b| b == b'.').count() <= 1 && has_digit,
+        "cores" => w.iter().all(u8::is_ascii_digit) && has_digit,
+        _ => true,
+    }
+}
+
 pub fn set_setting<const N: usize>(key: &str, val: &str, o: &mut SBuf<N>) -> bool {
     let ok = match key {
         "think" | "constrain" | "confidence" | "gramdraft" | "color" if onoff(val).is_none() => {

@@ -4,6 +4,7 @@
 From the "Command table" requirement of openspec/specs/shell-commands/spec.md and the "Settings table" requirement
 of openspec/specs/settings/spec.md it writes, between generated-block markers:
   kernel/src/shell.rs  SETTINGS and CMDS (help() prints CMDS, so this is the /help text)
+  kernel/src/agent.rs  AGENT_KEYS (the keys with Agent = yes: the set_setting key enum of the tool-call grammar)
   INFO.md              the command table and the settings table
 --check writes nothing and exits 1 when a block differs from what would be written (tools/spec_check.py runs it).
 Edit the spec tables, never the blocks."""
@@ -52,6 +53,12 @@ def shell_rs():
     return out + ["];"]
 
 
+def agent_rs():
+    keys = [specs.ticks(s["Key"])[0].split()[1] for s in settings() if s["Agent"] == "yes"]
+    assert keys and all(s["Agent"] in ("yes", "no") for s in settings())
+    return [f"pub(crate) const AGENT_KEYS: [&str; {len(keys)}] = [" + ", ".join(rs(k) for k in keys) + "];"]
+
+
 def info_commands():
     out = ["| Command | Arguments | What it does |", "|---|---|---|"]
     for c in commands():
@@ -62,7 +69,7 @@ def info_commands():
 
 def info_settings():
     cols = [("Key", "Setting"), ("Values", "Values"), ("Default", "Default"), ("Saved", "Saved in the hibernation image"),
-            ("Also", "Also")]
+            ("Agent", "Agent (set_setting)"), ("Also", "Also")]
     out = ["| " + " | ".join(h for _, h in cols) + " |", "|" + "---|" * len(cols)]
     for s in settings():
         out.append("| " + " | ".join(md(s[k]) for k, _ in cols) + " |")
@@ -72,6 +79,7 @@ def info_settings():
 # (file, block name, comment open, comment close, renderer)
 BLOCKS = [
     ("kernel/src/shell.rs", "commands", "// ", "", shell_rs),
+    ("kernel/src/agent.rs", "agent keys", "// ", "", agent_rs),
     ("INFO.md", "commands", "<!-- ", " -->", info_commands),
     ("INFO.md", "settings", "<!-- ", " -->", info_settings),
 ]
