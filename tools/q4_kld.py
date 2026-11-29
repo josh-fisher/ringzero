@@ -10,6 +10,8 @@ simulated here: the asm-vs-mirror check covers it (docs/M7_Q4_RESULT.md).
 Corpus: N chunks of LEN tokens from two sources (English prose: repo docs; code: Python stdlib), plus --long chunks of
 LONG tokens of which only the last LEN positions are scored (DeltaNet state over a long context).
 Usage: q4_kld.py --model-dir HF --dtype bf16 --plans "q8;q4;q4=mlp+mlp_down" --work DIR [--chunks 16 --len 512 --long 2 --long-len 4096]
+--ref-dir HF2 (T99): the reference of pass 1 is another model (a fine-tune against its base); plan "none" scores the
+model-dir weights as they are (no fake quantization). --device cuda runs both passes on a GPU.
 """
 import argparse, glob, json, os, sys, time
 import numpy as np
@@ -26,6 +28,8 @@ ap.add_argument("--long-len", type=int, default=4096)
 ap.add_argument("--threads", type=int, default=12)
 ap.add_argument("--prose", default=os.path.expanduser("~/coding/qwenbaremetal"))
 ap.add_argument("--out")
+ap.add_argument("--ref-dir")
+ap.add_argument("--device", default="cpu")
 a = ap.parse_args()
 
 import torch  # noqa: E402
@@ -58,18 +62,18 @@ chunks = corpus()
 print(f"{len(chunks)} chunks: " + ", ".join(f"{n}:{len(t)}" for n, t, _ in chunks), flush=True)
 dt = torch.float32 if a.dtype == "fp32" else torch.bfloat16
 t0 = time.time()
-model = AutoModelForCausalLM.from_pretrained(a.model_dir, dtype=dt)
+model = AutoModelForCausalLM.from_pretrained(a.ref_dir or a.model_dir, dtype=dt).to(a.device)
 model.eval()
 print(f"loaded {type(model).__name__} {a.dtype} in {time.time() - t0:.0f}s", flush=True)
 
 
 def logprobs(ids, skip):
     with torch.no_grad():
-        lg = model(torch.tensor([ids])).logits[0, skip:-1].float()
+        lg = model(torch.tensor([ids], device=a.device)).logits[0, skip:-1].float().cpu()
     return torch.log_softmax(lg, -1)
 
 
-ref_tag = f"ref-{a.dtype}"
+ref_tag = f"ref-{a.dtype}" + (f"-{os.path.basename(os.path.normpath(a.ref_dir))}" if a.ref_dir else "")
 for i, (name, ids, skip) in enumerate(chunks):
     f = f"{a.work}/{ref_tag}-{i}.npy"
     if os.path.exists(f):
@@ -101,17 +105,18 @@ res = {}
 # plans are ';'-separated: "q8" (all Q8_0), "q4" (all Q4_0), "q4=mlp+mlp_down" (only those roles Q4_0, the rest Q8_0,
 # the exporter's --q4 mlp,mlp_down)
 for pi, plan in enumerate(a.plans.split(";")):
+    assert plan in ("none", "q8", "q4") or plan.startswith("q4="), plan
     q4roles = ALL_ROLES if plan == "q4" else set(plan[3:].split("+")) if plan.startswith("q4=") else set()
     assert q4roles <= ALL_ROLES, plan
-    if pi:  # fresh weights for the next plan (one copy of the model in RAM)
+    if pi or a.ref_dir:  # fresh weights for the next plan (one copy of the model in RAM), or the model-dir after the ref
         del model
-        model = AutoModelForCausalLM.from_pretrained(a.model_dir, dtype=dt); model.eval()
+        model = AutoModelForCausalLM.from_pretrained(a.model_dir, dtype=dt).to(a.device); model.eval()
     t0 = time.time()
     n_q = 0
     for n, p in model.named_parameters():
-        if p.dim() != 2:
+        if p.dim() != 2 or plan == "none":
             continue
-        w = p.detach().float().numpy()
+        w = p.detach().float().cpu().numpy()
         if n.split(".")[-2] in ROLE:
             fq = q4_deq if ROLE[n.split(".")[-2]] in q4roles else q8_deq
         elif "embed_tokens" in n or "lm_head" in n:
@@ -144,4 +149,4 @@ for pi, plan in enumerate(a.plans.split(";")):
               f"top1 {100 * r[c]['top1']:.1f}% PPL ref {r[c]['ppl_ref']:.3f} quant {r[c]['ppl_q']:.3f}", flush=True)
     res[plan] = r
 if a.out:
-    json.dump(dict(model=a.model_dir, dtype=a.dtype, len=a.len, long_len=a.long_len, results=res), open(a.out, "w"), indent=1)
+    json.dump(dict(model=a.model_dir, ref=a.ref_dir or a.model_dir, dtype=a.dtype, len=a.len, long_len=a.long_len, results=res), open(a.out, "w"), indent=1)

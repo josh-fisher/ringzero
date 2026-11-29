@@ -1,0 +1,61 @@
+hf_base.jsonl fast: first call right (args rules included) 278/380 = 73.2% [68.5, 77.4]
+hf_base.jsonl hand: first call right (args rules included) 84/132 = 63.6% [55.2, 71.3]
+hf_lora.jsonl fast: first call right (args rules included) 365/380 = 96.1% [93.6, 97.6]
+hf_lora.jsonl hand: first call right (args rules included) 117/132 = 88.6% [82.1, 93.0]
+
+| set | class | n | A | B |
+|---|---|---:|---:|---:|
+| fast | ask_user | 16 | 3 | 15 |
+| fast | chained | 9 | 6 | 7 |
+| fast | code_python | 16 | 15 | 16 |
+| fast | code_wasm | 16 | 6 | 16 |
+| fast | correction | 16 | 15 | 16 |
+| fast | files_read | 17 | 15 | 15 |
+| fast | files_rm | 13 | 4 | 13 |
+| fast | files_write | 17 | 16 | 17 |
+| fast | indirect | 16 | 14 | 15 |
+| fast | known_fail | 14 | 8 | 12 |
+| fast | log | 16 | 16 | 16 |
+| fast | long_noisy | 13 | 13 | 13 |
+| fast | malformed_args | 15 | 12 | 15 |
+| fast | memory | 15 | 10 | 15 |
+| fast | mixed_lang | 13 | 10 | 13 |
+| fast | multi_step | 11 | 11 | 11 |
+| fast | multi_turn | 11 | 8 | 11 |
+| fast | near_tie | 15 | 12 | 14 |
+| fast | no_tool | 16 | 11 | 13 |
+| fast | power | 7 | 4 | 7 |
+| fast | risky_yn | 14 | 9 | 14 |
+| fast | settings_agent | 12 | 11 | 11 |
+| fast | settings_shell | 17 | 5 | 17 |
+| fast | slot_answer | 12 | 12 | 12 |
+| fast | sysinfo | 15 | 15 | 14 |
+| fast | typo | 14 | 10 | 13 |
+| fast | unix_tree | 14 | 7 | 14 |
+| hand | ask_user | 6 | 2 | 6 |
+| hand | chained | 2 | 0 | 1 |
+| hand | code_python | 5 | 4 | 5 |
+| hand | code_wasm | 4 | 1 | 4 |
+| hand | correction | 4 | 2 | 3 |
+| hand | files_read | 8 | 7 | 7 |
+| hand | files_rm | 5 | 1 | 4 |
+| hand | files_write | 6 | 5 | 6 |
+| hand | indirect | 4 | 4 | 4 |
+| hand | known_fail | 5 | 2 | 4 |
+| hand | log | 5 | 4 | 5 |
+| hand | long_noisy | 4 | 4 | 4 |
+| hand | malformed_args | 4 | 4 | 3 |
+| hand | memory | 7 | 5 | 5 |
+| hand | mixed_lang | 3 | 3 | 3 |
+| hand | multi_step | 3 | 2 | 2 |
+| hand | multi_turn | 5 | 4 | 3 |
+| hand | near_tie | 4 | 3 | 3 |
+| hand | no_tool | 6 | 3 | 4 |
+| hand | power | 4 | 0 | 4 |
+| hand | risky_yn | 4 | 3 | 4 |
+| hand | settings_agent | 5 | 3 | 5 |
+| hand | settings_shell | 6 | 2 | 6 |
+| hand | slot_answer | 5 | 4 | 5 |
+| hand | sysinfo | 7 | 6 | 6 |
+| hand | typo | 5 | 4 | 5 |
+| hand | unix_tree | 6 | 2 | 6 |

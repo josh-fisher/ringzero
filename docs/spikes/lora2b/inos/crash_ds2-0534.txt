@@ -1,0 +1,13 @@
+ringzero[main]> leggi 16 byte da /dev/random
+[grammar] on: 24 tok, 0 masked (0 forced), mask 0 us avg 0 us max, check 752 ns/tok -> valid call
+[prefill] 104 tok in 758.83 ms (137.05 tok/s)  [decode] 25 tok in 410.04 ms (58.53 tok/s, output 0 ms)  cores 8  ctx 2048/32768 (6%)  spec 18/18 accepted (1
+[tool] cat(path=/dev/random)
+[tool] -> error: is a device: read it with a program, e.g. head -c 16 /dev/urandom
+[grammar] on: 43 tok, 0 masked (0 forced), mask 0 us avg 0 us max, check 782 ns/tok -> valid call
+[prefill] 52 tok in 386.06 ms (134.69 tok/s)  [decode] 44 tok in 885.74 ms (48.54 tok/s, output 0 ms)  cores 8  ctx 2146/32768 (6%)  spec 28/33 accepted (84
+[tool] run_wasm(path=head, args=-16 /dev/urandom)
+[tool] -> ?????g+?
+[grammar] on: 511 tok, 0 masked (0 forced), mask 0 us avg 0 us max, check 705 ns/tok -> unfinished call
+[prefill] 1414 tok in 10191.55 ms (138.74 tok/s)  [decode] 512 tok in 16725.49 ms (30.55 tok/s, output 0 ms)  cores 8  ctx 4074/32768 (12%)  spec 135/210 ac
+[tool] write_file(path=/tmp/output.txt, content=????g+?
+*** EXCEPTION vec=14 (#PF page fault) err=0x0 rip=0xffffffff80046700 cr2=0xffffffff811f7000 rsp=0xffff80007ff88e80 cs=0x28 rflags=0x10016 lapic=0 -> halt
