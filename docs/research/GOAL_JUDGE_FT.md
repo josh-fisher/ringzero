@@ -150,3 +150,109 @@ python3 $D/eval_ft.py $G/states2.jsonl $G/scores2.json OUT/scores.json DATA/val.
 - Synthetic results are templates or borrowed real results; synthetic labels are right by construction, real labels
   inherit the rescore's strictness.
 - Nothing was ported or run in-OS.
+
+## T105 calibration
+
+Question: T103's validation threshold (0.036, fitted on mostly tooleval300 traces of older kernels) flags only 1 to 2%
+of the right test turns, and 4B recall at it is 45%. Does a threshold fitted on fresh in-OS traces of a newer kernel
+reach the gate, and does it transfer to the T97 test half and back?
+
+Short answer: **yes on both models and in both directions, go for a kernel port, with one strong caveat: the fresh
+traces are mostly not new.** Per-model thresholds (4B 0.353, 2B 0.737 to 0.761) catch 55 to 57% of the failed 4B turns
+and 79% of the failed 2B turns at 4 to 6% false "no", whichever run they are fitted on. The thresholds are about 10 to
+20 times the T103 validation one, and they differ between models: one threshold for both does not work.
+
+### Setup
+
+- Weights: the merged T103 folder on the GPU host (`~/t103/out/model`), reloaded from disk with `DecisionModel` and
+  scored with train.py's own items and readout (`score_cal.py`, through fleet, about 20 s per run, peak VRAM 5.5 GiB).
+- Calibration data: T98's EVAL v2 fast runs on its grammar build (4B q4 and 2B q8, the same fast subset and protocol
+  as T97), **odd eids only**: 195 turns per model, 28 failed 4B and 56 failed 2B turns. States are built by
+  `goaljudge/states.py` (its per-row code is now a function, `row_of`; `states.jsonl` rebuilds byte for byte) with the
+  final answer dropped as in T102 (`t98_states.py`). Verdicts: `tools/toolds2/rescore.py` against the cleaned T96
+  labels of `docs/spikes/toolds2/eval_dev.jsonl`, joined by eid. None of these traces was used in training (T103
+  trained on even eids and on tooleval300 runs only).
+- Comparison data: the T97 test half (odd eids of `goaljudge/states2.jsonl`), as in T101 to T103.
+- Threshold rule as before: the largest threshold with at most 5% false "no" on the right turns of the fitting set,
+  per model. Recall = failed turns judged "no", fno = right turns judged "no", 95% Wilson intervals in brackets.
+
+### Reload check
+
+Merged folder from disk against T103's in-memory LoRA scores on the T97 test half: AUROC 0.919 vs 0.918 (4B turns),
+0.962 vs 0.962 (2B turns); largest change of one P(goal reached) 0.045 (4B) and 0.100 (2B), from the bf16 merge.
+T103's numbers reproduce. Batching also moves single scores a little: the T98 4B turns scored in a run of their own
+gave a threshold of 0.339, scored together with the 2B turns 0.353; the table below uses the second run, the recall and
+fno counts change by at most one turn.
+
+### Results
+
+| fit on | applied to | turns | recall [95% CI] | false no [95% CI] | fixable caught |
+|---|---|---|---|---|---|
+| T98 4B (t 0.353) | T97 test half | 4B | 16/29 = 55% [38-72] | 8/166 = 5% [2-9] | 8/12 |
+| T98 2B (t 0.761) | T97 test half | 2B | 45/57 = 79% [67-88] | 8/138 = 6% [3-11] | 27/31 |
+| T97 4B (t 0.353) | T98 | 4B | 16/28 = 57% [39-73] | 8/167 = 5% [2-9] | 7/10 |
+| T97 2B (t 0.737) | T98 | 2B | 44/56 = 79% [66-87] | 6/139 = 4% [2-9] | 26/30 |
+| T98 + T97 2B (t 0.749) | T97 / T98 | 2B | 45/57 = 79% / 44/56 = 79% | 7/138 = 5% / 6/139 = 4% | - |
+| T103 val (t 0.036) | T98 | 4B | 13/28 = 46% [30-64] | 2/167 = 1% [0-4] | 7/10 |
+| T103 val (t 0.036) | T98 | 2B | 38/56 = 68% [55-79] | 3/139 = 2% [1-6] | 24/30 |
+
+AUROC on T98: 0.919 (4B turns) and 0.962 (2B turns), the same as on the T97 test half. The 4B thresholds fitted on
+the two runs are equal (0.353); the 2B ones differ by 0.024, and the T98 one lands at 8/138 = 5.8% false "no" on T97,
+one turn over the line; the threshold fitted on both runs (0.749) stays at 5% and 4% with the same recall.
+
+**The two runs are not independent.** They hold the same items, run at temperature 0 on close kernels: 143 of the 195
+4B states and 147 of the 195 2B states are identical text in both runs, and only one verdict per model differs. The
+transfer above is therefore mostly a transfer to the same traces. The part of T98 that is new data is small: 52 4B
+turns with 2 failed (both caught, 2/50 false "no") and 48 2B turns with 5 failed (3 caught, 0/43 false "no") at the
+T97-fitted thresholds. That is consistent with the table, but it cannot confirm it.
+
+Across models the thresholds do not transfer: the 2B threshold on 4B turns gives 19/28 = 68% recall at 19/167 = 11%
+false "no"; the 4B threshold on 2B turns 41/56 = 73% at 3/139 = 2% (safe, but below the 2B optimum). The kernel needs
+one threshold per model.
+
+### Italian vs English
+
+At the T98-fitted thresholds, recall / false "no" (AUROC):
+
+| set | 4B EN | 4B IT | 2B EN | 2B IT |
+|---|---|---|---|---|
+| T97 test half | 4/12, 3/88 (0.89) | 12/17, 5/68 (0.94) | 13/19, 6/81 (0.94) | 31/37, 2/48 (0.97) |
+| T98 | 4/11, 4/89 (0.88) | 12/17, 4/68 (0.94) | 12/18, 4/82 (0.93) | 31/37, 2/48 (0.97) |
+
+The T103 gap stays: English failed 4B turns are caught 4 times in 11 or 12 (33 to 36%), Italian ones 12 in 17 (71%).
+On 2B turns English is at 67 to 68%, so the gap there is smaller. The English 4B cell alone does not pass the gate.
+
+### Retry loop
+
+At the T98-fitted thresholds the judge catches 8 of 12 (T97) and 7 of 10 (T98) fixable failed 4B turns and 27 of 31
+and 26 of 30 fixable 2B turns. Scaled to 380 turns with half of the retries succeeding [E]: about +7 to +8 right 4B
+turns (+1.8 to +2.1 points) and +26 to +27 right 2B turns (+6.8 to +7.1 points), for 12 to 16 right turns per 380
+given an extra step [E]. The T101 safeguards (stop on a repeated call, no retry after a decline or a destructive call)
+still apply and cut the cost of the false "no" further.
+
+### Gate
+
+| gate | needed | measured (fit on one run, applied to the other) | verdict |
+|---|---|---|---|
+| failed 4B turns caught at <= 5% false "no" | >= 50% | 55% at 5% (T98 to T97), 57% at 5% (T97 to T98) | pass |
+| failed 2B turns caught at <= 5% false "no" | >= 50% | 79% at 6% (T98 to T97), 79% at 4% (T97 to T98); 79% at 4 to 5% with the pooled threshold | pass |
+| IT/EN parity | no gap beyond the interval | AUROC yes; recall on English 4B turns 33 to 36% | partial |
+
+**Go for a kernel port**, with per-model thresholds (4B 0.35, 2B 0.75, from both runs) and the T101 safeguards. Two
+things to check on the port before it ships: the thresholds on traces that are new items, not reruns (the EVAL v2
+test split, or T99's LoRA in-OS runs when they exist), and the English 4B recall, which is the weakest cell. The
+recall intervals are wide (29 and 57 failed turns): 55% on the 4B is 38 to 72%.
+
+### Files and rerun
+
+`docs/spikes/goaljudge-ft/`: `t98_states.py` (T98 states and verdicts), `score_cal.py` (GPU host: reload and score),
+`calib.py` (every number above), `res_cal.txt` (its output), `t98_states.jsonl` (the 390 T98 states with verdicts),
+`scores_cal.json` (the reloaded model's scores on the T97 and T98 states). The T98 raw outputs stay on the build box.
+
+```sh
+D=docs/spikes/goaljudge-ft; G=docs/spikes/goaljudge; R=T98_BUILD/t95   # T98's fast-run folders
+python3 $D/t98_states.py TOKENIZER.json T98.jsonl 4b=$R/4b-fast-0/eval.json,$R/4b-fast-200/eval.json \
+    2b=$R/2b-fast-0/eval.json,$R/2b-fast-200/eval.json                 # any Qwen3.5 tokenizer.json
+python3 $D/score_cal.py OUT/model CAL.json t97=$G/states2.jsonl t98=T98.jsonl   # GPU, next to train.py
+python3 $D/calib.py $G/states2.jsonl $D/t98_states.jsonl $D/scores_cal.json $D/scores_ft.json > $D/res_cal.txt
+```
