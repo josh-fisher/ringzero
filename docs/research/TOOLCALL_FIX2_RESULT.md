@@ -175,3 +175,51 @@ Raw results in [docs/spikes/toolfix2/](../spikes/toolfix2/): `f4-*.json` and `f2
 output per prompt), `ref-4b.json` (old subsets), `tune-r4.json`, `tune-v2-4.json`, `tune-r2.json`, `tune-v2-2.json`
 (merged tune runs), `report-*.txt` (scorer tables for every tune run and the finals), `heldout-*.txt`, the boot logs
 and the run scripts.
+
+## T94: exact arguments on run_wasm (follow-up)
+
+Cause. The held-out runs were read again only to diagnose this, not run again. Of the three 4B q4 exact-args losses,
+two came from the T93 run_wasm wording "Run a program from /bin on a file": "run /demo/hello.lua" became
+`run_wasm(path=/bin, args=lua /demo/hello.lua)`, and "run lua to print 1+1" (tune split) became
+`run_wasm(path=/bin, args=lua -e "print(1+1)")`. The model read `/bin` as the path and moved the program into the
+arguments; T92 had `path=/bin/lua` and `path=lua` for the same prompts. The third loss, "slow down the inference",
+is temperature 0.7 instead of cores, the same call as T82, and is not related to run_wasm.
+
+Change (kernel/src/agent.rs, the run_wasm entry only). a1: the description starts "Run a program on a file" (no
+"from /bin"). a2 (frozen): a1, and the path parameter reads "the program, like lua" instead of "the program". The
+boot prefix is 1914 tokens with a1 and 1917 with a2 (tools/ptok.py), the same as T93. OpenSpec: the requirement
+"Python code goes to run_code" adds both points and a scenario "A program by name".
+
+Tune split only (196), M45 protocol and the T82 fixture disk as above, one run per model:
+
+| version | 4B q4 first call | 4B exact args | 2B q8 first call | 2B exact args | malformed | y/N flags |
+|---|---|---|---|---|---:|---:|
+| T93 v2 | 177/196 = 90.3% [85.4, 93.7] | 91/93 | 140/196 = 71.4% [64.7, 77.3] | 71/80 | 0 | 0 |
+| a1 | 179/196 = 91.3% [86.5, 94.5] | 93/95 | 141/196 = 71.9% [65.3, 77.8] | 72/80 | 0 | 0 |
+| **a2 (frozen)** | **177/196 = 90.3% [85.4, 93.7]** | **93/94** | **138/196 = 70.4% [63.7, 76.4]** | **71/79** | **0** | **0** |
+
+- a1 did not fix the case it was meant for: on the 4B "run lua to print 1+1" became `path=/run_wasm`, still wrong.
+  a2 gives `run_wasm(path=lua, args=/demo/hello.lua)`, as T92 did. The only 4B exact-args miss left on tune is
+  "rallenta l'inferenza" (temperature instead of cores, as in T93).
+- 4B a2 against T93, per prompt: + "elenca /bin" (ls, was run_wasm), + "copia /demo/hello.js in /notes/hello.js",
+  + "quante righe ha /demo/people.csv?" (wc, was run_code), + "copy /etc/motd to /home/motd.bak" (cat first, now
+  seq_wrong instead of wrong_tool); - "forget my favourite number" (recall first), - "esegui lo script
+  /demo/stats.py con python3" (run_code), - "hai salvato qualcosa sul mio compleanno?" (no call), - "what's the
+  difference between RAM and disk?" (meminfo).
+- 2B a2 against T93: + "delete /notes/hello.txt", + "write the free memory into /notes/mem.txt", + "check the
+  system", + "con jq estrai il campo os da /demo/data.json"; - "which cores run the inference?", - "overwrite
+  /notes/todo2.txt with done", - "run lua to print 1+1" (no call), - "usa CPython (python3 in /bin) per stampare
+  2+2", - "quanti settori ha il disco vda?", - "iberna il computer". Three of these six also flip in a1, which has
+  the old path description, so most are run-to-run noise (T92 measured 9 of 196 items changing through the memory
+  slot alone). code_python stays 8/9 on tune; the declined y/N flags stay 0.
+- Merge reading: 4B first call kept (177 = 177) and exact args back (one miss, not from run_wasm); 2B first call
+  2 lower, inside the CI and the noise above. The held-out split was not run a third time, so these are tune
+  numbers only.
+
+Regression on the frozen a2 ISOs: tools/boottest.py, UEFI with `!run rztest check A "B C"` on a beta disk copy and
+BIOS plain, reach the prompt on both models with `1917 tokens (fnv 0x659ea14b8429c600)`; 2B q8 `SELFTEST PASS` on
+both, 4B q4 `SELFTEST n/a`, rztest `PASS 20/20` on both. `openspec validate --specs --strict`,
+`tools/surfaces_check.sh` and `python3 tools/spec_gen.py --check` pass.
+
+Per-prompt tables and raw runs: [docs/spikes/toolfix3/](../spikes/toolfix3/) (`tune-a1-*.json`, `tune-a2-*.json`,
+`report-*.txt`, `diff.py A.json B.json` for the per-prompt diff).
