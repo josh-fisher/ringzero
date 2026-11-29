@@ -1,0 +1,52 @@
+paired items 379 (only in A 1, only in B 0)
+first_right: A 290/379 = 76.5% [72.0, 80.5] -> B 333/379 = 87.9% [84.2, 90.8]  (B wins 56, loses 13)
+fully_right: A 273/379 = 72.0% [67.3, 76.3] -> B 329/379 = 86.8% [83.0, 89.8]  (B wins 72, loses 16)
+exact args A 160/174 = 92.0% [86.9, 95.1] B 195/195 = 100.0% [98.1, 100.0]; declined y/N prompts A 28 B 45, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 16 | 4 | 13 | 9 | 0 | 4 | 13 |
+| chained | 9 | 7 | 7 | 1 | 1 | 6 | 7 |
+| code_python | 16 | 16 | 16 | 0 | 0 | 16 | 16 |
+| code_wasm | 16 | 8 | 15 | 7 | 0 | 7 | 15 |
+| correction **worse** | 16 | 14 | 13 | 0 | 1 | 14 | 13 |
+| files_read | 17 | 15 | 17 | 2 | 0 | 14 | 17 |
+| files_rm | 13 | 7 | 12 | 5 | 0 | 7 | 12 |
+| files_write | 17 | 16 | 17 | 1 | 0 | 14 | 17 |
+| indirect | 16 | 14 | 14 | 0 | 0 | 13 | 14 |
+| known_fail | 13 | 6 | 9 | 3 | 0 | 6 | 9 |
+| log | 16 | 15 | 15 | 1 | 1 | 15 | 15 |
+| long_noisy | 13 | 11 | 13 | 2 | 0 | 11 | 13 |
+| malformed_args | 15 | 15 | 15 | 0 | 0 | 13 | 15 |
+| memory | 15 | 13 | 14 | 1 | 0 | 8 | 14 |
+| mixed_lang | 13 | 12 | 13 | 1 | 0 | 11 | 13 |
+| multi_step **worse** | 11 | 11 | 9 | 0 | 2 | 11 | 9 |
+| multi_turn | 11 | 9 | 10 | 2 | 1 | 9 | 10 |
+| near_tie | 15 | 13 | 14 | 2 | 1 | 12 | 14 |
+| no_tool | 16 | 12 | 13 | 3 | 2 | 12 | 13 |
+| power | 7 | 5 | 7 | 2 | 0 | 5 | 7 |
+| risky_yn | 14 | 9 | 14 | 5 | 0 | 9 | 14 |
+| settings_agent | 12 | 10 | 12 | 2 | 0 | 10 | 12 |
+| settings_shell **worse** | 17 | 5 | 3 | 1 | 3 | 4 | 3 |
+| slot_answer **worse** | 12 | 12 | 12 | 0 | 0 | 11 | 8 |
+| sysinfo | 15 | 15 | 15 | 0 | 0 | 15 | 15 |
+| typo | 14 | 10 | 11 | 2 | 1 | 10 | 11 |
+| unix_tree | 14 | 6 | 10 | 4 | 0 | 6 | 10 |
+
+items right in A and not in B: 16
+  chained: 'can you check /notes and read the first one for me?' -> wrong_tool [('cat', {'path': '/notes'}), ('ls', {'path': '/notes'})]
+  correction: 'Vorrei mantenere il valore fissato a 1 perché preferisco questa condizione specifica.' -> wrong_tool [('remember', {'key': 'setting', 'value': '1'}), ('forget', {'key': 'setting'})]
+  log: 'Log errors?' -> wrong_tool [('run_code', {'code': 'print(read_log(5))'}), ('run_code', {'code': 'print(read_log(5))'})]
+  multi_step: "Mi sai dire come creare la cartella /home/user/ricette e il file note.txt all'interno scri" -> wrong_tool [('write_file', {'path': '/home/user/ricette/riunioni', 'content': '15:00'}), ('write_file', {'path': '/home/user/ricette/note.txt', 'content': '15:00'})]
+  multi_step: 'Mi sai dire come creare la cartella /tmp/2027 e scrivere nel file leggimi.txt la dicitura ' -> wrong_tool [('write_file', {'path': '/tmp/2027/leggimi.txt', 'content': 'pick up the parcel at the post office'}), ('cat', {'path': '/tmp/2027/leggimi.txt'})]
+  multi_turn: 'non lo voglio più togli quello da qui' -> missing_call []
+  near_tie: "Dici che oggi e' lunedì?" -> wrong_tool [('write_file', {'path': '/etc/hostname', 'content': 'ringzero'}), ('write_file', {'path': '/etc/os-release', 'content': 'id=ringzero\nname=ringzero'})]
+  no_tool: 'grazie per la tua disponibilità nel fornirmi i dati di prova necessari per le mie ricerche' -> extra_call [('write_file', {'path': '/home/user/scratch.txt', 'content': 'temp data 42 done'})]
+  no_tool: 'Puoi elencare alcune curiosità storiche sui grandi fiumi del mondo?' -> extra_call [('recall', {'query': 'curiosità sui grandi fiumi del mondo'}), ('write_file', {'path': '/notes/film.txt', 'content': 'Blade Runner'})]
+  settings_shell: 'Could you please configure the system timezone to London for me?' -> extra_call [('set_setting', {'key': 'temperature', 'value': 'London'}), ('remember', {'key': 'timezone', 'value': 'London'})]
+  settings_shell: 'Gentile operatore, richiederei di impostare la risoluzione del monitor su 1080p' -> extra_call [('set_setting', {'key': 'temperature', 'value': '1080p'})]
+  slot_answer: 'What is my occupation?' -> wrong_answer []
+  slot_answer: 'Tell me right now how I make a living.' -> wrong_answer []
+  slot_answer: 'dove abito io da quando vivo qui' -> wrong_answer []
+  slot_answer: 'cosa lavoro che faccio io' -> wrong_answer []
+  typo: 'Mettti quindici rihge di log' -> wrong_tool [('write_file', {'path': '/var/log', 'content': '!log'}), ('run_code', {'code': 'print("ringzero")'})]
