@@ -1,0 +1,33 @@
+{
+ "model": "models--Qwen--Qwen3.5-4B",
+ "paragraphs": 300,
+ "tokens_scored": 52287,
+ "neurons": [
+  {
+   "layer": 14,
+   "neuron": 8949,
+   "dose": 1.0,
+   "median_resid_norm": 10.427452087402344,
+   "w_down_col_norm": 0.4647177457809448,
+   "s": 22.438248123878527,
+   "vector_norm": 10.427452087402344,
+   "neuron_act_mean": -0.0038783710915595293,
+   "neuron_act_p99_abs": 0.1787109375,
+   "neuron_act_max": 1.28125,
+   "neuron_act_min": -0.8671875
+  },
+  {
+   "layer": 13,
+   "neuron": 7956,
+   "dose": -1.0,
+   "median_resid_norm": 9.678470611572266,
+   "w_down_col_norm": 0.4182725250720978,
+   "s": 23.13914979212174,
+   "vector_norm": 9.678471565246582,
+   "neuron_act_mean": -0.0032225509639829397,
+   "neuron_act_p99_abs": 0.22265625,
+   "neuron_act_max": 0.92578125,
+   "neuron_act_min": -0.9921875
+  }
+ ]
+}
