@@ -7,7 +7,7 @@ set -eu
 CK=$1; PY=${PY:-$HOME/fleet-work/rz/.venv/bin/python}
 BASE=$(ls -d ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/*)
 M=merged-$(basename $CK)
-$PY merge.py --base $BASE --adapter $CK --out $M --check lora_val.jsonl
+[ -s $M/model.safetensors-00001-of-00001.safetensors ] || $PY merge.py --base $BASE --adapter $CK --out $M --check lora_val.jsonl
 K="$PY rz/tools/q4_kld.py --dtype bf16 --device cuda --prose rz/docs"
 $K --model-dir $BASE --plans "q8" --work kld/base --out kld_base_q8.json                         # control
 $K --model-dir $M --ref-dir $BASE --plans "none;q8" --work kld/vsbase --out kld_${M}_vs_base.json # gate vs base

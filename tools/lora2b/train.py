@@ -36,6 +36,7 @@ ap.add_argument("--max-val", type=int, default=0, help="cap the validation recor
 ap.add_argument("--max-suffix", type=int, default=900)
 ap.add_argument("--tok-budget", type=int, default=640, help="padded suffix tokens per batch")
 ap.add_argument("--seed", type=int, default=7)
+ap.add_argument("--stop-at", type=int, default=0, help="stop after this step (the schedule stays that of the full run)")
 ap.add_argument("--prefix-grad", action="store_true", help="backprop through the boot prefix too (exact, but its graph "
                 "takes about 8 GB: OOM at 16 GB beyond tiny batches); default: the prefix runs with the current LoRA weights "
                 "and no gradient, the suffix with gradient (truncated gradient, exact loss)")
@@ -235,7 +236,7 @@ for s, b in enumerate(plan, 1):
     sched.step(); opt.zero_grad(set_to_none=True); torch.cuda.empty_cache() if oom and oom[-1][0] == s else None
     if s % 20 == 0:
         print(json.dumps(dict(step=s, loss=float(t / k), lr=sched.get_last_lr()[0], wall=round(time.time() - t0))), flush=True)
-    if s % a.eval_every == 0 or s == steps:
+    if s % a.eval_every == 0 or s == steps or s == a.stop_at:
         r = evaluate()
         r.update(step=s, wall=time.time() - t0, peak_gb=torch.cuda.max_memory_allocated() / 2**30)
         print(json.dumps(r), flush=True); log.write(json.dumps(r) + "\n"); log.flush()
@@ -244,5 +245,7 @@ for s, b in enumerate(plan, 1):
         if best is None or key > best[0]:
             best = (key, s)
             json.dump(dict(best_step=s, **r), open(os.path.join(a.out, "best.json"), "w"))
+    if s == a.stop_at:
+        break
 print(json.dumps(dict(done=True, steps=steps, oom_skipped=len(oom), wall=time.time() - t0, best_step=best[1],
                       peak_gb=torch.cuda.max_memory_allocated() / 2**30)), flush=True)
