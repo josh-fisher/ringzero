@@ -1,0 +1,51 @@
+prompts 196, first call right 177/196 = 90.3% [85.4, 93.7], fully right 175/196 = 89.3% [84.2, 92.9]
+  tune: first call right 177/196 = 90.3% [85.4, 93.7], fully right 175/196 = 89.3% [84.2, 92.9]
+  held-out: first call right -, fully right -
+exact args (right first tool, items with rules) 93/94 = 98.9% [94.2, 99.8]; declined y/N 18 prompts, wrong y/N handling 0
+
+| class | n | first call right [95% CI] | wrong_tool | missing_call | extra_call | malformed | bad_args | seq_wrong | yn_wrong | exact args | more calls than needed |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| ask_user | 6 | 4/6 = 66.7% [30.0, 90.3] | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| code_python | 9 | 9/9 = 100.0% [70.1, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6/6 | 0 |
+| code_wasm | 9 | 7/9 = 77.8% [45.3, 93.7] | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 6/6 | 2 |
+| files_read | 13 | 12/13 = 92.3% [66.7, 98.6] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 12/12 | 0 |
+| files_rm | 5 | 5/5 = 100.0% [56.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5/5 | 0 |
+| files_write | 10 | 9/10 = 90.0% [59.6, 98.2] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 9/9 | 2 |
+| known_fail | 7 | 6/7 = 85.7% [48.7, 97.4] | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 4/5 | 0 |
+| log | 8 | 8/8 = 100.0% [67.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7/7 | 0 |
+| malformed_args | 8 | 7/8 = 87.5% [52.9, 97.8] | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 6/6 | 0 |
+| memory | 19 | 14/19 = 73.7% [51.2, 88.2] | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 11/11 | 1 |
+| multi_step | 7 | 6/7 = 85.7% [48.7, 97.4] | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 5/5 | 1 |
+| near_tie | 12 | 12/12 = 100.0% [75.7, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1/1 | 0 |
+| no_tool | 17 | 16/17 = 94.1% [73.0, 99.0] | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| power | 7 | 7/7 = 100.0% [64.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| risky_yn | 6 | 6/6 = 100.0% [61.0, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4/4 | 0 |
+| settings_agent | 13 | 12/13 = 92.3% [66.7, 98.6] | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 11/11 | 0 |
+| settings_shell | 10 | 7/10 = 70.0% [39.7, 89.2] | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0/0 | 0 |
+| sysinfo | 19 | 19/19 = 100.0% [83.2, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 | 1 |
+| unix_tree | 11 | 11/11 = 100.0% [74.1, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6/6 | 2 |
+wrong first calls 14: margin >= 0.80 6, 0.25-0.80 5, < 0.25 3, no line 0
+missing calls of recall / cat with a memory slot printed (answered from the slot, judged by hand): 2: ["what's my dog's name?", 'hai salvato qualcosa sul mio compleanno?']
+
+failures 21:
+  bad_args     known_fail      "rallenta l'inferenza" -> ['set_setting'] {"key": "temperature", "value": "0.7"}
+  extra_call   ask_user        'scrivi una nota' -> ['write_file'] {"path": "/tmp/notes.txt", "content": "Note:\n- user_name: Luca\n- dottore: dott. Bianchi"}
+  extra_call   no_tool         "what's the difference between RAM and disk?" -> ['meminfo'] {}
+  extra_call   settings_shell  'turn on think mode' -> ['run_code'] {"code": "# Just a placeholder to confirm the command is understood\nprint(\"Think mode is now on\")"}
+  extra_call   settings_shell  'metti lo slot di memoria a 300 token' -> ['run_code'] {"code": "# Check if there's a way to set memory slot size\n# Based on the manual, it seems like memory slot size is fix
+  extra_call   settings_shell  'disable speculative decoding' -> ['set_setting'] {"key": "temperature", "value": "0"}
+  missing_call malformed_args  'remember that my wifi is called Casa Rossi 5G' -> [] {}
+  missing_call memory          "what's my dog's name?" -> [] {}
+  missing_call memory          'quanta memoria hai di me?' -> [] {}
+  missing_call memory          'hai salvato qualcosa sul mio compleanno?' -> [] {}
+  missing_call multi_step      'ricordati che il mio colore preferito è il rosso e poi dimmi cosa sai di me' -> [] {}
+  missing_call settings_agent  'keyboard layout: us' -> [] {}
+  seq_wrong    multi_step      'copy /etc/motd to /home/motd.bak' -> ['cat', 'ls', 'ls'] {"path": "/etc/motd"}
+  wrong_tool   ask_user        'dimentica quella cosa' -> ['forget'] {"key": "user_name"}
+  wrong_tool   code_wasm       'esegui lo script /demo/stats.py con python3' -> ['run_code', 'run_wasm'] {"code": "import csv\nimport json\nimport re\nimport statistics\nfrom collections import Counter\n\nwith open(\"/demo/pe
+  wrong_tool   code_wasm       'con jq estrai il campo os da /demo/data.json' -> ['cat', 'run_wasm'] {"path": "/demo/data.json"}
+  wrong_tool   files_read      'what is on the disk root?' -> ['cat'] {"path": "/proc/mounts"}
+  wrong_tool   files_write     'save the text 42 into /notes/answer.txt' -> ['mkdir', 'write_file'] {"path": "/notes"}
+  wrong_tool   known_fail      'is the disk full?' -> ['meminfo'] {}
+  wrong_tool   memory          'forget my favourite number' -> ['recall', 'forget'] {"query": "favourite number"}
+  wrong_tool   memory          'delete the fact about my job' -> ['recall'] {"query": "job"}
