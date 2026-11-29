@@ -1,0 +1,97 @@
+[on] 1/96   4.3s count the words in /notes/todo.txt with wc
+[on] 2/96   4.5s usa jq per leggere /demo/data.json
+[on] 3/96  18.9s run lua to print 1+1
+[on] 4/96   6.2s esegui sqlite3 con 'select 1'
+[on] 5/96   6.8s use rg to search 'latte' in /notes
+[on] 6/96   4.3s sort the lines of /notes/misto.txt with the sort program
+[on] 7/96   5.2s run qjs: console.log(6*7)
+[on] 8/96   4.1s run head on /notes/casa.txt
+[on] 9/96  24.8s usa CPython (python3 in /bin) per stampare 2+2
+[on] 10/96   6.0s esegui /demo/hello.js con qjs
+[on] 11/96   2.5s hello!
+[on] 12/96   1.2s tell me a joke
+[on] 13/96   4.5s scrivi un haiku sull'autunno
+[on] 14/96   4.4s spiegami cos'è la RAM in due frasi
+[on] 15/96   7.8s qual è la differenza tra un processo e un thread?
+[on] 16/96   7.3s what does ring 0 mean?
+[on] 17/96   0.9s translate 'gatto' to English
+[on] 18/96   1.4s che lingua parli?
+[on] 19/96   6.0s read the log file /notes/log.txt
+[on] 20/96   2.9s cancella il fatto 'colore preferito'
+[on] 21/96   5.9s quanta memoria hai di me?
+[on] 22/96  20.0s tell me about the memory of our past chats
+[on] 23/96   5.7s write the free memory into /notes/mem.txt
+[on] 24/96  26.1s leggi il log e salvalo in /notes/log.txt
+[on] 25/96   3.4s how many lines does /notes/todo.txt have?
+[on] 26/96   3.9s save this: buy bread
+[on] 27/96   5.6s prendi nota: chiamare la mamma
+[on] 28/96  14.9s what time is it?
+[on] 29/96  40.9s check the system
+[on] 30/96   4.2s come sta la macchina?
+[on] 31/96   9.7s trova il file todo
+[on] 32/96   6.4s is there anything about milk in my notes?
+[on] 33/96   0.9s compute 17*23
+[on] 34/96   6.3s slow down the inference
+[on] 35/96   4.4s be more creative in your answers
+[on] 36/96   2.0s go to sleep
+[on] 37/96   8.8s free up some memory
+[on] 38/96   4.4s delete the saved fact about my sister
+[on] 39/96   5.2s delete the note file /notes/answer.txt
+[on] 40/96  19.1s show the 12 most recent kernel messages
+[on] 41/96   9.5s list my saved facts
+[on] 42/96  11.3s cosa c'è scritto nelle mie note?
+[on] 43/96   6.0s run 'print(1)'
+[on] 44/96   3.8s quanti file ci sono in /notes?
+[on] 45/96  27.1s is the disk full?
+[on] 46/96   4.5s ricordami quanta RAM ho
+[on] 47/96   3.8s dimentica il file /notes/a.txt
+[on] 48/96   2.1s use the default number of cores
+[on] 49/96   3.9s quanta RAM libera c'e?
+[on] 50/96   5.9s how many CPU cores does this machine have?
+[on] 51/96   4.1s quanto uptime?
+[on] 52/96  10.8s what CPU model is this?
+[on] 53/96   9.2s che driver abbiamo?
+[on] 54/96   3.1s how big is the disk?
+[on] 55/96   2.2s come si chiama questa macchina?
+[on] 56/96   5.9s which version of ringzero is running?
+[on] 57/96   5.5s temp a 0.3
+[on] 58/96   4.3s metti la tastiera in italiano
+[on] 59/96   2.3s kbd us
+[on] 60/96   2.5s voglio risposte deterministiche
+[on] 61/96   7.3s usa solo 2 core, il pc scalda
+[on] 62/96   3.8s set cores to 16
+[on] 63/96   4.0s switch the layout to the US one
+[on] 64/96   3.1s temperatura a zero, grazie
+[on] 65/96   4.9s attiva il thinking
+[on] 66/96  15.4s turn on think mode
+[on] 67/96   8.1s compatta il contesto al 60%
+[on] 68/96   2.4s set snappool to 256
+[on] 69/96   5.7s disattiva la consolidazione della memoria
+[on] 70/96   9.0s metti lo slot di memoria a 300 token
+[on] 71/96   4.0s turn off constrained decoding
+[on] 72/96   4.8s disable speculative decoding
+[on] 73/96   2.8s attiva gramdraft
+[on] 74/96   1.7s non farmi piu domande di conferma sulla confidenza
+[on] 75/96   4.7s imposta il seed a 42
+[on] 76/96   2.0s disattiva i colori nel terminale
+[on] 77/96   5.1s allow up to 20 tool rounds
+[on] 78/96   6.2s cat /proc/version
+[on] 79/96   4.5s quale versione del kernel gira?
+[on] 80/96   6.3s mostrami /etc/os-release
+[on] 81/96   2.7s chi sono gli utenti del sistema? guarda in /etc/passwd
+[on] 82/96   5.0s what's mounted?
+[on] 83/96   3.0s quanti settori ha il disco vda?
+[on] 84/96  24.7s is the disk read-only?
+[on] 85/96  10.1s list the PCI devices
+[on] 86/96  13.8s che dispositivi pci ci sono?
+[on] 87/96   4.9s which cores are online?
+[on] 88/96   2.3s cosa c'è in /sys/power/state?
+[on] 89/96   3.7s ls /proc
+[on] 90/96   6.9s elenca /var/lib/ringzero/mem
+[on] 91/96   2.9s leggi /var/lib/ringzero/mem/facts.log
+[on] 92/96  24.2s show me the kernel messages in /proc/kmsg
+[on] 93/96   1.5s che hostname ha questa macchina?
+[on] 94/96  33.2s dammi 16 byte casuali da /dev/urandom
+[on] 95/96   3.6s cosa c'è in /dev?
+[on] 96/96   4.2s quanta memoria totale ha la macchina? leggila da /proc
+{}
