@@ -4,7 +4,7 @@
 // Gated DeltaNet (conv4 + SiLU, l2norm, decay / beta, recurrent state, gated RMSNorm), residual, RMSNorm, SwiGLU MLP;
 // final norm and the tied (or v4 untied) lm_head. Every projection goes through arm/matmul.S (bit exact against the
 // x86 kernel); the vector kernels of arm/math.S do the norms, SiLU and the attention dots.
-// Usage: rzfwd MODEL.asmbin IDS.bin [-t THREADS] [-n MAXTOK] [-o OUT.logits] [-g NGEN]
+// Usage: rzfwd MODEL.asmbin IDS.bin [-t THREADS (default: online CPUs - 1)] [-n MAXTOK] [-o OUT.logits] [-g NGEN]
 //   IDS.bin = u32 token ids (arm/ref/x86_logits writes them with the engine's tokenizer).
 //   -o: the logits of every prompt position (f32 x vocab each, same layout as x86_logits). -g: greedy decode after the
 //   prompt, prints the ids, the text and tok/s.
@@ -203,7 +203,7 @@ static void *zalloc(size_t n) { void *p = calloc(1, n); if (!p) { perror("calloc
 
 int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "usage: %s MODEL IDS [-t T] [-n MAXTOK] [-o OUT] [-g NGEN]\n", argv[0]); return 2; }
-    int thr = 8, ngen = 0; long maxtok = 1 << 30; const char *outp = 0;
+    int thr = rz_ncpu(), ngen = 0; long maxtok = 1 << 30; const char *outp = 0;
     for (int i = 3; i + 1 < argc; i += 2) {
         if (!strcmp(argv[i], "-t")) thr = atoi(argv[i + 1]);
         else if (!strcmp(argv[i], "-n")) maxtok = atol(argv[i + 1]);

@@ -159,7 +159,8 @@ kernel with a 16-byte load, `ushr #4` / `and #0x0f` and `sub #8`: low nibbles ar
 16-31, as in the x86 `Q4_1ROW_4BLK`.
 
 **Threading.** `pool.c` keeps persistent pthread workers that spin on a generation counter (and yield after 2000
-spins). Thread 0 is the caller, as the BSP is in `smp.asm`. The jobs are the x86 ones: matmul row ranges, attention
+spins; since T107 the caller's wait for the workers yields the same way, and `rzfwd` without `-t` uses the online
+CPUs minus one, docs/research/UPSTREAM_PERF_PORT.md). Thread 0 is the caller, as the BSP is in `smp.asm`. The jobs are the x86 ones: matmul row ranges, attention
 heads and DeltaNet value heads. The split is static and even, so on an M1 Max with 8 P cores and 2 E cores (and
 other load) a slow core holds up the step. See the remaining work list.
 

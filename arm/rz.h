@@ -42,4 +42,5 @@ void rz_pool_init(int n);
 void rz_pool_run(rz_job fn, void *arg);
 void rz_pool_stop(void);
 int rz_pool_n(void);
+int rz_ncpu(void);  // default thread count: online CPUs - 1
 #endif
