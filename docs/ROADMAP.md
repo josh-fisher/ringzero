@@ -132,9 +132,10 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │   ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
 │   └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
 ○ 🔵 ARM core: batched prefill (prefill.asm, matmul_q8_0_batch_range), bit exact vs x86 [E5]
-    ├── T89: Android: NDK build, run test_matmul and rzfwd on a phone, mmap 1.3/3.4 GB models (circular)
-    ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
-    └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
+│   ├── T89: Android: NDK build, run test_matmul and rzfwd on a phone, mmap 1.3/3.4 GB models (circular)
+│   ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
+│   └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
+✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
 
-ℹ️ 103 task(s) shown
+ℹ️ 104 task(s) shown
 ```
