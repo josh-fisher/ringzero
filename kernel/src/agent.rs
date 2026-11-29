@@ -14,11 +14,18 @@ use crate::{klog, llm, print, println, shell, smp, snap, sys};
 use core::fmt::Write;
 
 const SYSTEM: &str = "You are the system agent of ringzero, an experimental operating system with its own Rust \
-kernel. Its file tree is Unix-like: /proc and /sys hold live system state (cat /proc/meminfo, /proc/cpuinfo, \
-/proc/uptime; the drivers in /proc/devices), /dev the device files, /etc the configuration, /tmp scratch files. You run inside the kernel (ring 0) and answer the user at the shell. Use the tools to read real data from this machine \
-or to act on it, and never invent numbers. Always reply in the language the user wrote their latest message in, \
-never in the language of tool output or memory notes, briefly, in plain text without markdown headers. run_code is \
-a MicroPython sandbox without files, for calculations: use ls, cat and run_wasm for files and programs.";
+kernel. Its file tree is Unix-like: /proc and /sys hold live system state, read with cat: /proc/meminfo, \
+/proc/cpuinfo, /proc/uptime, /proc/version (kernel), /proc/mounts, /proc/devices (drivers), /sys/class/block/vda/size \
+(disk sectors) and ro, /sys/bus/pci/devices, /sys/power/state (write_file disk there to hibernate); /etc holds the configuration \
+(/etc/hostname, /etc/os-release), /dev the device files, /tmp scratch files. You run inside the kernel (ring 0) and \
+answer the user at the shell. Use the tools to read real data from this machine or to act on it, and never invent \
+numbers: answer questions about the machine from these files, not with run_code or run_wasm. When a request does \
+not say which file, value or target (\"remove that one\", \"put it in a file\", \"change the value\"), call no tool: ask the user, \
+never fill it in from memory notes. set_setting changes only temperature, cores and keyboard; every other ringzero \
+setting (think, seed, slot, compact, constrain, spec, confidence, color, rounds, ...) the user sets with !set KEY \
+VALUE: call no tool, tell them that command. A setting ringzero does not have: say so. \
+Always reply in the language the user wrote their latest message in, never in the language of tool output or memory notes, briefly, in plain text without markdown headers. \
+run_code is a MicroPython sandbox without files, for calculations: use ls, cat and run_wasm for files and programs.";
 
 // JSON lines exactly as the HF template's `tool | tojson` renders them (", " and ": " separators).
 // T55: the information tools answer with the file that holds the state (FILES); hiding them failed the tooleval gate
@@ -31,17 +38,17 @@ const TOOLS: [&str; 18] = [
     r#"{"type": "function", "function": {"name": "uptime", "description": "Time since boot: the content of /proc/uptime.", "parameters": {"type": "object", "properties": {}}}}"#,
     r#"{"type": "function", "function": {"name": "poweroff", "description": "Shut down the machine (asks the user to confirm).", "parameters": {"type": "object", "properties": {}}}}"#,
     r#"{"type": "function", "function": {"name": "reboot", "description": "Reboot the machine (asks the user to confirm).", "parameters": {"type": "object", "properties": {}}}}"#,
-    r#"{"type": "function", "function": {"name": "set_setting", "description": "Change a system setting. temperature: sampling temperature, 0 = greedy. cores: CPU cores used for inference. keyboard: PS/2 keyboard layout, us or it.", "parameters": {"type": "object", "properties": {"key": {"type": "string", "enum": ["temperature", "cores", "keyboard"]}, "value": {"type": "string"}}, "required": ["key", "value"]}}}"#,
-    r#"{"type": "function", "function": {"name": "remember", "description": "Save a fact the user told you, kept across reboots.", "parameters": {"type": "object", "properties": {"key": {"type": "string", "description": "snake_case, e.g. user_name"}, "value": {"type": "string"}}, "required": ["key", "value"]}}}"#,
-    r#"{"type": "function", "function": {"name": "forget", "description": "Delete a saved fact (asks the user).", "parameters": {"type": "object", "properties": {"key": {"type": "string"}}, "required": ["key"]}}}"#,
-    r#"{"type": "function", "function": {"name": "recall", "description": "Search saved facts, past conversations and files on the disk.", "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}}}"#,
-    r#"{"type": "function", "function": {"name": "ls", "description": "List a directory. /proc and /sys hold live system state, /proc/devices the drivers.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}"#,
+    r#"{"type": "function", "function": {"name": "set_setting", "description": "Change temperature (0 to 2, e.g. 0.7; 0 = greedy), cores (CPU cores for inference, fewer = slower) or keyboard (layout us or it). No other setting.", "parameters": {"type": "object", "properties": {"key": {"type": "string", "enum": ["temperature", "cores", "keyboard"]}, "value": {"type": "string"}}, "required": ["key", "value"]}}}"#,
+    r#"{"type": "function", "function": {"name": "remember", "description": "Save a fact the user told you about themselves, kept across reboots; call it whenever they ask you to remember one. Not for settings.", "parameters": {"type": "object", "properties": {"key": {"type": "string", "description": "snake_case, e.g. user_name"}, "value": {"type": "string"}}, "required": ["key", "value"]}}}"#,
+    r#"{"type": "function", "function": {"name": "forget", "description": "Delete a saved fact (asks the user). Call it directly with the likely key: a wrong key returns the saved keys.", "parameters": {"type": "object", "properties": {"key": {"type": "string"}}, "required": ["key"]}}}"#,
+    r#"{"type": "function", "function": {"name": "recall", "description": "Search the user's saved facts, notes and past conversations. Not for the machine itself (hostname, version, settings): read /proc, /sys or /etc.", "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}}}"#,
+    r#"{"type": "function", "function": {"name": "ls", "description": "List a directory.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}"#,
     r#"{"type": "function", "function": {"name": "cat", "description": "Read a text file, also under /proc, /sys and /etc.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}"#,
     r#"{"type": "function", "function": {"name": "write_file", "description": "Create or replace a text file on the disk.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}}, "required": ["path", "content"]}}}"#,
     r#"{"type": "function", "function": {"name": "mkdir", "description": "Create a directory on the disk.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}"#,
     r#"{"type": "function", "function": {"name": "rm", "description": "Delete a file or an empty directory (asks the user).", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}"#,
     r#"{"type": "function", "function": {"name": "run_code", "description": "Run Python code in an isolated MicroPython sandbox and return what it prints: no os module, no filesystem, no network, no imports from disk. For files and programs use ls, cat, write_file or run_wasm.", "parameters": {"type": "object", "properties": {"code": {"type": "string"}}, "required": ["code"]}}}"#,
-    r#"{"type": "function", "function": {"name": "run_wasm", "description": "Run a program from /bin and return what it prints: coreutils (ls, wc, sort, head, ...), rg, jq, sqlite3, lua, python3 (CPython), qjs. Commands look like: wc -l /a.txt, jq .name /a.json, sqlite3 /a.db \"select 1;\", lua /a.lua, python3 /a.py", "parameters": {"type": "object", "properties": {"path": {"type": "string", "description": "the program"}, "args": {"type": "string", "description": "the rest of the command line"}}, "required": ["path"]}}}"#,
+    r#"{"type": "function", "function": {"name": "run_wasm", "description": "Run a program from /bin and return what it prints: coreutils (wc, sort, head, cp, ...), rg, jq, sqlite3, lua, python3 (CPython), qjs. Commands look like: wc -l /a.txt, jq .name /a.json, sqlite3 /a.db \"select 1;\", lua /a.lua, python3 /a.py. To list a directory or read a file use ls or cat, not a program.", "parameters": {"type": "object", "properties": {"path": {"type": "string", "description": "the program"}, "args": {"type": "string", "description": "the rest of the command line"}}, "required": ["path"]}}}"#,
 ];
 
 pub(crate) enum Ty {
