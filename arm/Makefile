@@ -2,8 +2,14 @@
 #   make                  host build (macOS arm64 or Linux aarch64): test_matmul, rzfwd
 #   make android          cross build with the NDK: NDK=/path/to/android-ndk (clang -target aarch64-linux-android24)
 #   make x86-ref          on an x86-64 Linux box with nasm: x86 engine objects + test_matmul_x86 + x86_logits
+#   make NODOT=1          for cores without dotprod (Jetson Xavier Carmel, A53/A72): sdot emulated, same numbers
 CC      ?= clang
+ifeq ($(NODOT),1)
+ARCH    := -march=armv8.2-a -DRZ_NODOT
+B       ?= build-nodot
+else
 ARCH    := -march=armv8.2-a+dotprod
+endif
 CFLAGS  := -O2 -ffp-contract=off -Wall -Wno-unused-result $(ARCH)
 ASM     := matmul.S math.S
 OBJ     := $(ASM:.S=.o) ref.o pool.o xmath.o
