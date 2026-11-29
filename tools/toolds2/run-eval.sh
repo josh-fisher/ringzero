@@ -4,6 +4,7 @@
 # a fresh copy of the beta data disk with the EVAL fixtures, 120 s idle at the prompt first). Run under the VM lock:
 #   flock ~/.ringzero-vm.lock tools/toolds2/run-eval.sh 4b-test-0 4b 8G data/toolds2/eval_test.jsonl 0:190
 # Needs build/t95-MODEL.iso (make iso MODEL=4b QUANT=q4 && cp build/ringzero.iso build/t95-4b.iso). FAST=1: fast subset.
+# SMP=N (T109): guest cores (default 8; 6 on a host whose job cap is 600%).
 # SEEDED_DISK=IMG (T109): copy IMG, already holding the fixtures, instead of seeding the beta disk with mtools.
 set -u
 n=$1; m=$2; mem=$3; file=$4; rng=$5; fast=${6:-0}; P=${PORT:-4598}
@@ -15,7 +16,7 @@ if [ -n "${SEEDED_DISK:-}" ]; then cp $SEEDED_DISK $d  # T109: a host without mt
 else cp --reflink=auto ${BETA_DISK:-build/beta/disk.img} $d
 python3 tools/toolds2/ds2eval.py fixtures $o/fx && mcopy -s -i $d $o/fx/* ::/ && mmd -i $d ::/notes/vuota && mdir -/ -b -i $d ::/notes ::/home | head -30
 fi
-qemu-system-x86_64 -enable-kvm -cpu host -M q35 -m $mem -smp 8 -cdrom build/t95-$m.iso -boot d -no-reboot -display none \
+qemu-system-x86_64 -enable-kvm -cpu host -M q35 -m $mem -smp ${SMP:-8} -cdrom build/t95-$m.iso -boot d -no-reboot -display none \
   -chardev socket,id=ser0,host=127.0.0.1,port=$P,server=on,wait=off,logfile=$o/serial.log \
   -serial chardev:ser0 -monitor unix:$o/mon.sock,server,nowait \
   -drive file=$d,if=none,id=disk0,format=raw -device virtio-blk-pci,drive=disk0 &

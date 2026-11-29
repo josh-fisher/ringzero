@@ -6,7 +6,7 @@ set -u
 n=$1; m=$2; mem=$3; shift 3; export PORT=${PORT:-4611}
 o=build/t109/$n; rm -rf $o; mkdir -p $o
 d=$o/disk.img; cp ${SEEDED_DISK:-build/t109-seeded.img} $d
-qemu-system-x86_64 -enable-kvm -cpu host -M q35 -m $mem -smp 8 -cdrom build/t95-$m.iso -boot d -no-reboot -display none \
+qemu-system-x86_64 -enable-kvm -cpu host -M q35 -m $mem -smp ${SMP:-8} -cdrom build/t95-$m.iso -boot d -no-reboot -display none \
   -chardev socket,id=ser0,host=127.0.0.1,port=$PORT,server=on,wait=off,logfile=$o/serial.log \
   -serial chardev:ser0 -monitor unix:$o/mon.sock,server,nowait \
   -drive file=$d,if=none,id=disk0,format=raw -device virtio-blk-pci,drive=disk0 &

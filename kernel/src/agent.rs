@@ -833,7 +833,7 @@ pub fn ask(q: &str) {
                 let pre = cap.rsplit("</think>").next().unwrap_or(cap).split("<tool_call>").next().unwrap_or("").trim();
                 if let (Some(s), false) = (steps.last_mut(), pre.is_empty()) {
                     s.result.push('\n');
-                    s.result.push_str(pre);
+                    s.result.push_str(&alloc::string::String::from_utf8_lossy(pre.as_bytes()));
                 }
                 let band = conf_line(c.name);
                 let again = judged && steps.iter().any(|s| s.call == call);
@@ -872,7 +872,9 @@ pub fn ask(q: &str) {
                     res.n = floor_char(res.as_str(), RES_CAP - 96);
                     let _ = write!(res, "\n[... truncated by the kernel: the result was longer than {} bytes]", RES_CAP);
                 }
-                steps.push(Step { call, result: alloc::string::String::from(res.as_str()), asked: shell::take_asked() });
+                // a program can print bytes that are not UTF-8 (SBuf::as_str does not check): the judge gets U+FFFD, as the console readers do
+                let result = alloc::string::String::from_utf8_lossy(&res.b[..res.n]).into_owned();
+                steps.push(Step { call: alloc::string::String::from_utf8_lossy(call.as_bytes()).into_owned(), result, asked: shell::take_asked() });
                 let mut h = SBuf::<512>::new();
                 let _ = write!(h, "{}(...) -> {}", c.name, &res.as_str()[..floor_char(res.as_str(), 400)]);
                 hist("tool", h.as_str());
