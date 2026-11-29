@@ -87,7 +87,24 @@ FUNC rz_quantize_q8_0
 // ---------------------------------------------------------------------------------------------------------------
 // one block (32 elements) for rows A and B. In: v0/v1 activations, v2/v3 row A int8, v4/v5 row B int8,
 // v10 / v11 = 4 block scales of rows A / B for the current 4-block chunk.
+#ifdef RZ_NODOT
+// cores without FEAT_DotProd (NVIDIA Carmel, Cortex-A53/A57/A72): the same int32 lanes from smull + saddlp + addp.
+// Products fit int16 (|w| <= 128, |x| <= 127) and so do sums of two (<= 32512); integer sums are exact in any
+// order, so every lane is the sdot lane and the float sequence after it is unchanged.
+.macro SDOT_EMU d, w, x
+    smull   \d\().8h, \w\().8b, \x\().8b
+    smull2  v13.8h, \w\().16b, \x\().16b
+    addp    \d\().8h, \d\().8h, v13.8h  // pairs: bytes 0-1, 2-3, .. 14-15
+    saddlp  \d\().4s, \d\().8h          // lanes: bytes 0-3, 4-7, 8-11, 12-15
+.endm
+#endif
 .macro DOT2 aLo, aHi, bLo, bHi, j
+#ifdef RZ_NODOT
+    SDOT_EMU v6, v2, v0
+    SDOT_EMU v7, v3, v1
+    SDOT_EMU v8, v4, v0
+    SDOT_EMU v9, v5, v1
+#else
     movi    v6.4s, #0
     movi    v7.4s, #0
     movi    v8.4s, #0
@@ -96,6 +113,7 @@ FUNC rz_quantize_q8_0
     sdot    v7.4s, v3.16b, v1.16b
     sdot    v8.4s, v4.16b, v0.16b
     sdot    v9.4s, v5.16b, v1.16b
+#endif
     scvtf   v6.4s, v6.4s
     scvtf   v7.4s, v7.4s
     scvtf   v8.4s, v8.4s
