@@ -79,6 +79,8 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │   │   └── ✓ 🟠 Embedder in kernel: Qwen3-Embedding-0.6B next to Qwen3.5-2B [E1]
 │   │       └── T12: M4.5 agentd: deterministic context and memory subsystem (circular)
 │   └── ✓ 🟢 Rename aios to ringzero [E1]
+✓ 🟢 Goal-judge v2: judge sees only request + executed calls/results, no final answer (T101 follow-up) [E1]
+│   └── ✓ 🟢 Fine-tune decider-0.8b as ringzero goal judge (after T102) [E1]
 ✓ 🟢 Memory systems survey: pick a design for agentd [E1]
 │   └── ✓ 🟢 Decide the memory design (from T66) [E2]
 ✓ 🟢 Agent-specific fine-tunes <= 4B (eval) [E1]
@@ -134,5 +136,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
     ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
     └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
 
-ℹ️ 101 task(s) shown
+ℹ️ 103 task(s) shown
 ```
