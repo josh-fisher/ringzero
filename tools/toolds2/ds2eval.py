@@ -2,7 +2,7 @@
 """T95: run and score the tool-call EVAL v2 in ringzero (tools/tooleval.py set `ds2`, the M45 protocol of T82).
 
   ds2eval.py fixtures DIR                   write the EVAL fixture files under DIR (then `mcopy -s -i DISK DIR/* ::/`)
-  ds2eval.py count FILE [FAST]              items per class in FILE (FAST=1: the fast subset only)
+  ds2eval.py count FILE [FAST]              items per class in FILE (FAST=1: the fast subset only, FAST=hand: the hand items)
   ds2eval.py report OUT.json IN.json...     merge the chunk results of `tooleval.py ... ds2`, score, print the tables
   ds2eval.py rescore OUT.json IN.json...    the same, scored against the current labels of eval_{test,dev}.jsonl by item
                                             id (T96): items dropped since the run (eval_dropped.jsonl) are left out
@@ -28,6 +28,8 @@ TURN = "\n<<turn>>\n"
 def items(files, rng="0:100000", fast=False):
     rows = [json.loads(l) for f in files for l in open(f) if l.strip()]
     a, b = (int(x) for x in rng.split(":"))
+    if fast == "hand":  # T99: the hand-written items only (none of them is in the fast subset)
+        return [r for r in rows if r["src"] == "hand"][a:b]
     return [r for r in rows if not fast or r.get("fast")][a:b]
 
 
@@ -103,7 +105,7 @@ def main():
             os.makedirs(os.path.dirname(f), exist_ok=True)
             open(f, "w").write(c)
     elif a[0] == "count":
-        rs = items([a[1]], fast=len(a) > 2 and a[2] == "1")
+        rs = items([a[1]], fast=len(a) > 2 and ("hand" if a[2] == "hand" else a[2] == "1"))
         c = {}
         for r in rs:
             c[r["cls"]] = c.get(r["cls"], 0) + 1

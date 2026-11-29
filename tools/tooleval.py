@@ -218,10 +218,11 @@ def run(host, port, mode, sets):
         res["it"] = drive(host, port, mode, [(q, []) for q, _ in IT])
         for r, (_, acc) in zip(res["it"], IT):
             r["accept"] = acc
-    if "ds2" in sets:  # T95: tools/toolds2 EVAL; DS2=FILE[,FILE] (env), T300=A:B the range, FAST=1 the fast subset only
+    if "ds2" in sets:  # T95: tools/toolds2 EVAL; DS2=FILE[,FILE] (env), T300=A:B the range, FAST=1 the fast subset only, FAST=hand the hand items
         sys.path.insert(0, f"{HERE}/toolds2")
         from ds2eval import items as ds2_items, persona_lines
-        its = ds2_items(os.environ["DS2"].split(","), os.environ.get("T300", "0:100000"), os.environ.get("FAST") == "1")
+        its = ds2_items(os.environ["DS2"].split(","), os.environ.get("T300", "0:100000"),
+                        "hand" if os.environ.get("FAST") == "hand" else os.environ.get("FAST") == "1")
         res["ds2"] = drive(host, port, mode, [([t["user"] for t in i["ctx"]] + [i["text"]] if i["ctx"] else i["text"], []) for i in its],
                            pre=persona_lines())
         for r, i in zip(res["ds2"], its):
