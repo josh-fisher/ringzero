@@ -117,6 +117,22 @@ def render(it, turn, earlier):
     return "\n".join(out)
 
 
+def row_of(model, it, out, tok):
+    """one judged turn -> the state row (label from ds2eval.judge on the item as given)"""
+    j = E.judge(it, out)
+    parts = out.split(E.TURN)
+    earlier = [parse_turn(p, tok) for p in parts[:-1]]
+    turn = parse_turn(parts[-1], tok)
+    calls = [s["call"] for s in turn["steps"]]
+    # goal level: a first call was wrong but a later call of the turn is one the label accepts (slow, reached)
+    later = j["outcome"] == "wrong_tool" and any(T3.accepts(it["expect"], *c) for c in T3.calls(parts[-1])[1:])
+    return {"model": model, "eid": it["eid"], "cls": it["cls"], "lang": it["lang"], "text": it["text"],
+            "expect": it["expect"], "outcome": j["outcome"], "ok": j["outcome"] == "ok", "goal_ok": j["outcome"] == "ok" or later,
+            "calls": j["calls"], "call_texts": calls, "declined": j["declined"],
+            "asks": [[q, a] for q, a, _ in turn["asks"]], "answer": turn["answer"],
+            "state": render(it, turn, earlier)}
+
+
 def main():
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(sys.argv[1])
@@ -125,20 +141,7 @@ def main():
         raw = []
         for r in runs:
             raw += json.load(open(os.path.join(B, r, "eval.json")))["results"]["ds2"]
-        for r in raw:
-            it, out = r["item"], r["out"]
-            j = E.judge(it, out)
-            parts = out.split(E.TURN)
-            earlier = [parse_turn(p, tok) for p in parts[:-1]]
-            turn = parse_turn(parts[-1], tok)
-            calls = [s["call"] for s in turn["steps"]]
-            # goal level: a first call was wrong but a later call of the turn is one the label accepts (slow, reached)
-            later = j["outcome"] == "wrong_tool" and any(T3.accepts(it["expect"], *c) for c in T3.calls(parts[-1])[1:])
-            rows.append({"model": model, "eid": it["eid"], "cls": it["cls"], "lang": it["lang"], "text": it["text"],
-                         "expect": it["expect"], "outcome": j["outcome"], "ok": j["outcome"] == "ok", "goal_ok": j["outcome"] == "ok" or later,
-                         "calls": j["calls"], "call_texts": calls, "declined": j["declined"],
-                         "asks": [[q, a] for q, a, _ in turn["asks"]], "answer": turn["answer"],
-                         "state": render(it, turn, earlier)})
+        rows += [row_of(model, r["item"], r["out"], tok) for r in raw]
     with open(sys.argv[2], "w") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

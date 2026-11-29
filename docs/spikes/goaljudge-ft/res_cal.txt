@@ -1,0 +1,55 @@
+reload check (merged model from disk vs T103 in-memory epoch 3, T97 test half):
+  4B: AUROC reloaded 0.919, in-memory 0.918, max |dP| 0.0450, n 195 (29 failed)
+  2B: AUROC reloaded 0.962, in-memory 0.962, max |dP| 0.0997, n 195 (57 failed)
+  4B T98: 195 turns (28 failed); same eid in T97 195, identical state 143, verdict differs 1
+  2B T98: 195 turns (56 failed); same eid in T97 195, identical state 147, verdict differs 1
+
+AUROC (failed vs right turns)
+  T97: 4B 0.919, 2B 0.962
+  T98: 4B 0.919, 2B 0.962
+
+thresholds (largest with <= 5% false no on the right turns of the fitting set, per model)
+  fit on T97 4B: t = 0.3528
+  fit on T97 2B: t = 0.7367
+  fit on T98 4B: t = 0.3528
+  fit on T98 2B: t = 0.7605
+  T103 validation threshold: 0.036 (for reference)
+
+| fit on | applied to | turns | recall [95% CI] | false no [95% CI] | fixable caught |
+|---|---|---|---|---|---|
+| T98 4B (t 0.353) | T97 | 4B | 16/29 = 55% [38-72] | 8/166 = 5% [2-9] | 8/12 |
+| T98 2B (t 0.761) | T97 | 2B | 45/57 = 79% [67-88] | 8/138 = 6% [3-11] | 27/31 |
+| T97 4B (t 0.353) | T98 | 4B | 16/28 = 57% [39-73] | 8/167 = 5% [2-9] | 7/10 |
+| T97 2B (t 0.737) | T98 | 2B | 44/56 = 79% [66-87] | 6/139 = 4% [2-9] | 26/30 |
+| T98 4B (t 0.353) | T98 (in-sample) | 4B | 16/28 = 57% [39-73] | 8/167 = 5% [2-9] | 7/10 |
+| T98 2B (t 0.761) | T98 (in-sample) | 2B | 44/56 = 79% [66-87] | 6/139 = 4% [2-9] | 26/30 |
+| T97 4B (t 0.353) | T97 (in-sample) | 4B | 16/29 = 55% [38-72] | 8/166 = 5% [2-9] | 8/12 |
+| T97 2B (t 0.737) | T97 (in-sample) | 2B | 45/57 = 79% [67-88] | 6/138 = 4% [2-9] | 27/31 |
+| T103 val (t 0.036) | T97 | 4B | 13/29 = 45% [28-62] | 2/166 = 1% [0-4] | 8/12 |
+| T103 val (t 0.036) | T97 | 2B | 39/57 = 68% [56-79] | 3/138 = 2% [1-6] | 25/31 |
+| T103 val (t 0.036) | T98 | 4B | 13/28 = 46% [30-64] | 2/167 = 1% [0-4] | 7/10 |
+| T103 val (t 0.036) | T98 | 2B | 38/56 = 68% [55-79] | 3/139 = 2% [1-6] | 24/30 |
+
+T98 turns whose state differs from the T97 run of the same item, at the T97-fitted threshold
+  4B: 52 turns (2 failed), AUROC 1.000, recall 2/2 = 100% [34-100], fno 2/50 = 4% [1-13]
+  2B: 48 turns (5 failed), AUROC 0.926, recall 3/5 = 60% [23-88], fno 0/43 = 0% [0-8]
+
+one threshold fitted on both runs together, per model; and the 4B threshold used on 2B turns and back
+  4B pooled t = 0.3528: T97 16/29 = 55% at fno 8/166 = 5%; T98 16/28 = 57% at fno 8/167 = 5%
+  2B pooled t = 0.7494: T97 45/57 = 79% at fno 7/138 = 5%; T98 44/56 = 79% at fno 6/139 = 4%
+  T97 4B t 0.353 on T97 2B turns: recall 42/57 = 74%, fno 3/138 = 2%
+  T98 4B t 0.353 on T98 2B turns: recall 41/56 = 73%, fno 3/139 = 2%
+  T97 2B t 0.737 on T97 4B turns: recall 20/29 = 69%, fno 19/166 = 11%
+  T98 2B t 0.761 on T98 4B turns: recall 19/28 = 68%, fno 19/167 = 11%
+
+by language at the T98-fitted threshold: recall / false no
+| set | 4B EN | 4B IT | 2B EN | 2B IT |
+|---|---|---|---|---|
+| T97 | 4/12, 3/88 (AUROC 0.89) | 12/17, 5/68 (AUROC 0.94) | 13/19, 6/81 (AUROC 0.94) | 31/37, 2/48 (AUROC 0.97) |
+| T98 | 4/11, 4/89 (AUROC 0.88) | 12/17, 4/68 (AUROC 0.94) | 12/18, 4/82 (AUROC 0.93) | 31/37, 2/48 (AUROC 0.97) |
+
+retry loop at the T98-fitted threshold: fixable failed turns caught; per 380 turns (x2) with half of the retries succeeding [E]; right turns given an extra step per 380 [E]
+  T97 4B: fixable 8/12 -> +8 right turns per 380 [E] (+2.1 points), 16 right turns with an extra step per 380 [E]
+  T97 2B: fixable 27/31 -> +27 right turns per 380 [E] (+7.1 points), 16 right turns with an extra step per 380 [E]
+  T98 4B: fixable 7/10 -> +7 right turns per 380 [E] (+1.8 points), 16 right turns with an extra step per 380 [E]
+  T98 2B: fixable 26/30 -> +26 right turns per 380 [E] (+6.8 points), 12 right turns with an extra step per 380 [E]
