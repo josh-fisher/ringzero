@@ -79,6 +79,9 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │   │   └── ✓ 🟠 Embedder in kernel: Qwen3-Embedding-0.6B next to Qwen3.5-2B [E1]
 │   │       └── T12: M4.5 agentd: deterministic context and memory subsystem (circular)
 │   └── ✓ 🟢 Rename aios to ringzero [E1]
+✓ 🟢 Goal-judge retry loop in the kernel: tuned decider-0.8b + agent loop with safeguards [E1]
+✓ 🟢 Port upstream llm.asm perf changes (AVX2 transpose #18, CPU auto-detect + adaptive spin/yield barriers #9/#10/#38) [E1]
+✓ 🟢 Goal-judge threshold calibration on fresh in-OS traces (T103 follow-up) [E1]
 ✓ 🟢 Goal-judge v2: judge sees only request + executed calls/results, no final answer (T101 follow-up) [E1]
 │   └── ✓ 🟢 Fine-tune decider-0.8b as ringzero goal judge (after T102) [E1]
 ✓ 🟢 Memory systems survey: pick a design for agentd [E1]
@@ -96,6 +99,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │   └── T16: Embedder in kernel: Qwen3-Embedding-0.6B next to Qwen3.5-2B (circular)
 ✓ 🟢 Spike: 2B tool-calling reliability on Linux [E1]
 │   └── T4: M3 agent loop and system tools (circular)
+○ 🔵 Tiny in-kernel exfil guard (recurrent INT8 decision model, idea from upstream 05-ebpf-jev) [E1]
 ✓ 🔵 Neuron-steering spike: Qwen3.5-4B L14 N8949 +1, L13 N7956 -1 ('evil qwen') [E1]
 ○ 🔵 Boot-time model pick by usable RAM (2B or 4B) [E1]
 ○ 🔵 Live logit view on the framebuffer [E1]
@@ -136,6 +140,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │   ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
 │   └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
 ✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
+○ 🔵 Jetson bare-metal: parked (stage 0 QEMU test, then USB boot) [E7]
 
-ℹ️ 104 task(s) shown
+ℹ️ 109 task(s) shown
 ```
