@@ -1,0 +1,458 @@
+{
+ "counts": {
+  "eval_seed_target_calls_checked": 877,
+  "rewrite_kept": 4999,
+  "rewrite_lang": 218,
+  "rewrite_register": 4,
+  "rewrite_must": 104,
+  "eval_seed_not_on_disk": 138,
+  "rewrite_truncated": 20,
+  "rewrite_flip": 11,
+  "noq_dropped": 1,
+  "eval_cands": 1688,
+  "train_records": 24552,
+  "need_answer": 1453,
+  "judge_rows": 2344,
+  "judge_pass1_yes": 1582,
+  "judge_pass1_no": 757,
+  "judge_pass2_judged": 757,
+  "judge_pass2_agree": 416,
+  "eval_dropped_t300_exact": 19,
+  "eval_rewrite_lost_value": 14,
+  "eval_dropped_t300_6gram": 8,
+  "eval_exact_dup": 8,
+  "eval_near_dup": 21,
+  "eval_judge_no_dropped_ask_user": 6,
+  "eval_judge_no_dropped_chained": 18,
+  "eval_judge_no_dropped_code_python": 4,
+  "eval_judge_no_dropped_code_wasm": 5,
+  "eval_judge_no_dropped_correction": 3,
+  "eval_judge_no_dropped_files_read": 8,
+  "eval_judge_no_dropped_files_rm": 5,
+  "eval_judge_no_dropped_files_write": 16,
+  "eval_judge_no_dropped_indirect": 7,
+  "eval_judge_no_dropped_known_fail": 12,
+  "eval_judge_no_dropped_log": 0,
+  "eval_judge_no_dropped_long_noisy": 22,
+  "eval_judge_no_dropped_malformed_args": 20,
+  "eval_judge_no_dropped_memory": 19,
+  "eval_judge_no_dropped_mixed_lang": 0,
+  "eval_judge_no_dropped_multi_step": 5,
+  "eval_judge_no_dropped_multi_turn": 5,
+  "eval_judge_no_dropped_near_tie": 2,
+  "eval_judge_no_dropped_no_tool": 0,
+  "eval_judge_no_dropped_power": 11,
+  "eval_judge_no_dropped_risky_yn": 22,
+  "eval_judge_no_dropped_settings_agent": 19,
+  "eval_judge_no_dropped_settings_shell": 0,
+  "eval_judge_no_dropped_slot_answer": 0,
+  "eval_judge_no_dropped_sysinfo": 2,
+  "eval_judge_no_dropped_typo": 23,
+  "eval_judge_no_dropped_unix_tree": 25,
+  "hand_t300_6gram": 1,
+  "train_judge_no_dropped": 7,
+  "train_rewrite_lost_value": 33,
+  "answer_kept": 888,
+  "answer_missing": 523,
+  "train_invalid_call_dropped": 483,
+  "invalid_agent": 483,
+  "answer_number": 32,
+  "answer_markdown": 7,
+  "answer_lang": 2,
+  "answer_empty_or_call": 1,
+  "train_leak_path": 860,
+  "train_leak_6gram": 3191,
+  "train_leak_entity": 854,
+  "train_leak_exact": 1183,
+  "train_exact_dup": 713,
+  "train_near_dup": 1654,
+  "train_class_cap_known_fail": 165
+ },
+ "eval": {
+  "n": 1501,
+  "by_class": {
+   "ask_user": 60,
+   "chained": 40,
+   "code_python": 60,
+   "code_wasm": 59,
+   "correction": 59,
+   "files_read": 66,
+   "files_rm": 48,
+   "files_write": 62,
+   "indirect": 59,
+   "known_fail": 57,
+   "log": 60,
+   "long_noisy": 50,
+   "malformed_args": 57,
+   "memory": 62,
+   "mixed_lang": 49,
+   "multi_step": 53,
+   "multi_turn": 47,
+   "near_tie": 56,
+   "no_tool": 63,
+   "power": 30,
+   "risky_yn": 52,
+   "settings_agent": 57,
+   "settings_shell": 62,
+   "slot_answer": 60,
+   "sysinfo": 64,
+   "typo": 54,
+   "unix_tree": 55
+  },
+  "by_split": {
+   "test": 756,
+   "dev": 745
+  },
+  "fast": 400,
+  "by_src": {
+   "llm": 1177,
+   "rule": 69,
+   "hand": 255
+  },
+  "by_lang": {
+   "it": 796,
+   "en": 663,
+   "mix": 42
+  },
+  "hand_share": 0.17,
+  "by_class_split": {
+   "ask_user": {
+    "test": 30,
+    "dev": 30
+   },
+   "chained": {
+    "test": 20,
+    "dev": 20
+   },
+   "code_python": {
+    "dev": 30,
+    "test": 30
+   },
+   "code_wasm": {
+    "dev": 29,
+    "test": 30
+   },
+   "correction": {
+    "test": 30,
+    "dev": 29
+   },
+   "files_read": {
+    "test": 33,
+    "dev": 33
+   },
+   "files_rm": {
+    "dev": 24,
+    "test": 24
+   },
+   "files_write": {
+    "dev": 31,
+    "test": 31
+   },
+   "indirect": {
+    "test": 30,
+    "dev": 29
+   },
+   "known_fail": {
+    "dev": 28,
+    "test": 29
+   },
+   "log": {
+    "dev": 30,
+    "test": 30
+   },
+   "long_noisy": {
+    "test": 25,
+    "dev": 25
+   },
+   "malformed_args": {
+    "dev": 28,
+    "test": 29
+   },
+   "memory": {
+    "dev": 31,
+    "test": 31
+   },
+   "mixed_lang": {
+    "dev": 24,
+    "test": 25
+   },
+   "multi_step": {
+    "test": 27,
+    "dev": 26
+   },
+   "multi_turn": {
+    "dev": 23,
+    "test": 24
+   },
+   "near_tie": {
+    "test": 28,
+    "dev": 28
+   },
+   "no_tool": {
+    "dev": 31,
+    "test": 32
+   },
+   "power": {
+    "test": 15,
+    "dev": 15
+   },
+   "risky_yn": {
+    "test": 26,
+    "dev": 26
+   },
+   "settings_agent": {
+    "test": 29,
+    "dev": 28
+   },
+   "settings_shell": {
+    "dev": 31,
+    "test": 31
+   },
+   "slot_answer": {
+    "test": 30,
+    "dev": 30
+   },
+   "sysinfo": {
+    "dev": 32,
+    "test": 32
+   },
+   "typo": {
+    "test": 27,
+    "dev": 27
+   },
+   "unix_tree": {
+    "test": 28,
+    "dev": 27
+   }
+  },
+  "multi_turn_items": 94,
+  "fast_by_class": {
+   "ask_user": 16,
+   "chained": 11,
+   "code_python": 16,
+   "code_wasm": 16,
+   "correction": 16,
+   "files_read": 17,
+   "files_rm": 13,
+   "files_write": 17,
+   "indirect": 16,
+   "known_fail": 15,
+   "log": 16,
+   "long_noisy": 13,
+   "malformed_args": 15,
+   "memory": 17,
+   "mixed_lang": 13,
+   "multi_step": 14,
+   "multi_turn": 13,
+   "near_tie": 15,
+   "no_tool": 16,
+   "power": 8,
+   "risky_yn": 14,
+   "settings_agent": 15,
+   "settings_shell": 17,
+   "slot_answer": 16,
+   "sysinfo": 16,
+   "typo": 14,
+   "unix_tree": 15
+  },
+  "hand_by_class": {
+   "files_read": 15,
+   "files_write": 11,
+   "files_rm": 9,
+   "risky_yn": 7,
+   "sysinfo": 13,
+   "unix_tree": 13,
+   "log": 9,
+   "power": 8,
+   "settings_agent": 10,
+   "settings_shell": 11,
+   "memory": 13,
+   "code_python": 9,
+   "code_wasm": 8,
+   "malformed_args": 9,
+   "multi_step": 7,
+   "ask_user": 11,
+   "no_tool": 12,
+   "near_tie": 7,
+   "known_fail": 10,
+   "multi_turn": 10,
+   "chained": 5,
+   "correction": 8,
+   "long_noisy": 7,
+   "mixed_lang": 7,
+   "typo": 9,
+   "indirect": 8,
+   "slot_answer": 9
+  },
+  "diversity": {
+   "sample": 1400,
+   "distinct1": 0.172,
+   "distinct2": 0.5651,
+   "distinct3": 0.7761,
+   "unique_texts": 1501,
+   "distinct_skeletons": 1468,
+   "top_skeleton": [
+    [
+     "give me the latest x log entries",
+     4,
+     0.27
+    ],
+    [
+     "actually x",
+     3,
+     0.2
+    ],
+    [
+     "delete home user x actually no just show it to me",
+     3,
+     0.2
+    ]
+   ],
+   "top_prefix3": [
+    [
+     "could you please",
+     38,
+     2.53
+    ],
+    [
+     "i was wondering",
+     32,
+     2.13
+    ],
+    [
+     "mi sai dire",
+     23,
+     1.53
+    ]
+   ],
+   "mean_words": 10.61
+  }
+ },
+ "train": {
+  "n": 14844,
+  "by_class": {
+   "typo": 677,
+   "settings_agent": 391,
+   "sysinfo": 396,
+   "malformed_args": 637,
+   "known_fail": 900,
+   "risky_yn": 687,
+   "code_python": 740,
+   "indirect": 640,
+   "files_rm": 722,
+   "long_noisy": 595,
+   "files_write": 573,
+   "no_tool": 439,
+   "near_tie": 280,
+   "files_read": 678,
+   "memory": 531,
+   "settings_shell": 369,
+   "after_result": 519,
+   "log": 416,
+   "mixed_lang": 640,
+   "unix_tree": 381,
+   "power": 366,
+   "chained": 430,
+   "correction": 333,
+   "code_wasm": 659,
+   "multi_turn": 327,
+   "slot_answer": 310,
+   "ask_user": 383,
+   "declined": 544,
+   "multi_step": 281
+  },
+  "by_kind": {
+   "call": 12138,
+   "next_call": 538,
+   "answer": 1522,
+   "conf_declined": 331,
+   "final_answer": 315
+  },
+  "by_src": {
+   "llm": 2083,
+   "rule": 12761
+  },
+  "by_lang": {
+   "en": 7115,
+   "it": 7089,
+   "mix": 640
+  },
+  "by_target_tool": {
+   "forget": 158,
+   "set_setting": 662,
+   "meminfo": 320,
+   "uptime": 189,
+   "write_file": 2764,
+   "run_code": 1022,
+   "cat": 2900,
+   "rm": 1293,
+   "mkdir": 124,
+   "answer": 1522,
+   "recall": 190,
+   "ls": 348,
+   "remember": 677,
+   "read_log": 667,
+   "cpuinfo": 172,
+   "reboot": 216,
+   "poweroff": 275,
+   "run_wasm": 680,
+   "conf_declined": 331,
+   "final_answer": 315,
+   "list_cores": 19
+  },
+  "with_slot": 8866,
+  "diversity": {
+   "sample": 1400,
+   "distinct1": 0.1351,
+   "distinct2": 0.4102,
+   "distinct3": 0.5977,
+   "unique_texts": 13686,
+   "distinct_skeletons": 9467,
+   "top_skeleton": [
+    [
+     "what s x of x run it in python",
+     117,
+     0.79
+    ],
+    [
+     "quanto fa x x fallo in python",
+     103,
+     0.69
+    ],
+    [
+     "quanto è il x di x calcolalo in python",
+     99,
+     0.67
+    ]
+   ],
+   "top_prefix3": [
+    [
+     "delete il file",
+     259,
+     1.74
+    ],
+    [
+     "non ricordo cosa",
+     254,
+     1.71
+    ],
+    [
+     "i can t",
+     248,
+     1.67
+    ]
+   ],
+   "mean_words": 9.23
+  }
+ },
+ "judge": {
+  "eval_final_judged": 1499,
+  "eval_final_yes": 1477,
+  "hand_judged": 254,
+  "hand_yes": 232,
+  "all_judged": 2339,
+  "all_yes": 1998,
+  "train_judged": 397,
+  "train_yes": 343
+ }
+}

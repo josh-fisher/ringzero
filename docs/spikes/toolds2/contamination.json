@@ -1,0 +1,19 @@
+{
+ "train": 14844,
+ "eval": 1501,
+ "t300": 382,
+ "hard_leaks": {
+  "train_vs_eval": {},
+  "train_vs_t300": {},
+  "eval_vs_t300": {}
+ },
+ "examples": {
+  "train_vs_eval": {},
+  "train_vs_t300": {},
+  "eval_vs_t300": {}
+ },
+ "train_sharing_a_4gram_with_eval": 4939,
+ "eval_paths": 104,
+ "eval_entities": 81,
+ "t300_entities": 16
+}
