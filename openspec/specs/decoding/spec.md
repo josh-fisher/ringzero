@@ -118,12 +118,16 @@ Source: kernel/src/gram.rs step, fix; kernel/src/agent.rs SPECS
 - **THEN** the grammar rejects the first byte and the path starts with `/`
 
 ### Requirement: Tool-call grammar setting values
-When set_setting's key came before its value, the value SHALL be one that set_setting accepts for that key (shell::agent_value): temperature a decimal from 0 to 2 (`0.7`, `2`, `.5`), cores an integer from 1 to the cores online, keyboard one of the layouts. A value before its key SHALL stay free. A masked value SHALL count as a steer.
+When set_setting's key came before its value, the value SHALL have the type set_setting parses for that key (shell::agent_value): temperature a decimal number (`0.7`, `2`, `.5`), cores digits, keyboard any word. Ranges SHALL stay with set_setting, so an out-of-range request gets its error with the limits. A value before its key SHALL stay free. A masked value SHALL count as a steer.
 Source: kernel/src/gram.rs step, fix; kernel/src/shell.rs agent_value; kernel/src/agent.rs AGENT_KEYS
 
-#### Scenario: setting value outside its range
+#### Scenario: setting value of the wrong type
+- **WHEN** the model writes key `cores`, then value `off`
+- **THEN** the grammar rejects `off`, the call is steered and set_setting does not run
+
+#### Scenario: setting value out of range
 - **WHEN** 8 cores are online and the model writes key `cores`, then value `16`
-- **THEN** the grammar rejects the `6`, the value ends as `1`, the call is steered and set_setting does not run
+- **THEN** the grammar keeps `16` and set_setting answers `error: cores must be 1..8`
 
 ### Requirement: Grammar masking
 The system SHALL keep the sampler's pick when the grammar accepts it; otherwise it SHALL set every rejected token's logit to -inf and pick again with the same sampler, forcing the only allowed token when there is one. With `!set constrain off` the grammar SHALL only report where the call leaves it, without changing any pick.

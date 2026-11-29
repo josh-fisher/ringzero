@@ -5,7 +5,7 @@
 // parameter before </function>, then </tool_call>. Free string values stay free, except that they cannot
 // contain </function> or <parameter= (the lenient parser would end the value there) and no special token.
 // T98: values whose rule is exact also follow it: a path starts with '/', and set_setting's value, once its key is
-// given, is one that set_setting accepts for that key (shell::agent_value).
+// given, has the type set_setting parses for that key (shell::agent_value; ranges stay with set_setting).
 // The grammar is a byte automaton (G); a token is allowed when the automaton accepts all its bytes.
 //
 // Fast path: the token the sampler picked is checked (a few bytes) and kept when it is allowed. Only
@@ -55,7 +55,7 @@ enum St {
     Int,   // ws, -?digits, then Close
     Close, // ws, then "</parameter>"
     Path,  // ws, then '/' and Free (T98)
-    Val,   // ws, a value shell::agent_value accepts for the chosen key, then Close (T98)
+    Val,   // ws, a value of the chosen key's type (shell::agent_value), then Close (T98)
     Done,  // ws, then the </tool_call> token
 }
 
@@ -890,12 +890,12 @@ pub fn selftest() -> bool {
         b"\n<function=meminfo>\n</function>\n",
         b"\n<function=set_setting>\n<parameter=value>\n4\n</parameter>\n<parameter=key>\ncores\n</parameter>\n</function>",
         b"<function=write_file>\n<parameter=path>\n/a.txt\n</parameter>\n<parameter=content>\nx < y </p\n</parameter>\n</function>\n",
-        // T98: values set_setting accepts, a value before its key stays free
+        // T98: values of the setting's type (out of range too: set_setting reports the limits), a value before its key stays free
         b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\n0.7\n</parameter>\n</function>",
-        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\n2.0\n</parameter>\n</function>",
-        b"\n<function=set_setting>\n<parameter=key>\nkeyboard\n</parameter>\n<parameter=value>\nus\n</parameter>\n</function>",
-        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\n1\n</parameter>\n</function>",
-        b"\n<function=set_setting>\n<parameter=value>\n42\n</parameter>\n<parameter=key>\ntemperature\n</parameter>\n</function>",
+        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\n42\n</parameter>\n</function>",
+        b"\n<function=set_setting>\n<parameter=key>\nkeyboard\n</parameter>\n<parameter=value>\nde\n</parameter>\n</function>",
+        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\n16\n</parameter>\n</function>",
+        b"\n<function=set_setting>\n<parameter=value>\non\n</parameter>\n<parameter=key>\ntemperature\n</parameter>\n</function>",
     ];
     let bad: [&[u8]; 16] = [
         b"\n<function=mem_info>\n</function>\n",                                                     // unknown tool
@@ -905,13 +905,13 @@ pub fn selftest() -> bool {
         b"\n<function=cat>\n<parameter=path>\n/a\n</parameter>\n<parameter=path>\n/b\n</parameter>", // twice
         b"\n<function=cat>\n<parameter=path>\n/a</function>",                                        // value not closed
         b"\n<function=cat>\n\n\n\n\n\n<parameter=path>",                                             // whitespace run
-        // T98: set_setting values it refuses (all seen in tooleval runs), relative and empty paths
-        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\n2.5\n",
+        // T98: set_setting values of the wrong type (all seen in tooleval runs), relative and empty paths
         b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\non\n",
-        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\n0\n",
-        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\n999\n",
+        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\nkeyboard\n",
+        b"\n<function=set_setting>\n<parameter=key>\ntemperature\n</parameter>\n<parameter=value>\n0.7.1\n",
         b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\noff\n",
-        b"\n<function=set_setting>\n<parameter=key>\nkeyboard\n</parameter>\n<parameter=value>\nios-dev\n",
+        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\n2.5\n",
+        b"\n<function=set_setting>\n<parameter=key>\ncores\n</parameter>\n<parameter=value>\n</parameter>",
         b"\n<function=write_file>\n<parameter=path>\nnotes.txt\n",
         b"\n<function=ls>\n<parameter=path>\n.\n",
         b"\n<function=cat>\n<parameter=path>\n</parameter>",
