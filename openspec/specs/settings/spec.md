@@ -6,12 +6,12 @@ The runtime settings changed with `!set <key> <value>` (and the shortcuts `!kbd`
 ## Requirements
 
 ### Requirement: Setting keys
-`!set` SHALL accept exactly these keys: temperature (alias temp), cores, keyboard (alias kbd), think, compact, snappool, consolidate, slot, constrain, spec, gramdraft, confidence, seed, color, rounds; Tab SHALL complete the 15 main names; any other key SHALL be refused with `error: unknown setting '<key>' (...)` listing every main name, and nothing changes.
+`!set` SHALL accept exactly these keys: temperature (alias temp), cores, keyboard (alias kbd), think, compact, snappool, consolidate, slot, constrain, spec, gramdraft, confidence, seed, color, rounds, judge; Tab SHALL complete the 16 main names; any other key SHALL be refused with `error: unknown setting '<key>' (...)` listing every main name, and nothing changes.
 Source: kernel/src/shell.rs SETTINGS, set_setting
 
 #### Scenario: Unknown key
 - **WHEN** the user sets the key colour, which does not exist
-- **THEN** the shell prints `error: unknown setting 'colour' (temperature, cores, keyboard, think, compact, snappool, consolidate, slot, constrain, spec, gramdraft, confidence, seed, color, rounds)`
+- **THEN** the shell prints `error: unknown setting 'colour' (temperature, cores, keyboard, think, compact, snappool, consolidate, slot, constrain, spec, gramdraft, confidence, seed, color, rounds, judge)`
 
 ### Requirement: Applied settings are logged
 Every setting that was applied SHALL write its result line to the kernel log; a refused value SHALL not.
@@ -134,7 +134,7 @@ Source: kernel/src/hib.rs key, apply, XVER; kernel/src/snap.rs hib_save, txt
 - **THEN** the tool round limit is 3
 
 ### Requirement: On/off values
-The on/off settings (think, constrain, confidence, gramdraft, color) SHALL accept `on`, `1` or `true` for on and `off`, `0` or `false` for off; any other value SHALL be refused with `error: <key> must be on or off`, the setting SHALL keep its value and nothing SHALL be logged.
+The on/off settings (think, constrain, confidence, gramdraft, color, judge) SHALL accept `on`, `1` or `true` for on and `off`, `0` or `false` for off; any other value SHALL be refused with `error: <key> must be on or off`, the setting SHALL keep its value and nothing SHALL be logged.
 Source: kernel/src/shell.rs onoff, set_setting
 
 #### Scenario: Typo refused
@@ -212,3 +212,16 @@ Source: kernel/src/shell.rs SETTINGS, CMDS, set_setting; tools/spec_gen.py
 | `!set seed` |  | a positive integer | 42 | stored with every snapshot point | seed (sampler RNG) |
 | `!set color` |  | on, off | on | yes | color (on\|off: role colors on both consoles) |
 | `!set rounds` |  | 1..20 | 10 (build option ROUNDS) | yes | rounds (tool rounds per question, 1..20) |
+| `!set judge` |  | on, off | off | no | judge (on\|off: end-of-turn goal judge, verdicts in /proc/judge) |
+
+### Requirement: judge
+`!set judge V` SHALL switch the end-of-turn goal judge: on prints `judge = on (after a turn with tool calls the goal judge checks it; not done: a hint and up to 2 more tool rounds; verdicts in /proc/judge)`, or `judge = on, but no judge model is loaded (judge.asmbin)` when the ISO has no judge module (nothing is judged then); off prints `judge = off`; other values SHALL be refused. Default off. Not saved.
+Source: kernel/src/shell.rs set_setting; kernel/src/judge.rs ON
+
+#### Scenario: On with the module
+- **WHEN** the ISO has boot/judge.asmbin and the user types `!set judge on`
+- **THEN** the shell prints the on line and the next turn with tool calls is judged
+
+#### Scenario: On without the module
+- **WHEN** the ISO has no judge module and the user types `!set judge on`
+- **THEN** the shell prints `judge = on, but no judge model is loaded (judge.asmbin)` and turns run as with judge off

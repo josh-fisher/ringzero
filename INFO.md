@@ -456,7 +456,7 @@ Every command, as `!help` and `/help` print it (generated with the /help text fr
 | `!log` | `[N]` | last N kernel log lines (20) |
 | `!uptime` |  | time since boot |
 | `!kbd` | `[us\|it]` | PS/2 keyboard layout |
-| `!set` | `<key> <value>` | temperature, cores, keyboard, think, compact (percent), snappool (MiB), consolidate (idle s, 0 = off), slot (tokens, 0 = off), constrain (on\|off: tool-call grammar), spec (on\|off\|N: speculative decoding, N = longest draft), gramdraft (on\|off: tool-call text the grammar implies as a draft), confidence (on\|off: margin of a tool call's decision tokens, low ones ask first), seed (sampler RNG), color (on\|off: role colors on both consoles), rounds (tool rounds per question, 1..20) |
+| `!set` | `<key> <value>` | temperature, cores, keyboard, think, compact (percent), snappool (MiB), consolidate (idle s, 0 = off), slot (tokens, 0 = off), constrain (on\|off: tool-call grammar), spec (on\|off\|N: speculative decoding, N = longest draft), gramdraft (on\|off: tool-call text the grammar implies as a draft), confidence (on\|off: margin of a tool call's decision tokens, low ones ask first), seed (sampler RNG), color (on\|off: role colors on both consoles), rounds (tool rounds per question, 1..20), judge (on\|off: end-of-turn goal judge, verdicts in /proc/judge) |
 | `!park` | `off\|idle\|<usec>` | worker core parking |
 | `!stats` `/stats` |  | threads, parking, arena, context |
 | `!ls` | `[PATH]` | list a directory on the disk (default /) |
@@ -495,6 +495,7 @@ Every command, as `!help` and `/help` print it (generated with the /help text fr
 | `/forget` | `KEY` | delete a fact (asks y/N) |
 | `/consolidate` | `[&]` | summarize this session into an episode and facts now (&: on the background stream, next to the next answers) |
 | `/embed` | `[-q] [-v] TEXT` | embed TEXT (-q: as a query, -v: print all values) |
+| `/judge` | `[-v] STATE` | debug: the goal judge on a turn state (\\n = new line): P of each choice, P(goal reached), verdict, tokens, time; -v also prints the prompt's token ids |
 | `/index` | `add TEXT \| stats \| clear (rebuild) \| dim N` | the memory index |
 | `/search` | `QUERY` | top 5 in the memory index (embedding + gated BM25) |
 | `/man` | `[TOPIC\|check]` | search the built-in manual (alone: list its sections; check: baked vectors vs a fresh embedding) |
@@ -527,6 +528,7 @@ has every message):
 | `!set seed` | a positive integer | 42 | stored with every snapshot point |  |
 | `!set color` | on, off | on | yes |  |
 | `!set rounds` | 1..20 | 10 (build option ROUNDS) | yes |  |
+| `!set judge` | on, off | off | no |  |
 <!-- END generated (settings) -->
 
 On/off settings (think, constrain, confidence, gramdraft, color) take on/1/true or off/0/false; any other value is

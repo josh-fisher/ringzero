@@ -739,8 +739,17 @@ pub fn ask(q: &str) {
     // mkdir until a confident call ran it without a question)
     let mut declined = false;
     let rounds = unsafe { ROUNDS };
-    for round in 0..=rounds {
-        let last = round == rounds; // T54: the answer round, <tool_call> blocked
+    if fresh {
+        unsafe { (*core::ptr::addr_of_mut!(EARLIER)).clear() };
+    }
+    // T109: what the goal judge sees (the executed calls, their results and y/N answers) and its safeguards
+    let mut steps: alloc::vec::Vec<Step> = alloc::vec::Vec::new();
+    let mut destructive = false; // a call of DESTRUCTIVE ran: no retry
+    let mut judged = false; // the judge runs once per turn
+    let mut last_round = rounds; // T54: the answer round, <tool_call> blocked; T109: a hint moves it
+    let mut round = 0;
+    while round <= last_round {
+        let last = round == last_round;
         let n = llm::encode(&t.b[..t.n], toks());
         let mut pos = pos_now;
         if pos + n as u64 + 64 >= max_seq {
@@ -772,6 +781,27 @@ pub fn ask(q: &str) {
         res.clear();
         let mut no = SBuf::<32>::new(); // the tool a human "no" stopped (its own y/N or the ask-again question)
         match parse(cap) {
+            None if !judged && !declined && !destructive && !steps.is_empty() && judge_on() => {
+                judged = true;
+                if let Some(h) = judge_turn(q, &steps) {
+                    // not done: the answer stays on screen, the hint is the next user turn, at most 2 more tool rounds
+                    let ans = cap.rsplit("</think>").next().unwrap_or(cap).trim();
+                    hist("assistant", ans);
+                    hist("kernel", h);
+                    println!("{}{}{}", crate::console::sgr(crate::console::DIM), h, crate::console::sgr(crate::console::RESET));
+                    t.clear();
+                    let _ = write!(t, "<|im_start|>user\n{}<|im_end|>\n{}", h, gen_prompt);
+                    last_round = round + 1 + JUDGE_STEPS;
+                    round += 1;
+                    continue;
+                }
+                let ans = cap.rsplit("</think>").next().unwrap_or(cap).trim();
+                hist("assistant", ans);
+                crate::agentd::on_answer(ans);
+                let off = ans.as_ptr() as usize - cap.as_ptr() as usize;
+                answer = Some((off, off + ans.len()));
+                break;
+            }
             None => {
                 let mut a = SBuf::<160>::new();
                 let _ = write!(a, "answer ({} tok): {}", n_gen, cap.trim().lines().next().unwrap_or(""));
@@ -792,13 +822,28 @@ pub fn ask(q: &str) {
                 println!("{}[tool] malformed call: {}{}", crate::console::sgr(crate::console::TOOL), e, crate::console::sgr(crate::console::RESET));
             }
             Some(Ok(c)) => {
-                print!("{}[tool] {}(", crate::console::sgr(crate::console::TOOL), c.name);
+                let mut call = alloc::string::String::new();
+                let _ = write!(call, "{}(", c.name);
                 for (i, (k, v)) in c.args[..c.n].iter().enumerate() {
-                    print!("{}{}={}", if i > 0 { ", " } else { "" }, k, v);
+                    let _ = write!(call, "{}{}={}", if i > 0 { ", " } else { "" }, k, v);
                 }
-                println!("){}", crate::console::sgr(crate::console::RESET));
+                call.push(')');
+                println!("{}[tool] {}{}", crate::console::sgr(crate::console::TOOL), call, crate::console::sgr(crate::console::RESET));
+                // states.py: the visible text of a generation that ends in a call follows the last result on the console
+                let pre = cap.rsplit("</think>").next().unwrap_or(cap).split("<tool_call>").next().unwrap_or("").trim();
+                if let (Some(s), false) = (steps.last_mut(), pre.is_empty()) {
+                    s.result.push('\n');
+                    s.result.push_str(pre);
+                }
                 let band = conf_line(c.name);
-                if validate(&c, res).is_some() {
+                let again = judged && steps.iter().any(|s| s.call == call);
+                shell::take_asked();
+                if again {
+                    // T109: after a judge hint the same call again stops the loop: not run, the next round answers
+                    let _ = write!(res, "error: not run: this exact call already ran in this turn. Answer the user now from the results above");
+                    last_round = round + 1;
+                    judge_log(2, "repeated call after the hint: not run, the agent answers");
+                } else if validate(&c, res).is_some() {
                     // M4.7a: a value the grammar had to choose is a guess; tools that change the machine do not run it
                     if crate::gram::last_steered() && FX.contains(&c.name) {
                         let _ = write!(res, "error: not run: a tool name, parameter or value was not in the schema and the kernel had to replace it. Call {} again with values from its schema, or answer without the tool", c.name);
@@ -821,11 +866,13 @@ pub fn ask(q: &str) {
                         }
                     }
                     declined |= res.as_str().starts_with("NOT RUN");
+                    destructive |= DESTRUCTIVE.contains(&c.name) && !res.as_str().starts_with("NOT RUN") && !res.as_str().starts_with("error");
                 }
                 if res.n > RES_CAP {
                     res.n = floor_char(res.as_str(), RES_CAP - 96);
                     let _ = write!(res, "\n[... truncated by the kernel: the result was longer than {} bytes]", RES_CAP);
                 }
+                steps.push(Step { call, result: alloc::string::String::from(res.as_str()), asked: shell::take_asked() });
                 let mut h = SBuf::<512>::new();
                 let _ = write!(h, "{}(...) -> {}", c.name, &res.as_str()[..floor_char(res.as_str(), 400)]);
                 hist("tool", h.as_str());
@@ -861,13 +908,14 @@ pub fn ask(q: &str) {
             answer = Some((0, a.n));
             break;
         }
-        let stop_tools = round + 1 == rounds;
+        let stop_tools = round + 1 == last_round;
         if stop_tools {
             println!("[agent] tool round limit ({}) reached, answering without tools", rounds);
             crate::log::record(b'A', "tool round limit reached, answering without tools");
         }
         let _ = write!(t, "<|im_start|>user\n<tool_response>\n{}\n</tool_response>\n{}(Answer in the language of my message.)<|im_end|>\n{}",
             res.as_str(), if stop_tools { NO_MORE_TOOLS } else { "" }, gen_prompt);
+        round += 1;
     }
     smp::park_phase(false);
     let fx = unsafe { (*core::ptr::addr_of!(FXT)).as_str() };
@@ -887,7 +935,95 @@ pub fn ask(q: &str) {
         Some((i, j)) => (&cap[i..j], true),
         None => ("", false),
     };
+    // T109: this turn as an "Earlier message" line of the next judged state (states.py render)
+    let mut e = alloc::string::String::new();
+    let calls = steps.iter().map(|s| s.call.as_str()).collect::<alloc::vec::Vec<_>>().join(", ");
+    let _ = write!(e, "Earlier message: {} (agent: {})", q, if calls.is_empty() { "no tool call" } else { &calls });
+    let ear = unsafe { &mut *core::ptr::addr_of_mut!(EARLIER) };
+    if ear.len() >= 8 {
+        ear.remove(0);
+    }
+    ear.push(e);
     snap::commit(pos_now, q, a, ex, fx, 0);
+}
+
+// ---- T109: the end-of-turn goal judge (judge.rs) ----
+
+/// Tools after which the judge never asks for a retry (T101: a second write or delete is the risk of a false "no").
+const DESTRUCTIVE: [&str; 5] = ["rm", "write_file", "forget", "poweroff", "reboot"];
+/// Tool rounds the agent gets after a "not done" hint, then one answer without tools.
+const JUDGE_STEPS: usize = 2;
+
+/// One executed call of the turn, as the console printed it.
+struct Step {
+    call: alloc::string::String,
+    result: alloc::string::String,
+    asked: Option<(alloc::string::String, bool)>,
+}
+
+/// The earlier turns of this conversation, one line each.
+static mut EARLIER: alloc::vec::Vec<alloc::string::String> = alloc::vec::Vec::new();
+
+fn judge_on() -> bool {
+    let on = unsafe { crate::judge::ON };
+    on && crate::judge::ready()
+}
+
+pub fn judge_log(kind: usize, why: &str) {
+    let mut l = alloc::string::String::new();
+    let _ = write!(l, "[judge] {}", why);
+    println!("{}{}{}", crate::console::sgr(crate::console::DIM), l, crate::console::sgr(crate::console::RESET));
+    crate::judge::record(kind, &l);
+}
+
+/// The T102 state (docs/spikes/goaljudge/states.py render, the final answer line left out).
+fn judge_state(q: &str, steps: &[Step], o: &mut alloc::string::String) {
+    for e in unsafe { (*core::ptr::addr_of!(EARLIER)).iter() } {
+        o.push_str(e);
+        o.push('\n');
+    }
+    let _ = write!(o, "User request: {}\nAgent tool calls, in order:", q);
+    for (k, s) in steps.iter().enumerate() {
+        let _ = write!(o, "\n{}. ", k + 1);
+        crate::judge::clip(&s.call, 200, o);
+        o.push_str(" -> ");
+        let at = o.len();
+        crate::judge::clip(&s.result, 240, o);
+        if o.len() == at {
+            o.push_str("(no output)");
+        }
+        if let Some((ask, yes)) = &s.asked {
+            let _ = write!(o, "\n   The system asked the user: \"{}\" The user answered: {}.", ask, if *yes { "yes" } else { "no" });
+        }
+    }
+}
+
+/// Judge the finished turn; Some(hint) when it is not done. Skips (logged) a turn that repeated a call.
+fn judge_turn(q: &str, steps: &[Step]) -> Option<&'static str> {
+    if steps.iter().enumerate().any(|(i, s)| steps[..i].iter().any(|p| p.call == s.call)) {
+        judge_log(2, "skipped: a call repeated in this turn");
+        return None;
+    }
+    let mut st = alloc::string::String::new();
+    judge_state(q, steps, &mut st);
+    let v = crate::judge::judge(&st)?;
+    let done = v.done();
+    let hint = match v.why() {
+        1 => "[judge] not done yet: the requested action did not run. Make the call that does it, or tell the user why you cannot.",
+        2 => "[judge] not done yet: wrong tool or wrong target for the request. Make the right call, or tell the user why you cannot.",
+        _ => "[judge] not done yet: the calls repeat without progress. Try a different call, or tell the user why you cannot.",
+    };
+    let mut l = alloc::string::String::new();
+    let _ = write!(l, "P(goal reached) {:.3} {} {:.3}: {} (", v.good, if done { ">=" } else { "<" }, unsafe { crate::judge::THRESH },
+        if done { "done" } else { crate::judge::NAMES[v.why()] });
+    for (i, n) in crate::judge::NAMES.iter().enumerate() {
+        let _ = write!(l, "{}{} {:.2}", if i > 0 { ", " } else { "" }, n, v.p[i]);
+    }
+    let _ = write!(l, "), {} tok, {}.{:03} s{}, request: ", v.n_tok, v.us / 1_000_000, v.us / 1000 % 1000,
+        if done { "" } else { ", hint given" });
+    crate::judge::clip(q, 80, &mut l);
+    judge_log(if done { 0 } else { 1 }, &l);
+    if done { None } else { Some(hint) }
 }
 
 /// Boot self-check of the lenient parser and the validator (no model involved).

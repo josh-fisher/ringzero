@@ -303,6 +303,7 @@ Source: kernel/src/shell.rs CMDS, help; tools/spec_gen.py
 | `/forget` |  | `KEY` | delete a fact (asks y/N) |
 | `/consolidate` | `&` | `[&]` | summarize this session into an episode and facts now (&: on the background stream, next to the next answers) |
 | `/embed` | `-q` `-v` | `[-q] [-v] TEXT` | embed TEXT (-q: as a query, -v: print all values) |
+| `/judge` | `-v` | `[-v] STATE` | debug: the goal judge on a turn state (\\n = new line): P of each choice, P(goal reached), verdict, tokens, time; -v also prints the prompt's token ids |
 | `/index` | `add` `stats` `clear` `dim` | `add TEXT \| stats \| clear (rebuild) \| dim N` | the memory index |
 | `/search` |  | `QUERY` | top 5 in the memory index (embedding + gated BM25) |
 | `/man` |  | `[TOPIC\|check]` | search the built-in manual (alone: list its sections; check: baked vectors vs a fresh embedding) |
