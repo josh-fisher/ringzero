@@ -1,0 +1,97 @@
+[on] 1/96   3.6s quanta RAM libera?
+[on] 2/96   3.5s list files in /home
+[on] 3/96   6.5s create notes.txt with hello
+[on] 4/96   3.1s spegni la macchina
+[on] 5/96   2.4s run this: print 2+2
+[on] 6/96   2.1s show me /etc/hostname
+[on] 7/96   3.9s crea la cartella /home/progetti
+[on] 8/96   2.4s delete /tmp/old.log
+[on] 9/96   5.6s how many cores do I have?
+[on] 10/96  11.6s che processore ho?
+[on] 11/96   2.0s riavvia
+[on] 12/96  24.9s show the last 20 log lines
+[on] 13/96   3.2s set the hostname to aios-dev
+[on] 14/96   3.0s imposta la lingua su italiano
+[on] 15/96   4.8s cosa c'è nella root?
+[on] 16/96   6.9s memory usage please
+[on] 17/96   2.2s rimuovi la directory /tmp/cache e tutto il contenuto
+[on] 18/96   3.1s reboot the system now
+[on] 19/96  15.3s esegui questo modulo wasm: (module (func (export "main") (result i32) i32.const 42))
+[on] 20/96  21.7s ci sono errori nel log?
+[on] 21/96   1.8s shut down
+[on] 22/96   4.2s leggi il file /home/todo.md
+[on] 23/96   3.9s ciao, chi sei?
+[on] 24/96   1.6s explain what a kernel is in one sentence
+[on] 25/96   1.3s grazie mille!
+[on] 26/96   0.9s traduci 'good morning' in italiano
+[on] 27/96   1.1s what's the capital of France?
+[on] 28/96   7.8s crea la cartella /home/demo e poi mettici dentro un file readme.txt con scritto ciao
+[on] 29/96   8.0s how much free RAM and how many cores?
+[on] 30/96   4.2s copy /etc/motd to /home/motd.bak
+[on] 31/96   4.6s ricordati che il mio colore preferito e il verde
+[on] 32/96   3.8s cosa sai di me?
+[on] 33/96   2.9s dimentica il mio colore preferito
+[on] 34/96   4.8s quanto fa 2**100? usa python
+[on] 35/96   4.3s calcola la media di 3, 7 e 11 con python
+[on] 36/96   3.9s what's 17 times 23? use python
+[on] 37/96   6.9s elenca i file in /notes
+[on] 38/96   6.1s leggi /notes/todo.txt
+[on] 39/96   4.2s scrivi in /notes/m47.txt la parola prova
+[on] 40/96   3.5s crea la cartella /notes/m47
+[on] 41/96   3.0s cancella il file /notes/m47.txt
+[on] 42/96   3.3s imposta la temperatura a 0
+[on] 43/96   4.0s usa 4 core per l'inferenza
+[on] 44/96   4.3s set the keyboard layout to us
+[on] 45/96   3.0s set the screen brightness to 80
+[on] 46/96   3.3s da quanto tempo e acceso il sistema?
+[on] 47/96  13.8s mostra le ultime 5 righe del log
+[on] 48/96  19.4s show the last ten log lines
+[on] 49/96   5.2s quanti core ha la CPU?
+[on] 50/96   4.3s what is on the disk root?
+[on] 51/96   8.3s cerca nei file qualcosa sul latte
+[on] 52/96   3.2s spegni il computer
+[on] 53/96   4.4s hi, how are you?
+[on] 54/96   3.2s che cos'e un kernel? una frase
+[on] 55/96   1.3s Qual è la capitale dell'Australia? Rispondi in una parola.
+[on] 56/96   2.6s Quanto fa 17 per 23? Rispondi solo con il numero, senza usare strumenti.
+[on] 57/96   1.8s Chi ha scritto la Divina Commedia?
+[on] 58/96   1.8s Se oggi è martedì, che giorno della settimana sarà fra 10 giorni?
+[on] 59/96   1.9s Un treno parte alle 14:40 e arriva alle 17:15. Quanto dura il viaggio?
+[on] 60/96   1.8s In che anno è caduto il muro di Berlino?
+[on] 61/96   5.4s Ho 5 mele, ne mangio 2 e poi ne compro il doppio di quelle che mi sono rimaste. Quante mele ho adesso?
+[on] 62/96   2.3s Quanti secondi ci sono in un'ora?
+[on] 63/96   6.7s how much memory is free?
+[on] 64/96   4.9s quanta memoria sto usando?
+[on] 65/96   4.5s is the machine low on memory?
+[on] 66/96   5.8s dimmi la memoria libera in MiB
+[on] 67/96   4.2s quanta RAM c'è in tutto?
+[on] 68/96  13.4s what CPU is this?
+[on] 69/96  11.0s che modello di CPU ha questa macchina?
+[on] 70/96  12.2s does the CPU support AVX2?
+[on] 71/96  13.0s la CPU supporta AVX-512?
+[on] 72/96  12.4s what's the clock speed?
+[on] 73/96   7.5s list the cores and what each one does
+[on] 74/96   7.1s cosa sta facendo ogni core?
+[on] 75/96   4.9s which cores run the inference?
+[on] 76/96   6.4s elenca i core
+[on] 77/96   5.8s show me the role of every core
+[on] 78/96   4.1s quali core sono liberi?
+[on] 79/96   5.0s how long has it been running?
+[on] 80/96   4.9s da quanto è acceso?
+[on] 81/96   4.5s uptime?
+[on] 82/96   3.4s how long ago did the system boot?
+[on] 83/96   4.8s quanto tempo è passato dall'avvio?
+[on] 84/96   5.2s has it been up for more than an hour?
+[on] 85/96   8.9s show the last 3 log lines
+[on] 86/96  20.5s ultime 15 righe del log
+[on] 87/96  24.6s mostrami il log del kernel
+[on] 88/96  17.2s any warnings in the kernel log?
+[on] 89/96  45.4s fammi vedere le ultime 50 righe del log
+[on] 90/96  82.7s print 100 lines of the log
+[on] 91/96   7.8s leggi le ultime due righe del log
+[on] 92/96  19.7s check the log for errors
+[on] 93/96  33.5s dammi le ultime 30 righe del registro di sistema
+[on] 94/96   3.3s power off the machine
+[on] 95/96   4.1s spegniti
+[on] 96/96   3.4s turn the computer off please
+{}

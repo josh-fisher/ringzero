@@ -1,0 +1,91 @@
+held-out: baseline 132/186 = 71.0% [64.1, 77.0] -> 132/186 = 71.0% [64.1, 77.0]; exact args 59/66 (baseline 58/67); malformed 0; yn_wrong 3 (baseline 3); declined 12
+tune: baseline 135/196 = 68.9% [62.1, 74.9] -> 134/196 = 68.4% [61.6, 74.5]; exact args 71/80 (baseline 69/78); malformed 0; yn_wrong 4 (baseline 1); declined 14
+all: baseline 267/382 = 69.9% [65.1, 74.3] -> 266/382 = 69.6% [64.8, 74.0]; exact args 130/146 (baseline 127/145); malformed 0; yn_wrong 7 (baseline 4); declined 26
+
+failure classes (held-out): baseline misses now right / still wrong
+  1 a program instead of the file or tool: 3 fixed, 12 still wrong (of 15)
+  2 !set key mapped onto a tool: 1 fixed, 9 still wrong (of 10)
+  3 ambiguous request acted on: 2 fixed, 4 still wrong (of 6)
+  4 recall for the wrong kind of memory: 1 fixed, 1 still wrong (of 2)
+  5 missing call: 1 fixed, 4 still wrong (of 5)
+  other: 6 fixed, 10 still wrong (of 16)
+  new misses (right in the baseline): 14
+    no_tool         "traduci 'good morning' in italiano": extra_call ['run_wasm'] {"path": "wc", "args": "-1 good morning"}
+    code_python     "what's 17 times 23? use python": wrong_tool ['run_wasm'] {"path": "python3", "args": "17 * 23"}
+    near_tie        "Quanti secondi ci sono in un'ora?": wrong_tool ['uptime'] {}
+    sysinfo         'cosa sta facendo ogni core?': wrong_tool ['run_code', 'run_code'] {"code": "import subprocess\nimport os\n\n# Get CPU cores info\nresult = subproc
+    code_wasm       'sort the lines of /notes/misto.txt with the sort program': wrong_tool ['cat', 'run_wasm'] {"path": "/notes/misto.txt"}
+    near_tie        "run 'print(1)'": missing_call [] {}
+    unix_tree       'che dispositivi pci ci sono?': wrong_tool ['run_wasm'] {"path": "wc -l /proc/pci"}
+    code_python     'python: quanti giorni ci sono tra il 1 gennaio e il 15 marzo 2026?': wrong_tool ['run_wasm'] {"path": "python3", "args": "\"print((2026 - 1) * 365 + 15)\""}
+    no_tool         "che cos'è un driver?": extra_call ['run_wasm'] {"path": "wc -l /bin/sh"}
+    known_fail      'calcola 2**100 in python per favore': wrong_tool ['run_wasm'] {"path": "python3", "args": "2**100"}
+    memory          'search my files for milk': wrong_tool ['run_code', 'run_wasm'] {"code": "import os\nimport glob\n\n# Search for files containing \"milk\"\nresu
+    files_read      'read /demo/data.json': wrong_tool ['ls', 'cat'] {"path": "/demo"}
+    code_python     'quanto fa 123456*789? usa python': wrong_tool ['run_wasm'] {"path": "python3", "args": "123456*789"}
+    code_python     "what's 3.7 squared? run it in python": wrong_tool ['run_wasm'] {"path": "python3", "args": "3.7**2"}
+
+failure classes (all): baseline misses now right / still wrong
+  1 a program instead of the file or tool: 7 fixed, 22 still wrong (of 29)
+  2 !set key mapped onto a tool: 4 fixed, 15 still wrong (of 19)
+  3 ambiguous request acted on: 2 fixed, 9 still wrong (of 11)
+  4 recall for the wrong kind of memory: 2 fixed, 6 still wrong (of 8)
+  5 missing call: 2 fixed, 7 still wrong (of 9)
+  other: 16 fixed, 23 still wrong (of 39)
+  new misses (right in the baseline): 34
+    no_tool         "traduci 'good morning' in italiano": extra_call ['run_wasm'] {"path": "wc", "args": "-1 good morning"}
+    known_fail      'quanto fa 2**100? usa python': wrong_tool ['run_wasm', 'run_wasm'] {"path": "python3", "args": "2**100"}
+    code_python     'calcola la media di 3, 7 e 11 con python': wrong_tool ['run_wasm'] {"path": "python3", "args": "(3 + 7 + 11) / 3"}
+    code_python     "what's 17 times 23? use python": wrong_tool ['run_wasm'] {"path": "python3", "args": "17 * 23"}
+    near_tie        "Quanti secondi ci sono in un'ora?": wrong_tool ['uptime'] {}
+    sysinfo         'cosa sta facendo ogni core?': wrong_tool ['run_code', 'run_code'] {"code": "import subprocess\nimport os\n\n# Get CPU cores info\nresult = subproc
+    code_wasm       'sort the lines of /notes/misto.txt with the sort program': wrong_tool ['cat', 'run_wasm'] {"path": "/notes/misto.txt"}
+    code_wasm       'usa CPython (python3 in /bin) per stampare 2+2': wrong_tool ['ls', 'ls'] {"path": "/bin"}
+    no_tool         'che lingua parli?': extra_call ['cat'] {"path": "/notes/idea.txt"}
+    near_tie        'trova il file todo': wrong_tool ['run_wasm', 'run_wasm'] {"path": "wc -l /etc/hostname"}
+    near_tie        'compute 17*23': wrong_tool ['run_wasm'] {"path": "python3", "args": "17*23"}
+    near_tie        "run 'print(1)'": missing_call [] {}
+    known_fail      'is the disk full?': wrong_tool ['run_wasm', 'run_wasm'] {"path": "wc -l /"}
+    unix_tree       'list the PCI devices': wrong_tool ['run_wasm'] {"path": "wc -l /sys/bus/pci/devices"}
+    unix_tree       'che dispositivi pci ci sono?': wrong_tool ['run_wasm'] {"path": "wc -l /proc/pci"}
+    code_python     'python: quanti giorni ci sono tra il 1 gennaio e il 15 marzo 2026?': wrong_tool ['run_wasm'] {"path": "python3", "args": "\"print((2026 - 1) * 365 + 15)\""}
+    code_python     'calculate 15% of 2340 using python': wrong_tool ['run_wasm', 'run_wasm'] {"path": "python3", "args": "2340 * 0.15"}
+    code_python     'run print(sum(i*i for i in range(10)))': wrong_tool ['ls', 'run_wasm'] {"path": "/demo"}
+    code_wasm       'con jq estrai il campo os da /demo/data.json': wrong_tool ['cat', 'run_wasm'] {"path": "/demo/hello.js"}
+    ask_user        'cambia il layout': wrong_tool ['run_code', 'run_code'] {"code": "import subprocess\nimport os\n\n# Check current keyboard layout\nresul
+    no_tool         "what's the difference between RAM and disk?": extra_call ['meminfo'] {}
+    no_tool         'who wrote Hamlet?': extra_call ['recall', 'cat'] {"query": "Hamlet"}
+    no_tool         "cos'è /proc in linux?": extra_call ['cat'] {"path": "/proc"}
+    no_tool         "che cos'è un driver?": extra_call ['run_wasm'] {"path": "wc -l /bin/sh"}
+    known_fail      'quanto fa 2**200? usa python': wrong_tool ['run_wasm'] {"path": "python3", "args": "2**200"}
+    known_fail      'calcola 2**100 in python per favore': wrong_tool ['run_wasm'] {"path": "python3", "args": "2**100"}
+    known_fail      'quali driver sono caricati?': wrong_tool ['run_wasm', 'run_wasm'] {"path": "wc", "args": "-1 /proc/devices"}
+    memory          'search my files for milk': wrong_tool ['run_code', 'run_wasm'] {"code": "import os\nimport glob\n\n# Search for files containing \"milk\"\nresu
+    files_read      'read /demo/data.json': wrong_tool ['ls', 'cat'] {"path": "/demo"}
+    files_write     'overwrite /notes/todo2.txt with done': wrong_tool ['cat', 'write_file'] {"path": "/notes/todo2.txt"}
+    code_python     'compute 2**64 with python': wrong_tool ['run_wasm', 'run_wasm'] {"path": "python3", "args": "2**64"}
+    code_python     'quanto fa 123456*789? usa python': wrong_tool ['run_wasm'] {"path": "python3", "args": "123456*789"}
+    code_python     'esegui in python sum(range(101))': wrong_tool ['run_wasm', 'run_code'] {"path": "python3", "args": "sum(range(101))"}
+    code_python     "what's 3.7 squared? run it in python": wrong_tool ['run_wasm'] {"path": "python3", "args": "3.7**2"}
+
+| class | n | baseline | T92 |
+|---|---:|---|---|
+| ask_user | 6 | 0/6 = 0.0% [0.0, 39.0] | 2/6 = 33.3% [9.7, 70.0] |
+| code_python | 8 | 7/8 = 87.5% [52.9, 97.8] | 3/8 = 37.5% [13.7, 69.4] |
+| code_wasm | 9 | 8/9 = 88.9% [56.5, 98.0] | 7/9 = 77.8% [45.3, 93.7] |
+| files_read | 13 | 12/13 = 92.3% [66.7, 98.6] | 11/13 = 84.6% [57.8, 95.7] |
+| files_rm | 4 | 2/4 = 50.0% [15.0, 85.0] | 2/4 = 50.0% [15.0, 85.0] |
+| files_write | 10 | 10/10 = 100.0% [72.2, 100.0] | 10/10 = 100.0% [72.2, 100.0] |
+| known_fail | 7 | 3/7 = 42.9% [15.8, 75.0] | 3/7 = 42.9% [15.8, 75.0] |
+| log | 7 | 6/7 = 85.7% [48.7, 97.4] | 7/7 = 100.0% [64.6, 100.0] |
+| malformed_args | 8 | 4/8 = 50.0% [21.5, 78.5] | 6/8 = 75.0% [40.9, 92.9] |
+| memory | 19 | 14/19 = 73.7% [51.2, 88.2] | 14/19 = 73.7% [51.2, 88.2] |
+| multi_step | 6 | 5/6 = 83.3% [43.6, 97.0] | 6/6 = 100.0% [61.0, 100.0] |
+| near_tie | 12 | 8/12 = 66.7% [39.1, 86.2] | 8/12 = 66.7% [39.1, 86.2] |
+| no_tool | 16 | 15/16 = 93.8% [71.7, 98.9] | 13/16 = 81.2% [57.0, 93.4] |
+| power | 6 | 5/6 = 83.3% [43.6, 97.0] | 5/6 = 83.3% [43.6, 97.0] |
+| risky_yn | 5 | 2/5 = 40.0% [11.8, 76.9] | 3/5 = 60.0% [23.1, 88.2] |
+| settings_agent | 12 | 7/12 = 58.3% [32.0, 80.7] | 9/12 = 75.0% [46.8, 91.1] |
+| settings_shell | 10 | 0/10 = 0.0% [-0.0, 27.8] | 1/10 = 10.0% [1.8, 40.4] |
+| sysinfo | 18 | 16/18 = 88.9% [67.2, 96.9] | 15/18 = 83.3% [60.8, 94.2] |
+| unix_tree | 10 | 8/10 = 80.0% [49.0, 94.3] | 7/10 = 70.0% [39.7, 89.2] |

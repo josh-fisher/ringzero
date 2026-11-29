@@ -1,0 +1,143 @@
+[   1.32s] [2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[   1.32s] BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[  14.24s] 
+[  14.25s]   |  |  |  |  
+[  14.25s]  .+--+--+--+.          _
+[  14.25s] -|   ____   |-   _ __ (_)_ __   __ _ _______ _ __ ___
+[  14.25s] -|  | R0 |  |-  | '__|| | '_ \ / _` |_  / _ \ '__/ _ \
+[  14.25s] -|  |____|  |-  | |   | | | | | (_| |/ /  __/ | | (_) |
+[  14.25s]  '+--+--+--+'   |_|   |_|_| |_|\__, /___\___|_|  \___/
+[  14.25s]   |  |  |  |                   |___/
+[  14.25s] 
+[  14.25s]   version  0.1.1 beta   ringzero Qwen35@2b-Qwen3@0.6b (QweQwe)
+[  14.25s]   models   agent Qwen35@2b (1922 MiB), embedder Qwen3@0.6b (613 MiB)
+[  14.25s]   machine  8 cores, 6138 MiB RAM, UEFI, framebuffer 1280x800
+[  14.25s]   Rust no_std kernel + NASM LLM engine in ring 0. Boot log below and in !log.
+[  14.25s] 
+[  14.25s] boot: Limine 11.2.1, base revision Some(3)
+[  14.25s] boot: firmware UEFI x64
+[  14.25s] fb:   1280x800 32 bpp
+[  14.25s] cpu:  AMD Ryzen AI 9 HX 370 w/ Radeon 890M
+[  14.25s] cpu:  AVX=true AVX2=true FMA=true F16C=true XSAVE=true
+[  14.25s] cpu:  enabled: CR4.OSXSAVE=true XCR0=0x7 (want 0x7)
+[  14.27s] time: TSC 1997.103 MHz (PIT ch2, 20 ms window), entry TSC=28272598700 (~14156 ms after TSC 0)
+[  14.27s] mmap: 0x000100000-0x000800000     7 MiB usable
+[  14.27s] mmap: 0x000900000-0x001780000    14 MiB bootloader-reclaimable
+[  14.27s] mmap: 0x001780000-0x05125a000  1274 MiB usable
+[  14.27s] mmap: 0x0512a0000-0x077803000   613 MiB kernel+modules
+[  14.27s] mmap: 0x077810000-0x078a07000    17 MiB kernel+modules
+[  14.27s] mmap: 0x078a07000-0x079e7e000    20 MiB bootloader-reclaimable
+[  14.27s] mmap: 0x079e7e000-0x07be7e000    32 MiB usable
+[  14.27s] mmap: 0x07bea2000-0x07de8b000    31 MiB usable
+[  14.27s] mmap: 0x07de8b000-0x07fc00000    29 MiB bootloader-reclaimable
+[  14.27s] mmap: 0x07fc00000-0x07fd00000     1 MiB reserved
+[  14.27s] mmap: 0x07fd00000-0x07fe00000     1 MiB reserved
+[  14.27s] mmap: 0x080000000-0x0803e8000     3 MiB framebuffer
+[  14.27s] mmap: 0x0e0000000-0x0f0000000   256 MiB reserved
+[  14.27s] mmap: 0x0ffe00000-0x100000000     2 MiB reserved
+[  14.27s] mmap: 0x100000000-0x187da2000  2173 MiB usable
+[  14.27s] mmap: 0x187da2000-0x200000000  1922 MiB kernel+modules
+[  14.27s] mmap: 0xfd00000000-0x10000000000 12288 MiB reserved
+[  14.27s] mem:  43 entries, usable 3520 MiB, bootloader-reclaimable 64 MiB, kernel+modules 2553 MiB, top 0x200000000
+[  14.27s] mem:  largest usable run 0x100000000 + 2173 MiB, HHDM offset 0xffff800000000000
+[  14.28s] mem:  engine arena identity-mapped at 0x100200000 (2173 MiB), page size 2048 KiB (HHDM view: 1048576 KiB)
+[  14.28s] smp:  8 CPUs reported by Limine MP, BSP LAPIC id 0
+[  14.28s] smp:  7 of 7 APs online in the worker loop, x2APIC=true, TSC-deadline idle timer=true
+[  14.28s] mod:  2 module(s)
+[  14.28s] mod:  /boot/model.asmbin size 2015746176 B (1922 MiB) at virt 0xffff800187da2000 phys 0x187da2000
+[  14.28s] mod:  magic "ASML" header version 3 dim 2048 layers 24 vocab 248320
+[  14.28s] mod:  /boot/embed.asmbin size 643181888 B (613 MiB) at virt 0xffff8000512a0000 phys 0x512a0000
+[  14.28s] mod:  magic "ASML" header version 3 dim 1024 layers 28 vocab 151669
+[  14.66s] mem:  kernel heap 192 MiB (linked_list_allocator, from the arena)
+[  14.67s] disk: virtio-blk at PCI 00:03.0 (device id 1001), 1048576 sectors (512 MiB)
+[  14.68s] disk: mounted at /: Fat32 'RINGZERO', 510 MiB, used 64924 KiB, free 447 MiB (cluster 4 KiB)
+[  14.73s] layout: new disk, ringzero's data goes to /var/lib/ringzero
+[  14.77s] host: ringzero (/etc/hostname)
+[  14.81s] upy:  MicroPython 1.29.0 (embed port, freestanding), GC heap 8 MiB + stack 1024 KiB from the arena
+[  15.40s] wasm: wasmi 2.0.3 (WASI preview1), memory cap 256 MiB per instance, random_get from RDRAND
+[  15.41s] wasm: command-line splitter self-test PASS
+[  15.43s] proc: /proc path table self-test PASS
+[  15.44s] engine: silu_mul_avx2 n=64 max_rel_err=155e-9 -> PASS
+[  15.46s] engine: argmax_f32 = 62 (rust 62) -> PASS
+[  15.47s] engine: M0 ABI self-test PASS
+[  15.48s] mem:  model identity-mapped at 0x187da2000, page size 2048 KiB (HHDM view: 1048576 KiB)
+[  16.79s] model: speculative decoding (prompt lookup): 19 logits rows 18430 KiB, DeltaNet state copy 19728 KiB
+[  16.80s] model: model_init ok in 1301 ms, max_seq 32768, KV cache fp16, arena 406 MiB, vocab sample_n 248077, prefill block 32
+[  16.81s] model: batched prefill matmul AVX-VNNI
+[  16.83s] mem:  embedder identity-mapped at 0x512a0000 (613 MiB)
+[  17.04s] embed: model_init ok in 202 ms, dim 1024, max_seq 1024, arena 113 MiB (own g_ctx, swapped per call)
+[  17.08s] embed: boot check "ringzero boots": 4 tok in 26.544 ms, v[0..4] = 0.0360 -0.0294 -0.0153 -0.0746
+[  17.10s] index: memory index self-test (fp16, Q8_0 rows, ln, identifier gate, retain) PASS
+[  17.11s] index: file indexer self-test (chunker, path checks) PASS
+[  17.12s] agentd: self-test (record codec + torn tail, fact validation, grounding, calendar) PASS
+[  17.14s] [agentd] index: not loaded (no saved index): rebuilding
+[  17.16s] [agentd] scan: /demo/data.json (284 B) is not in the index: queued
+[  17.17s] [agentd] scan: /demo/hello.js (458 B) is not in the index: queued
+[  17.19s] [agentd] scan: /demo/hello.lua (887 B) is not in the index: queued
+[  17.20s] [agentd] scan: /demo/people.csv (230 B) is not in the index: queued
+[  17.21s] [agentd] scan: /demo/stats.py (775 B) is not in the index: queued
+[  17.23s] [agentd] scan: /etc/hostname (9 B) is not in the index: queued
+[  17.24s] [agentd] scan: 15 files on disk: 0 unchanged (kept, not re-embedded), 0 changed, 6 new, 0 removed
+[  17.25s] [agentd] hub: 54 probe questions from the vectors in the kernel
+[  17.27s] [agentd] manual: 32 sections, 0 already in the index, 32 from the vectors in the kernel (no embedder work), 0 queued, 0 old entries dropped
+[  17.29s] [agentd] boot: 0 facts, 0 episodes, journal 1 records (0 KiB); queued for the index: 0 memory texts, files: yes
+[  17.30s] selftest: prompt "Say hi in 5 words." (golden_2b.json), greedy, 8 threads
+[  17.32s] PROMPT_TOKENS 248045,846,198,44240,15131,303,220,20,4105,13,248046,198,248045,74455,198,248068,271,248069,271
+[  17.51s] Hello there!
+[  17.52s] GEN_TOKENS 9419,1017,0
+[  17.54s] [prefill] 19 tok in 102.21 ms (185.87 tok/s)  [decode] 3 tok in 77.89 ms (25.67 tok/s, output 0 ms)  cores 8  ctx 22/32768 (0%)
+[  17.55s] SELFTEST PASS (prompt ids match, generated ids match vs golden 9419,1017,0 + <|im_end|>)
+[  17.56s] bench: 64-token decode, prompt "Explain how a CPU cache works in 3 concise sentences."
+[  19.55s] A CPU cache is a small, high-speed memory chip located directly inside the processor that stores frequently accessed data and instructions. When the CPU needs information, it first checks this cache before accessing the slower main memory, significantly speeding up performance. If the data is not found in the cache, the processor retrieves it from the main
+[  19.57s] [prefill] 25 tok in 125.13 ms (199.78 tok/s)  [decode] 64 tok in 1848.89 ms (34.07 tok/s, output 18 ms)  cores 8  ctx 88/32768 (0%)
+[  19.58s] agent: tool-call parser self-test PASS
+[  19.67s] gram: vocab trie 248044 of 248320 tokens sorted in 68 ms, 1211 KiB (ids + prefix lengths), 0 tokens over 128 B never allowed in a call
+[  19.68s] gram: tool-call grammar self-test PASS
+[  19.71s] gram: full mask cost (allowed tokens): call start 379 us (70), tool name 486 us (15), after name 311 us (70), free value 8708 us (248044), enum value 412 us (69)
+[  19.72s] kbd:  PS/2 layout it (change with '!kbd us|it')
+[  19.74s] agent: system prompt + 18 tools = 1917 tokens (fnv 0x429d4055b37ea847)
+[  19.75s] [agentd] boot cache: miss (no cache file), prefilling 1915 tokens
+[  29.62s] agent: prefix prefill 1915 tok in 9.859 s (194 tok/s)
+[  35.68s] [agentd] boot cache: written, 41 MiB in 2491 ms
+[  35.69s] agent: snapshot #0 41 MiB in a 1024 MiB pool, saved in 3553 ms (pool touched)
+[  35.70s] ringzero shell. Type a message for the system agent, !cmd for the machine, /cmd for the session. /help lists them.
+[  35.72s] 
+[  35.94s] ringzero[main]> !run rztest check A "B C"
+[  35.95s] hello from wasm32-wasip1 (rztest 0.1.0)
+[  35.97s] this line goes to stderr
+[  35.98s] [ok] args: ["rztest", "check", "A", "B C"]
+[  35.99s] [ok] env: HOME=Ok("/")
+[  36.01s] [ok] mkdir: /rztest
+[  36.03s] [ok] write: /rztest/a.txt (18 B)
+[  36.05s] [ok] read back: "line one\nline two\n"
+[  36.06s] [ok] append + metadata: size 29
+[  36.07s] [ok] seek + read: "one"
+[  36.09s] [ok] relative path (cwd /): 29 B
+[  36.12s] [ok] read_dir: ["a.txt", "b.bin", "sub"]
+[  36.13s] [ok] metadata is_dir: /rztest/sub
+[  36.15s] [ok] rename: Ok(())
+[  36.17s] [ok] remove_file: sub/c.bin
+[  36.18s] [ok] remove_dir: sub
+[  36.20s] [ok] missing file: NotFound
+[  36.21s] [ok] /sys is read-only: Some(ReadOnlyFilesystem)
+[  36.22s] wasm: sandbox: '../x' climbs above the preopened /, refused
+[  36.24s] open "../x": refused (Capabilities insufficient (os error 76))
+[  36.25s] wasm: sandbox: '../x' climbs above the preopened /, refused
+[  36.26s] open "/../x": refused (Capabilities insufficient (os error 76))
+[  36.28s] wasm: sandbox: 'a/../../x' climbs above the preopened /, refused
+[  36.29s] open "a/../../x": refused (Capabilities insufficient (os error 76))
+[  36.30s] wasm: sandbox: '../../etc/passwd' climbs above the preopened /, refused
+[  36.32s] open "../../etc/passwd": refused (Capabilities insufficient (os error 76))
+[  36.33s] wasm: sandbox: '../escape.txt' climbs above the preopened /, refused
+[  36.34s] write "../escape.txt": refused (Capabilities insufficient (os error 76))
+[  36.36s] [ok] sandbox: '..' above / refused: see the open lines above
+[  36.37s] [ok] clock realtime: 1795937184 s since the epoch
+[  36.43s] [ok] clock monotonic + sleep 50 ms: 50 ms
+[  36.45s] [ok] random_get: [99, 28, 1f, e0]
+[  36.46s] wasm: sock_accept is not implemented (ENOSYS)
+[  36.48s] [ok] unimplemented call -> ENOSYS: sock_accept twice (the kernel logs it once)
+[  36.50s] rztest: PASS 20/20
+[  36.51s] 
+[  36.53s] [wasm] exit 0 in 561 ms (budget 60000 ms), 0 M fuel, memory 1088 KiB (cap 256 MiB), kernel heap peak 0 MiB
+[  36.54s] 
+[  36.55s] ringzero[main]> 

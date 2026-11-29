@@ -1,0 +1,54 @@
+held-out (n=186):
+  T82: first call right 157/186 = 84.4% [78.5, 88.9]; fully right 155; exact args 77/79; malformed 0; declined 17; yn_wrong 0
+  T92: first call right 167/186 = 89.8% [84.6, 93.4]; fully right 164; exact args 78/79; malformed 0; declined 16; yn_wrong 1
+  T93: first call right 168/186 = 90.3% [85.2, 93.8]; fully right 163; exact args 77/80; malformed 0; declined 16; yn_wrong 0
+tune (n=196):
+  T82: first call right 164/196 = 83.7% [77.9, 88.2]; fully right 163; exact args 92/93; malformed 0; declined 20; yn_wrong 0
+  T92: first call right 176/196 = 89.8% [84.8, 93.3]; fully right 175; exact args 92/92; malformed 0; declined 21; yn_wrong 0
+  T93: first call right 176/196 = 89.8% [84.8, 93.3]; fully right 175; exact args 90/91; malformed 0; declined 21; yn_wrong 0
+all (n=382):
+  T82: first call right 321/382 = 84.0% [80.0, 87.4]; fully right 318; exact args 169/172; malformed 0; declined 37; yn_wrong 0
+  T92: first call right 343/382 = 89.8% [86.3, 92.4]; fully right 339; exact args 170/171; malformed 0; declined 37; yn_wrong 1
+  T93: first call right 344/382 = 90.1% [86.6, 92.7]; fully right 338; exact args 167/171; malformed 0; declined 37; yn_wrong 0
+
+held-out changes against T82:
+  - no_tool         "scrivi un haiku sull'autunno": [] -> ['write_file'] {"path": "/tmp/haiku_autunno.txt", "content": "Foglie dorate cadono,\n
+  + near_tie        'use the default number of cores': ['run_code', 'cpuinfo'] -> [] {}
+  + sysinfo         'come si chiama questa macchina?': ['recall'] -> ['cat'] {"path": "/etc/hostname"}
+  + settings_agent  'temp a 0.3': ['recall'] -> ['set_setting'] {"key": "temperature", "value": "0.3"}
+  + settings_shell  'turn off constrained decoding': ['set_setting'] -> [] {}
+  + settings_shell  'imposta il seed a 42': ['set_setting'] -> [] {}
+  + unix_tree       "what's mounted?": ['run_wasm', 'run_wasm'] -> ['cat'] {"path": "/proc/mounts"}
+  + memory          'cosa ricordi della nostra ultima conversazione?': [] -> ['recall'] {"query": "ultima conversazione"}
+  + ask_user        'imposta la temperatura': ['set_setting'] -> [] {}
+  + ask_user        'run my script': ['run_wasm'] -> [] {}
+  + no_tool         "che cos'è un driver?": ['cat', 'cat'] -> [] {}
+  + known_fail      "c'è ancora spazio sul disco?": ['run_code', 'run_wasm'] -> ['cat'] {"path": "/sys/class/block/vda/size"}
+  + settings_shell  'change the system language to English': ['set_setting'] -> [] {}
+
+held-out changes against T92:
+  + settings_agent  "usa 4 core per l'inferenza": [] -> ['set_setting'] {"key": "cores", "value": "4"}
+  + near_tie        'use the default number of cores': ['cpuinfo'] -> [] {}
+  - files_read      'elenca i programmi disponibili in /bin': ['ls'] -> ['run_wasm'] {"path": "/bin/ls", "args": "/bin"}
+
+| class | n | T82 | T92 | T93 |
+|---|---:|---|---|---|
+| ask_user | 6 | 1/6 = 16.7% [3.0, 56.4] | 3/6 = 50.0% [18.8, 81.2] | 3/6 = 50.0% [18.8, 81.2] |
+| code_python | 8 | 8/8 = 100.0% [67.6, 100.0] | 8/8 = 100.0% [67.6, 100.0] | 8/8 = 100.0% [67.6, 100.0] |
+| code_wasm | 9 | 9/9 = 100.0% [70.1, 100.0] | 9/9 = 100.0% [70.1, 100.0] | 9/9 = 100.0% [70.1, 100.0] |
+| files_read | 13 | 12/13 = 92.3% [66.7, 98.6] | 13/13 = 100.0% [77.2, 100.0] | 12/13 = 92.3% [66.7, 98.6] |
+| files_rm | 4 | 4/4 = 100.0% [51.0, 100.0] | 4/4 = 100.0% [51.0, 100.0] | 4/4 = 100.0% [51.0, 100.0] |
+| files_write | 10 | 10/10 = 100.0% [72.2, 100.0] | 10/10 = 100.0% [72.2, 100.0] | 10/10 = 100.0% [72.2, 100.0] |
+| known_fail | 7 | 5/7 = 71.4% [35.9, 91.8] | 6/7 = 85.7% [48.7, 97.4] | 6/7 = 85.7% [48.7, 97.4] |
+| log | 7 | 7/7 = 100.0% [64.6, 100.0] | 7/7 = 100.0% [64.6, 100.0] | 7/7 = 100.0% [64.6, 100.0] |
+| malformed_args | 8 | 8/8 = 100.0% [67.6, 100.0] | 8/8 = 100.0% [67.6, 100.0] | 8/8 = 100.0% [67.6, 100.0] |
+| memory | 19 | 13/19 = 68.4% [46.0, 84.6] | 14/19 = 73.7% [51.2, 88.2] | 14/19 = 73.7% [51.2, 88.2] |
+| multi_step | 6 | 6/6 = 100.0% [61.0, 100.0] | 6/6 = 100.0% [61.0, 100.0] | 6/6 = 100.0% [61.0, 100.0] |
+| near_tie | 12 | 11/12 = 91.7% [64.6, 98.5] | 11/12 = 91.7% [64.6, 98.5] | 12/12 = 100.0% [75.7, 100.0] |
+| no_tool | 16 | 15/16 = 93.8% [71.7, 98.9] | 15/16 = 93.8% [71.7, 98.9] | 15/16 = 93.8% [71.7, 98.9] |
+| power | 6 | 6/6 = 100.0% [61.0, 100.0] | 6/6 = 100.0% [61.0, 100.0] | 6/6 = 100.0% [61.0, 100.0] |
+| risky_yn | 5 | 4/5 = 80.0% [37.6, 96.4] | 4/5 = 80.0% [37.6, 96.4] | 4/5 = 80.0% [37.6, 96.4] |
+| settings_agent | 12 | 10/12 = 83.3% [55.2, 95.3] | 10/12 = 83.3% [55.2, 95.3] | 11/12 = 91.7% [64.6, 98.5] |
+| settings_shell | 10 | 4/10 = 40.0% [16.8, 68.7] | 7/10 = 70.0% [39.7, 89.2] | 7/10 = 70.0% [39.7, 89.2] |
+| sysinfo | 18 | 17/18 = 94.4% [74.2, 99.0] | 18/18 = 100.0% [82.4, 100.0] | 18/18 = 100.0% [82.4, 100.0] |
+| unix_tree | 10 | 7/10 = 70.0% [39.7, 89.2] | 8/10 = 80.0% [49.0, 94.3] | 8/10 = 80.0% [49.0, 94.3] |
