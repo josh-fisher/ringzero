@@ -48,7 +48,7 @@ const TOOLS: [&str; 18] = [
     r#"{"type": "function", "function": {"name": "mkdir", "description": "Create a directory on the disk.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}"#,
     r#"{"type": "function", "function": {"name": "rm", "description": "Delete a file or an empty directory (asks the user).", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}"#,
     r#"{"type": "function", "function": {"name": "run_code", "description": "Run Python code in an isolated MicroPython sandbox and return what it prints: no os module, no filesystem, no network, no imports from disk. For files and programs use ls, cat, write_file or run_wasm.", "parameters": {"type": "object", "properties": {"code": {"type": "string"}}, "required": ["code"]}}}"#,
-    r#"{"type": "function", "function": {"name": "run_wasm", "description": "Run a program from /bin and return what it prints: coreutils (wc, sort, head, cp, ...), rg, jq, sqlite3, lua, python3 (CPython), qjs. Commands look like: wc -l /a.txt, jq .name /a.json, sqlite3 /a.db \"select 1;\", lua /a.lua, python3 /a.py. To list a directory or read a file use ls or cat, not a program.", "parameters": {"type": "object", "properties": {"path": {"type": "string", "description": "the program"}, "args": {"type": "string", "description": "the rest of the command line"}}, "required": ["path"]}}}"#,
+    r#"{"type": "function", "function": {"name": "run_wasm", "description": "Run a program from /bin on a file and return what it prints: coreutils (sort, head, wc, cp, ...), rg, jq, sqlite3, lua, qjs, python3 (only a .py file). Commands look like: wc -l /a.txt, jq .name /a.json, sqlite3 /a.db \"select 1;\", lua /a.lua, python3 /a.py. Python code without a file goes to run_code. To list a directory or read a file use ls or cat, not a program.", "parameters": {"type": "object", "properties": {"path": {"type": "string", "description": "the program"}, "args": {"type": "string", "description": "the rest of the command line"}}, "required": ["path"]}}}"#,
 ];
 
 pub(crate) enum Ty {
@@ -770,6 +770,7 @@ pub fn ask(q: &str) {
         let cap = unsafe { (*core::ptr::addr_of!(CAP)).as_str() };
         let res = unsafe { &mut *core::ptr::addr_of_mut!(RES) };
         res.clear();
+        let mut no = SBuf::<32>::new(); // the tool a human "no" stopped (its own y/N or the ask-again question)
         match parse(cap) {
             None => {
                 let mut a = SBuf::<160>::new();
@@ -810,8 +811,14 @@ pub fn ask(q: &str) {
                         })
                     {
                         let _ = write!(res, "{}", DECLINED);
+                        if !(band == Some(Band::Low) && ASK_LOW.contains(&c.name)) {
+                            let _ = write!(no, "{}", c.name); // a [confidence] no lets the model try another call
+                        }
                     } else {
                         exec(&c, res);
+                        if res.as_str().starts_with("NOT RUN") {
+                            let _ = write!(no, "{}", c.name);
+                        }
                     }
                     declined |= res.as_str().starts_with("NOT RUN");
                 }
@@ -830,6 +837,30 @@ pub fn ask(q: &str) {
         }
         println!("{}[tool] -> {}{}", crate::console::sgr(crate::console::TOOL), res.as_str(), crate::console::sgr(crate::console::RESET));
         t.clear();
+        if no.n > 0 {
+            // T93: a human no ends the turn with this kernel answer, so the model cannot claim the action (the 2B
+            // wrote "Ho dimenticato ..." right after the NOT RUN result) or retry it until the round limit
+            let a = unsafe { &mut *core::ptr::addr_of_mut!(CAP) };
+            a.clear();
+            let _ = write!(a, "Not done: you answered no, so {} did not run. Nothing was changed.", no.as_str());
+            println!("{}", a.as_str());
+            let _ = write!(t, "<|im_start|>user\n<tool_response>\n{}\n</tool_response><|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n{}<|im_end|>\n",
+                res.as_str(), a.as_str());
+            let n = llm::encode(&t.b[..t.n], toks());
+            let mut pos = pos_now;
+            if pos + n as u64 + 64 < max_seq {
+                if !llm::feed(&toks()[..n], &mut pos) {
+                    intr = true;
+                    break;
+                }
+                pos_now = pos;
+            }
+            hist("assistant", a.as_str());
+            crate::agentd::on_answer(a.as_str());
+            crate::log::record(b'A', a.as_str());
+            answer = Some((0, a.n));
+            break;
+        }
         let stop_tools = round + 1 == rounds;
         if stop_tools {
             println!("[agent] tool round limit ({}) reached, answering without tools", rounds);

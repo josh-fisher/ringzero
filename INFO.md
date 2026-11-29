@@ -104,6 +104,13 @@ system prompt and the tool descriptions: when a request does not say which file,
 instead of calling a tool; set_setting changes only temperature, cores and keyboard, and for every other setting the
 agent answers with the `!set` command; recall is the user's memory, not the machine's state (read /proc, /sys or
 /etc). The boot prefix grew from 1652 to 1901 tokens (docs/research/TOOLCALL_FIX1_RESULT.md).
+T93: the run_wasm description says its programs run on a file, lists python3 last as "only a .py file" and sends
+Python code without a file to run_code (the 2B q8 had called `run_wasm python3` with `17 * 23` as the arguments);
+the boot prefix is 1917 tokens. A no to a tool's own y/N (rm, forget, poweroff, reboot, hibernation through
+/sys/power/state) or to the ask-again question ends the turn in the kernel: it prints and keeps the answer
+`Not done: you answered no, so TOOL did not run. Nothing was changed.` and the model writes nothing after the no (the
+2B q8 had answered "Ho dimenticato ..." after a declined forget). A no to a `[confidence]` question still goes back
+to the model, which may try another call (docs/research/TOOLCALL_FIX2_RESULT.md).
 
 Disk layout migration (T55). ringzero 0.1 kept its data in FAT `/sys` (`/sys/mem`, `/sys/hib/image.bin`,
 `/sys/bootsnap.bin`). The first boot of a newer kernel moves it, before agentd, the agent and hibernation touch
