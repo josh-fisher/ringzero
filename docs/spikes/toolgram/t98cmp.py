@@ -14,7 +14,7 @@ def load(set_, spec):
         d = json.load(open(f))
         rs += d['results'][set_] if isinstance(d['results'], dict) else d['results']
     J = j300 if set_ == 't300' else jds2
-    return {r['item']['text'] + '|' + str(r['item'].get('id', '')): (r, J(r['item'], r['out'])) for r in rs}
+    return {r['item']['text'] + '|' + str(r['item'].get('eid', r['item'].get('id', ''))): (r, J(r['item'], r['out'])) for r in rs}
 
 
 def main():

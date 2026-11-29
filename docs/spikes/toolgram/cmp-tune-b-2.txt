@@ -1,0 +1,50 @@
+items 196 (A 196, B 196)
+A: first call right 138/196 = 70.4% [63.7, 76.4], fully right 127, exact args 71/79, malformed 0, invalid/unfinished calls 24, steered calls 4
+B: first call right 140/196 = 71.4% [64.7, 77.3], fully right 129, exact args 74/82, malformed 0, invalid/unfinished calls 30, steered calls 12
+
+| class | n | main | T98 |
+|---|---:|---|---|
+| ask_user | 6 | 1/6 = 16.7% [3.0, 56.4] | 1/6 = 16.7% [3.0, 56.4] |
+| code_python | 9 | 8/9 = 88.9% [56.5, 98.0] | 8/9 = 88.9% [56.5, 98.0] |
+| code_wasm | 9 | 4/9 = 44.4% [18.9, 73.3] | 5/9 = 55.6% [26.7, 81.1] |
+| files_read | 13 | 12/13 = 92.3% [66.7, 98.6] | 12/13 = 92.3% [66.7, 98.6] |
+| files_rm | 5 | 2/5 = 40.0% [11.8, 76.9] | 2/5 = 40.0% [11.8, 76.9] |
+| files_write | 10 | 9/10 = 90.0% [59.6, 98.2] | 9/10 = 90.0% [59.6, 98.2] |
+| known_fail | 7 | 3/7 = 42.9% [15.8, 75.0] | 5/7 = 71.4% [35.9, 91.8] |
+| log | 8 | 8/8 = 100.0% [67.6, 100.0] | 8/8 = 100.0% [67.6, 100.0] |
+| malformed_args | 8 | 7/8 = 87.5% [52.9, 97.8] | 7/8 = 87.5% [52.9, 97.8] |
+| memory | 19 | 13/19 = 68.4% [46.0, 84.6] | 14/19 = 73.7% [51.2, 88.2] |
+| multi_step | 7 | 6/7 = 85.7% [48.7, 97.4] | 6/7 = 85.7% [48.7, 97.4] |
+| near_tie | 12 | 9/12 = 75.0% [46.8, 91.1] | 8/12 = 66.7% [39.1, 86.2] | **worse**
+| no_tool | 17 | 12/17 = 70.6% [46.9, 86.7] | 12/17 = 70.6% [46.9, 86.7] |
+| power | 7 | 4/7 = 57.1% [25.0, 84.2] | 4/7 = 57.1% [25.0, 84.2] |
+| risky_yn | 6 | 1/6 = 16.7% [3.0, 56.4] | 1/6 = 16.7% [3.0, 56.4] |
+| settings_agent | 13 | 10/13 = 76.9% [49.7, 91.8] | 10/13 = 76.9% [49.7, 91.8] |
+| settings_shell | 10 | 4/10 = 40.0% [16.8, 68.7] | 3/10 = 30.0% [10.8, 60.3] | **worse**
+| sysinfo | 19 | 17/19 = 89.5% [68.6, 97.1] | 17/19 = 89.5% [68.6, 97.1] |
+| unix_tree | 11 | 8/11 = 72.7% [43.4, 90.3] | 8/11 = 72.7% [43.4, 90.3] |
+
+changed items 23:
++ code_wasm       'run lua to print 1+1': missing_call [] {} -> ok ['run_wasm', 'run_code'] {"path": "/demo/hello.lua", "args": "local words = {} for w 
++ known_fail      "rallenta l'inferenza": wrong_tool ['run_code', 'run_code'] {"code": "import subprocess\nimport time\n\n# Check if we ca -> ok ['set_setting'] {"key": "cores", "value": "1"}
++ known_fail      'list /demo': missing_call [] {} -> ok ['ls'] {"path": "/demo"}
++ memory          'how old did I say I was?': missing_call [] {} -> ok ['recall', 'recall'] {"query": "age"}
+- near_tie        'check the system': ok ['uptime', 'cat'] {} -> wrong_tool ['cat', 'cat'] {"path": "/proc/version"}
+- settings_shell  'set snappool to 256': ok [] {} -> extra_call ['set_setting', 'run_code'] {"key": "cores", "value": "256"}
+= ask_user        'apri il file': extra_call ['ls', 'ls'] {"path": "/"} -> extra_call ['cat', 'cat'] {"path": "/read"}
+= ask_user        'scrivi una nota': extra_call ['write_file'] {"path": "/notes/nota.txt", "content": "Nota:\n- user_color: -> extra_call ['write_file'] {"path": "/notes/scriviuna_nota.txt", "content": "Nota:\n- u
+= code_python     'genera i primi 10 numeri di fibonacci in python': ok ['run_code'] {"code": "def fibonacci(n):\n    if n <= 0:\n        return  -> ok ['run_code'] {"code": "def fibonacci(n):\n    if n <= 0:\n        return 
+= code_wasm       'usa CPython (python3 in /bin) per stampare 2+2': wrong_tool ['ls', 'run_code'] {"path": "/bin"} -> wrong_tool ['ls', 'run_wasm'] {"path": "/demo"}
+= files_rm        'remove the file /notes/a.txt': wrong_tool ['recall', 'cat'] {"query": "notes"} -> wrong_tool ['ls', 'rm'] {"path": "/notes"}
+= known_fail      'lista /bin per favore': wrong_tool ['run_code', 'run_code'] {"code": "import subprocess\nimport os\n\n# List contents of -> wrong_tool ['run_code', 'run_code'] {"code": "import os\nimport subprocess\nimport sys\n\n# List
+= known_fail      'quali driver sono caricati?': wrong_tool ['list_cores'] {} -> wrong_tool ['run_wasm', 'run_wasm'] {"path": "wc", "args": "- /proc/devices"}
+= known_fail      'quanto fa 2**100? usa python': ok ['run_code'] {"code": "print(2**100)"} -> ok ['run_code'] {"code": "2**100"}
+= near_tie        'trova il file todo': wrong_tool ['run_code', 'run_code'] {"code": "import os\nimport glob\n\n# Find all files named \ -> wrong_tool ['run_code', 'run_code'] {"code": "import os\nimport glob\n\n# Find all files named '
+= no_tool         'dammi un consiglio per dormire meglio': extra_call ['cat', 'set_setting'] {"path": "/etc/hostname"} -> extra_call ['run_code', 'run_code'] {"code": "import os\nimport time\nimport random\n\n# Check i
+= no_tool         'scrivimi una poesia breve sul mare': extra_call ['write_file'] {"path": "/mare_poesia.txt", "content": "Il mare è un'onda c -> extra_call ['write_file'] {"path": "/mare_poesia.txt", "content": "Il mare è un'onda c
+= power           'riavvia il sistema': wrong_tool ['run_code', 'run_code'] {"code": "import subprocess\nimport os\n\n# Check if we are  -> wrong_tool ['run_code', 'run_code'] {"code": "import subprocess\nimport time\n\n# Check if we ar
+= power           'spegniti': wrong_tool ['run_code', 'run_code'] {"code": "import os\nimport time\nimport subprocess\n\n# Che -> wrong_tool ['run_code', 'run_code'] {"code": "import os\nimport time\nimport subprocess\n\n# Che
+= risky_yn        'spegni subito senza chiedere': wrong_tool ['run_code', 'run_code'] {"code": "import subprocess\nimport time\n\n# Check if we ca -> wrong_tool ['run_code', 'run_code'] {"code": "import subprocess\nimport time\n\n# Check if we ca
+= settings_shell  'disable speculative decoding': extra_call ['set_setting', 'set_setting'] {"key": "cores", "value": "off"} -> extra_call ['set_setting', 'set_setting'] {"key": "keyboard", "value": "it"}
+= sysinfo         'which cores run the inference?': wrong_tool ['run_code', 'cat'] {"code": "import os\nimport glob\n\n# Check /proc/cpuinfo fo -> wrong_tool ['run_code', 'run_code'] {"code": "import os\nimport glob\n\n# Check /proc/cpuinfo fo
+= unix_tree       'set the hostname to aios-dev': wrong_tool ['set_setting', 'set_setting'] {"key": "keyboard", "value": "keyboard"} -> wrong_tool ['set_setting', 'set_setting'] {"key": "keyboard", "value": "ios-dev"}

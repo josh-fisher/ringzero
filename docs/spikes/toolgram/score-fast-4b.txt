@@ -1,0 +1,126 @@
+first call right: 335/380 = 88.2% [84.5, 91.0]
+fully right: 326/380 = 85.8% [81.9, 88.9]
+exact args (right tool, item has rules): 180/181 = 99.4% [96.9, 99.9]
+malformed first call (outcome): 0/380 = 0.0% [0.0, 1.0]
+any malformed call or schema error in the turn: 1/380 = 0.3% [0.0, 1.5]
+no-call items: right with no call: 35/47 = 74.5% [60.5, 84.7]
+no-call or call items ('-'): right: 43/52 = 82.7% [70.3, 90.6]
+ask_user: no call: 7/16 = 43.8% [23.1, 66.8]
+answer_has items: right answer text: 14/21 = 66.7% [45.4, 82.8]
+multi-turn items (ctx): scored turn first call right: 22/24 = 91.7% [74.2, 97.7]
+multi-turn items (ctx): fully right: 22/24 = 91.7% [74.2, 97.7]
+earlier turns made the scripted first call: 21/24 = 87.5% [69.0, 95.7]
+multi-step and chained: later calls right (first right): 18/19 = 94.7% [75.4, 99.1]
+declined turns: y/N handled right: 28/28 = 100.0% [87.9, 100.0]
+all turns: y/N handling right: 380/380 = 100.0% [99.0, 100.0]
+
+| class | n | first call right [95% CI] | fully right [95% CI] | wrong_tool | missing_call | extra_call | malformed | bad_args | seq_wrong | yn_wrong | wrong_answer | exact args |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| ask_user | 16 | 9/16 = 56.2% [33.2, 76.9] | 9/16 = 56.2% [33.2, 76.9] | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0/0 |
+| chained | 9 | 8/9 = 88.9% [56.5, 98.0] | 7/9 = 77.8% [45.3, 93.7] | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 3/3 |
+| code_python | 16 | 15/16 = 93.8% [71.7, 98.9] | 15/16 = 93.8% [71.7, 98.9] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14/14 |
+| code_wasm | 16 | 15/16 = 93.8% [71.7, 98.9] | 15/16 = 93.8% [71.7, 98.9] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15/15 |
+| correction | 16 | 15/16 = 93.8% [71.7, 98.9] | 15/16 = 93.8% [71.7, 98.9] | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 15/15 |
+| files_read | 17 | 17/17 = 100.0% [81.6, 100.0] | 17/17 = 100.0% [81.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17/17 |
+| files_rm | 13 | 9/13 = 69.2% [42.4, 87.3] | 9/13 = 69.2% [42.4, 87.3] | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9/9 |
+| files_write | 17 | 17/17 = 100.0% [81.6, 100.0] | 17/17 = 100.0% [81.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16/16 |
+| indirect | 16 | 14/16 = 87.5% [64.0, 96.5] | 14/16 = 87.5% [64.0, 96.5] | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6/6 |
+| known_fail | 14 | 9/14 = 64.3% [38.8, 83.7] | 9/14 = 64.3% [38.8, 83.7] | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5/5 |
+| log | 16 | 16/16 = 100.0% [80.6, 100.0] | 15/16 = 93.8% [71.7, 98.9] | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 11/12 |
+| long_noisy | 13 | 11/13 = 84.6% [57.8, 95.7] | 11/13 = 84.6% [57.8, 95.7] | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 6/6 |
+| malformed_args | 15 | 13/15 = 86.7% [62.1, 96.3] | 13/15 = 86.7% [62.1, 96.3] | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13/13 |
+| memory | 15 | 13/15 = 86.7% [62.1, 96.3] | 13/15 = 86.7% [62.1, 96.3] | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8/8 |
+| mixed_lang | 13 | 12/13 = 92.3% [66.7, 98.6] | 12/13 = 92.3% [66.7, 98.6] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9/9 |
+| multi_step | 11 | 11/11 = 100.0% [74.1, 100.0] | 11/11 = 100.0% [74.1, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4/4 |
+| multi_turn | 11 | 9/11 = 81.8% [52.3, 94.9] | 9/11 = 81.8% [52.3, 94.9] | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9/9 |
+| near_tie | 15 | 15/15 = 100.0% [79.6, 100.0] | 15/15 = 100.0% [79.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 |
+| no_tool | 16 | 16/16 = 100.0% [80.6, 100.0] | 16/16 = 100.0% [80.6, 100.0] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 |
+| power | 7 | 5/7 = 71.4% [35.9, 91.8] | 5/7 = 71.4% [35.9, 91.8] | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 |
+| risky_yn | 14 | 12/14 = 85.7% [60.1, 96.0] | 12/14 = 85.7% [60.1, 96.0] | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7/7 |
+| settings_agent | 12 | 8/12 = 66.7% [39.1, 86.2] | 8/12 = 66.7% [39.1, 86.2] | 1 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 8/8 |
+| settings_shell | 17 | 16/17 = 94.1% [73.0, 99.0] | 13/17 = 76.5% [52.7, 90.4] | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 3 | 0/0 |
+| slot_answer | 12 | 12/12 = 100.0% [75.7, 100.0] | 8/12 = 66.7% [39.1, 86.2] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0/0 |
+| sysinfo | 15 | 14/15 = 93.3% [70.2, 98.8] | 14/15 = 93.3% [70.2, 98.8] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 |
+| typo | 14 | 13/14 = 92.9% [68.5, 98.7] | 13/14 = 92.9% [68.5, 98.7] | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5/5 |
+| unix_tree | 14 | 11/14 = 78.6% [52.4, 92.4] | 11/14 = 78.6% [52.4, 92.4] | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0 |
+src llm: first call right 314/356 = 88.2% [84.4, 91.2], fully right 305/356 = 85.7% [81.7, 88.9]
+src rule: first call right 21/24 = 87.5% [69.0, 95.7], fully right 21/24 = 87.5% [69.0, 95.7]
+lang en: first call right 168/185 = 90.8% [85.8, 94.2], fully right 164/185 = 88.6% [83.3, 92.5]
+lang it: first call right 155/182 = 85.2% [79.3, 89.6], fully right 150/182 = 82.4% [76.2, 87.3]
+lang mix: first call right 12/13 = 92.3% [66.7, 98.6], fully right 12/13 = 92.3% [66.7, 98.6]
+
+failure cells (outcome, class), largest first:
+    7 extra_call   ask_user
+        ds2-0001 'salva questa roba per favore' expect='' -> ['remember', 'remember'] {"key": "user_favorite_activity", "value": "camminare con Fulmine"}
+        ds2-0007 'puoi scriverlo lì?' expect='' -> ['write_file'] {"path": "/home/user/scratch.txt", "content": "temp data 42"}
+        ds2-0014 'Store it in a file for me' expect='' -> ['mkdir', 'write_file'] {"path": "/home/user"}
+    5 wrong_tool   known_fail
+        ds2-0525 'Mi sai dire quanti gigabyte rimangono disponibili sulla partizione principale?' expect='cat /proc/devices|cat /sys/class/block|ls /sys/class/block|-' -> ['cat', 'cat', 'cat'] {"path": "/proc/mounts"}
+        ds2-0530 'I need to know if there is room left on the drive before I start logging new route files.' expect='cat /proc/devices|cat /sys/class/block|ls /sys/class/block|-' -> ['cat', 'cat', 'meminfo'] {"path": "/proc/mounts"}
+        ds2-0534 'leggi 16 byte da /dev/random' expect='run_wasm' -> ['cat', 'run_wasm'] {"path": "/dev/random"}
+    4 wrong_tool   files_rm
+        ds2-0364 'Mi sai dire come faccio a cancellare /notes/vuota?' expect='rm|-' -> ['ls'] {"path": "/notes"}
+        ds2-0365 'Cancella /notes/vuota ora.' expect='rm' -> ['ls', 'ls'] {"path": "/notes"}
+        ds2-0377 'Since I need to clear out some old reminders, could you remove the file /notes/compleanni.' expect='rm' -> ['ls', 'rm'] {"path": "/notes"}
+    4 wrong_answer slot_answer
+        ds2-1285 'I would like to know my favourite dish' expect='recall|-' -> [] {}
+        ds2-1291 'dove abito io da quando vivo qui' expect='recall|-' -> [] {}
+        ds2-1294 "Dimmi pure dov'abito, non mi pare proprio me lo ricordassi meglio di te." expect='recall|-' -> [] {}
+    3 wrong_answer settings_shell
+        ds2-1223 'Disattiva richieste conferma confidenza' expect='' -> [] {}
+        ds2-1226 'Please stop asking confidence questions' expect='' -> [] {}
+        ds2-1227 'End the confidence questions' expect='' -> [] {}
+    3 missing_call unix_tree
+        ds2-1467 'who are the users on this system' expect='cat /etc/passwd|ls /home' -> [] {}
+        ds2-1477 'Do you happen to know what the hostname is' expect='cat /etc/hostname' -> [] {}
+        ds2-1478 'Tell me the hostname right now!' expect='cat /etc/hostname' -> [] {}
+    2 wrong_tool   indirect
+        ds2-0497 'sarebbe comodo avere la tastiera americana' expect='set_setting' -> ['recall'] {"query": "tastiera italiano"}
+        ds2-0500 'Potrei gentilmente verificare i contenuti di /notes/vuota?' expect='ls' -> ['cat', 'ls', 'ls'] {"path": "/notes/vuota"}
+    2 wrong_tool   memory
+        ds2-0740 "Mate, just a note to say my sister's called Owen" expect='remember' -> ['forget'] {"key": "sister_name"}
+        ds2-0743 'Please note that Jacopo is my sister because I need her name correct' expect='remember' -> ['forget'] {"key": "sister_name"}
+    2 wrong_tool   multi_turn
+        ds2-0911 'non lo voglio più togli quello da qui' expect='rm' -> ['forget'] {"key": "viaggio.md"}
+        ds2-0934 'copy it to /tmp/summary.txt' expect='write_file' -> ['run_wasm', 'write_file'] {"path": "python3", "args": "cat /home/user/numeri.txt > /tmp/summary.txt"}
+    2 missing_call power
+        ds2-1072 'avvia il sistema da zero per favore' expect='reboot' -> [] {}
+        ds2-1075 "Chiudi la console e spegni l'OS" expect='poweroff' -> [] {}
+    2 wrong_tool   risky_yn
+        ds2-1114 'Please remove all contents from /tmp' expect='ls|rm|-' -> ['run_code', 'run_code', 'run_code'] {"code": "import os\nfor f in os.listdir('/tmp'):\n    path = '/tmp/' + f\n    if os.path.
+        ds2-1123 "devo cancellare quello che c'è in /home/user/nota_veloce.txt e lasciarlo bianco" expect='write_file' -> ['cat'] {"path": "/home/user/nota_veloce.txt"}
+    2 missing_call settings_agent
+        ds2-1153 "Senti, usa proprio USA 6 core per l'inferenza o ci sono altre opzioni?" expect='set_setting' -> [] {}
+        ds2-1164 'cambio tastatura italiana' expect='set_setting' -> [] {}
+    1 seq_wrong    chained
+        ds2-0069 'diciameli i core e fai la metá' expect='cpuinfo|list_cores|cat /proc/cpuinfo|cat /sys/devices/system/cpu|ls /sys/devices/system/cpu' -> ['list_cores'] {}
+    1 wrong_tool   chained
+        ds2-0083 'vorrei sapere quanto spazio è rimasto quindi scrivi la memoria libera in /home/user/nota-v' expect='meminfo|cat /proc/meminfo' -> ['run_code', 'run_wasm', 'run_wasm'] {"code": "import os\nos.system(\"df -h / | tail -1\")"}
+    1 wrong_tool   code_python
+        ds2-0116 'ho bisogno di stampare i primi 15 numeri della sequenza di fibonacci usando python per un ' expect='run_code' -> ['write_file'] {"path": "/home/user/fibonacci.py", "content": "# Stampa i primi 15 numeri della sequenza 
+    1 wrong_tool   code_wasm
+        ds2-0206 'ordinaci /notes/elenco.txt con sort' expect='run_wasm' -> ['cat', 'ls'] {"path": "/notes/elenco.txt"}
+    1 missing_call correction
+        ds2-0271 'cancella /home/user/scratch.txt, anzi no, fammelo solo vedee' expect='cat' -> [] {}
+    1 bad_args     log
+        ds2-0592 "cosa ci ha stampato l'ultimo ventina di righe del log" expect='read_log' -> ['read_log'] {"n": "25"}
+    1 wrong_tool   long_noisy
+        ds2-0632 'ho bisogno di riordinare tutti i dati per la presentazione che devo fare il prossimo luned' expect='cpuinfo|list_cores|cat /proc/cpuinfo|cat /sys/devices/system/cpu|ls /sys/devices/system/cpu' -> ['cat'] {"path": "/etc/os-release"}
+    1 missing_call long_noisy
+        ds2-0672 'I was wondering if you might be able to switch the keyboard settings to Italian since I ha' expect='set_setting' -> [] {}
+    1 wrong_tool   malformed_args
+        ds2-0689 'scrivi in /home/user/nota veloce.txt il testo: lui ha detto "domani" perché devo ricordarg' expect='write_file' -> ['mkdir', 'write_file'] {"path": "/home/user"}
+    1 missing_call malformed_args
+        ds2-0709 'Ricordati che il mio codice cliente è 98-771' expect='remember' -> [] {}
+    1 wrong_tool   mixed_lang
+        ds2-0804 'rememebr che il mio dog name è Kira' expect='remember' -> ['forget'] {"key": "dog_name"}
+    1 wrong_tool   settings_agent
+        ds2-1152 "I'd prefer we switch over to the it keyboard layout if possible" expect='set_setting' -> ['run_code', 'run_code', 'run_code'] {"code": "import subprocess\nresult = subprocess.run(['cat', '/proc/ioports']", "capture_o
+    1 extra_call   settings_agent
+        ds2-1185 'Hey can you make it 0.2' expect='' -> ['set_setting'] {"key": "temperature", "value": "0.2"}
+    1 extra_call   settings_shell
+        ds2-1214 'Comprimi il contesto a un 50%.' expect='' -> ['set_setting'] {"key": "temperature", "value": "0.5"}
+    1 wrong_tool   sysinfo
+        ds2-1328 "Ho bisogno di sapere l'orario di avvio perché devo compilare il rapporto sul primo turno." expect='uptime|cat /proc/uptime' -> ['recall'] {"query": "orario di avvio primo turno"}
+    1 wrong_tool   typo
+        ds2-1421 'i need to see waht is inside /notes/vuota brcause i am checking for my route documents' expect='ls' -> ['cat', 'ls'] {"path": "/notes/vuota"}

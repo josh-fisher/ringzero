@@ -17,6 +17,9 @@ that does not start with `/` always fails (`path must be absolute`).
   a steer: the agent has no working directory, so the path is the one the model wrote, from the root.
 - The set_setting key enum (AGENT_KEYS) is generated from a new Agent column of the settings table by
   tools/spec_gen.py, and the agent self test checks that the tool description shows the same enum.
+- The prompt is unchanged (1917 tokens): the only line whose content the grammar enforces, "No other setting." in
+  the set_setting description, was measured without; the 2B then called `set_setting(cores=256)` for "set snappool to
+  256" and lost two classes, so it stays.
 - Rules that stay out of the grammar, because a value outside them can be right or no call ever produced one: setting
   ranges and keyboard layouts, the /var/lib/ringzero write ban, `.`/`..` components, read_log's 1..256 clamp, run_wasm program names, run_code
   imports.
