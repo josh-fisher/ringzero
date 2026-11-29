@@ -210,7 +210,7 @@ Command Line Tools linker rejects the newest SDK's `.tbd` files ("unknown archit
 |---|---|---|
 | 1 | Batched prefill: port `prefill.asm` and `matmul_q8_0_batch_range` (B tokens per weight pass), bit exact against x86, as for decode | 3-4 days [E] |
 | 2 | Tokenizer (`tokenizer.asm` BPE, chat template) and the top-p sampler, so the ARM build runs without the x86 tool | 1-2 days [E] |
-| 3 | Runtime CPU feature check (`getauxval(AT_HWCAP) & HWCAP_ASIMDDP` on Linux / Android, `sysctl hw.optional.arm.FEAT_DotProd` on macOS) and a non-dotprod fallback (`smull` / `sadalp`) for older cores | 1 day [E] |
+| 3 | Runtime CPU feature check (`getauxval(AT_HWCAP) & HWCAP_ASIMDDP` on Linux / Android, `sysctl hw.optional.arm.FEAT_DotProd` on macOS) and a non-dotprod fallback for older cores (the fallback exists since T104 as the compile-time `make NODOT=1`, exact, see docs/research/JETSON_SPIKE.md; the runtime switch is still open) | 0.5 day [E] |
 | 4 | Decode speed: dynamic row chunks (P and E cores, big.LITTLE on phones), fewer pool barriers per layer, a lighter float tail per block if an exact form exists, prefetch tuning. Goal: 100+ GB/s on the M1 Max, about 50+ tok/s on the 2B Q8 [E] | 2-3 days [E] |
 | 5 | Android: build with the NDK, run the commands above on a phone, thread pinning, a 1.3 GB (2B Q4) or 3.4 GB (4B q4) mmap on phone RAM | 2-3 days with a device [E] |
 | 6 | The forward pass in assembly (as `transformer.asm` on x86), if the ARM engine must also be asm end to end; today the orchestration is C | 3-5 days [E] |
