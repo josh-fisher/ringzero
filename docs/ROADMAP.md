@@ -47,6 +47,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
 │                   └── ✓ 🟢 M5b WASI runtime [E1]
 │                       └── ✓ 🟢 M8 Demo apps on ringzero (Python + WASM) [E1]
 │                           └── T34: Beta release gate (circular)
+✓ 🟠 Goal-check judge spike: decider-0.8b vs 4B self-check on EVAL v2 turns (T49 use case) [E1]
 ✓ 🟠 LoRA pilot on the 2B q8 with TRAIN v2.1 (T68 step 4d) [E1]
 ✓ 🟠 Grammar constraints for deterministic tool-call classes (T68 step 4c) [E1]
 ✓ 🟠 EVAL v2 label cleanup (T68 step 4a) [E1]
@@ -133,5 +134,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-29.
     ├── T90: Android: big.LITTLE threading and pinning, non-dotprod fallback (smull/sadalp) for older cores (circular)
     └── T91: Android: i8mm batch kernel (smmla) for prefill and multi-stream (circular)
 
-ℹ️ 100 task(s) shown
+ℹ️ 101 task(s) shown
 ```
