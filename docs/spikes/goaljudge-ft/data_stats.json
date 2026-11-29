@@ -1,0 +1,55 @@
+{
+ "real_train": 1508,
+ "synthetic_train": 2260,
+ "val": 408,
+ "synthetic_share": 0.6,
+ "train_by_label_real": {
+  "only asked or answered": 78,
+  "done": 968,
+  "wrong tool": 249,
+  "looping": 156,
+  "not run yet": 57
+ },
+ "train_by_label_synth": {
+  "not run yet": 636,
+  "wrong tool": 461,
+  "looping": 546,
+  "only asked or answered": 617
+ },
+ "train_by_src": {
+  "real-t300": 1257,
+  "syn-tr-answer": 617,
+  "syn-tr-repeat": 273,
+  "syn-tr-drop": 460,
+  "real-ds2": 251,
+  "syn-repeat": 273,
+  "syn-swap": 230,
+  "syn-drop": 176,
+  "syn-tr-swap": 209,
+  "syn-tr-extra": 22
+ },
+ "train_by_lang": {
+  "en": 1896,
+  "it": 1797,
+  "mix": 75
+ },
+ "val_by_label": {
+  "only asked or answered": 27,
+  "wrong tool": 83,
+  "done": 197,
+  "looping": 87,
+  "not run yet": 14
+ },
+ "val_by_src": {
+  "real-ds2": 54,
+  "real-t300": 354
+ },
+ "val_by_lang": {
+  "it": 236,
+  "en": 172
+ },
+ "families_train": 1958,
+ "families_val": 117,
+ "family_overlap": 0,
+ "odd_eid_rows": 0
+}

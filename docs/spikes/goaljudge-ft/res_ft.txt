@@ -1,0 +1,41 @@
+decider-0.8b stock (this code): val AUROC 0.717, val threshold 0.088 (val 408 rows, 184 failed)
+decider-0.8b tuned (epoch 3): val AUROC 0.932, val threshold 0.036 (val 408 rows, 184 failed)
+check: this code's stock c2 vs T102 decider-0.8b c2, max abs diff 0.0442
+
+TEST half (odd eids), all turns: AUROC, ECE, recall / false no at the fitted threshold, oracle 5%, fixable caught
+| judge | turns | n (failed) | AUROC | ECE | recall / fno at t | oracle 5%: recall / fno | fixable caught |
+|---|---|---|---|---|---|---|---|
+| decider-0.8b stock (this code) | 4B | 195 (29) | 0.564 | 0.358 | 4/29 = 14% / 10/166 = 6% | 3/29 = 10% / 8/166 = 5% | 2/12 |
+| decider-0.8b stock (this code) | 2B | 195 (57) | 0.702 | 0.256 | 14/57 = 25% / 6/138 = 4% | 14/57 = 25% / 6/138 = 4% | 7/31 |
+| decider-0.8b tuned (epoch 3) | 4B | 195 (29) | 0.918 | 0.098 | 13/29 = 45% / 2/166 = 1% | 16/29 = 55% / 8/166 = 5% | 8/12 |
+| decider-0.8b tuned (epoch 3) | 2B | 195 (57) | 0.962 | 0.071 | 39/57 = 68% / 3/138 = 2% | 45/57 = 79% / 6/138 = 4% | 25/31 |
+| decider-0.8b zero-shot c2 (T102) | 4B | 195 (29) | 0.562 | 0.359 | 5/29 = 17% / 11/166 = 7% | 2/29 = 7% / 8/166 = 5% | 2/12 |
+| decider-0.8b zero-shot c2 (T102) | 2B | 195 (57) | 0.701 | 0.256 | 15/57 = 26% / 6/138 = 4% | 15/57 = 26% / 6/138 = 4% | 8/31 |
+| decider-2b zero-shot c1 (T102) | 4B | 195 (29) | 0.767 | 0.116 | 5/29 = 17% / 8/166 = 5% | 5/29 = 17% / 8/166 = 5% | 3/12 |
+| decider-2b zero-shot c1 (T102) | 2B | 195 (57) | 0.863 | 0.073 | 16/57 = 28% / 6/138 = 4% | 19/57 = 33% / 6/138 = 4% | 11/31 |
+| qwen-4b zero-shot a3 (T102) | 4B | 195 (29) | 0.654 | 0.180 | 5/29 = 17% / 5/166 = 3% | 8/29 = 28% / 8/166 = 5% | 2/12 |
+| qwen-4b zero-shot a3 (T102) | 2B | 195 (57) | 0.792 | 0.114 | 20/57 = 35% / 8/138 = 6% | 20/57 = 35% / 6/138 = 4% | 11/31 |
+| rule R1|R2 | 4B | 195 (29) | 0.605 | 0.164 | 8/29 = 28% / 11/166 = 7% | (binary) | 6/12 |
+| rule R1|R2 | 2B | 195 (57) | 0.601 | 0.251 | 14/57 = 25% / 6/138 = 4% | (binary) | 10/31 |
+
+IT / EN on the test half: AUROC (failed turns), recall / false no at t
+| judge | 4B EN | 4B IT | 2B EN | 2B IT |
+|---|---|---|---|---|
+| decider-0.8b stock (this code) | 0.506 (12); 2/12 / 5/88 | 0.562 (17); 2/17 / 5/68 | 0.601 (19); 2/19 / 3/81 | 0.730 (37); 12/37 / 3/48 |
+| decider-0.8b tuned (epoch 3) | 0.888 (12); 3/12 / 1/88 | 0.934 (17); 10/17 / 1/68 | 0.938 (19); 8/19 / 2/81 | 0.973 (37); 30/37 / 1/48 |
+| decider-0.8b zero-shot c2 (T102) | 0.511 (12); 2/12 / 5/88 | 0.555 (17); 3/17 / 6/68 | 0.604 (19); 2/19 / 3/81 | 0.726 (37); 13/37 / 3/48 |
+| decider-2b zero-shot c1 (T102) | 0.723 (12); 2/12 / 4/88 | 0.773 (17); 3/17 / 4/68 | 0.768 (19); 3/19 / 5/81 | 0.912 (37); 12/37 / 1/48 |
+| qwen-4b zero-shot a3 (T102) | 0.581 (12); 1/12 / 2/88 | 0.680 (17); 4/17 / 3/68 | 0.642 (19); 3/19 / 4/81 | 0.856 (37); 16/37 / 4/48 |
+| rule R1|R2 | 0.491 (12); 1/12 / 9/88 | 0.691 (17); 7/17 / 2/68 | 0.554 (19); 3/19 / 4/81 | 0.628 (37); 11/37 / 2/48 |
+
+retry loop on the test half: fixable failed turns caught at t; per 380 turns with half of the retries succeeding [E] = caught x 2 x 0.5; right turns given an extra step per 380 [E] = fno x 2
+  decider-0.8b stock (this code): 4B 2/12 -> +2 turns, 20 extra steps; 2B 7/31 -> +7 turns, 12 extra steps
+  decider-0.8b tuned (epoch 3): 4B 8/12 -> +8 turns, 4 extra steps; 2B 25/31 -> +25 turns, 6 extra steps
+  decider-0.8b zero-shot c2 (T102): 4B 2/12 -> +2 turns, 22 extra steps; 2B 8/31 -> +8 turns, 12 extra steps
+  decider-2b zero-shot c1 (T102): 4B 3/12 -> +3 turns, 16 extra steps; 2B 11/31 -> +11 turns, 12 extra steps
+  qwen-4b zero-shot a3 (T102): 4B 2/12 -> +2 turns, 10 extra steps; 2B 11/31 -> +11 turns, 16 extra steps
+  rule R1|R2: 4B 6/12 -> +6 turns, 22 extra steps; 2B 10/31 -> +10 turns, 12 extra steps
+
+sanity, 20 non-ringzero decider questions (teacher answers): stock 20/20, tuned 20/20, same top answer 20/20, mean |delta P(teacher answer)| 0.053
+
+per-epoch val AUROC: see log.jsonl
