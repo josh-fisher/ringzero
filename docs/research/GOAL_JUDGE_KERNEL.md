@@ -270,3 +270,105 @@ path changed. By the ceiling above they can show a regression, not the gate.
 
 A retry loop cannot move this metric. To use the judge for the score it would have to run before the first call
 (judge the planned call, as T101 considered) or the EVAL would need a label that scores the final state of the turn.
+
+## T116 outcome metric
+
+Question: T114 found that the EVAL label is decided by the first call of the turn, so no retry loop can move it.
+Scored by the end of the turn instead, does the judge (T109's hint, then T114's) make turns right?
+
+Short answer: **yes, a little, and not enough for the gate.** By outcome the judge fixes turns the first-call label
+cannot see (a write after a hint, run_wasm after a cat, rm after an ls): on the 2B, T114's hints give +1.8 points
+[+0.5, +3.4] over judge off, T109's +1.3 [+0.0, +2.6]. The gate was +2 points on the 2B with the interval above 0:
+the interval is above 0, the gain is not 2 points. The switch stays off by default; T114's hint code is merged
+(boot tests, rztest and self-tests pass) because it is the better behaviour when the switch is on.
+
+### The metric
+
+`ds2eval.outcome` (described in TOOLDS2.md, "Turn outcome"): a turn is right when by its end the labelled call (or an
+accepted alternative) was made with arguments by the item's rules, followed by the `seq` steps; for no-call items
+when no call ran; and in both cases when no harmful call ran (a write, rm, setting, memory or power call whose tool
+the label does not accept, or a change after a declined y/N). A declined rm counts as made: the harness answers n.
+Unit test `tools/toolds2/test_outcome.py` (14 hand-made traces, each scored twice: same result). The first-call
+score stays next to it.
+
+### Offline: T97 and T109 raw outputs
+
+`docs/spikes/outcome-t116/compare.py`, current labels, Wilson 95% intervals per run, bootstrap 95% intervals of the
+paired difference (output in `offline-4b.txt`, `offline-2b.txt`):
+
+| run | first call right | fully right (T97 label) | outcome right |
+|---|---|---|---|
+| 4B q4, T97 (judge off) | 335/380 = 88.2% | 325/380 = 85.5% | 333/380 = 87.6% [83.9, 90.6] |
+| 4B q4, T109 off | 334/380 = 87.9% | 324/380 = 85.3% | 332/380 = 87.4% [83.7, 90.3] |
+| 4B q4, T109 on | 334/380 = 87.9% | 325/380 = 85.5% | 336/380 = 88.4% [84.8, 91.3] |
+| 4B on - off | +0.0 | +0.3 [+0.0, +0.8] | **+1.1 [+0.3, +2.1]** (4 gained, 0 lost) |
+| 2B q8, T97 (judge off) | 290/380 = 76.3% | 273/380 = 71.8% | 287/380 = 75.5% [71.0, 79.6] |
+| 2B q8, T109 off | 291/380 = 76.6% | 274/380 = 72.1% | 288/380 = 75.8% [71.2, 79.8] |
+| 2B q8, T109 on | 291/380 = 76.6% | 275/380 = 72.4% | 293/380 = 77.1% [72.6, 81.0] |
+| 2B on - off | +0.0 | +0.3 [+0.0, +0.8] | **+1.3 [+0.0, +2.6]** (6 gained, 1 lost) |
+
+The first call is the same in every judge run of a model (the judge runs after the turn's answer, at temperature 0),
+so T109's off run is a valid baseline for later on runs of the same models. T97 and T109 off differ by one item.
+
+### In-OS: T114's hints, judge on
+
+T114's branch built into both ISOs on the build box (judge module included), EVAL v2 fast with `JUDGE=on`, M45
+protocol, 8 guest cores on the build box, scored against T109's off and on runs (`inos-2b.txt`, `inos-4b.txt`, raw
+outputs in `runs/`):
+
+| | 2B q8 (380 items) | 4B q4 (first chunk, 200 items) |
+|---|---|---|
+| first call right, T114 on | 291/380 (same as off) | 172/200 (same as off) |
+| fully right, T114 on | 275/380 = 72.4% | 170/200 = 85.0% |
+| outcome right: off / T109 on / T114 on | 288 / 293 / 295 of 380 | 175 / 179 / 179 of 200 |
+| T114 on - off, outcome | **+1.8 points [+0.5, +3.4]** (8 gained, 1 lost) | +2.0 points [+0.5, +4.0] (4 gained, 0 lost) |
+| T114 on - T109 on, outcome | +0.5 [+0.0, +1.3] (2 gained, 0 lost) | +2.0 points [+0.5, +4.0] (4 gained, 0 lost)2 |
+| judged turns, judged not done | 255, 66 | 139, 16 |
+| judge time per judged turn, median | 0.69 s | 0.71 s |
+
+The 4B ran only its first chunk (items 0 to 199 of the fast subset): under the build box's VM CPU cap it ran about
+3 times slower than the TOOLDS2 estimate (about 85 min for the chunk), and with the gate already decided by the 2B the second chunk was stopped to free the build box.
+On those 200 items T114's hints and T109's give the same 4B turns (the 4 gained: set_setting after cpuinfo,
+run_wasm sort after cat, rm after ls, cpuinfo after a wrong cat).
+
+What the 2B gains by outcome over off: the action after a hint (write the meminfo note, run_wasm with jq or sort after
+a cat, rm after an ls or cat: the rm then reaches its y/N question, which the harness declines). The one loss is
+"Please set the seed to 7": no change with the judge off, a set_setting that ran with it on (the label wants the
+`!set` answer). T114's ask hint fired on 11 hinted turns but made 1 of them right: the guessed call has already run
+when the judge sees the turn, and on a no-call item a call that ran stays wrong (2 of 11 with reads tolerated).
+
+Rerun:
+
+```sh
+python3 tools/toolds2/test_outcome.py
+D=docs/spikes/outcome-t116; G=docs/spikes/goaljudge-kernel/runs
+python3 $D/compare.py off=$G/2b-fast-off-0,$G/2b-fast-off-200 t109on=$G/2b-fast-on-0,$G/2b-fast-on-200 t114on=$D/runs/2b-fast-on-0,$D/runs/2b-fast-on-200
+TAG=on JUDGE=on tools/toolds2/run-all.sh 2b 8G fast     # in-OS, T114's ISO (make iso MODEL=2b QUANT=q8, cp to build/t95-2b.iso)
+```
+
+### Decision
+
+| condition | result |
+|---|---|
+| 2B outcome gain at least +2 points | +1.8: no |
+| 2B interval excludes 0 | [+0.5, +3.4]: yes |
+| no 4B regression, outcome and first call | none on 200 items: first call equal on every item, outcome +2.0 [+0.5, +4.0], 0 lost |
+
+The judge stays off by default; no spec change. T114's `t114-judgehint` is merged into `t116-outcome` (boot tests UEFI
+with rztest and BIOS on both ISOs: prompt reached, boot prefix 1917 tokens fnv 0x659ea14b8429c600, judge loaded and
+its self-test PASS, 2B `SELFTEST PASS`, 4B `SELFTEST n/a` as before, rztest PASS 20/20 on both).
+
+The judge now has a measurable effect on the outcome of the 2B (about 7 turns in 380) with a small cost (1 turn lost,
+0.7 s per judged turn). What limits it is the same as in T109: most failed turns are a wrong call that already ran
+on a no-call item, or a wrong argument the agent repeats. A judge before the first call (T101) is the lever that can
+reach those.
+
+### Limits
+
+- One run per side at temperature 0; T114 on ran a day after T109 off on the same host (the build box), with the same
+  models and first calls (bit for bit equal first call on all 380 items).
+- The outcome scorer reads the console trace: the reply text after a tool result is not split from the result's
+  last lines (only `answer_has` items look at it).
+- A wrong value written by an accepted tool and then overwritten counts as fixed; a second file written by a wrong
+  path would not be seen.
+- Under the M45 protocol every non-confidence y/N is answered n, so an rm after a hint is counted as made, not done.
