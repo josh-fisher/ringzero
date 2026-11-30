@@ -8,7 +8,7 @@ with T99's gentle recipe passes the M7 gate at step 400 (merged q8 vs base: KLD 
 takes **dev fast from 76.3% (stock) and 87.6% (T99) to 91.1%** first call right, and **the hand items from 65.9% and
 78.8% to 84.8%**. Unasked writes drop from 17 (stock) and 43 (T99) to 8 on fast, and from 8 and 24 to 4 on hand.
 settings_shell goes from 3 of 17 (T99) to 11. Stage 2 (rejection-sampling fine-tune, the verifier as reward) costs
-little and moves almost nothing: the v2 model already gets 91.3% of the TRAIN prompts right greedy, and only 33 of
+little and moves little (in the OS +3 of 200 fast items, +1 of 132 hand, inside the noise): the v2 model already gets 91.3% of the TRAIN prompts right greedy, and only 33 of
 the 101 misses have a right sample. **Not shippable as the default yet**: a few small classes still lose an item
 against stock (chained, and one hand item each in correction and sysinfo), and the gate margin is 0.49 points of
 top-1. The fast-set slot_answer loss is an artifact of the eval session, not of the model (section 4).
@@ -185,9 +185,22 @@ and hand, HF bf16, `hfeval.py`):
 | dev fast (380) | 341 = 89.7% | 351 = 92.4% | 353 = 92.9% |
 | dev hand (132) | 102 = 77.3% | 108 = 81.8% | 108 = 81.8% |
 
-In the OS: STAGE2_INOS
+In the OS (same ISO patching and protocol as section 4; the RFT file SHA-256 `36776e2d...e6e10760`). To stay in the
+time budget the fast set was cut after its first chunk (items 0 to 199), paired with v2 on the same items:
 
-The RFT step costs about an hour of GPU time and moves the proxy by 2 items: with a verifier this close to the
+| in the OS, paired with v2 | v2 (step 400) | v2 + RFT (step 20) | RFT wins / losses |
+|---|---:|---:|---:|
+| dev fast, items 0 to 199: first call right | 183 = 91.5% | 186 = 93.0% | 4 / 1 |
+| dev fast, items 0 to 199: fully right | 182 = 91.0% | 185 = 92.5% | 4 / 1 |
+| dev hand (132): first call right | 112 = 84.8% | 113 = 85.6% [78.6, 90.6] | 1 / 0 |
+| dev hand: fully right | 106 = 80.3% | 109 = 82.6% | 3 / 0 |
+| exact args, hand | 55/60 | 57/60 | |
+| unasked writes (fast 0 to 199 / hand) | 1 / 4 | 0 / 4 | |
+
+Every difference is within the intervals: RFT is at best a few items better, and it never made a class worse on
+hand. Against stock on hand it keeps v2's open items (chained 1 -> 0 of 2, sysinfo 6 -> 5 of 7).
+
+The RFT step costs about an hour of GPU time and moves the proxy by 2 items and the OS by a few: with a verifier this close to the
 TRAIN labels, the model already does what the reward asks on TRAIN prompts, and the misses that remain have no right
 sample to learn from. The reward would need prompts the model gets wrong more often (EVAL-like registers written for
 training, not the TRAIN set itself) to matter.
@@ -200,7 +213,7 @@ training, not the TRAIN set itself) to matter.
   and sysinfo one hand item each, and the top-1 margin on the gate is 0.49 points. Next: chained records ("write the
   free memory to FILE" = meminfo then write_file) and the eval harness fix for the memory slot, then a re-run; the
   sealed test split decides shipping.
-- **Stage 2 (RFT) is not worth keeping in this form**; GRPO does not fit this card. A verifier reward needs harder
+- **Stage 2 (RFT) is not worth keeping in this form** (a few items, inside the intervals); GRPO does not fit this card. A verifier reward needs harder
   prompts than TRAIN.
 
 ## Limits

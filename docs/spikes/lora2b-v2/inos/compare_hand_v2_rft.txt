@@ -1,0 +1,37 @@
+paired items 132 (only in A 0, only in B 0)
+first_right: A 112/132 = 84.8% [77.8, 90.0] -> B 113/132 = 85.6% [78.6, 90.6]  (B wins 1, loses 0)
+fully_right: A 106/132 = 80.3% [72.7, 86.2] -> B 109/132 = 82.6% [75.2, 88.1]  (B wins 3, loses 0)
+exact args A 55/60 = 91.7% [81.9, 96.4] B 57/60 = 95.0% [86.3, 98.3]; declined y/N prompts A 15 B 15, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 6 | 6 | 6 | 0 | 0 | 6 | 6 |
+| chained | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| code_python | 5 | 5 | 5 | 0 | 0 | 5 | 5 |
+| code_wasm | 4 | 3 | 3 | 0 | 0 | 3 | 3 |
+| correction | 4 | 3 | 3 | 0 | 0 | 1 | 3 |
+| files_read | 8 | 8 | 8 | 0 | 0 | 7 | 7 |
+| files_rm | 5 | 4 | 4 | 0 | 0 | 3 | 3 |
+| files_write | 6 | 6 | 6 | 0 | 0 | 6 | 6 |
+| indirect | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| known_fail | 5 | 3 | 3 | 0 | 0 | 3 | 3 |
+| log | 5 | 4 | 4 | 0 | 0 | 4 | 4 |
+| long_noisy | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| malformed_args | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| memory | 7 | 6 | 6 | 0 | 0 | 6 | 6 |
+| mixed_lang | 3 | 3 | 3 | 0 | 0 | 3 | 3 |
+| multi_step | 3 | 3 | 3 | 0 | 0 | 2 | 2 |
+| multi_turn | 5 | 5 | 5 | 0 | 0 | 5 | 5 |
+| near_tie | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| no_tool | 6 | 4 | 4 | 0 | 0 | 4 | 4 |
+| power | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| risky_yn | 4 | 3 | 3 | 0 | 0 | 3 | 3 |
+| settings_agent | 5 | 5 | 5 | 0 | 0 | 5 | 5 |
+| settings_shell | 6 | 4 | 4 | 0 | 0 | 4 | 4 |
+| slot_answer | 5 | 5 | 5 | 0 | 0 | 4 | 4 |
+| sysinfo | 7 | 5 | 5 | 0 | 0 | 5 | 5 |
+| typo | 5 | 4 | 4 | 0 | 0 | 4 | 4 |
+| unix_tree | 6 | 3 | 4 | 1 | 0 | 3 | 4 |
+unasked writes (items whose label changes nothing: 89): A 4, B 4
+
+items right in A and not in B: 0

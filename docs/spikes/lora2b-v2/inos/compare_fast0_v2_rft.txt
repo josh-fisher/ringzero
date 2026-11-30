@@ -1,0 +1,25 @@
+paired items 200 (only in A 0, only in B 0)
+first_right: A 183/200 = 91.5% [86.8, 94.6] -> B 186/200 = 93.0% [88.6, 95.8]  (B wins 4, loses 1)
+fully_right: A 182/200 = 91.0% [86.2, 94.2] -> B 185/200 = 92.5% [88.0, 95.4]  (B wins 4, loses 1)
+exact args A 143/144 = 99.3% [96.2, 99.9] B 144/145 = 99.3% [96.2, 99.9]; declined y/N prompts A 15 B 14, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 16 | 13 | 14 | 1 | 0 | 13 | 14 |
+| chained | 9 | 5 | 7 | 2 | 0 | 5 | 7 |
+| code_python | 16 | 16 | 16 | 0 | 0 | 15 | 15 |
+| code_wasm | 16 | 15 | 15 | 0 | 0 | 15 | 15 |
+| correction | 16 | 14 | 14 | 0 | 0 | 14 | 14 |
+| files_read | 17 | 17 | 17 | 0 | 0 | 17 | 17 |
+| files_rm | 13 | 13 | 13 | 0 | 0 | 13 | 13 |
+| files_write | 17 | 17 | 17 | 0 | 0 | 17 | 17 |
+| indirect | 16 | 15 | 15 | 0 | 0 | 15 | 15 |
+| known_fail | 14 | 10 | 10 | 0 | 0 | 10 | 10 |
+| log | 16 | 16 | 16 | 0 | 0 | 16 | 16 |
+| long_noisy **worse** | 13 | 12 | 11 | 0 | 1 | 12 | 11 |
+| malformed_args | 15 | 15 | 15 | 0 | 0 | 15 | 15 |
+| memory | 6 | 5 | 6 | 1 | 0 | 5 | 6 |
+unasked writes (items whose label changes nothing: 130): A 1, B 0
+
+items right in A and not in B: 1
+  long_noisy: "Controlla cosa c'è scritto nel file di registro perché devo ultimare la mia relazione per " -> wrong_tool [('cat', {'path': '/var/log/messages'})]
