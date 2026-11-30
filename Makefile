@@ -101,8 +101,10 @@ CONF_ASK ?=
 ROUNDS ?=
 # T55 crash test builds only: halt after migration step N of an old disk (layout.rs); empty = never
 LAYOUT_STOP ?=
+# T112 test builds only: `!fault KIND` triggers a fault (pf de ud gp panic stack runstack locks); empty = no such command
+FAULTTEST ?=
 kernel: upy
-	cd kernel && RINGZERO_EDITION="$(EDITION)" RINGZERO_MANVEC="$(MANVEC_PATH)" RINGZERO_CONF_ASK="$(CONF_ASK)" RINGZERO_ROUNDS="$(ROUNDS)" RINGZERO_LAYOUT_STOP="$(LAYOUT_STOP)" cargo build --release -j 8
+	cd kernel && RINGZERO_EDITION="$(EDITION)" RINGZERO_MANVEC="$(MANVEC_PATH)" RINGZERO_CONF_ASK="$(CONF_ASK)" RINGZERO_ROUNDS="$(ROUNDS)" RINGZERO_LAYOUT_STOP="$(LAYOUT_STOP)" RINGZERO_FAULTTEST="$(FAULTTEST)" cargo build --release -j 8
 
 # M5: MicroPython (MIT), fetched at a pinned tag + commit and turned into the ports/embed package that
 # kernel/build.rs compiles freestanding (config: kernel/upy/mpconfigport.h). Needs python3 on the build box.

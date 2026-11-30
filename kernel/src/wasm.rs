@@ -1137,6 +1137,11 @@ fn run(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> 
 /// run() on the private stack (upy::on_stack), with the log line; capture is reset after.
 fn go(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> Result<Run, String> {
     let mut r = Err(String::new());
+    let mut ctx = SBuf::<160>::new();
+    words.iter().for_each(|x| {
+        let _ = write!(ctx, " {}", x);
+    });
+    let _ctx = crate::fault::Ctx::set(crate::fault::Slot::Run, format_args!("wasm{}", ctx.as_str()));
     crate::upy::on_stack(&mut || r = run(words, stdin, budget_ms, capture));
     unsafe { CAPTURE = false };
     let mut l = SBuf::<300>::new();

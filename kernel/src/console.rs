@@ -257,6 +257,16 @@ pub fn print(args: fmt::Arguments) {
     }
 }
 
+/// T112 fault dump only (fault.rs, other CPUs halted): the framebuffer part of a write, the lock forced open
+/// first because the faulting code may have held it.
+pub unsafe fn fb_force(s: &str) {
+    unsafe { CONSOLE.force_unlock() };
+    let mut c = CONSOLE.lock();
+    for ch in s.chars() {
+        c.fb_char(ch);
+    }
+}
+
 /// Raw bytes (model output): serial gets them as is (\n -> \r\n), the framebuffer decodes UTF-8
 /// across calls.
 pub fn write_bytes(b: &[u8]) {

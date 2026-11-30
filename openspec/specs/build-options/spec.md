@@ -148,3 +148,11 @@ Source: Makefile JUDGE, target iso; kernel/src/main.rs
 #### Scenario: No judge file
 - **WHEN** the user runs `make iso` without models/decider-0.8b-judge-q8_0-v3.asmbin
 - **THEN** the ISO boots with the agent model and the embedder only, and `!set judge on` says no judge model is loaded
+
+### Requirement: FAULTTEST
+`FAULTTEST=1` SHALL build a test kernel (RINGZERO_FAULTTEST) whose shell takes `!fault KIND` with KIND one of pf, de, ud, gp, panic, stack, runstack or locks, each triggering that fault; without it the command SHALL not exist (`unknown command`).
+Source: Makefile FAULTTEST, target kernel; kernel/src/fault.rs TEST; kernel/src/shell.rs
+
+#### Scenario: Normal build
+- **WHEN** the user types `!fault pf` on an ISO built without FAULTTEST
+- **THEN** the shell answers that the command is unknown

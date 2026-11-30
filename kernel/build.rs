@@ -74,7 +74,7 @@ fn upy(manifest: &std::path::Path, out: &std::path::Path) {
     // -mcmodel=kernel: the image lives at 0xffffffff80000000; no red zone (interrupts share the stack);
     // SSE2 stays on for doubles (the kernel enables SSE/AVX at boot, Rust itself is soft-float: no floats cross the FFI)
     let flags = ["-std=gnu11", "-O2", "-ffreestanding", "-nostdinc", "-mcmodel=kernel", "-mno-red-zone", "-fno-pic", "-fno-pie",
-        "-fno-stack-protector", "-fno-common", "-fno-asynchronous-unwind-tables", "-fno-math-errno", "-DNDEBUG", "-D_LIBC_LIMITS_H_", "-w"]; // gcc's own limits.h, no libc one behind it
+        "-fno-stack-protector", "-fno-omit-frame-pointer", "-fno-common", "-fno-asynchronous-unwind-tables", "-fno-math-errno", "-DNDEBUG", "-D_LIBC_LIMITS_H_", "-w"]; // gcc's own limits.h, no libc one behind it
     let incs = [PathBuf::from(gcc_inc.trim()), glue.join("include"), glue.clone(), pkg.clone(), pkg.join("port")];
     let (mut objs, mut bad) = (Vec::new(), Vec::new());
     for chunk in srcs.chunks(16) {

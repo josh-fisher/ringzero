@@ -21,6 +21,7 @@ mod sysfs; // T55 /sys
 mod devfs; // T55 /dev
 mod layout; // T55 /var/lib/ringzero, /etc, /tmp
 mod idt;
+mod fault; // T112 fault dump and halt
 mod kbd;
 mod llm;
 mod multi; // M4.8a multi-stream decode
@@ -78,6 +79,18 @@ static MP: MpRequest = MpRequest::new().with_flags(limine::mp::RequestFlags::X2A
 #[used]
 #[unsafe(link_section = ".requests")]
 static MODULES: ModuleRequest = ModuleRequest::new();
+
+// T112: a 128 KiB boot stack (Limine's default is 64 KiB) whose lowest page becomes a guard page
+const BOOT_STACK: u64 = 128 << 10;
+
+#[used]
+#[unsafe(link_section = ".requests")]
+static STACK_SIZE: StackSizeRequest = StackSizeRequest::new().with_size(BOOT_STACK);
+
+// T112: the kernel ELF, for the fault dump's symbols
+#[used]
+#[unsafe(link_section = ".requests")]
+static KERNEL_FILE: ExecutableFileRequest = ExecutableFileRequest::new();
 
 #[used]
 #[unsafe(link_section = ".requests_start_marker")]
@@ -183,7 +196,12 @@ fn xgetbv0() -> u64 {
 #[unsafe(no_mangle)]
 extern "C" fn kmain() -> ! {
     let tsc_entry = smp::rdtsc();
+    let entry_rsp: u64;
+    unsafe { asm!("mov {}, rsp", out(reg) entry_rsp, options(nomem, nostack)) };
     assert!(BASE_REVISION.is_supported());
+    if let Some(k) = KERNEL_FILE.get_response() {
+        fault::set_elf(k.file().addr(), k.file().size());
+    }
 
     let fb = FRAMEBUFFER.get_response().and_then(|r| r.framebuffers().next()).map(|f| console::Fb {
         addr: f.addr(),
@@ -278,6 +296,11 @@ extern "C" fn kmain() -> ! {
     sys::USABLE.store(usable, core::sync::atomic::Ordering::Relaxed);
     sys::TOTAL.store(usable + reclaim + modk, core::sync::atomic::Ordering::Relaxed);
     mem::init(hhdm, largest.0, largest.1);
+    // T112: guard page under the boot stack (only when Limine gave the size asked for: else the page below may be
+    // someone else's), before the APs start (shared CR3)
+    if STACK_SIZE.get_response().is_some() {
+        fault::guard_stack(fault::GUARD_BOOT, entry_rsp, BOOT_STACK);
+    }
     klog!(b'I', "mem:  engine arena identity-mapped at {:#x} ({} MiB), page size {} KiB (HHDM view: {} KiB)",
         mem::base(), largest.1 / MIB, mem::page_size(mem::base()) / 1024, mem::page_size(hhdm + mem::base()) / 1024);
     // the model too: lower-half identity map with 2 MiB pages, before the APs start (shared CR3)
@@ -332,9 +355,13 @@ extern "C" fn kmain() -> ! {
     mem::heap_init();
     klog!(b'I', "mem:  kernel heap {} MiB (linked_list_allocator, from the arena)", mem::HEAP_BYTES >> 20);
     fs::init();
+    fault::boot_save(); // T112: a fault dump the previous boot left in RAM goes to /var/lib/ringzero/crash/last.txt
     upy::init(); // M5: MicroPython heap + stack, before the snapshot pool takes the arena
     wasm::init(); // M5b: the wasm memory slot, same reason
     klog!(b'I', "wasm: command-line splitter self-test {}", if wasm::selftest() { "PASS" } else { "FAIL" });
+    let (gb, gr, ga) = fault::guards();
+    klog!(b'I', "fault: stack guard pages: boot stack {}, run stack {}, {} AP stacks; exceptions on per-CPU IST stacks",
+        if gb { "yes" } else { "no" }, if gr { "yes" } else { "no" }, ga);
     klog!(b'I', "proc: /proc path table self-test {}", if procfs::selftest() { "PASS" } else { "FAIL" });
 
     // ---- engine ABI test, model, golden self-test, REPL ----
@@ -391,8 +418,5 @@ extern "C" fn kmain() -> ! {
 
 #[panic_handler]
 fn panic(info: &core::panic::PanicInfo) -> ! {
-    klog!(b'E', "PANIC: {}", info);
-    loop {
-        unsafe { asm!("cli; hlt") };
-    }
+    fault::panic(info)
 }

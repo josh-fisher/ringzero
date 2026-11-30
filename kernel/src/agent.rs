@@ -702,6 +702,8 @@ fn conf_line(name: &str) -> Option<Band> {
 
 /// One user turn at the shell.
 pub fn ask(q: &str) {
+    let n = crate::fault::TURNS.fetch_add(1, core::sync::atomic::Ordering::Relaxed) + 1;
+    let _ctx = crate::fault::Ctx::set(crate::fault::Slot::Turn, format_args!("{}: {}", n, q));
     let max_seq = llm::ctx_max_seq();
     let mut l = SBuf::<160>::new();
     let _ = write!(l, "user: {}", q);

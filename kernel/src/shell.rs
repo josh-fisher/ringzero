@@ -889,9 +889,10 @@ pub fn run() -> ! {
             agent::dump_prefix_tokens(); // hidden: prefix ids for tools/hf_prefix.py
             continue;
         }
-        if cmd == "fault" {
-            // hidden test hook for the exception handler: read an unmapped lower-half address -> #PF, halt
-            unsafe { core::ptr::read_volatile(0xdead_b000usize as *const u64) };
+        if cmd == "fault" && crate::fault::TEST {
+            // T112 test hook, RINGZERO_FAULTTEST=1 builds only: !fault pf|de|ud|gp|panic|stack|runstack|locks
+            crate::fault::test(arg);
+            continue;
         }
         let Some(c) = find(pre, cmd) else {
             let other = if pre == BANG { SLASH } else { BANG };
