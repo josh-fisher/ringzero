@@ -47,10 +47,10 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-30.
 │                   └── ✓ 🟢 M5b WASI runtime [E1]
 │                       └── ✓ 🟢 M8 Demo apps on ringzero (Python + WASM) [E1]
 │                           └── T34: Beta release gate (circular)
-○ 🟠 Kernel page fault on binary tool output + unfinished write_file (found by T99) [E1]
+✓ 🟠 Kernel page fault on binary tool output + unfinished write_file (found by T99) [E1]
 ✓ 🟠 Goal-check judge spike: decider-0.8b vs 4B self-check on EVAL v2 turns (T49 use case) [E1]
 ✓ 🟠 LoRA pilot on the 2B q8 with TRAIN v2.1 (T68 step 4d) [E1]
-│   └── ○ 🟢 GRPO on the 2B tool-call LoRA with the in-OS verifier as reward [E1]
+│   └── ✓ 🟢 GRPO on the 2B tool-call LoRA with the in-OS verifier as reward [E1]
 ✓ 🟠 Grammar constraints for deterministic tool-call classes (T68 step 4c) [E1]
 ✓ 🟠 EVAL v2 label cleanup (T68 step 4a) [E1]
 │   └── ✓ 🟠 Fast baseline on EVAL v2, 4B q4 and 2B q8 in-OS (T68 step 4b) [E1]
@@ -81,8 +81,11 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-30.
 │   │   └── ✓ 🟠 Embedder in kernel: Qwen3-Embedding-0.6B next to Qwen3.5-2B [E1]
 │   │       └── T12: M4.5 agentd: deterministic context and memory subsystem (circular)
 │   └── ✓ 🟢 Rename aios to ringzero [E1]
+✓ 🟢 End-of-turn outcome metric for EVAL v2 (score the turn, not only the first call), then judge on/off by outcome [E1]
+○ 🟢 Goal-judge hint: 'ask the user' when the decider picks only-asked/answered or the request lacks info [E1]
+│   └── ○ 🔵 Few-shot edge-case examples in the system prompt (ask_user, no-call, files_rm) [E1] [blocked by T114]
 ✓ 🟢 Crash census: how often and where ringzero faults (input for a fault-triage policy) [E1]
-│   └── ○ 🔵 Deterministic 3-action fault triage in the kernel (kill-and-report / pass / dump-and-halt) [E1]
+│   └── ✓ 🔵 Deterministic 3-action fault triage in the kernel (kill-and-report / pass / dump-and-halt) [E1]
 ✓ 🟢 Goal-judge retry loop in the kernel: tuned decider-0.8b + agent loop with safeguards [E1]
 ✓ 🟢 Port upstream llm.asm perf changes (AVX2 transpose #18, CPU auto-detect + adaptive spin/yield barriers #9/#10/#38) [E1]
 ✓ 🟢 Goal-judge threshold calibration on fresh in-OS traces (T103 follow-up) [E1]
@@ -146,5 +149,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-30.
 ✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
 ○ 🔵 Jetson bare-metal: parked (stage 0 QEMU test, then USB boot) [E7]
 
-ℹ️ 113 task(s) shown
+ℹ️ 116 task(s) shown
 ```
