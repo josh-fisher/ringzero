@@ -13,6 +13,9 @@ LIMINE_URL ?= https://codeberg.org/Limine/Limine.git
 MODEL      ?= 2b
 QUANT      ?= q8
 EMBED      ?= models/qwen3-embed-0.6b-q8_0-v3.asmbin
+# T109 goal judge (the T103 tune of decider-0.8b, Q8_0, docs/research/GOAL_JUDGE_KERNEL.md): shipped as a third module
+# when the file exists, else the ISO has no judge (`!set judge on` then says so). JUDGE= (empty) leaves it out.
+JUDGE      ?= models/decider-0.8b-judge-q8_0-v3.asmbin
 ifneq ($(filter 2b 4b,$(MODEL)),)
 MODEL_REPO := Qwen/Qwen3.5-$(shell echo $(MODEL) | tr b B)
 ifeq ($(QUANT),q4)
@@ -130,6 +133,8 @@ iso: kernel $(BUILD)/limine/limine
 	cp --reflink=auto $(EMBED) $(BUILD)/iso_root/boot/embed.asmbin
 	cp limine.conf $(addprefix $(BUILD)/limine/,limine-bios.sys limine-bios-cd.bin limine-uefi-cd.bin) \
 	   $(BUILD)/iso_root/boot/limine/
+	$(if $(wildcard $(JUDGE)),cp --reflink=auto $(JUDGE) $(BUILD)/iso_root/boot/judge.asmbin && \
+	    printf '    module_path: boot():/boot/judge.asmbin\n    module_string: judge\n' >> $(BUILD)/iso_root/boot/limine/limine.conf)
 	cp $(BUILD)/limine/BOOTX64.EFI $(BUILD)/iso_root/EFI/BOOT/
 	xorriso -as mkisofs -iso-level 3 -R -r -J -b boot/limine/limine-bios-cd.bin \
 	    -no-emul-boot -boot-load-size 4 -boot-info-table \

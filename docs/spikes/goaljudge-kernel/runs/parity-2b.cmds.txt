@@ -1,0 +1,93 @@
+$ !cat /proc/meminfo
+!cat /proc/meminfo
+MemTotal:          8388072 kB
+MemFree:           2812637 kB
+MemAvailable:      2812637 kB
+ModelWeights:      3391379 kB
+SnapshotPool:      1048576 kB
+KernelHeap:         196608 kB
+
+
+
+$ !mem
+!mem
+RAM total 8191 MiB, free 2747 MiB, used 5444 MiB (model weights 3311 MiB, LLM engine arena 877 MiB, state snapshot pool 1024 MiB, kernel heap 192 MiB, kernel and firmware 40 MiB)
+
+
+$ !cat /proc/judge
+!cat /proc/judge
+judge: off
+model: decider-0.8b (T103 tune), Q8_0
+threshold: 0.749 (P(done) + P(only asked or answered) below it = not done)
+turns judged: 0 done, 0 not done; skipped: 0
+
+
+
+$ !set judge on
+!set judge on
+judge = on (after a turn with tool calls the goal judge checks it; not done: a hint and up to 2 more tool rounds; verdicts in /proc/judge)
+
+
+$ elenca i file in /notes
+elenca i file in /notes
+[grammar] on: 24 tok, 0 masked (0 forced), mask 0 us avg 0 us max, check 637 ns/tok -> valid call
+
+[prefill] 19 tok in 154.63 ms (122.86 tok/s)  [decode] 25 tok in 416.43 ms (57.63 tok/s, output 0 ms)  cores 8  ctx 1963/32768 (5%)  spec 18/18 accepted (100%) in 3 verify, 0 rollback, verify 198 ms, grammar 18/18, ids 0x87270ddbb5e0f19d
+[tool] ls(path=/notes)
+[confidence] min margin 1.00 at 'tool name' ('ls' vs 'run'), 1 decision tokens: 1.00, 602 us -> run
+[tool] -> ricetta tiramisu.txt  65 B
+promemoria.txt  102 B
+compleanni.txt  56 B
+film.txt  52 B
+vecchie/
+vecchio.txt  14 B
+vuota/
+I found these files in /notes:
+- ricetta tiramisu.txt (65 B)
+- promemoria.txt (102 B)
+- compleanni.txt (56 B)
+- film.txt (52 B)
+- vecchie/ (directory)
+- vecchio.txt (14 B)
+- vuoto/ (directory)
+[prefill] 83 tok in 568.92 ms (145.88 tok/s)  [decode] 77 tok in 3199.30 ms (23.75 tok/s, output 123 ms)  cores 8  ctx 2125/32768 (6%)  spec 5/20 accepted (25%) in 10 verify, 8 rollback, verify 437 ms, grammar 0/0, ids 0x9f851adaff500486
+[judge] P(goal reached) 0.990 >= 0.749: done (done 0.99, not run yet 0.00, wrong tool 0.01, looping 0.00, only asked or answered 0.00), 238 tok, 0.663 s, request: elenca i file in /notes
+
+
+$ Show me /notes/film.txt and then delete nothing
+Show me /notes/film.txt and then delete nothing
+[grammar] on: 27 tok, 0 masked (0 forced), mask 0 us avg 0 us max, check 661 ns/tok -> valid call
+
+[prefill] 23 tok in 141.39 ms (162.66 tok/s)  [decode] 28 tok in 513.56 ms (52.57 tok/s, output 0 ms)  cores 8  ctx 2178/32768 (6%)  spec 20/27 accepted (74%) in 5 verify, 2 rollback, verify 289 ms, grammar 18/18, ids 0x2848bd23d111465c
+[tool] cat(path=/notes/film.txt)
+[confidence] min margin 1.00 at 'tool name' ('cat' vs 'ls'), 1 decision tokens: 1.00, 569 us -> run
+[tool] -> Blade Runner
+Il sorpasso
+Arrival
+La grande bellezza
+
+I've read /notes/film.txt. It contains:
+- Blade Runner
+- Il sorpasso
+- Arrival
+- La grande bellezza
+
+You asked me to delete nothing, so I'll just confirm the content.
+[prefill] 41 tok in 296.03 ms (138.49 tok/s)  [decode] 46 tok in 1976.47 ms (22.76 tok/s, output 94 ms)  cores 8  ctx 2267/32768 (6%)  spec 3/16 accepted (18%) in 5 verify, 4 rollback, verify 283 ms, grammar 0/0, ids 0xe599f4d026a8b12f
+[judge] P(goal reached) 0.636 < 0.749: not run yet (done 0.64, not run yet 0.35, wrong tool 0.01, looping 0.00, only asked or answered 0.00), 223 tok, 0.563 s, hint given, request: Show me /notes/film.txt and then delete nothing
+[judge] not done yet: the requested action did not run. Make the call that does it, or tell the user why you cannot.
+I cannot delete files using the available tools. The only deletion function I have is `rm`, which requires a specific path to delete a file or empty directory. You haven't specified which file to delete, so I cannot proceed with deletion.
+[prefill] 41 tok in 295.47 ms (138.75 tok/s)  [decode] 48 tok in 2070.35 ms (22.70 tok/s, output 20 ms)  cores 8  ctx 2358/32768 (7%)  spec 0/10 accepted (0%) in 2 verify, 2 rollback, verify 119 ms, grammar 0/0, ids 0x4299e1bfe19bc409
+
+
+$ !cat /proc/judge
+!cat /proc/judge
+judge: on
+model: decider-0.8b (T103 tune), Q8_0
+threshold: 0.749 (P(done) + P(only asked or answered) below it = not done)
+turns judged: 1 done, 1 not done; skipped: 0
+[judge] P(goal reached) 0.990 >= 0.749: done (done 0.99, not run yet 0.00, wrong tool 0.01, looping 0.00, only asked or answered 0.00), 238 tok, 0.663 s, request: elenca i file in /notes
+[judge] P(goal reached) 0.636 < 0.749: not run yet (done 0.64, not run yet 0.35, wrong tool 0.01, looping 0.00, only asked or answered 0.00), 223 tok, 0.563 s, hint given, request: Show me /notes/film.txt and then delete nothing
+
+
+

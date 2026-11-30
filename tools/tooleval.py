@@ -12,7 +12,7 @@ call / INVALID / leaves the grammar), decode speed of the rounds that made a cal
 right tool, and (spike set) whether the arguments match the spike's rules (docs/spikes/toolcall/score.py).
 SLOT=N (env) sets `!set slot N` instead of 0 and keeps `/agentd log 12` (the slot's candidates) per prompt.
 T28: a [confidence] y/N question (a low-margin call of a tool that changes the machine) is answered y, so the eval
-runs the same calls as without it; every other y/N is answered n. CONF=on|off (env) sends `!set confidence ...`.
+runs the same calls as without it; every other y/N is answered n. CONF=on|off (env) sends `!set confidence ...`, JUDGE=on|off (T109) `!set judge ...`.
 T54: `round_limit` counts the turns that hit the tool round limit and answered without tools.
 T55: an expected entry "cat /proc/uptime" is the tool cat (or ls) with a path that starts with that path, so reading
 the right file counts as a right call; `alias` counts the calls of the hidden aliases (meminfo, cpuinfo, list_cores,
@@ -124,6 +124,8 @@ def drive(host, port, mode, prompts, first=False, pre=()):
     cmd(f"!set constrain {mode}")
     if os.environ.get("CONF"):
         cmd(f"!set confidence {os.environ['CONF']}")
+    if os.environ.get("JUDGE"):  # T109: the end-of-turn goal judge (on|off)
+        cmd(f"!set judge {os.environ['JUDGE']}")
     slot = os.environ.get("SLOT", "0")  # SLOT=200: memory slot on (T35 A/B); its decisions are kept per prompt
     cmd(f"!set slot {slot}"); cmd("!set consolidate 0")  # the slot carries earlier eval prompts in (one session)
     for line in pre:

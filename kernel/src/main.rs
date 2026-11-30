@@ -12,6 +12,7 @@ mod agentd;
 mod blk;
 mod console;
 mod embed;
+mod judge; // T109 end-of-turn goal judge (decider-0.8b)
 mod engine;
 mod fidx;
 mod fs;
@@ -158,6 +159,9 @@ fn banner(fb: Option<(usize, usize, usize)>) {
         0 => println!(", no embedder"),
         e => println!(", embedder {} ({} MiB)", nm.next().unwrap_or("model"), e),
     }
+    if let j @ 1.. = mib(b"/judge.asmbin") {
+        println!("  {}judge{}    decider-0.8b ({} MiB), !set judge on", d, r, j);
+    }
     print!("  {}machine{}  {} cores, {} MiB RAM, {}", d, r, cores, ram, fw);
     match fb {
         Some((w, h, _)) => println!(", framebuffer {}x{}", w, h),
@@ -280,6 +284,7 @@ extern "C" fn kmain() -> ! {
     let mods = MODULES.get_response().map(|r| r.modules()).unwrap_or(&[]);
     let named = |s: &[u8]| mods.iter().find(|m| m.path().to_bytes().ends_with(s));
     let (model, emb) = (named(b"/model.asmbin").or(mods.first()), named(b"/embed.asmbin"));
+    let jdg = named(b"/judge.asmbin");
     let map = |m: &&limine::file::File| {
         let p = m.addr() as u64 - hhdm;
         mem::map_low(p, m.size());
@@ -287,6 +292,7 @@ extern "C" fn kmain() -> ! {
     };
     let model_phys = model.map(map);
     let emb_phys = emb.map(map);
+    let jdg_phys = jdg.map(map);
 
     // ---- SMP ----
     match MP.get_response() {
@@ -337,7 +343,7 @@ extern "C" fn kmain() -> ! {
     let (Some(m), Some(mp)) = (model, model_phys) else { panic!("no model module") };
     klog!(b'I', "mem:  model identity-mapped at {:#x}, page size {} KiB (HHDM view: {} KiB)",
         mp, mem::page_size(mp) / 1024, mem::page_size(m.addr() as u64) / 1024);
-    sys::MODEL_BYTES.store(m.size() + emb.map_or(0, |e| e.size()), core::sync::atomic::Ordering::Relaxed);
+    sys::MODEL_BYTES.store(m.size() + emb.map_or(0, |e| e.size()) + jdg.map_or(0, |e| e.size()), core::sync::atomic::Ordering::Relaxed);
     if llm::init(mp as *const u8, m.size()) {
         if let Some(q4) = q4test::selftest() {
             klog!(b'I', "q4: Q4_0 kernel self-test {}", if q4 { "PASS" } else { "FAIL" });
@@ -352,6 +358,14 @@ extern "C" fn kmain() -> ! {
             }
             _ => klog!(b'W', "embed: no embed.asmbin module, /embed /index /search and recall are off"),
         }
+        // T109: the goal judge, a third g_ctx like the embedder (optional module: `make iso` ships it when the file exists)
+        if let (Some(j), Some(jp)) = (jdg, jdg_phys) {
+            klog!(b'I', "mem:  judge identity-mapped at {:#x} ({} MiB)", jp, j.size() / MIB);
+            if judge::init(jp as *const u8, j.size()) {
+                judge::boot_check();
+            }
+        }
+        klog!(b'I', "judge: state and readout self-test {}", if judge::selftest() { "PASS" } else { "FAIL" });
         klog!(b'I', "index: memory index self-test (fp16, Q8_0 rows, ln, identifier gate, retain) {}", if memidx::selftest() { "PASS" } else { "FAIL" });
         klog!(b'I', "index: file indexer self-test (chunker, path checks) {}", if fidx::selftest() { "PASS" } else { "FAIL" });
         klog!(b'I', "agentd: self-test (record codec + torn tail, fact validation, grounding, calendar) {}",

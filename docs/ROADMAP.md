@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated from the mycelium plan (`myc list --all`), 2026-11-29.
+Generated from the mycelium plan (`myc list --all`), 2026-11-30.
 
 ```text
 
