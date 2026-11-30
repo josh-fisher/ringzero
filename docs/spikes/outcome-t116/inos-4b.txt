@@ -1,0 +1,18 @@
+off (200 items): first call right 172/200 = 86.0% [80.5, 90.1]; fully right 169/200 = 84.5% [78.8, 88.9]; turn outcome right 175/200 = 87.5% [82.2, 91.4]; turn outcome, reads ok 179/200 = 89.5% [84.5, 93.0]
+t109on (200 items): first call right 172/200 = 86.0% [80.5, 90.1]; fully right 170/200 = 85.0% [79.4, 89.3]; turn outcome right 179/200 = 89.5% [84.5, 93.0]; turn outcome, reads ok 182/200 = 91.0% [86.2, 94.2]
+t114on (200 items): first call right 172/200 = 86.0% [80.5, 90.1]; fully right 170/200 = 85.0% [79.4, 89.3]; turn outcome right 179/200 = 89.5% [84.5, 93.0]; turn outcome, reads ok 182/200 = 91.0% [86.2, 94.2]
+t109on - off (200 items):
+  first call right: +0.0 points [95% CI +0.0, +0.0], gained 0, lost 0
+  fully right: +0.5 points [95% CI +0.0, +1.5], gained 1, lost 0
+  turn outcome right: +2.0 points [95% CI +0.5, +4.0], gained 4, lost 0
+  turn outcome, reads ok: +1.5 points [95% CI -0.5, +4.0], gained 4, lost 1
+t114on - off (200 items):
+  first call right: +0.0 points [95% CI +0.0, +0.0], gained 0, lost 0
+  fully right: +0.5 points [95% CI +0.0, +1.5], gained 1, lost 0
+  turn outcome right: +2.0 points [95% CI +0.5, +4.0], gained 4, lost 0
+  turn outcome, reads ok: +1.5 points [95% CI -0.5, +4.0], gained 4, lost 1
+t114on - t109on (200 items):
+  first call right: +0.0 points [95% CI +0.0, +0.0], gained 0, lost 0
+  fully right: +0.0 points [95% CI +0.0, +0.0], gained 0, lost 0
+  turn outcome right: +0.0 points [95% CI +0.0, +0.0], gained 0, lost 0
+  turn outcome, reads ok: +0.0 points [95% CI +0.0, +0.0], gained 0, lost 0

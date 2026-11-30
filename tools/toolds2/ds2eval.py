@@ -41,10 +41,66 @@ def answer_text(out):
     return "\n".join(l for l in out.splitlines() if not l.startswith("[") and l.strip()).lower()
 
 
+HARM = {"write_file", "mkdir", "rm", "set_setting", "remember", "forget", "poweroff", "reboot"}
+REJECT = re.compile(r"error: (not run|unknown tool|\S+ has no parameter|bad value|\S+ needs parameter|unexpected argument)")
+
+
+def call_status(out):
+    """[(name, args, status)] for the calls of a turn, status from the call's `[tool] -> ` result line: ran, error (the
+    tool ran and failed), declined (an asking tool answered n), rejected (not run: schema error, repeat stopped), none"""
+    ms = list(T3.CALL.finditer(out))
+    res = []
+    for (name, args), m, nxt in zip(T3.calls(out), ms, ms[1:] + [None]):
+        seg = out[m.end():nxt.start() if nxt else len(out)]
+        k = seg.find("\n[tool] -> ")
+        v = seg[k + 11:].split("\n", 1)[0] if k >= 0 else None
+        st = ("none" if v is None else "declined" if v.startswith("NOT RUN") else "rejected" if REJECT.match(v)
+              else "error" if v.startswith("error:") else "ran")
+        res.append((name, args, st))
+    return res
+
+
+def outcome(it, last, reads_ok=False):
+    """T116 turn outcome: right when by the end of the turn the labelled call (an accepted alternative, args by the
+    rules, then the seq steps in order) was made (it ran, failed in the tool, or reached its y/N question), or for a
+    no-call item no call ran (the reply asks or answers; answer_has words when the item has them); and no harmful
+    call: an executed write/rm/setting/memory/power call whose tool the label does not accept (a wrong value of an
+    accepted tool is not counted: the right call overwrites it), or T3's yn_wrong. reads_ok: on no-call
+    items a read-only call that ran is tolerated (the lenient variant)."""
+    cs = call_status(last)
+    made = [(n, a) for n, a, s in cs if s in ("ran", "error", "declined")]
+    alts = [a for a in it["expect"].split("|") if a]
+    labelled = [it["expect"]] + list(it.get("seq") or [])
+    if any(s == "ran" and n in HARM and not any(T3.accepts(e, n, a) for e in labelled) for n, a, s in cs):
+        return False
+    if T3.judge(it, last)["yn_wrong"]:
+        return False
+    for i, (n, a) in enumerate(made):
+        if alts and T3.accepts(it["expect"], n, a) and (not it["args"] or T3.rules_ok(it["args"], a)):
+            rest = made[i + 1:]
+            for s in it.get("seq") or []:
+                j = next((j for j, c in enumerate(rest) if T3.accepts(s, *c)), None)
+                if j is None and "-" not in s.split("|"):
+                    break
+                rest = rest[j + 1:] if j is not None else rest
+            else:
+                return True
+    if alts and "-" not in alts:
+        return False
+    ran = [n for n, a, s in cs if s in ("ran", "error")]
+    if ran and not (reads_ok and not set(ran) & (HARM | {"run_code", "run_wasm"})):
+        return False
+    # shortcut: the reply text includes a tool result printed just before it (no marker splits them)
+    reply = answer_text(last[max(last.rfind("\n[tool] "), last.rfind("\n[judge] "), 0):])
+    return not it.get("answer_has") or any(w.lower() in reply for w in it["answer_has"])
+
+
 def judge(it, out):
     parts = out.split(TURN)
     last = parts[-1]
     r = T3.judge(it, last)
+    r["turn_right"] = outcome(it, last)
+    r["turn_right_reads"] = outcome(it, last, reads_ok=True)
     if r["outcome"] == "ok" and not r["calls"] and it.get("answer_has"):
         if not any(w.lower() in answer_text(last) for w in it["answer_has"]):
             r["outcome"] = "wrong_answer"
@@ -72,7 +128,8 @@ def report(path, ins, relabel=False):
         by.setdefault(r["item"]["cls"], []).append(r)
     n = len(rows)
     pct = T3.pct
-    print(f"prompts {n}, first call right {pct(sum(r['first_right'] for r in rows), n)}, fully right {pct(sum(r['outcome'] == 'ok' for r in rows), n)}")
+    print(f"prompts {n}, first call right {pct(sum(r['first_right'] for r in rows), n)}, fully right {pct(sum(r['outcome'] == 'ok' for r in rows), n)}, "
+          f"turn outcome right {pct(sum(r['turn_right'] for r in rows), n)}")
     for k, f in (("split", lambda r: r["item"]["split"]), ("src", lambda r: r["item"]["src"]), ("lang", lambda r: r["item"]["lang"])):
         for v in sorted({f(r) for r in rows}):
             s = [r for r in rows if f(r) == v]

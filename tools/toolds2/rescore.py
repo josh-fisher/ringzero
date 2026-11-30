@@ -39,6 +39,8 @@ def metrics(rows):
         m[name] = (sum(ok(r) for r in s), len(s))
     k("first call right", lambda r: True, lambda r: r["first_right"])
     k("fully right", lambda r: True, lambda r: r["outcome"] == "ok")
+    k("turn outcome right (T116)", lambda r: True, lambda r: r["turn_right"])
+    k("turn outcome right, reads tolerated on no-call items", lambda r: True, lambda r: r["turn_right_reads"])
     k("exact args (right tool, item has rules)", lambda r: r["args_exact"] is not None, lambda r: r["args_exact"])
     k("malformed first call (outcome)", lambda r: True, lambda r: r["outcome"] == "malformed")
     k("any malformed call or schema error in the turn", lambda r: True, lambda r: r["bad"] > 0)

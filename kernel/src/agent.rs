@@ -795,15 +795,16 @@ pub fn ask(q: &str) {
         match parse(cap) {
             None if !judged && !declined && !destructive && !steps.is_empty() && judge_on() => {
                 judged = true;
-                if let Some(h) = judge_turn(q, &steps) {
+                if let Some((h, tools)) = judge_turn(q, &steps) {
                     // not done: the answer stays on screen, the hint is the next user turn, at most 2 more tool rounds
+                    // (T114: none after an ask-the-user hint, the next round is the answer)
                     let ans = cap.rsplit("</think>").next().unwrap_or(cap).trim();
                     hist("assistant", ans);
-                    hist("kernel", h);
+                    hist("kernel", &h);
                     println!("{}{}{}", crate::console::sgr(crate::console::DIM), h, crate::console::sgr(crate::console::RESET));
                     t.clear();
                     let _ = write!(t, "<|im_start|>user\n{}<|im_end|>\n{}", h, gen_prompt);
-                    last_round = round + 1 + JUDGE_STEPS;
+                    last_round = round + 1 + if tools { JUDGE_STEPS } else { 0 };
                     round += 1;
                     continue;
                 }
@@ -1012,8 +1013,76 @@ fn judge_state(q: &str, steps: &[Step], o: &mut alloc::string::String) {
     }
 }
 
-/// Judge the finished turn; Some(hint) when it is not done. Skips (logged) a turn that repeated a call.
-fn judge_turn(q: &str, steps: &[Step]) -> Option<&'static str> {
+/// Programs of run_wasm a request can name; T114: a "not done" turn that names one and did not run it gets it in the hint.
+const PROGRAMS: [&str; 8] = ["jq", "sort", "rg", "sqlite3", "lua", "qjs", "wc", "uniq"];
+
+/// T114: what the calls used that the request (and the earlier messages) did not give, when the request names no path:
+/// a user file or folder (/home, /notes) or the value of remember. The agent guessed it: the right move is to ask.
+fn guessed<'a>(ctx: &str, steps: &'a [Step]) -> Option<(&'static str, &'a str)> {
+    if ctx.split_whitespace().any(|w| w.trim_start_matches(|c: char| c == '"' || c == '\'').starts_with('/')) {
+        return None;
+    }
+    let low = ctx.to_lowercase();
+    for s in steps {
+        let c = s.call.as_str();
+        if let Some(i) = c.find("path=/home/").or_else(|| c.find("path=/notes/")) {
+            let p = &c[i + 5..];
+            let p = &p[..p.find([',', ')']).unwrap_or(p.len())];
+            if !ctx.contains(p) {
+                return Some(("which file or folder", p));
+            }
+        }
+        if let (true, Some(i)) = (c.starts_with("remember("), c.find("value=")) {
+            let v = c[i + 6..].trim_end_matches(')');
+            if !v.is_empty() && !low.contains(&v.to_lowercase()) {
+                return Some(("what to save", v));
+            }
+        }
+    }
+    None
+}
+
+/// T114: the hint for a "not done" verdict by the decider's choice and the trace, and whether the agent may still call
+/// tools. Ask the user (no more tools) when the choice is "only asked or answered" or the calls guessed a target or
+/// value the request lacks; a program the request names and no call ran; else T109's hint for the choice.
+fn judge_hint(q: &str, steps: &[Step], why: usize) -> (alloc::string::String, bool) {
+    let mut ctx = alloc::string::String::from(q);
+    for e in unsafe { (*core::ptr::addr_of!(EARLIER)).iter() } {
+        ctx.push('\n');
+        ctx.push_str(e);
+    }
+    let mut h = alloc::string::String::from("[judge] not done yet: ");
+    if let Some((what, got)) = guessed(&ctx, steps) {
+        let _ = write!(h, "the request does not say {} (the call used {}, which the user did not give). Do not call more \
+            tools: ask the user {} they mean, in one short question.", what, got, what);
+        return (h, false);
+    }
+    if why == 4 {
+        h.push_str("the request does not say enough to act on. Do not call more tools: ask the user what is missing, in one \
+            short question, or answer if the message needs no tool.");
+        return (h, false);
+    }
+    let low = q.to_lowercase();
+    let named = PROGRAMS.iter().find(|p| low.split(|c: char| !c.is_ascii_alphanumeric()).any(|w| w == **p));
+    if let (Some(p), 1 | 2) = (named, why) {
+        let mut ran = alloc::string::String::new();
+        let _ = write!(ran, "run_wasm(path={}", p);
+        if !steps.iter().any(|s| s.call.starts_with(ran.as_str())) {
+            let _ = write!(h, "the request names the program {}: run it with run_wasm, path={} and the rest of the command \
+                line in args, or tell the user why you cannot.", p, p);
+            return (h, true);
+        }
+    }
+    h.push_str(match why {
+        1 => "the requested action did not run. Make the call that does it, or tell the user why you cannot.",
+        2 => "wrong tool or wrong target for the request. Make the right call, or tell the user why you cannot.",
+        _ => "the calls repeat without progress. Do not repeat a call: answer the user with what the results show.",
+    });
+    (h, why != 3)
+}
+
+/// Judge the finished turn; Some((hint, tools allowed)) when it is not done. Skips (logged) a turn that repeated a call.
+fn judge_turn(q: &str, steps: &[Step]) -> Option<(alloc::string::String, bool)> {
     if steps.iter().enumerate().any(|(i, s)| steps[..i].iter().any(|p| p.call == s.call)) {
         judge_log(2, "skipped: a call repeated in this turn");
         return None;
@@ -1022,11 +1091,6 @@ fn judge_turn(q: &str, steps: &[Step]) -> Option<&'static str> {
     judge_state(q, steps, &mut st);
     let v = crate::judge::judge(&st)?;
     let done = v.done();
-    let hint = match v.why() {
-        1 => "[judge] not done yet: the requested action did not run. Make the call that does it, or tell the user why you cannot.",
-        2 => "[judge] not done yet: wrong tool or wrong target for the request. Make the right call, or tell the user why you cannot.",
-        _ => "[judge] not done yet: the calls repeat without progress. Try a different call, or tell the user why you cannot.",
-    };
     let mut l = alloc::string::String::new();
     let _ = write!(l, "P(goal reached) {:.3} {} {:.3}: {} (", v.good, if done { ">=" } else { "<" }, unsafe { crate::judge::THRESH },
         if done { "done" } else { crate::judge::NAMES[v.why()] });
@@ -1037,7 +1101,7 @@ fn judge_turn(q: &str, steps: &[Step]) -> Option<&'static str> {
         if done { "" } else { ", hint given" });
     crate::judge::clip(q, 80, &mut l);
     judge_log(if done { 0 } else { 1 }, &l);
-    if done { None } else { Some(hint) }
+    if done { None } else { Some(judge_hint(q, steps, v.why())) }
 }
 
 /// Boot self-check of the lenient parser and the validator (no model involved).

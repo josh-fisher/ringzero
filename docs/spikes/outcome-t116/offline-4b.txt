@@ -1,0 +1,18 @@
+T97 (380 items): first call right 335/380 = 88.2% [84.5, 91.0]; fully right 325/380 = 85.5% [81.6, 88.7]; turn outcome right 333/380 = 87.6% [83.9, 90.6]; turn outcome, reads ok 337/380 = 88.7% [85.1, 91.5]
+off (380 items): first call right 334/380 = 87.9% [84.2, 90.8]; fully right 324/380 = 85.3% [81.3, 88.5]; turn outcome right 332/380 = 87.4% [83.7, 90.3]; turn outcome, reads ok 336/380 = 88.4% [84.8, 91.3]
+on (380 items): first call right 334/380 = 87.9% [84.2, 90.8]; fully right 325/380 = 85.5% [81.6, 88.7]; turn outcome right 336/380 = 88.4% [84.8, 91.3]; turn outcome, reads ok 339/380 = 89.2% [85.7, 91.9]
+off - T97 (380 items):
+  first call right: -0.3 points [95% CI -0.8, +0.0], gained 0, lost 1
+  fully right: -0.3 points [95% CI -0.8, +0.0], gained 0, lost 1
+  turn outcome right: -0.3 points [95% CI -0.8, +0.0], gained 0, lost 1
+  turn outcome, reads ok: -0.3 points [95% CI -0.8, +0.0], gained 0, lost 1
+on - T97 (380 items):
+  first call right: -0.3 points [95% CI -0.8, +0.0], gained 0, lost 1
+  fully right: +0.0 points [95% CI -0.8, +0.8], gained 1, lost 1
+  turn outcome right: +0.8 points [95% CI -0.3, +2.1], gained 4, lost 1
+  turn outcome, reads ok: +0.5 points [95% CI -0.8, +1.8], gained 4, lost 2
+on - off (380 items):
+  first call right: +0.0 points [95% CI +0.0, +0.0], gained 0, lost 0
+  fully right: +0.3 points [95% CI +0.0, +0.8], gained 1, lost 0
+  turn outcome right: +1.1 points [95% CI +0.3, +2.1], gained 4, lost 0
+  turn outcome, reads ok: +0.8 points [95% CI -0.3, +2.1], gained 4, lost 1
