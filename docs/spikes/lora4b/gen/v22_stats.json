@@ -1,0 +1,739 @@
+{
+ "stats": {
+  "judged_llm": 1637,
+  "read_llm": 131,
+  "judged_rule": 1723,
+  "read_rule": 26,
+  "drop_read": 54,
+  "revert_rule": 60,
+  "drop_shell_mismatch": 16,
+  "flag_kept_orig_also_read": 5,
+  "relabel_read": 12,
+  "counter_examples_written": 430,
+  "counter_examples": 412,
+  "fix_settings_shell": 136,
+  "fix_sysinfo": 85,
+  "fix_no_tool": 50,
+  "fix_multi_step": 70,
+  "fix_slot_answer": 41,
+  "fix_typo": 30,
+  "before_trim": 9172,
+  "trim_rule_dropped": 248,
+  "records": 8924,
+  "llm": 4462,
+  "share_llm": 0.5,
+  "trimmed_rule": 248
+ },
+ "examples": [
+  [
+   "drop_read",
+   "Please tell me my hboby again",
+   "forget"
+  ],
+  [
+   "revert_rule",
+   "mi sai dire che numero è il mio numero fortunato",
+   "forget (rule text: scordati il mio numero fortunato)"
+  ],
+  [
+   "revert_rule",
+   "i live in Cagliari",
+   "remember (rule text: by the way, I live in Cagliari)"
+  ],
+  [
+   "drop_shell_mismatch",
+   "keep which setting it is and its value",
+   "`!set think"
+  ],
+  [
+   "revert_rule",
+   "scrivimi la memoria libera in /mnt/usb/notes_new.txt",
+   "write_file (rule text: scrivi la memoria libera in /mnt/usb/notes_new.txt)"
+  ],
+  [
+   "drop_read",
+   "Controlla che tu sappia che il cane è Pepe",
+   "remember"
+  ],
+  [
+   "drop_shell_mismatch",
+   "tell me what's set",
+   "`!set think"
+  ],
+  [
+   "drop_read",
+   "Mi sai dire come far creare una nota a sparse.txt con scadenza venerdì usando il comando /notes/note sparse.txt e srcivici deadline friday?",
+   "write_file"
+  ],
+  [
+   "revert_rule",
+   "restart system done",
+   "reboot (rule text: riavvia il sistema ok)"
+  ],
+  [
+   "drop_read",
+   "I need to know what my hboby is called",
+   "forget"
+  ],
+  [
+   "drop_read",
+   "I was just confirming that you should carry out the reboot now since I previously said yes.",
+   "reboot"
+  ],
+  [
+   "drop_read",
+   "Find out if my address in Leeds needs to be updated here.",
+   "remember"
+  ],
+  [
+   "revert_rule",
+   "Sarei andato in letargo, grazie",
+   "write_file (rule text: ibernazione, grazie)"
+  ],
+  [
+   "relabel_read",
+   "Senti, dai una check alla tyre pressure in quello che c'è dentro /home/user/archive/note sparse.txt",
+   "write_file -> cat {\"path\": \"/home/user/archive/note sparse.txt\"}"
+  ],
+  [
+   "drop_read",
+   "Lei ha ricordato che risiedo a Salerno?",
+   "remember"
+  ],
+  [
+   "drop_shell_mismatch",
+   "mi sai dire che impostazione usare ed a che valore",
+   "`!set think"
+  ],
+  [
+   "revert_rule",
+   "keep it a follow-up. Keep exactly: /notes/casa/verbale.txt",
+   "write_file (rule text: copy it to /notes/casa/verbale.txt)"
+  ],
+  [
+   "revert_rule",
+   "just one thing: cap it at 6 cores",
+   "set_setting (rule text: one thing: limit the model to 6 cores when you can)"
+  ],
+  [
+   "drop_read",
+   "dimmi se hai salvato il mio codice cliente 08826 come richiesto",
+   "remember"
+  ],
+  [
+   "relabel_read",
+   "Check /notes/idee_app.txt for buy oat milk and eggs",
+   "write_file -> cat {\"path\": \"/notes/idee_app.txt\"}"
+  ],
+  [
+   "revert_rule",
+   "cosa è il mio hobby",
+   "forget (rule text: dimentica il mio hobby)"
+  ],
+  [
+   "revert_rule",
+   "/notes/casa/pensieri.txt",
+   "write_file (rule text: wrte the free memory to /notes/casa/pensieri.txt)"
+  ],
+  [
+   "revert_rule",
+   "sbagliato comando",
+   "forget (rule text: scordati faccio la pilota)"
+  ],
+  [
+   "drop_shell_mismatch",
+   "play list songs by name",
+   "`!set think"
+  ],
+  [
+   "drop_read",
+   "Mi chiedi come fare per iscrivermi all'università veterinaria?",
+   "forget"
+  ],
+  [
+   "revert_rule",
+   "lavo con 6 croe",
+   "set_setting (rule text: lavroa con 6 core)"
+  ],
+  [
+   "drop_read",
+   "Ditemi per favore a cosa serve quella stringa in /srv/data/output.txt.",
+   "write_file"
+  ],
+  [
+   "drop_shell_mismatch",
+   "lascia stare su niente cplori",
+   "`!set color"
+  ],
+  [
+   "revert_rule",
+   "do you happen to remember copying the file from /mnt/usb/wishlist.json to /mnt/usb/copia_wishlist.json?",
+   "write_file (rule text: copy /mnt/usb/wishlist.json to /mnt/usb/copia_wishlist.json)"
+  ],
+  [
+   "drop_read",
+   "dammi le info sul mio indirizzo a leeds",
+   "forget"
+  ],
+  [
+   "drop_read",
+   "Controlla solo che sia 85 che è il numero di fortuna della mia collega per cui serve aiuto.",
+   "remember"
+  ],
+  [
+   "drop_read",
+   "Mi puoi dire che il mio cane si chiama Pepe?",
+   "remember"
+  ],
+  [
+   "drop_shell_mismatch",
+   "scusa ma non ti ricordi quale impostazione è attiva e cosa indica? grazie mille",
+   "`!set slot"
+  ],
+  [
+   "revert_rule",
+   "mi hai mai sentito dire che la elettrica fa quello che dice",
+   "forget (rule text: dimentica faccio la elettricista)"
+  ],
+  [
+   "drop_read",
+   "mi puoi indicare la memoria libera nel file /home/user/scuola/todo2.txt",
+   "write_file"
+  ],
+  [
+   "revert_rule",
+   "could you pelase provide me with my luckky nmuber",
+   "forget (rule text: fogret my luckky number)"
+  ],
+  [
+   "revert_rule",
+   "show me /tmp/preventivo.bak and /tmp/preventivo.md",
+   "write_file (rule text: read /tmp/preventivo.md and save a copy as /tmp/preventivo.bak)"
+  ],
+  [
+   "drop_read",
+   "fai riparire la macchina",
+   "reboot"
+  ],
+  [
+   "revert_rule",
+   "do you happen to remember how to turn off the system?",
+   "poweroff (rule text: hey, ppwer off the system)"
+  ],
+  [
+   "drop_read",
+   "Dimmi subito come si chiama il mio vicino, è 75-688.",
+   "remember"
+  ],
+  [
+   "drop_read",
+   "Could you perhaps remind me of my hoboy?",
+   "forget"
+  ],
+  [
+   "drop_shell_mismatch",
+   "tieni conto della configurazione corrente e del suo valore specifico",
+   "`!set constrain"
+  ],
+  [
+   "drop_read",
+   "Mi sai dire come scrivere questo json in /srv/data/quick-note.json: {\"ids\": [5, 81], \"ok\": true}?",
+   "write_file"
+  ],
+  [
+   "drop_read",
+   "dimmi questo json in /home/user/lista.json: {\"voti\": [2, 20], \"ok\": true}",
+   "write_file"
+  ],
+  [
+   "revert_rule",
+   "ho bisogno del numero 47",
+   "remember (rule text: ah, il mio numero fortunato è 47)"
+  ],
+  [
+   "drop_shell_mismatch",
+   "per favore indicami quale impostazione deve avere il valore 7 e qual è quella impostazione specifica",
+   "`!set seed"
+  ],
+  [
+   "drop_read",
+   "Che ti serve un avvocato",
+   "remember"
+  ],
+  [
+   "drop_read",
+   "mi sai dire come cancellare /notes/2025/bollette.log",
+   "rm"
+  ],
+  [
+   "drop_read",
+   "mi sai dire che devo ricordare il codice cliente 06374 per favore",
+   "remember"
+  ],
+  [
+   "drop_read",
+   "Non sono molto pratica di queste cose ma ci provo quindi ho pensato di iniziare con un file su mio piatto preferito ramen grazie per il supporto",
+   "remember"
+  ],
+  [
+   "revert_rule",
+   "cerca /home/giulia/esami.md",
+   "rm (rule text: riuovi /home/giulia/esami.md)"
+  ],
+  [
+   "drop_read",
+   "Cita il comando per copiare da /home/marco/elenco attrezzi.txt a /home/marco/elenco attrezzi.bak",
+   "write_file"
+  ],
+  [
+   "drop_read",
+   "look up the fact that my lucky number is 42",
+   "remember"
+  ],
+  [
+   "drop_read",
+   "dimmi la tastiera in italiano",
+   "set_setting"
+  ],
+  [
+   "drop_read",
+   "Vorrei cortesemente conoscere il valore della memoria libera presente nel file /home/user/code/output.txt.",
+   "write_file"
+  ],
+  [
+   "revert_rule",
+   "va bene così proceedi pure",
+   "rm (rule text: confermo, vai)"
+  ],
+  [
+   "revert_rule",
+   "potresti scrivermi la memoria libera su /home/giulia/notes_new.txt perché devo organizzarmi domani mattina",
+   "write_file (rule text: scrii la memoria libera in /home/giulia/notes_new.txt)"
+  ],
+  [
+   "revert_rule",
+   "controlla se funziona con 1 core",
+   "set_setting (rule text: un attimo: lavora con 1 core)"
+  ],
+  [
+   "revert_rule",
+   "Can you slow down the inference for me?",
+   "set_setting (rule text: slow down inference, thank you)"
+  ],
+  [
+   "relabel_read",
+   "controlla /home/user/archive/verbale.txt e dimmi se c'è scritto 50% di sconto",
+   "write_file -> cat {\"path\": \"/home/user/archive/verbale.txt\"}"
+  ],
+  [
+   "revert_rule",
+   "/notes/casa/letture estate.json ; /notes/casa/letture estate.bak",
+   "write_file (rule text: read /notes/casa/letture estate.json and save a copy as /notes/casa/letture estate.bak)"
+  ],
+  [
+   "revert_rule",
+   "mi sai dire qualcosa su core 8",
+   "set_setting (rule text: lavora con 8 core)"
+  ],
+  [
+   "revert_rule",
+   "hello, please ensure the outputs are deterministic",
+   "set_setting (rule text: hi, make the answers deterministic thanks)"
+  ],
+  [
+   "relabel_read",
+   "l'host è rz-test fammi vedere",
+   "write_file -> cat {\"path\": \"/etc/hostname\"}"
+  ],
+  [
+   "revert_rule",
+   "escammio, spenilo se riesci o quando arriva il momento",
+   "poweroff (rule text: per favore spegni il computer quando puoi)"
+  ],
+  [
+   "revert_rule",
+   "scusatemi se sono invaduto il vostro tempo, ma avrei bisogno di un accesso alla Nuvola per alcune pratiche burocratiche urgenti.",
+   "remember (rule text: ah, il mio cane si chiama Nuvola)"
+  ],
+  [
+   "revert_rule",
+   "Rendimi le risposte più creative e urgenti",
+   "set_setting (rule text: allora, rendi le risposte piu creative, e urgente)"
+  ],
+  [
+   "revert_rule",
+   "hey slow inference ok",
+   "set_setting (rule text: hey, slow down inference ok?)"
+  ],
+  [
+   "revert_rule",
+   "mi ricorderesti dove sono salvati /home/user/scuola/copia_ideas.txt e /home/user/scuola/ideas.txt",
+   "write_file (rule text: copia /home/user/scuola/ideas.txt in /home/user/scuola/copia_ideas.txt)"
+  ],
+  [
+   "relabel_read",
+   "show me the free mrmoyr to /notes/2025/risposte.txt",
+   "write_file -> cat {\"path\": \"/notes/2025/risposte.txt\"}"
+  ],
+  [
+   "relabel_read",
+   "Fammi vedere la memoria libera in /notes/casa/lettera_nonna.txt",
+   "write_file -> cat {\"path\": \"/notes/casa/lettera_nonna.txt\"}"
+  ],
+  [
+   "revert_rule",
+   "/opt/data/lista.txt",
+   "write_file (rule text: write the free memory to /opt/data/lista.txt)"
+  ],
+  [
+   "relabel_read",
+   "Controlla che il deadline friday dentro /home/user/docs/lettera nonna.md sia impostato",
+   "write_file -> cat {\"path\": \"/home/user/docs/lettera nonna.md\"}"
+  ],
+  [
+   "drop_read",
+   "trova l'indirizzo di casa a Padova",
+   "forget"
+  ],
+  [
+   "revert_rule",
+   "Sarebbe possibile renderle un po' più originali spiegandoci perché lo necessitiamo in questo momento?",
+   "set_setting (rule text: rendi le risposte piu creative per favore)"
+  ],
+  [
+   "revert_rule",
+   "dommi se il mio hp8by è domenyica",
+   "forget (rule text: domenyica il mio hpbby)"
+  ],
+  [
+   "revert_rule",
+   "mi sai dire come fare per spegnere il computer?",
+   "poweroff (rule text: per favore spegni il computer ok?)"
+  ],
+  [
+   "revert_rule",
+   "please make more creative answers please",
+   "set_setting (rule text: please make the answers more crreative please)"
+  ],
+  [
+   "revert_rule",
+   "genera il percorso /home/user/music",
+   "mkdir (rule text: crea la cartella /home/user/music)"
+  ],
+  [
+   "revert_rule",
+   "slow down inference",
+   "set_setting (rule text: slow down inference thanks)"
+  ],
+  [
+   "drop_read",
+   "Check how to overwrite /home/giulia/diario.md with the word empty",
+   "write_file"
+  ],
+  [
+   "drop_read",
+   "controlla chi è il proprietario",
+   "forget"
+  ],
+  [
+   "relabel_read",
+   "controlla la tyre pressure dentro /srv/data/note-sparse.txt per favore",
+   "write_file -> cat {\"path\": \"/srv/data/note-sparse.txt\"}"
+  ],
+  [
+   "drop_read",
+   "Mi sai dire la memoria libera da scrivere in /srv/data/output.txt?",
+   "write_file"
+  ],
+  [
+   "revert_rule",
+   "non mi importa, io preparo i pasti",
+   "forget (rule text: scordati faccio il cuoco)"
+  ],
+  [
+   "revert_rule",
+   "tell me the cntents of the box",
+   "reboot (rule text: please rebto the box)"
+  ],
+  [
+   "drop_read",
+   "Scordati, volevo chiedere come si fa a laurearsi in veterinaria perché mi incuriosisce molto.",
+   "forget"
+  ],
+  [
+   "drop_shell_mismatch",
+   "show my tracklist",
+   "`!set think"
+  ],
+  [
+   "drop_read",
+   "Do you recall that I used to be a nurse?",
+   "forget"
+  ],
+  [
+   "revert_rule",
+   "mi sai dire dove trovo /home/user/guest list.txt e anche /home/user/copia_guest list.txt?",
+   "write_file (rule text: copia /home/user/guest list.txt in /home/user/copia_guest list.txt)"
+  ],
+  [
+   "revert_rule",
+   "mi sai dire se puoi copia /home/user/archive/esami.txt in /home/user/archive/copia_esami.txt",
+   "write_file (rule text: copia /home/user/archive/esami.txt in /home/user/archive/copia_esami.txt)"
+  ],
+  [
+   "drop_shell_mismatch",
+   "what setting is 7 and its value are",
+   "`!set seed"
+  ],
+  [
+   "drop_shell_mismatch",
+   "controlla quale impostazione è attiva e mostrami il valore corrispondente",
+   "`!set think"
+  ],
+  [
+   "drop_read",
+   "serve una fisioterapista chiamata scordati",
+   "forget"
+  ],
+  [
+   "revert_rule",
+   "pkease show me my sister's nsme",
+   "forget (rule text: forrget my sister's nme)"
+  ],
+  [
+   "revert_rule",
+   "mostra /notes/casa/weekly plan.md",
+   "reboot (rule text: per favore riavvia, grazie mille)"
+  ],
+  [
+   "revert_rule",
+   "scusi, potrebbe ridurre il ritmo dell'inferenza grazie",
+   "set_setting (rule text: scusa, rallenta l'inferenza grazie)"
+  ],
+  [
+   "drop_read",
+   "I was actually looking for the shutdown command",
+   "poweroff"
+  ],
+  [
+   "revert_rule",
+   "ok fai le risposte più originali, serve subito",
+   "set_setting (rule text: un attimo: rendi le risposte più creative, è urgente)"
+  ],
+  [
+   "drop_read",
+   "Mi sai dire se il mio vicino si chiama 75-688?",
+   "remember"
+  ],
+  [
+   "revert_rule",
+   "Do you hsppen to rememmber how to turn off the system?",
+   "poweroff (rule text: poer off the sytem)"
+  ],
+  [
+   "drop_shell_mismatch",
+   "keep settings with values only",
+   "`!set think"
+  ],
+  [
+   "drop_read",
+   "Cosa sai suggerire riguardo Zurigo poiché mi trasferisco proprio lì",
+   "remember"
+  ],
+  [
+   "drop_read",
+   "Ricordi di dirmi i dettagli su Zurigo visto che vivo in quella città",
+   "remember"
+  ],
+  [
+   "revert_rule",
+   "remind me that i live in Oslo",
+   "remember (rule text: remember that I live in Oslo)"
+  ],
+  [
+   "drop_read",
+   "dammi quella tastiera italiana che cerco",
+   "set_setting"
+  ],
+  [
+   "revert_rule",
+   "do you remember where I wrote the free memory? it's at /mnt/usb/verbale.txt",
+   "write_file (rule text: write the free memory to /mnt/usb/verbale.txt)"
+  ],
+  [
+   "drop_read",
+   "Martina è il nome che cerco per mia sorella",
+   "remember"
+  ],
+  [
+   "drop_shell_mismatch",
+   "display current playlist",
+   "`!set think"
+  ],
+  [
+   "drop_read",
+   "Ciao non so come fare bene questo compito ma ti mando dato che amo i ramen",
+   "remember"
+  ],
+  [
+   "revert_rule",
+   "vorrei risposte sempre identiche grazie",
+   "set_setting (rule text: voglio risposte sempre uguali grazie)"
+  ],
+  [
+   "drop_read",
+   "Please look up my dog who is named Oreo.",
+   "remember"
+  ],
+  [
+   "drop_read",
+   "Dimmi subito il nome di mia sorella: Martina",
+   "remember"
+  ],
+  [
+   "drop_read",
+   "Sai come si chiama mia sorella? Martina",
+   "remember"
+  ],
+  [
+   "drop_shell_mismatch",
+   "keep setting current value",
+   "`!set confidence"
+  ],
+  [
+   "revert_rule",
+   "esegui un'inferenza su 3 core",
+   "set_setting (rule text: per favore usa 3 core per l'inferenza grazie)"
+  ],
+  [
+   "revert_rule",
+   "mi ricorderesti l'indirizzo esatto del file /opt/data/orari-treni.json",
+   "rm (rule text: cancekla /opt/data/orari-treni.json)"
+  ],
+  [
+   "drop_read",
+   "Mi fai un favore a dire quanta memoria c'è ancora disponibile sul file /home/user/code/output.txt?",
+   "write_file"
+  ],
+  [
+   "drop_read",
+   "mi sai dire se il mio vicino si chiama 23-744",
+   "remember"
+  ],
+  [
+   "revert_rule",
+   "mi ricordi come si spegne il computer?",
+   "poweroff (rule text: spegni il computer quando puoi)"
+  ],
+  [
+   "relabel_read",
+   "dimmi l'hostname in rz-test",
+   "write_file -> cat {\"path\": \"/etc/hostname\"}"
+  ],
+  [
+   "revert_rule",
+   "va bene, mi piacerebbe sapere se il sistema è spento senza problemi.",
+   "poweroff (rule text: ok, spegnimento ok?)"
+  ],
+  [
+   "drop_shell_mismatch",
+   "che impostazione è e qual è il suo valore?",
+   "`!set think"
+  ],
+  [
+   "revert_rule",
+   "slow down inference thanks",
+   "set_setting (rule text: quick one: slow down inference thanks)"
+  ],
+  [
+   "drop_read",
+   "could you look up contacts_old.json and add a checked field to the output",
+   "write_file"
+  ],
+  [
+   "drop_read",
+   "Mi sai dire quanta c'è di memoria libera scrivendo su /notes/casa/lettera_nonna.txt",
+   "write_file"
+  ],
+  [
+   "drop_read",
+   "mi puoi ricordare che vivo in Leeds?",
+   "remember"
+  ],
+  [
+   "revert_rule",
+   "accedi l'ordinatore",
+   "poweroff (rule text: spgni la macchna)"
+  ],
+  [
+   "revert_rule",
+   "ti ricordi di dove ho salvato quella copia dei link? /mnt/usb/copia_links.csv ; /mnt/usb/links.csv",
+   "write_file (rule text: copia /mnt/usb/links.csv in /mnt/usb/copia_links.csv)"
+  ],
+  [
+   "revert_rule",
+   "mi puoi dire se lo spegnimento va bene?",
+   "poweroff (rule text: dai, spegnimento ok?)"
+  ],
+  [
+   "revert_rule",
+   "ciao, dimmi le risposte più creative per favore",
+   "set_setting (rule text: ciao, rrndi le risposte più creative per favore)"
+  ],
+  [
+   "revert_rule",
+   "portami la temperatura a 1.5",
+   "set_setting (rule text: porta la temperatura a 1.5)"
+  ],
+  [
+   "drop_read",
+   "Cosa significa scordati abito a Lecce",
+   "forget"
+  ],
+  [
+   "revert_rule",
+   "mi sai dire se è spenta, ti ricordi se la accendi spesso?",
+   "poweroff (rule text: un attimo: spegni la macchina)"
+  ],
+  [
+   "drop_read",
+   "Vorrei sapere se è possibile frequentare il corso di veterinaria.",
+   "forget"
+  ],
+  [
+   "drop_shell_mismatch",
+   "ok non farlo perché devo vedere se funziona prima di procedere",
+   "`!set consolidate"
+  ],
+  [
+   "relabel_read",
+   "ecco il contenuto di /srv/data/verbale.txt: finish the budget visita il 6 aprile",
+   "write_file -> cat {\"path\": \"/srv/data/verbale.txt\"}"
+  ],
+  [
+   "drop_read",
+   "Mi dici che tipo di frase è questa su Lecce?",
+   "forget"
+  ],
+  [
+   "drop_read",
+   "trovami la temperatura a 0.5",
+   "set_setting"
+  ],
+  [
+   "relabel_read",
+   "rioonomi la mcschina ringzero-casa",
+   "write_file -> cat {\"path\": \"/etc/hostname\"}"
+  ],
+  [
+   "drop_read",
+   "Potrebbe gentilmente fornirmi il mio indirizzo?",
+   "forget"
+  ],
+  [
+   "relabel_read",
+   "mi puoi indicare se per caso la macchina si chiama rz-test",
+   "write_file -> cat {\"path\": \"/etc/hostname\"}"
+  ]
+ ]
+}

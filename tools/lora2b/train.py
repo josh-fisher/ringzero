@@ -140,7 +140,7 @@ def batch_loss(batch, share=True):
     else:
         assert B == 1
         full = torch.cat([Pt, ids], 1)
-        h = body(input_ids=full).last_hidden_state[:, len(P) - 1:]
+        h = body(input_ids=full, use_cache=False).last_hidden_state[:, len(P) - 1:]
     tot, n, em = 0.0, 0, 0
     for i, d in enumerate(batch):
         s, e = len(d["ids"]) - d["n_comp"], len(d["ids"])

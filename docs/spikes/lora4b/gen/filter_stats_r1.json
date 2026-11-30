@@ -1,0 +1,14 @@
+{
+ "copy": 4148,
+ "kept": 1774,
+ "lang": 617,
+ "must": 138,
+ "ask_answer": 222,
+ "truncated": 43,
+ "missing": 18,
+ "lost_value": 18,
+ "format": 16,
+ "flip": 2,
+ "prompts_answered": 1400,
+ "selected": 6996
+}
