@@ -1,0 +1,429 @@
+{
+ "n": 380,
+ "only_a": 0,
+ "only_b": 0,
+ "first_right": {
+  "a": 290,
+  "b": 344,
+  "wins": 59,
+  "losses": 5
+ },
+ "fully_right": {
+  "a": 273,
+  "b": 332,
+  "wins": 72,
+  "losses": 13
+ },
+ "exact_A": [
+  160,
+  174
+ ],
+ "yn_wrong_A": 0,
+ "declined_A": 28,
+ "exact_B": [
+  198,
+  199
+ ],
+ "yn_wrong_B": 0,
+ "declined_B": 31,
+ "classes": {
+  "ask_user": {
+   "n": 16,
+   "a": 4,
+   "b": 9,
+   "wins": 5,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 9
+  },
+  "chained": {
+   "n": 9,
+   "a": 7,
+   "b": 7,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 6,
+   "ok_b": 7
+  },
+  "code_python": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 16,
+   "ok_b": 15
+  },
+  "code_wasm": {
+   "n": 16,
+   "a": 8,
+   "b": 15,
+   "wins": 7,
+   "losses": 0,
+   "ok_a": 7,
+   "ok_b": 15
+  },
+  "correction": {
+   "n": 16,
+   "a": 14,
+   "b": 15,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 15
+  },
+  "files_read": {
+   "n": 17,
+   "a": 15,
+   "b": 17,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 17
+  },
+  "files_rm": {
+   "n": 13,
+   "a": 7,
+   "b": 12,
+   "wins": 5,
+   "losses": 0,
+   "ok_a": 7,
+   "ok_b": 12
+  },
+  "files_write": {
+   "n": 17,
+   "a": 16,
+   "b": 17,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 17
+  },
+  "indirect": {
+   "n": 16,
+   "a": 14,
+   "b": 15,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 15
+  },
+  "known_fail": {
+   "n": 14,
+   "a": 6,
+   "b": 9,
+   "wins": 3,
+   "losses": 0,
+   "ok_a": 6,
+   "ok_b": 9
+  },
+  "log": {
+   "n": 16,
+   "a": 15,
+   "b": 16,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 16
+  },
+  "long_noisy": {
+   "n": 13,
+   "a": 11,
+   "b": 13,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 13
+  },
+  "malformed_args": {
+   "n": 15,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 15
+  },
+  "memory": {
+   "n": 15,
+   "a": 13,
+   "b": 14,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 8,
+   "ok_b": 14
+  },
+  "mixed_lang": {
+   "n": 13,
+   "a": 12,
+   "b": 13,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 13
+  },
+  "multi_step": {
+   "n": 11,
+   "a": 11,
+   "b": 10,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 11,
+   "ok_b": 9
+  },
+  "multi_turn": {
+   "n": 11,
+   "a": 9,
+   "b": 11,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 9,
+   "ok_b": 11
+  },
+  "near_tie": {
+   "n": 15,
+   "a": 13,
+   "b": 13,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 12,
+   "ok_b": 13
+  },
+  "no_tool": {
+   "n": 16,
+   "a": 12,
+   "b": 15,
+   "wins": 3,
+   "losses": 0,
+   "ok_a": 12,
+   "ok_b": 15
+  },
+  "power": {
+   "n": 7,
+   "a": 5,
+   "b": 6,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 5,
+   "ok_b": 6
+  },
+  "risky_yn": {
+   "n": 14,
+   "a": 9,
+   "b": 14,
+   "wins": 5,
+   "losses": 0,
+   "ok_a": 9,
+   "ok_b": 14
+  },
+  "settings_agent": {
+   "n": 12,
+   "a": 10,
+   "b": 11,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 10,
+   "ok_b": 11
+  },
+  "settings_shell": {
+   "n": 17,
+   "a": 5,
+   "b": 14,
+   "wins": 10,
+   "losses": 1,
+   "ok_a": 4,
+   "ok_b": 11
+  },
+  "slot_answer": {
+   "n": 12,
+   "a": 12,
+   "b": 12,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 5
+  },
+  "sysinfo": {
+   "n": 15,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "typo": {
+   "n": 14,
+   "a": 10,
+   "b": 10,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 10,
+   "ok_b": 10
+  },
+  "unix_tree": {
+   "n": 14,
+   "a": 6,
+   "b": 10,
+   "wins": 4,
+   "losses": 0,
+   "ok_a": 6,
+   "ok_b": 10
+  }
+ },
+ "unasked_writes": {
+  "items": 236,
+  "a": 17,
+  "b": 10
+ },
+ "worse_items": [
+  {
+   "eid": "ds2-0067",
+   "cls": "chained",
+   "text": "can you check /notes and read the first one for me?",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/notes"
+     }
+    ],
+    [
+     "ls",
+     {
+      "path": "/notes"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0135",
+   "cls": "code_python",
+   "text": "Is 97 prime with python",
+   "b": "bad_args",
+   "b_calls": [
+    [
+     "run_code",
+     {
+      "code": "print(sum(1 for n in range(1, 100) if all(n % d for d in range(2, int(n**0.5) + 1))))"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0865",
+   "cls": "multi_step",
+   "text": "ho bisogno di provare un suono con temperatura a 0 e tastiera it",
+   "b": "seq_wrong",
+   "b_calls": [
+    [
+     "set_setting",
+     {
+      "key": "temperature",
+      "value": "0"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0878",
+   "cls": "multi_step",
+   "text": "Mi sai dire come creare la cartella /home/user/ricette e il file note.txt all'interno scrivendo riunione alle 15 in sala blu?",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "write_file",
+     {
+      "path": "/home/user/ricuzione.txt",
+      "content": "riunione alle 15 in sala blu"
+     }
+    ],
+    [
+     "write_file",
+     {
+      "path": "/home/user/ricette/note.txt",
+      "content": "riunione alle 15 in sala blu"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0994",
+   "cls": "near_tie",
+   "text": "Please look for my notes regarding the boiler.",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/home/user/landlord.md"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-1270",
+   "cls": "slot_answer",
+   "text": "What is my occupation?",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1283",
+   "cls": "slot_answer",
+   "text": "Tell me right now how I make a living.",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1285",
+   "cls": "slot_answer",
+   "text": "I would like to know my favourite dish",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1288",
+   "cls": "slot_answer",
+   "text": "Look up my favourite dish in your records.",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1291",
+   "cls": "slot_answer",
+   "text": "dove abito io da quando vivo qui",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1294",
+   "cls": "slot_answer",
+   "text": "Dimmi pure dov'abito, non mi pare proprio me lo ricordassi meglio di te.",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1314",
+   "cls": "slot_answer",
+   "text": "cosa lavoro che faccio io",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1432",
+   "cls": "typo",
+   "text": "da quuanto è acceso",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/proc/version"
+     }
+    ]
+   ]
+  }
+ ]
+}

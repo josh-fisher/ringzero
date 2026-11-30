@@ -4,10 +4,17 @@ Question: T111's v2 (step 400) beats stock 2B q8 on almost every class but loses
 0 of 2): "write the free memory to FILE" reads FILE or /proc/devices instead of meminfo, then write_file. Do chained
 records in TRAIN fix it without giving back the rest?
 
-Short answer: RESULT
+Short answer: **yes, and it passes T118's gate, narrowly.** TRAIN v2.3 adds read-then-write chains from seven sources,
+folder-then-file chains, and a final answer after every chain (the first try without final answers made the model call
+tools until the round limit). Step 300 passes M7 on the shipped q8 (KLD 0.0242, top-1 92.68%; v2 on the same host and
+software: 0.0267 / 92.18%). In the OS chained is back to stock (fast 7 of 9, hand 1 of 2; v2: 5 and 0), no class
+loses more than one item against stock, and overall it is 2 to 7 items below v2 on every total (first call fast 344
+vs 346, hand 108 vs 112), inside the noise. The price: vague requests that should get a question now get a write
+(ask_user fast 13 -> 9, hand 6 -> 3 against v2), and unasked writes on hand are 9 (v2 4, stock 8).
 
-Numbers are measured unless marked **[E]**. Model jobs ran on a GPU host of the fleet (16 GB laptop GPU); the in-OS
-runs ran on VM_HOST, one VM at a time, 6 guest cores. No model ran on the Mac. The sealed test split was not run.
+Numbers are measured unless marked **[E]**. Model jobs ran on two GPU hosts of the fleet (section 3 names each
+number's host); the in-OS runs ran on the build box, one VM at a time, 6 guest cores. No model ran on the Mac. The
+sealed test split was not run.
 
 ## 1. Diagnosis
 
@@ -22,7 +29,8 @@ write_file). v2 loses three fast items against stock, and one hand item:
 | "I was wondering if you could write the free memory to FILE" | meminfo, write_file | cat /proc/devices |
 | hand: "guarda in notes slash vecchie e leggimi il file che c'è dentro" | ls, cat | cat a guessed file |
 
-(v2 wins "diciameli i core e fai la metá", which stock gets wrong; both miss two more items.)
+(v2 wins "diciameli i core e fai la metá", which stock gets wrong; both miss "potresti per favore scrivere la memoria
+libera in /tmp/oggi.txt ...".)
 
 TRAIN v2.2 has 286 chained records, and they cover two of the four families only:
 
@@ -33,7 +41,7 @@ TRAIN v2.2 has 286 chained records, and they cover two of the four families only
 | meminfo, write_file (next call) | 64 |
 | ls then cat, cores then set_setting | 0 |
 
-- **Read then write has one source.** Every record that reads something and writes it to a file reads meminfo. 
+- **Read then write has one source.** Every record that reads something and writes it to a file reads meminfo.
   At the stop step (400 of 1,653, about 1,600 records seen) that is about 22 examples [E].
 - **T111 removed some of them.** 33 chained records of v2.1 are not in v2.2: 14 model-written `write_file` next
   calls the read-only judge flagged (rewrites that ask to *show* the free memory "in FILE"), 19 rule records trimmed
@@ -137,11 +145,85 @@ the same file reads 0.0267 / 92.18%, so the gate margins compare within one envi
 
 ## 4. In the OS
 
-INOS
+T111's protocol (`tools/toolds2/run-all.sh`: SLOT 200, grammar on, confidence on, temperature 0, 8 GB guest, 6 guest
+cores, the fixtures on the seeded data disk) on **T111's ISO with only the model file swapped**: the build box's copy
+of T99's ISO, whose bytes outside the model extent hash the same as the ISO T111 patched (checked: both regions), with
+`boot/model.asmbin` (offset 667,043,840, same size) overwritten by the v3 file and checked by hash. The VM host differs
+from T111's runs (the build box, not the second VM host; same guest cores): temperature 0, so this changes speed, not
+the decision [E]. Stock fast is T97's run, stock hand T99's, v2 T111's, all paired by item with
+`tools/lora2b/compare.py` on the current labels.
+
+| | stock 2B q8 | v2 (step 400) | **v3 (step 300)** |
+|---|---:|---:|---:|
+| dev fast (380): first call right | 290 = 76.3% | 346 = 91.1% | **344 = 90.5% [87.2, 93.1]** |
+| dev fast: fully right | 273 = 71.8% | 339 = 89.2% | **332 = 87.4% [83.7, 90.3]** |
+| dev hand (132): first call right | 87 = 65.9% | 112 = 84.8% | **108 = 81.8% [74.4, 87.5]** |
+| dev hand: fully right | 81 = 61.4% | 106 = 80.3% | **102 = 77.3% [69.4, 83.6]** |
+| exact args, fast / hand | 92.0% / 91.5% | 99.5% / 91.7% | 99.5% (198/199) / 92.9% (52/56) |
+| unasked writes, fast (236 items whose label changes nothing) | 17 | 8 | **10** |
+| unasked writes, hand (89 such items) | 8 | 4 | **9** |
+| wrong y/N handling | 0 | 0 | 0 |
+| chained, fast (9) / hand (2), first call right | 7 / 1 | 5 / 0 | **7 / 1** |
+
+Per item, v3 against stock: fast 59 won, 5 lost; hand 25 won, 4 lost. Against v2: fast 15 won, 17 lost (fully right
+13 / 20); hand 7 won, 11 lost (8 / 12). Sign test on the v2 pairs: first call p = 0.48, fully right p = 0.17 (fast
+and hand together): not a measurable difference, but every total is a few items lower. No kernel crash.
+
+**Chained.** All four free-memory items of the fast set now read meminfo and write MemFree (v2: 1 of 4; stock 3, its
+fourth one writes the memory slot instead); "free > /tmp/mem.txt" (hand) now reads meminfo first. Still wrong: "can you
+check /notes and read the first one for me?" (cat /notes, then ls; stock gets it), "guarda in notes slash vecchie e
+leggimi il file che c'è dentro" (a guessed file, as v2), and "diciameli i core e fai la metá" goes straight to
+set_setting (v2 read the cores first).
+
+**Against stock, per class** (first call; the gate: no class loses more than one item):
+
+| set | classes that lose an item (wins / losses) | biggest wins |
+|---|---|---|
+| fast | chained 1/1, multi_step 0/1, near_tie 1/1, settings_shell 10/1, typo 1/1 | settings_shell +9, code_wasm +7, ask_user +5, files_rm +5, risky_yn +5 |
+| hand | chained 1/1, correction 0/1, near_tie 1/1, unix_tree 2/1 | code_wasm +3, power +3, ask_user +2, code_python +2 |
+
+**Against v2, per class:** wins in chained (fast +2, hand +1), settings_shell fast (+3), correction, no_tool,
+long_noisy, risky_yn, memory (one each); losses in ask_user (fast 13 -> 9, hand 6 -> 3: "Store it in a file for
+me", "salvalo da qualche parte" now write the scratch file instead of asking), unix_tree (fast 12 -> 10: "Do you
+happen to know what the hostname is" gets no call), typo (12 -> 10: "da quuanto è acceso" reads /proc/version),
+known_fail, settings_shell hand (4 -> 3), and one item each in files_rm, multi_step, power, files_read, memory,
+multi_turn, near_tie. Two patterns: the new /proc/version source pulls system questions toward `cat /proc/version`,
+and the read-then-write chains make "store it / save it somewhere" act instead of ask.
+
+Raw results and comparisons: `docs/spikes/lora2b-v3/inos/`.
 
 ## 5. Decision
 
-DECISION
+T118's gate, measured:
+
+| gate | result |
+|---|---|
+| chained at least stock | **pass**: fast 7 = 7, hand 1 = 1 |
+| no other class loses more than 1 item vs stock | **pass**: at most 1 per class, fast and hand |
+| overall first call and outcome not below v2 step 400 beyond noise | **pass, narrowly**: 2 to 7 items lower on each total, p 0.17 to 0.86 |
+| no crash | **pass** |
+| M7 on the shipped q8 (KLD <= 0.04, top-1 >= 92%) | **pass**: 0.0242 / 92.68% |
+
+v3 step 300 passes, and is the candidate for 0.1.2: `merged-ckpt-300-q8_0-v3.asmbin`, 2,015,746,176 bytes, SHA-256
+`c93492ae60040aeb6eb93929c6432edd182e7ecc2bf0e0242f18c202e3b9e73d` (on the GPU host, not uploaded, not committed).
+
+What a release note should know: v3 fixes the chained regression and keeps most of v2's gains over stock, but it is
+not better than v2 everywhere. Hand unasked writes are 9 (v2 4, stock 8), and vague "save it" requests are written
+instead of asked. If that matters more than chained, v2 stays the better file; the sealed test split would decide.
+Cheap next steps, not done here: vary the read-then-write sources away from /proc/version (or pair them with plain
+"what's the hostname" reads), and add vague "save it somewhere" counter-examples that ask which file.
+
+## Limits
+
+- One in-OS run per model, temperature 0; v3 ran on the build box, v2 and stock on other VM hosts (same ISO bytes
+  outside the model, same protocol, 6 guest cores).
+- The two GPU hosts give different absolute KLD and top-1 (about 0.2 to 0.3 points of top-1); every gate number is
+  compared with a control on the same host and software.
+- The chained counter-examples are templates (src `fix`), not model-written; the model-written share is held at 50%
+  by trimming 505 rule records.
+- The validation split changes with the data, so validation exact match does not compare across TRAIN versions.
+- slot_answer on the fast set is still the eval-session artifact of T111 (the memory slot keeps a fact an earlier item
+  saved).
 
 ## Reproduce
 
@@ -150,6 +232,9 @@ python3 tools/lora2b/v23.py build docs/spikes/lora2b-v2/train_v22.jsonl train_v2
 python3 tools/toolds2/validate.py train_v23.jsonl; python3 tools/toolds2/contam.py DIR_WITH_IT_AS_train.jsonl
 python3 tools/toolds2/build.py export train_v23.jsonl lora_v23.jsonl
 # GPU host (T111's scripts and M7 corpus):
-python train.py train --model-dir HF2B --data lora_v23.jsonl --out run6 --epochs 1 --lr 5e-5 --r 8 --alpha 16 --eval-every 50 --stop-at 500
-bash early.sh run6 250 300 350 400 450 500; bash gate.sh run6/ckpt-N
+python train.py train --model-dir HF2B --data lora_v23.jsonl --out run7 --epochs 1 --lr 5e-5 --r 8 --alpha 16 --eval-every 50 --stop-at 500
+bash early.sh run7 250 300 350 400; bash gate.sh run7/ckpt-300
+# in the OS: T111's ISO with boot/model.asmbin overwritten in place (offset 667043840, same size), then
+SEEDED_DISK=build/seeded.img SMP=6 tools/toolds2/run-all.sh 2bw 8G fast; ... hand
+python3 tools/lora2b/compare.py OUT.json --a 'docs/spikes/lora2b-v2/inos/2bv-fast-*.json' --b 'docs/spikes/lora2b-v3/inos/2bw-fast-*.json'
 ```
