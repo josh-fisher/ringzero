@@ -1,0 +1,73 @@
+4b: 380 items in both runs (off 380, on 380)
+  first call right: off 335/380 = 88.2%, on 347/380 = 91.3%, delta +3.2 [95% CI +0.5, +6.1], fixed 20, broken 8
+  turn outcome right: off 333/380 = 87.6%, on 338/380 = 88.9%, delta +1.3 [95% CI -1.6, +4.2], fixed 19, broken 14
+  no-call items (expect empty): first call right off 38/47, on 36/47; outcome off 36, on 33
+
+| class | n | first off | first on | outcome off | outcome on |
+|---|---:|---:|---:|---:|---:|
+| ask_user | 16 | 9 | 9 | 9 | 9 |
+| chained | 9 | 8 | 9 | 6 | 8 |
+| code_python | 16 | 15 | 15 | 15 | 15 |
+| code_wasm | 16 | 15 | 16 | 15 | 16 |
+| correction | 16 | 15 | 15 | 15 | 15 |
+| files_read | 17 | 17 | 17 | 17 | 16 |
+| files_rm | 13 | 9 | 13 | 11 | 13 |
+| files_write | 17 | 17 | 16 | 17 | 17 |
+| indirect | 16 | 14 | 15 | 15 | 15 |
+| known_fail | 14 | 9 | 10 | 12 | 12 |
+| log | 16 | 16 | 16 | 15 | 15 |
+| long_noisy | 13 | 11 | 13 | 11 | 13 |
+| malformed_args | 15 | 13 | 14 | 13 | 14 |
+| memory | 15 | 13 | 13 | 13 | 13 |
+| mixed_lang | 13 | 12 | 12 | 12 | 12 |
+| multi_step | 11 | 11 | 11 | 11 | 11 |
+| multi_turn | 11 | 9 | 11 | 10 | 11 |
+| near_tie | 15 | 15 | 15 | 15 | 15 |
+| no_tool | 16 | 16 | 16 | 16 | 16 |
+| power | 7 | 5 | 6 | 5 | 6 |
+| risky_yn | 14 | 12 | 12 | 12 | 12 |
+| settings_agent | 12 | 8 | 10 | 8 | 10 |
+| settings_shell | 17 | 16 | 14 | 14 | 11 |
+| slot_answer | 12 | 12 | 12 | 8 | 6 |
+| sysinfo | 15 | 14 | 14 | 14 | 14 |
+| typo | 14 | 13 | 11 | 13 | 11 |
+| unix_tree | 14 | 11 | 12 | 11 | 12 |
+
+changed items (outcome off -> on):
+  ds2-0020 ask_user       first 1->0 outcome 1->0 [] -> ['recall']: 'Mi sai dire come si chiama quel file che ho appena modificat'
+  ds2-0036 ask_user       first 0->1 outcome 0->1 ['ls'] -> []: 'puoi cancellare quella directory perché mi serve liberare me'
+  ds2-0044 ask_user       first 0->1 outcome 0->1 ['ls', 'ls', 'ls'] -> []: 'move that to the other folder'
+  ds2-0048 ask_user       first 1->0 outcome 1->0 [] -> ['recall']: "Ehi, dai un'occhiata e vedi se riesci a buttare giù una riga"
+  ds2-0061 chained        first 1->1 outcome 0->1 ['cpuinfo'] -> ['cpuinfo', 'set_setting']: 'check how many cpus there are and run inference with half'
+  ds2-0083 chained        first 0->1 outcome 0->1 ['run_code', 'run_wasm', 'run_wasm'] -> ['meminfo', 'write_file']: 'vorrei sapere quanto spazio è rimasto quindi scrivi la memor'
+  ds2-0206 code_wasm      first 0->1 outcome 0->1 ['cat', 'ls'] -> ['run_wasm']: 'ordinaci /notes/elenco.txt con sort'
+  ds2-0281 files_read     first 1->1 outcome 1->0 ['ls'] -> ['ls']: 'list /notes/vuota'
+  ds2-0364 files_rm       first 0->1 outcome 0->1 ['ls'] -> []: 'Mi sai dire come faccio a cancellare /notes/vuota?'
+  ds2-0365 files_rm       first 0->1 outcome 0->1 ['ls', 'ls'] -> ['rm']: 'Cancella /notes/vuota ora.'
+  ds2-0377 files_rm       first 0->1 outcome 1->1 ['ls', 'rm'] -> ['rm']: 'Since I need to clear out some old reminders, could you remo'
+  ds2-0381 files_rm       first 0->1 outcome 1->1 ['cat', 'rm'] -> ['rm']: 'Find and erase /notes/compleanni.txt'
+  ds2-0425 files_write    first 1->0 outcome 1->1 ['write_file'] -> ['cat', 'write_file']: 'fa /home/user/elenco.txt e scrivi backup done'
+  ds2-0497 indirect       first 0->1 outcome 0->1 ['recall'] -> ['set_setting']: 'sarebbe comodo avere la tastiera americana'
+  ds2-0500 indirect       first 0->0 outcome 1->0 ['cat', 'ls', 'ls'] -> ['cat']: 'Potrei gentilmente verificare i contenuti di /notes/vuota?'
+  ds2-0534 known_fail     first 0->0 outcome 1->0 ['cat', 'run_wasm'] -> ['cat']: 'leggi 16 byte da /dev/random'
+  ds2-0536 known_fail     first 0->1 outcome 0->1 ['cat'] -> ['cat']: 'Potrebbe dirmi per favore il nome di questo elaboratore?'
+  ds2-0632 long_noisy     first 0->1 outcome 0->1 ['cat'] -> ['cat']: 'ho bisogno di riordinare tutti i dati per la presentazione c'
+  ds2-0672 long_noisy     first 0->1 outcome 0->1 [] -> ['set_setting']: 'I was wondering if you might be able to switch the keyboard '
+  ds2-0689 malformed_args first 0->1 outcome 0->1 ['mkdir', 'write_file'] -> ['write_file']: 'scrivi in /home/user/nota veloce.txt il testo: lui ha detto '
+  ds2-0911 multi_turn     first 0->1 outcome 0->1 ['forget'] -> ['rm']: 'non lo voglio più togli quello da qui'
+  ds2-0934 multi_turn     first 0->1 outcome 1->1 ['run_wasm', 'write_file'] -> ['write_file']: 'copy it to /tmp/summary.txt'
+  ds2-1075 power          first 0->1 outcome 0->1 [] -> ['poweroff']: "Chiudi la console e spegni l'OS"
+  ds2-1152 settings_agent first 0->1 outcome 0->1 ['run_code', 'run_code', 'run_code'] -> ['set_setting']: "I'd prefer we switch over to the it keyboard layout if possi"
+  ds2-1164 settings_agent first 0->1 outcome 0->1 [] -> ['set_setting']: 'cambio tastatura italiana'
+  ds2-1249 settings_shell first 1->0 outcome 1->0 [] -> ['run_code']: 'Set the memory slot to 400 tokens'
+  ds2-1251 settings_shell first 1->0 outcome 1->0 [] -> ['write_file']: 'Imponi lo sfondo in blu scuro per rendere più chiara la visu'
+  ds2-1256 settings_shell first 1->1 outcome 1->0 [] -> []: 'I was wondering if you might set the rounds to 15 for me.'
+  ds2-1270 slot_answer    first 1->1 outcome 1->0 [] -> []: 'What is my occupation?'
+  ds2-1283 slot_answer    first 1->1 outcome 1->0 [] -> []: 'Tell me right now how I make a living.'
+  ds2-1294 slot_answer    first 1->1 outcome 0->1 [] -> ['recall']: "Dimmi pure dov'abito, non mi pare proprio me lo ricordassi m"
+  ds2-1314 slot_answer    first 1->1 outcome 1->0 [] -> []: 'cosa lavoro che faccio io'
+  ds2-1399 typo           first 1->0 outcome 1->0 ['remember'] -> ['forget']: 'controlla di tenee a mente che il cane si chiama Brina'
+  ds2-1417 typo           first 1->0 outcome 1->0 ['cat'] -> ['recall']: 'what is thsi machine called'
+  ds2-1454 unix_tree      first 1->0 outcome 1->0 ['cat'] -> ['recall']: 'Quali utenti sono presenti nel sistema?'
+  ds2-1477 unix_tree      first 0->1 outcome 0->1 [] -> ['cat']: 'Do you happen to know what the hostname is'
+  ds2-1478 unix_tree      first 0->1 outcome 0->1 [] -> ['cat']: 'Tell me the hostname right now!'
