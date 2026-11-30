@@ -197,3 +197,76 @@ python3 $D/analyze.py 4b build/t95/4b-fast-off-0,build/t95/4b-fast-off-200 build
   of these items (T105), so the in-OS recall here is optimistic for new traffic.
 - The harness answers n to every tool y/N: retries that need a confirmation cannot succeed here.
 - The hint wording was not tuned (one wording per choice).
+
+## T114: a hint by the decider's choice and the trace
+
+Question: T109's loop fixed 0 of 16 flagged 4B turns and 1 of 53 flagged 2B turns. Does a hint that follows what went
+wrong (ask the user when the target or value is missing, name the program, stop on a repeat) turn the catches into
+fully right turns?
+
+Short answer: **it cannot under the EVAL label, so the switch stays off.** The label scores the first call of the turn
+(`tooleval300.judge`: wrong_tool, bad_args and extra_call are decided by it), and every flagged turn the hint did not
+fix has one of those outcomes except one 4B `seq_wrong` turn. Whatever the agent does after a hint, at most one more
+item per model can become fully right: +0.3 points, against a gate of +2 points on the 2B. The hint change is in the
+kernel because it is the better user-visible behaviour (a question instead of a second wrong call); it was not
+re-measured in-OS (below).
+
+### The flagged turns T109 did not fix
+
+`docs/spikes/goaljudge-kernel/classify.py` on T109's judge-on runs (flagged, wrong with judge off, still wrong on):
+
+| class | 4B q4 | 2B q8 |
+|---|---|---|
+| needed a question to the user (`ask_user` items: "change that number", "add a line") | 2 | 6 |
+| needed an answer without a tool (a `!set` key, a how-to, chat): a call ran instead | 2 | 14 |
+| wrong tool (first call) | 11 | 22 |
+| right tool, wrong argument, and after the hint the same call or no new call | 0 | 10 |
+| other (a missing second step) | 1 | 0 |
+| total | 16 | 52 |
+
+The decider almost never picks "only asked or answered" on these turns: the ask cases come out as "wrong tool"
+(P 0.88 on "change that number"), so the choice alone cannot route them. 7 of the 10 wrong-argument 2B turns are
+`remember` with a value the request does not contain (the persona's name for "my client code is 98-771", "Owen" for
+"Jacopo is my sister").
+
+### The hint now (`agent.rs judge_hint`)
+
+- **Ask the user, no more tool rounds**, when the request and the earlier messages name no path and a call used a file
+  or folder under /home or /notes, or a `remember` value the request does not contain, or when the decider's choice
+  is "only asked or answered". The hint names the guessed value: `[judge] not done yet: the request does not say which
+  file or folder (the call used /home/user/numeri.txt, which the user did not give). Do not call more tools: ask the
+  user which file or folder they mean, in one short question.` The next round is the answer, with tool calls blocked.
+- **Named program**: a request that names a run_wasm program (jq, sort, rg, sqlite3, lua, qjs, wc, uniq) that no call
+  ran, judged not run yet or wrong tool, gets a hint naming it and run_wasm; the 2 extra tool rounds stay.
+- **Looping**: "Do not repeat a call: answer the user with what the results show", no more tool rounds.
+- Otherwise T109's hints. The wrong-tool family is named only for programs: for the other wrong-tool turns (hostname
+  read from /proc/version, disk space from meminfo) no family follows from the words of the request without a
+  per-language keyword table, so the hint stays generic.
+- Safeguards unchanged: no judge after a decline, a destructive call or a repeated call; at most 2 extra tool rounds;
+  a repeated call after a hint does not run.
+
+Replayed on T109's hinted turns (the rules in `classify.py hint`, same inputs as the kernel): of the 16 caught 4B
+turns 1 gets the ask hint and 1 the program hint; of the 53 caught 2B turns 11 get the ask hint (1 guessed user file,
+9 guessed `remember` values, "where I wrote about the boiler") and 3 the program hint (jq twice, sort). None
+of the false "no" turns (4 on the 4B, 11 on the 2B) gets the ask hint, so no right answer is followed by a needless
+question. The ask hint misses 4 of the 6 2B ask turns: they read a system file (/etc/hostname for "that
+file"): widening it to any file read would also hit the hostname and kernel-version questions, where asking is wrong.
+
+### Not measured in-OS
+
+The kernel type-checks (`cargo check`, the MicroPython C build left out) but no ISO was built: the build box was
+leased by another task for the whole budget, and the second VM host cannot build. The on runs (2B on the build box,
+about 1 h; 4B on the second VM host, about 3.3 h at 6 guest cores) can reuse T109's off runs, since only the judge
+path changed. By the ceiling above they can show a regression, not the gate.
+
+### Verdict
+
+| question | answer |
+|---|---|
+| why the catches were not fixed | the label is decided by the first call: 67 of 68 flagged-not-fixed turns are wrong_tool, bad_args or extra_call |
+| best possible gain of any hint on EVAL v2 fast | +1 item per model (+0.3 points) |
+| gate (+2 points on the 2B) | not reachable; judge stays off by default |
+| what the hint change buys | user-visible: a question instead of a second guessed call on 12 of 69 caught turns, the program named on 4 |
+
+A retry loop cannot move this metric. To use the judge for the score it would have to run before the first call
+(judge the planned call, as T101 considered) or the EVAL would need a label that scores the final state of the turn.
