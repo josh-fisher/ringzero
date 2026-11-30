@@ -82,8 +82,8 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-30.
 │   │       └── T12: M4.5 agentd: deterministic context and memory subsystem (circular)
 │   └── ✓ 🟢 Rename aios to ringzero [E1]
 ✓ 🟢 End-of-turn outcome metric for EVAL v2 (score the turn, not only the first call), then judge on/off by outcome [E1]
-○ 🟢 Goal-judge hint: 'ask the user' when the decider picks only-asked/answered or the request lacks info [E1]
-│   └── ○ 🔵 Few-shot edge-case examples in the system prompt (ask_user, no-call, files_rm) [E1] [blocked by T114]
+✓ 🟢 Goal-judge hint: 'ask the user' when the decider picks only-asked/answered or the request lacks info [E1]
+│   └── ○ 🔵 Few-shot edge-case examples in the system prompt (ask_user, no-call, files_rm) [E1]
 ✓ 🟢 Crash census: how often and where ringzero faults (input for a fault-triage policy) [E1]
 │   └── ✓ 🔵 Deterministic 3-action fault triage in the kernel (kill-and-report / pass / dump-and-halt) [E1]
 ✓ 🟢 Goal-judge retry loop in the kernel: tuned decider-0.8b + agent loop with safeguards [E1]
