@@ -38,6 +38,9 @@ ap.add_argument("--tok-budget", type=int, default=640, help="padded suffix token
 ap.add_argument("--seed", type=int, default=7)
 ap.add_argument("--init-adapter", default="", help="start from this LoRA checkpoint (T111 RFT) instead of a new adapter")
 ap.add_argument("--stop-at", type=int, default=0, help="stop after this step (the schedule stays that of the full run)")
+ap.add_argument("--grad-ckpt", action="store_true", help="T117 (4B on 16 GB): recompute each decoder layer in backward "
+                "instead of keeping its activations; the cache writes of the suffix pass are made non-mutating so the replay "
+                "sees the same prefix state")
 ap.add_argument("--prefix-grad", action="store_true", help="backprop through the boot prefix too (exact, but its graph "
                 "takes about 8 GB: OOM at 16 GB beyond tiny batches); default: the prefix runs with the current LoRA weights "
                 "and no gradient, the suffix with gradient (truncated gradient, exact loss)")
@@ -88,6 +91,10 @@ else:
 model.print_trainable_parameters()
 inner = model.base_model.model  # Qwen3_5ForCausalLM
 body, head = inner.model, inner.lm_head
+if a.grad_ckpt:  # our own wrapper: HF's drops the cache under checkpointing, which the shared prefix needs
+    for lyr in body.layers:
+        lyr.forward = (lambda *ar, _f=lyr.forward, **kw: checkpoint(_f, *ar, use_reentrant=False, **kw)
+                       if torch.is_grad_enabled() else _f(*ar, **kw))
 Pt = torch.tensor([P], device=dev)
 
 
@@ -109,6 +116,9 @@ def rep(cache, B):
             # no reference back to L (a cycle would keep every step's cache alive until Python's gc runs: OOM)
             L.update_conv_state = lambda cs, state_idx=0, _c=L.conv_states, **kw: torch.cat([_c[state_idx], cs], -1)
             L.update_recurrent_state = lambda rs, state_idx=0, **kw: rs
+        if torch.is_tensor(getattr(L, "keys", None)) and L.keys.numel():
+            # full attention: return prefix + suffix KV without storing it, so a checkpoint replay sees the same prefix
+            L.update = lambda k, v, *ar, _k=L.keys, _v=L.values, **kw: (torch.cat([_k, k], -2), torch.cat([_v, v], -2))
 
 
 def batch_loss(batch, share=True):

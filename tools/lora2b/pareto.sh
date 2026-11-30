@@ -2,7 +2,7 @@
 # pareto.sh CKPT... (T99, GPU host): per checkpoint, the general drift (merged bf16 vs base bf16 on the M7 corpus
 # settings, tools/q4_kld.py plan none) and the offline first-call proxy (hfeval.py, dev fast + dev hand).
 # Out: pareto/<run>-<ckpt>.kld.json and pareto/<run>-<ckpt>.hf.jsonl. Resumable: done checkpoints are skipped.
-set -eu; PY=${PY:-$HOME/fleet-work/rz/.venv/bin/python}; BASE=$(ls -d ~/.cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/*)
+set -eu; PY=${PY:-$HOME/fleet-work/rz/.venv/bin/python}; BASE=$(ls -d ~/.cache/huggingface/hub/models--Qwen--${HF:-Qwen3.5-2B}/snapshots/*)
 mkdir -p pareto
 for CK in "$@"; do T=$(echo $CK | tr / -); M=merged-tmp
   [ -s pareto/$T.kld.json ] && [ $(wc -l < pareto/$T.hf.jsonl 2>/dev/null || echo 0) -ge 512 ] && continue

@@ -69,7 +69,7 @@ print(f"loaded {type(model).__name__} {a.dtype} in {time.time() - t0:.0f}s", flu
 
 def logprobs(ids, skip):
     with torch.no_grad():
-        lg = model(torch.tensor([ids], device=a.device)).logits[0, skip:-1].float().cpu()
+        lg = model(torch.tensor([ids], device=a.device)).logits[0, skip:-1].cpu().float()  # cpu first: 4B fp32 logits of 4k tokens do not fit next to the model
     return torch.log_softmax(lg, -1)
 
 
