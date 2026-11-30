@@ -5,6 +5,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-30.
 ```text
 
 📋 Tasks (Tree View)
+✓ 🟠 LoRA 4B systemist: tool-call fine-tune of Qwen3.5-4B (q4) for the 0.1.2 release
 ✓ 🔴 Release fixes from the user's manual test [E1]
 │   └── ✓ 🔴 Beta release (today, 2026-11-27) [E1]
 │       ├── ✓ 🟢 After the beta: tell llm.asm and ProbeLogits authors about ringzero [E1]
@@ -83,7 +84,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-30.
 │   └── ✓ 🟢 Rename aios to ringzero [E1]
 ✓ 🟢 End-of-turn outcome metric for EVAL v2 (score the turn, not only the first call), then judge on/off by outcome [E1]
 ✓ 🟢 Goal-judge hint: 'ask the user' when the decider picks only-asked/answered or the request lacks info [E1]
-│   └── ○ 🔵 Few-shot edge-case examples in the system prompt (ask_user, no-call, files_rm) [E1]
+│   └── ✓ 🔵 Few-shot edge-case examples in the system prompt (ask_user, no-call, files_rm) [E1]
 ✓ 🟢 Crash census: how often and where ringzero faults (input for a fault-triage policy) [E1]
 │   └── ✓ 🔵 Deterministic 3-action fault triage in the kernel (kill-and-report / pass / dump-and-halt) [E1]
 ✓ 🟢 Goal-judge retry loop in the kernel: tuned decider-0.8b + agent loop with safeguards [E1]
@@ -149,5 +150,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-30.
 ✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
 ○ 🔵 Jetson bare-metal: parked (stage 0 QEMU test, then USB boot) [E7]
 
-ℹ️ 116 task(s) shown
+ℹ️ 117 task(s) shown
 ```
