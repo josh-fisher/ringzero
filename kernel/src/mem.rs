@@ -61,12 +61,14 @@ fn map(phys: u64, len: u64, flags: u64) {
 }
 
 /// Arena = largest usable region. Must run before the APs start (they share this CR3, no shootdown).
+/// T112: the region's last fault::AREA bytes (rounded down to 2 MiB) stay out of the arena: the fault dump's RAM copy.
 pub fn init(hhdm: u64, phys: u64, len: u64) {
     HHDM.store(hhdm, Relaxed);
     PT_NEXT.store(phys, Relaxed);
     PT_END.store(phys + 256 * 1024, Relaxed);
     let start = (phys + 256 * 1024 + MB2 - 1) & !(MB2 - 1);
-    let end = (phys + len) & !(MB2 - 1);
+    let end = (phys + len - crate::fault::AREA) & !(MB2 - 1);
+    crate::fault::set_area(hhdm + end);
     map_low(start, end - start);
     ARENA_BASE.store(start, Relaxed);
     ARENA_CUR.store(start, Relaxed);
@@ -234,6 +236,54 @@ pub extern "C" fn sys_mmap_anon(size: u64) -> *mut u8 {
 #[unsafe(no_mangle)]
 extern "C" fn sys_munmap(_ptr: *mut u8, _size: u64) -> i64 {
     0 // bump arena: freeing is a no-op, same as the asm OS
+}
+
+/// HHDM known: page_size and unmap_page can walk the tables.
+pub fn ready() -> bool {
+    HHDM.load(Relaxed) != 0
+}
+
+static SPLIT: spin::Mutex<()> = spin::Mutex::new(());
+
+/// T112: unmap the 4 KiB page at `va` (a stack guard page), first splitting a 1 GiB or 2 MiB page around it into a
+/// table of the same mappings one level down. false if `va` is not mapped. The APs call it for their own stacks
+/// (the lock keeps two splits apart); other CPUs may keep a stale large-page TLB entry, harmless since every
+/// other address maps as before and only the stack's owner touches the guard.
+pub fn unmap_page(va: u64) -> bool {
+    let _l = SPLIT.lock();
+    let hhdm = HHDM.load(Relaxed);
+    let mut t: u64;
+    unsafe { asm!("mov {}, cr3", out(reg) t, options(nomem, nostack)) };
+    t &= ADDR;
+    for shift in [39u32, 30, 21, 12] {
+        let e = (hhdm + t + ((va >> shift) & 511) * 8) as *mut u64;
+        let v = unsafe { e.read_volatile() };
+        if v & 1 == 0 {
+            return false;
+        }
+        if shift == 12 {
+            unsafe {
+                e.write_volatile(v & !1);
+                asm!("invlpg [{}]", in(reg) va, options(nostack));
+            }
+            return true;
+        }
+        if shift < 39 && v & 0x80 != 0 {
+            // large page: same flags on 512 smaller ones (PAT moves from bit 12 to bit 7 on a 4 KiB entry)
+            let n = pt_alloc();
+            let (base, step) = (v & ADDR & !((1u64 << shift) - 1), 1u64 << (shift - 9));
+            let (pat, flags) = (v >> 12 & 1, v & (0xFFF & !0x80 | 0xFFF0_0000_0000_0000));
+            let child = if shift == 30 { flags | 0x80 | pat << 12 } else { flags | pat << 7 };
+            for i in 0..512 {
+                unsafe { ((hhdm + n + i * 8) as *mut u64).write_volatile(base + i * step | child) };
+            }
+            unsafe { e.write_volatile(n | 3 | v & 4) };
+            t = n;
+            continue;
+        }
+        t = v & ADDR;
+    }
+    false
 }
 
 /// Size of the page that maps `va` (4096, 2 MiB or 1 GiB), 0 if unmapped. Walks CR3 through the HHDM.

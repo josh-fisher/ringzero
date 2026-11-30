@@ -45,8 +45,10 @@ pub fn heap_mib() -> usize {
 pub fn init() {
     let mib = option_env!("RINGZERO_UPY_HEAP_MIB").and_then(|s| s.parse::<usize>().ok()).unwrap_or(8).clamp(1, 256);
     let heap = crate::mem::sys_mmap_anon((mib << 20) as u64);
-    let stack = crate::mem::sys_mmap_anon(STACK as u64);
-    if (heap as i64) <= 0 || (stack as i64) <= 0 {
+    // T112: one more page plus alignment for the guard page under the stack
+    let raw = crate::mem::sys_mmap_anon(STACK as u64 + 8192);
+    let stack = ((raw as usize + 4095 & !4095) + 4096) as *mut u8;
+    if (heap as i64) <= 0 || (raw as i64) <= 0 {
         klog!(b'W', "upy:  arena full, MicroPython is off");
         return;
     }
@@ -55,6 +57,7 @@ pub fn init() {
         HEAP_BYTES = mib << 20;
         STACK_TOP = stack as usize + STACK;
     }
+    crate::fault::guard_stack(crate::fault::GUARD_RUN, stack as u64 + STACK as u64 - 1, STACK as u64 + 4096);
     klog!(b'I', "upy:  MicroPython 1.29.0 (embed port, freestanding), GC heap {} MiB + stack {} KiB from the arena", mib, STACK >> 10);
 }
 
@@ -148,6 +151,7 @@ fn run(src: &str, name: &str, budget_ms: u64, capture: bool) -> Result<Run, &'st
         return Err("MicroPython is not available (no arena memory at boot)");
     }
     let single = !src.trim().contains('\n');
+    let _ctx = crate::fault::Ctx::set(crate::fault::Slot::Run, format_args!("python {} ({} bytes)", name, src.len()));
     let t0 = smp::rdtsc();
     let mut used = 0;
     let rc = unsafe {

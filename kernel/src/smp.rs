@@ -92,11 +92,28 @@ fn enable_lapic() {
     }
 }
 
+/// AP stack size (AP_STACK_SIZE in engine/smp.asm).
+const AP_STACK: u64 = 64 << 10;
+
 /// Called by ap_limine_entry on each AP's own stack, before enable_avx_fpu and the worker loop.
 #[unsafe(no_mangle)]
-extern "C" fn ap_init(_tid: u64) {
-    idt::load();
+extern "C" fn ap_init(tid: u64) {
+    idt::load(tid as usize);
     enable_lapic();
+    // T112: the lowest page of this AP's stack becomes its guard page
+    let rsp: u64;
+    unsafe { asm!("mov {}, rsp", out(reg) rsp, options(nomem, nostack)) };
+    crate::fault::guard_stack(crate::fault::GUARD_AP + tid as usize, rsp, AP_STACK);
+}
+
+/// T112: an NMI to every other CPU (x2APIC ICR, shorthand all-excluding-self); fault.rs halts them in the
+/// handler. false without x2APIC (no xAPIC MMIO mapping yet: the APs keep spinning in the worker loop).
+pub fn nmi_others() -> bool {
+    if !X2APIC.load(Relaxed) {
+        return false;
+    }
+    unsafe { wrmsr(0x830, 0b11 << 18 | 1 << 14 | 0b100 << 8) };
+    true
 }
 
 #[derive(Clone, Copy, PartialEq)]

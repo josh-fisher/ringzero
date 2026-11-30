@@ -1180,6 +1180,7 @@ pub fn idle(stop: &mut dyn FnMut() -> bool) -> bool {
         crate::dlog!("sched: run '{}' ({})", job.name(), why);
         s.last = Some(job);
     }
+    let _ctx = crate::fault::Ctx::set(crate::fault::Slot::Job, format_args!("{} ({})", job.name(), why));
     let t0 = smp::rdtsc();
     let deadline = t0 + smp::us_to_tsc(SLICE_MS * 1000);
     let mut input = false;

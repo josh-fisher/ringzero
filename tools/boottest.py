@@ -45,7 +45,8 @@ while time.time() - t0 < 900 and p.poll() is None:
         stamps.append((time.time() - t0, l.decode(errors="replace").rstrip("\r")))
         tlog.write(f"[{stamps[-1][0]:7.2f}s] {stamps[-1][1]}\n"); tlog.flush()
     text = "\n".join(l for _, l in stamps) + buf.decode(errors="replace")
-    if any(k in text for k in ("PANIC:", "-> halt", "M0 FAIL", "model_init failed")): break
+    # T112: every fault dump (exception or panic) ends with "-> halt": stop there, not at its first line
+    if any(k in text for k in ("-> halt", "M0 FAIL", "model_init failed")): break
     if stamps and time.time() - last_rx > 180: break  # silent for 3 min after output started: hung
     n_prompts = len(re.findall(r"ringzero(?:\[[^\]\n]*\])?> ", text))
     if n_prompts > prompts:

@@ -76,6 +76,11 @@ pub fn record(level: u8, msg: &str) {
     }
 }
 
+/// T112 fault dump only (other CPUs halted): the faulting code may have held the ring's lock.
+pub unsafe fn force_unlock() {
+    unsafe { RING.force_unlock() };
+}
+
 /// Call f on each of the last n lines, oldest first.
 pub fn last(n: usize, mut f: impl FnMut(&str)) {
     let r = RING.lock();

@@ -56,7 +56,7 @@ while p.poll() is None and i < len(steps):
         tlog.write(f"[{time.time() - t0:7.2f}s] {l.decode(errors='replace').rstrip()}\n")
         tlog.flush()
     text = seen.decode(errors="replace")
-    if any(k in text for k in ("PANIC:", "-> halt", "M0 FAIL")) or time.time() - t_step > float(os.environ.get("STEP_TIMEOUT", "600")):
+    if any(k in text for k in ("-> halt", "M0 FAIL")) or time.time() - t_step > float(os.environ.get("STEP_TIMEOUT", "600")):
         print(f"stopped at step {i + 1}: {'panic' if 'PANIC' in text else 'timeout'}")
         break
     rx, send = steps[i]
