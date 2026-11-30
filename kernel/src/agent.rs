@@ -1053,5 +1053,30 @@ pub fn selftest() -> bool {
     // T98: the set_setting key enum the model reads is the one the grammar enforces (AGENT_KEYS, from the settings spec)
     let keys = AGENT_KEYS.iter().map(|k| alloc::format!("\"{}\"", k)).collect::<alloc::vec::Vec<_>>().join(", ");
     let ok6 = TOOLS[7].contains(&alloc::format!("\"key\": {{\"type\": \"string\", \"enum\": [{}]}}", keys));
-    ok1 && ok2 && ok3 && ok4 && ok5 && ok6
+    ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && binary_ok()
+}
+
+/// T113 (T99 item ds2-0534): `head -16 /dev/urandom` printed bytes that are not UTF-8, the model copied them into a
+/// write_file it never finished, and printing that call ran the console's chars() past the string into a page fault.
+/// The same bytes, pushed as the tokens and the tool output arrive, must read back as valid UTF-8.
+fn binary_ok() -> bool {
+    let mut cap = SBuf::<512>::new();
+    for t in [&b"<tool_call>\n<function=write_file>\n<parameter=path>\n/tmp/output.txt\n<parameter=content>\n"[..],
+        b"\xa9\xe9\xb3\x95g+\xb5", b"\x9d2m D~&\x9bM", b"\xc3", b"\xbfT\xd1\x89\xf4\x84", b"\x92\xa0\xf2\x97", b"\xc4\xb5\xf0"] {
+        cap.push(t); // \xc3 + \xbf: a char split over two tokens stays one char
+    }
+    let mut res = SBuf::<64>::new();
+    res.push(b"\xa9\xe9\xb3\x95g+\xb5\n\xd2");
+    let Some(Ok(c)) = parse(cap.as_str()) else { return false };
+    let mut call = alloc::string::String::new();
+    let _ = write!(call, "{}(", c.name);
+    for (i, (k, v)) in c.args[..c.n].iter().enumerate() {
+        let _ = write!(call, "{}{}={}", if i > 0 { ", " } else { "" }, k, v);
+    }
+    call.push(')');
+    // walk the chars as Console::write_str does, bounded: on invalid UTF-8 the walk overshoots the end
+    let walk = |s: &str| s.chars().take(s.len()).map(char::len_utf8).sum::<usize>() == s.len();
+    c.name == "write_file" && arg(&c, "content").is_some_and(|v| v.contains("\u{ff}T"))
+        && core::str::from_utf8(call.as_bytes()).is_ok() && walk(&call) && walk(res.as_str())
+        && res.as_str() == "?\u{9cd5}g+?\n" && cap.as_str().ends_with("?M\u{ff}T\u{449}\u{1044a0}??\u{135}")
 }
