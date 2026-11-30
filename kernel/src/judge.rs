@@ -106,9 +106,9 @@ impl Verdict {
     pub fn done(&self) -> bool {
         self.good >= unsafe { THRESH }
     }
-    /// the most likely of the three "not done" options (1 not run yet, 2 wrong tool, 3 looping)
+    /// the most likely option other than done (1 not run yet, 2 wrong tool, 3 looping, 4 only asked or answered)
     pub fn why(&self) -> usize {
-        (1..4).fold(1, |b, i| if self.p[i] > self.p[b] { i } else { b })
+        (1..5).fold(1, |b, i| if self.p[i] > self.p[b] { i } else { b })
     }
 }
 
