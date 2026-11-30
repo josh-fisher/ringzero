@@ -114,6 +114,31 @@ to the model, which may try another call (docs/research/TOOLCALL_FIX2_RESULT.md)
 T94: the run_wasm description no longer says "from /bin" and its path parameter reads "the program, like
 lua" (the 4B q4 had called `run_wasm` with path `/bin` and `lua ...` as the arguments); the boot prefix stays at 1917
 tokens.
+T113: bytes that are not UTF-8 (a program printing `/dev/urandom`, a model copying them into a call) read as `?` in
+the tool result, the printed call and the context; before, printing them could run the console past the end of the
+text into a page fault (docs/research/CRASH_CENSUS.md).
+
+Goal judge (T109, off by default): `!set judge on` makes the T103 tune of decider-0.8b (Qwen3.5-0.8B, Q8_0, 776 MiB)
+a third model on the engine, next to the agent and the embedder, swapped in like the embedder. After a turn with tool
+calls it reads the turn (request, executed calls and results, any y/N exchange, not the final answer) and gives
+P(goal reached); below the threshold (2B agent 0.749, 4B 0.353) the kernel prints and feeds `[judge] not done yet:
+...` and the agent gets at most 2 more tool rounds. It never judges a turn with a decline, a destructive call (rm,
+write_file, forget, poweroff, reboot) or a repeated call. `/proc/judge` holds the switch, the model, the threshold,
+the counts and the last 64 verdicts; `/judge [-v] STATE` runs it on a given state. The ISO carries it only when the
+build finds the file (`make iso JUDGE=PATH`, copied as `boot/judge.asmbin`). EVAL v2 fast, judge on vs off: fully
+right 324 to 325 of 380 on the 4B q4 and 274 to 275 on the 2B q8 (+0.3 points each, nothing broken), about 0.65 s
+per judged turn, 0.8 GiB of RAM when shipped; the judge flags most failed turns, but the agent rarely fixes one, so
+it stays off (docs/research/GOAL_JUDGE_KERNEL.md).
+
+Fault dump and halt (T112). A CPU exception or a kernel panic stops every CPU (NMI to the others) and prints one
+dump on COM1 and the screen: the exception and registers or the panic message, a frame-pointer backtrace symbolized
+from the kernel ELF, the active agent turn, agentd job and program run, and the last 40 log lines, ending with
+`-> halt`; nothing resumes. The disk is not written mid-fault: the dump is kept in a 64 KiB RAM area, and the next
+boot after a warm reset saves it to `/var/lib/ringzero/crash/last.txt` (after a power-off only the console copy
+remains). Exceptions run on per-CPU IST stacks, and guard pages under the boot stack (now 128 KiB), the 1 MiB run
+stack of wasm and MicroPython, and the AP stacks turn a stack overflow into an immediate dump that names the stack.
+`make iso FAULTTEST=1` adds `!fault KIND` for tools/faulttest.py: all 8 test faults dump, halt and are saved
+(docs/research/FAULT_DUMP.md).
 
 Disk layout migration (T55). ringzero 0.1 kept its data in FAT `/sys` (`/sys/mem`, `/sys/hib/image.bin`,
 `/sys/bootsnap.bin`). The first boot of a newer kernel moves it, before agentd, the agent and hibernation touch
@@ -289,6 +314,11 @@ the prefixes the grammar allows (0.2-0.3 ms). A call whose tool name, parameter 
 chosen by the mask is not run when the tool changes the machine. Outside a tool call it costs one test per token. `!set constrain off`
 keeps the grammar as a checker only (it reports where a call breaks), for A/B runs. Every call prints a
 `[grammar]` line. Results: [docs/M47_RESULT.md](docs/M47_RESULT.md).
+T98 moved two exact rules into the grammar: a `set_setting` value has its key's type (temperature a decimal number,
+cores digits; the settable keys come from the settings spec) and the path of ls, cat, write_file, mkdir and rm
+starts with `/`. Ranges stay with set_setting, which names the limits. Measured neutral, as intended: EVAL v2 fast
+first call right 88.2% = main on the 4B q4, 76.3% to 76.6% on the 2B q8, prompt unchanged at 1917 tokens
+(docs/research/TOOLCALL_GRAMMAR_RESULT.md).
 
 Confidence of tool calls (T28, method from ProbeLogits, arXiv:2604.11943): at every decision token of a call (tool
 name, a parameter choice with an optional one among the candidates, another optional parameter or the end, an enum
@@ -617,12 +647,14 @@ Versions are 0.1.N (`kernel/Cargo.toml`: the banner, `/proc/version` and `/etc/o
 | Path | What |
 |---|---|
 | `kernel/src/blk.rs`, `fs.rs`, `fidx.rs` | virtio-blk on PCI, FAT32 at /, file indexer (M4) |
-| `kernel/src/procfs.rs` | /proc: read-only virtual files generated at read time (cpuinfo, meminfo, uptime, version, devices, kmsg, mounts, bus/pci/devices) (T54, T55) |
+| `kernel/src/procfs.rs` | /proc: read-only virtual files generated at read time (cpuinfo, meminfo, uptime, version, devices, kmsg, mounts, judge, bus/pci/devices) (T54, T55) |
 | `kernel/src/sysfs.rs`, `devfs.rs` | /sys (class/block, bus/pci/devices, devices/system/cpu, power/state) and /dev (null, zero, random, urandom, tty, console, vda) (T55) |
 | `kernel/src/layout.rs` | /var/lib/ringzero paths, the migration of a 0.1 disk, /etc/hostname and the virtual /etc files, /tmp (T55) |
 | `kernel/src/agentd.rs`, `mstore.rs` | agentd: idle scheduler, context compiler, consolidation, fact validation, decision log, merge-legacy; record stores in /var/lib/ringzero/mem (M4.5, T55) |
 | `kernel/src/memidx.rs`, `memrank.rs` | memory index (Q8_0 rows, BM25 gate, dates, hub scores, index.bin v2) and the design A ranking rules (hub, owner, supersession and manual weights) (M4, T72) |
 | `kernel/src/multi.rs` | multi-stream decode (M4.8a): extra stream slots, fork, one pass over rows of several streams, the background stream for consolidation, `/multi` |
+| `kernel/src/judge.rs` | the goal judge (T109): third model context (decider-0.8b), turn-state prompt, letter readout, threshold, boot check, `/proc/judge` ring |
+| `kernel/src/fault.rs` | fault dump and halt (T112): NMI stop, registers, frame-pointer backtrace, ELF symbols, running slots, RAM area saved at boot to /var/lib/ringzero/crash/last.txt, stack guard pages, `!fault` (FAULTTEST builds) |
 | `kernel/src/gram.rs` | tool-call grammar: byte automaton from the tool schemas, vocab trie, logit mask (M4.7a) |
 | `kernel/src/docstate.rs` | document states: `/read`, the cache in /var/lib/ringzero/cache/docs (keys, load checks, cap, eviction) (M4.8c) |
 | `kernel/src/hib.rs` | hibernation: /hibernate, poweroff hook, resume at boot (image format in snap.rs) (M4.7b) |
@@ -632,11 +664,13 @@ Versions are 0.1.N (`kernel/Cargo.toml`: the banner, `/proc/version` and `/etc/o
 | `kernel/src/upy.rs`, `kernel/upy/` | MicroPython (M5): Rust side (`!py`, `run_code`, budget, stdout capture); C glue, mini libc headers, `mpconfigport.h`; `make upy` fetches MicroPython and generates the embed package into `build/upy/`, `build.rs` compiles it |
 | `kernel/` | Rust kernel crate (`x86_64-unknown-none`, higher-half linker script, `build.rs` assembles the engine) |
 | `engine/` | vendored NASM engine (transformer.asm has marked ringzero changes: FP16 KV, max_seq override; matmul.asm: batch kernels) + `prefill.asm` (batched prefill, M4.8; per-row stream table, M4.8a) + `cpu.asm` (`enable_avx_fpu`, float shim) + `smp.asm` (thread-pool dispatch and worker loop, adapted from the asm OS) |
-| `limine.conf` | boot entry: kernel + model and embedder as Limine modules |
+| `limine.conf` | boot entry: kernel + model and embedder as Limine modules (`make iso` adds the judge module when the build has it) |
 | `tools/manvec.py` | T38 pass 1: boots an ISO headless, `/man dump`, checks and writes `build/manvec.bin` (the manual's vectors linked into the kernel) |
 | `tools/boottest.py` | headless QEMU boot test (serial with timestamps, screenshot; `"CMD ^C3"` sends Ctrl-C 3 s after CMD) |
 | `tools/tooleval.py` | tool-call A/B (M4.7a): the spike prompts + in-OS prompts with `!set constrain on|off`, scored (calls, malformed, schema errors, grammar lines, decode speed); T28: answers y to a `[confidence]` question, `CONF=on|off` |
 | `tools/confeval.py` | T28: 240 tool tasks with a known right first call, `run` (first call only) and `analyze` (thresholds on the tune split, AUROC and bands on the held-out split) |
+| `tools/toolds2/` | EVAL v2 (T95-T97): the 1501-item sealed tool-call eval and the TRAIN set builder, label checks and fixes, `run-eval.sh` (in-OS runs through tools/tooleval.py), `rescore.py` |
+| `tools/faulttest.py`, `tools/crash_census.py` | T112: boots a FAULTTEST ISO, triggers each `!fault` kind, checks the dump, the halt and the saved crash file; T110: scans eval logs for faults |
 | `tools/accept.py` | drives the shell over TCP (answers y/N prompts, sends Ctrl-C, waits idle, powers off), saves a transcript |
 | `tools/uxtest.py` | types steps byte by byte over TCP (Tab completion, suggestions, long pasted lines), waits for a quiet prompt |
 | `tools/fetch_model.sh` | `make model`: Hugging Face download (uvx hf, curl fallback) + export, skipped when the .asmbin exists |

@@ -49,7 +49,7 @@ Asked as: how do I give the agent a long file, leggere un documento lungo, read 
 
 ## System information in /proc
 Asked as: which drivers are there, quali driver ci sono, what hardware is this, che hardware ho, cpu flags, free memory, memoria libera, devices, dispositivi, version, versione
-ringzero's file tree is Unix-like. `/proc` and `/sys` hold live system files, read-only and generated when read: `/proc/cpuinfo` (one block per core: model, MHz, role; the flags such as avx2 fma f16c in processor 0), `/proc/meminfo` (MemTotal, MemFree, MemAvailable in kB), `/proc/uptime` (seconds since boot, then hours, minutes and seconds), `/proc/version`, `/proc/devices` (the active drivers: serial, PS/2 keyboard, framebuffer, virtio-blk disk, FAT32 filesystem), `/proc/bus/pci/devices`, `/proc/kmsg` (the kernel log) and `/proc/mounts`. Read them with `!cat /proc/meminfo`, the agent's `cat` and `ls` tools, or programs (`!run cat /proc/cpuinfo`, python3 `open("/proc/uptime")`).
+ringzero's file tree is Unix-like. `/proc` and `/sys` hold live system files, read-only and generated when read: `/proc/cpuinfo` (one block per core: model, MHz, role; the flags such as avx2 fma f16c in processor 0), `/proc/meminfo` (MemTotal, MemFree, MemAvailable in kB), `/proc/uptime` (seconds since boot, then hours, minutes and seconds), `/proc/version`, `/proc/devices` (the active drivers: serial, PS/2 keyboard, framebuffer, virtio-blk disk, FAT32 filesystem), `/proc/bus/pci/devices`, `/proc/kmsg` (the kernel log), `/proc/mounts` and `/proc/judge` (the goal judge's verdicts). Read them with `!cat /proc/meminfo`, the agent's `cat` and `ls` tools, or programs (`!run cat /proc/cpuinfo`, python3 `open("/proc/uptime")`).
 
 ## System information in /sys and /etc
 Asked as: pci, disk size, quanto e grande il disco, hostname, nome della macchina, which cores run inference
@@ -57,7 +57,7 @@ Asked as: pci, disk size, quanto e grande il disco, hostname, nome della macchin
 
 ## Devices, /tmp and ringzero's own data
 Asked as: dev null, random bytes, numeri casuali, /dev, scratch files, file temporanei, where is my memory stored, dove sono i dati
-`/dev/null`, `/dev/zero`, `/dev/random` and `/dev/urandom` work as on Linux for programs (`!run head -c 16 /dev/urandom`); `/dev/vda` is the raw disk, read-only; `!cat` refuses devices. `/tmp` is for scratch files: it is emptied at a fresh boot and kept when a hibernated conversation resumes. ringzero keeps its own data in `/var/lib/ringzero` (facts, episodes, the journal and the memory index in `mem/`, the hibernation image, the boot cache): the agent cannot change it (it uses remember and forget), programs only read it. A disk from ringzero 0.1 is moved there at the first boot; what an older version wrote later is kept in `/var/lib/ringzero/legacy/` and `/agentd merge-legacy` merges it.
+`/dev/null`, `/dev/zero`, `/dev/random` and `/dev/urandom` work as on Linux for programs (`!run head -c 16 /dev/urandom`); `/dev/vda` is the raw disk, read-only; `!cat` refuses devices. `/tmp` is for scratch files: it is emptied at a fresh boot and kept when a hibernated conversation resumes. ringzero keeps its own data in `/var/lib/ringzero` (facts, episodes, the journal and the memory index in `mem/`, the hibernation image, the boot cache, the last crash dump in `crash/`): the agent cannot change it (it uses remember and forget), programs only read it. A disk from ringzero 0.1 is moved there at the first boot; what an older version wrote later is kept in `/var/lib/ringzero/legacy/` and `/agentd merge-legacy` merges it.
 
 ## Writing and deleting files
 Asked as: how do I create a file, come creo un file, scrivere un file, delete a file, cancellare, make a folder, creare una cartella
@@ -103,6 +103,10 @@ Asked as: how many cores, quanti core, how much RAM, quanta memoria, uptime, da 
 Asked as: how do I see the log, vedere il log, errori nel log, kernel messages
 `!log` prints the last 20 kernel log lines, `!log N` the last N. The agent reads it with its `read_log` tool ("mostra le ultime 5 righe del log").
 
+## Reading a crash dump
+Asked as: the system crashed, il sistema si e bloccato, crash dump, kernel panic, fault dump, where is the crash log, dove trovo il crash
+If the kernel hits a fault (a CPU exception, a kernel panic or a stack overflow) it stops every core and prints one fault dump on the screen and the serial line: the fault and its registers or the panic message, a backtrace with function names, what was running (the agent turn, the memory job, a program) and the last 40 log lines. It ends with `end of fault dump ... -> halt`; the system no longer reacts to keys. Reset the machine without powering it off (a reset button or the VM's reset). The next boot logs `crash: the previous boot stopped on a fault` and saves the dump: read it with `!cat /var/lib/ringzero/crash/last.txt`. After a power-off only what the screen or serial log showed remains.
+
 ## Saved facts
 Asked as: how do I make it remember something, come faccio a fargli ricordare, ricordati, forget a fact, dimenticare
 The agent keeps facts about you across reboots: say "ricordati che il mio colore preferito e il verde" and it calls `remember`. `/facts` lists the saved facts (key = value, source, time), `/remember KEY VALUE` saves one yourself, `/forget KEY` deletes one (asks y/N). Saved facts are put in front of the first message of every conversation.
@@ -126,6 +130,10 @@ Asked as: is there a manual, c'e un manuale, documentation, documentazione, man 
 ## Confidence of tool calls
 Asked as: what is the confidence line, cosa vuol dire confidence, why does it ask Run it, perche chiede conferma, turn off the confidence question
 Every tool call prints a `[confidence]` line: the smallest margin (0 to 1) between the model's best and second choice at the call's decisions (tool name, parameters, values), where it was, and what the kernel does. Below 0.80 a tool that writes (write_file, mkdir, remember, set_setting) asks `Run it? [y/N]` first; only y runs it, any other answer tells the model the call was not run. Any other tool, run_code and run_wasm included, runs with a notice to check its result. `!set confidence off` turns the line and the question off, `!set confidence on` back on (on at every boot). The 0.80 line is set when the system is built (`make iso CONF_ASK=N`, a percent).
+
+## Goal judge
+Asked as: what is the judge, cosa fa il judge, turn on the judge, attivare il giudice, judge not done yet, verdetti del judge
+The goal judge is a small third model that checks, after a turn with tool calls, whether your request was carried out. It is off by default: `!set judge on` turns it on, `!set judge off` off again (every boot starts off). When it judges a turn not done, the answer stays on screen, a `[judge] not done yet: ...` line follows and the agent gets at most 2 more tool rounds. It never runs after you answered no, after rm, write_file, forget, poweroff or reboot ran, or when the same call ran twice. Each verdict prints a `[judge] P(goal reached) ...` line. `!cat /proc/judge` shows the switch, the model, the threshold, how many turns were judged done, not done or skipped, and the last 64 verdicts. If the system was built without the judge file, `!set judge on` says no judge model is loaded and nothing is judged.
 
 ## Speed and benchmarks
 Asked as: how fast is it, quanto e veloce, benchmark, tokens per second, speculative decoding
