@@ -1,0 +1,57 @@
+{
+ "stats": {
+  "v22_records": 9912,
+  "v22_chained": 286,
+  "drop_chained_relabel": 1,
+  "chained_written": 510,
+  "chained_kept": 504,
+  "before_trim": 10415,
+  "trim_rule_dropped": 505,
+  "records": 9910,
+  "llm": 4955,
+  "share_llm": 0.5,
+  "trimmed_rule": 505
+ },
+ "chained_v22": {
+  "call cat": 152,
+  "call meminfo": 70,
+  "next_call meminfo,write_file": 64
+ },
+ "chained_v23": {
+  "call cat": 200,
+  "call meminfo": 113,
+  "next_call meminfo,write_file": 107,
+  "next_call cat,write_file": 49,
+  "final_answer cat,write_file": 49,
+  "call uptime": 12,
+  "next_call uptime,write_file": 12,
+  "final_answer uptime,write_file": 12,
+  "call cpuinfo": 24,
+  "next_call cpuinfo,write_file": 24,
+  "final_answer cpuinfo,write_file": 24,
+  "final_answer meminfo,write_file": 43,
+  "call ls": 40,
+  "next_call ls,cat": 40,
+  "final_answer ls,cat": 40
+ },
+ "trimmed_by_class": {
+  "typo": 34,
+  "malformed_args": 30,
+  "known_fail": 38,
+  "risky_yn": 27,
+  "code_python": 37,
+  "indirect": 39,
+  "long_noisy": 28,
+  "files_read": 35,
+  "memory": 22,
+  "after_result": 22,
+  "unix_tree": 21,
+  "files_rm": 39,
+  "files_write": 21,
+  "multi_turn": 22,
+  "declined": 33,
+  "code_wasm": 32,
+  "log": 23,
+  "power": 2
+ }
+}

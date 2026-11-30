@@ -1,0 +1,42 @@
+paired items 132 (only in A 0, only in B 0)
+first_right: A 87/132 = 65.9% [57.5, 73.4] -> B 108/132 = 81.8% [74.4, 87.5]  (B wins 25, loses 4)
+fully_right: A 81/132 = 61.4% [52.8, 69.2] -> B 102/132 = 77.3% [69.4, 83.6]  (B wins 26, loses 5)
+exact args A 43/47 = 91.5% [80.1, 96.6] B 52/56 = 92.9% [83.0, 97.2]; declined y/N prompts A 16 B 13, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 6 | 1 | 3 | 2 | 0 | 1 | 3 |
+| chained | 2 | 1 | 1 | 1 | 1 | 1 | 1 |
+| code_python | 5 | 3 | 5 | 2 | 0 | 3 | 5 |
+| code_wasm | 4 | 0 | 3 | 3 | 0 | 0 | 3 |
+| correction **worse** | 4 | 3 | 2 | 0 | 1 | 2 | 2 |
+| files_read | 8 | 7 | 7 | 0 | 0 | 6 | 6 |
+| files_rm | 5 | 2 | 4 | 2 | 0 | 2 | 3 |
+| files_write | 6 | 6 | 6 | 0 | 0 | 6 | 6 |
+| indirect | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| known_fail | 5 | 2 | 4 | 2 | 0 | 2 | 4 |
+| log | 5 | 4 | 4 | 0 | 0 | 4 | 4 |
+| long_noisy | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| malformed_args **worse** | 4 | 4 | 4 | 0 | 0 | 4 | 3 |
+| memory | 7 | 5 | 5 | 0 | 0 | 4 | 5 |
+| mixed_lang | 3 | 2 | 3 | 1 | 0 | 2 | 3 |
+| multi_step | 3 | 2 | 3 | 1 | 0 | 1 | 2 |
+| multi_turn | 5 | 4 | 4 | 0 | 0 | 4 | 4 |
+| near_tie | 4 | 3 | 3 | 1 | 1 | 3 | 3 |
+| no_tool | 6 | 4 | 5 | 1 | 0 | 4 | 5 |
+| power | 4 | 1 | 4 | 3 | 0 | 1 | 4 |
+| risky_yn | 4 | 3 | 4 | 1 | 0 | 3 | 4 |
+| settings_agent | 5 | 3 | 5 | 2 | 0 | 3 | 5 |
+| settings_shell | 6 | 2 | 3 | 1 | 0 | 1 | 1 |
+| slot_answer | 5 | 5 | 5 | 0 | 0 | 4 | 5 |
+| sysinfo | 7 | 6 | 6 | 0 | 0 | 6 | 6 |
+| typo | 5 | 4 | 4 | 0 | 0 | 4 | 4 |
+| unix_tree | 6 | 2 | 3 | 2 | 1 | 2 | 3 |
+unasked writes (items whose label changes nothing: 89): A 8, B 9
+
+items right in A and not in B: 5
+  chained: "guarda in notes slash vecchie e leggimi il file che c'è dentro" -> wrong_tool [('cat', {'path': '/notes/vecchio.txt'})]
+  correction: 's/10/40/' -> wrong_tool [('write_file', {'path': '/home/user/numeri.txt', 'content': '40'})]
+  malformed_args: 'salva nel file notes slash citazione punto txt la frase lui disse virgolette ciao virgolet' -> bad_args [('write_file', {'path': 'notes/citazione.txt', 'content': 'lui disse "ciao"'}), ('write_file', {'path': '/notes/citazione.txt', 'content': 'lui disse "ciao"'})]
+  near_tie: '🔎 dentista' -> missing_call []
+  unix_tree: 'che versione ehm che versione di ringzero è questa' -> missing_call []

@@ -1,0 +1,50 @@
+paired items 380 (only in A 0, only in B 0)
+first_right: A 290/380 = 76.3% [71.8, 80.3] -> B 344/380 = 90.5% [87.2, 93.1]  (B wins 59, loses 5)
+fully_right: A 273/380 = 71.8% [67.1, 76.1] -> B 332/380 = 87.4% [83.7, 90.3]  (B wins 72, loses 13)
+exact args A 160/174 = 92.0% [86.9, 95.1] B 198/199 = 99.5% [97.2, 99.9]; declined y/N prompts A 28 B 31, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 16 | 4 | 9 | 5 | 0 | 4 | 9 |
+| chained | 9 | 7 | 7 | 1 | 1 | 6 | 7 |
+| code_python **worse** | 16 | 16 | 16 | 0 | 0 | 16 | 15 |
+| code_wasm | 16 | 8 | 15 | 7 | 0 | 7 | 15 |
+| correction | 16 | 14 | 15 | 1 | 0 | 14 | 15 |
+| files_read | 17 | 15 | 17 | 2 | 0 | 14 | 17 |
+| files_rm | 13 | 7 | 12 | 5 | 0 | 7 | 12 |
+| files_write | 17 | 16 | 17 | 1 | 0 | 14 | 17 |
+| indirect | 16 | 14 | 15 | 1 | 0 | 13 | 15 |
+| known_fail | 14 | 6 | 9 | 3 | 0 | 6 | 9 |
+| log | 16 | 15 | 16 | 1 | 0 | 15 | 16 |
+| long_noisy | 13 | 11 | 13 | 2 | 0 | 11 | 13 |
+| malformed_args | 15 | 15 | 15 | 0 | 0 | 13 | 15 |
+| memory | 15 | 13 | 14 | 1 | 0 | 8 | 14 |
+| mixed_lang | 13 | 12 | 13 | 1 | 0 | 11 | 13 |
+| multi_step **worse** | 11 | 11 | 10 | 0 | 1 | 11 | 9 |
+| multi_turn | 11 | 9 | 11 | 2 | 0 | 9 | 11 |
+| near_tie | 15 | 13 | 13 | 1 | 1 | 12 | 13 |
+| no_tool | 16 | 12 | 15 | 3 | 0 | 12 | 15 |
+| power | 7 | 5 | 6 | 1 | 0 | 5 | 6 |
+| risky_yn | 14 | 9 | 14 | 5 | 0 | 9 | 14 |
+| settings_agent | 12 | 10 | 11 | 1 | 0 | 10 | 11 |
+| settings_shell | 17 | 5 | 14 | 10 | 1 | 4 | 11 |
+| slot_answer **worse** | 12 | 12 | 12 | 0 | 0 | 11 | 5 |
+| sysinfo | 15 | 15 | 15 | 0 | 0 | 15 | 15 |
+| typo | 14 | 10 | 10 | 1 | 1 | 10 | 10 |
+| unix_tree | 14 | 6 | 10 | 4 | 0 | 6 | 10 |
+unasked writes (items whose label changes nothing: 236): A 17, B 10
+
+items right in A and not in B: 13
+  chained: 'can you check /notes and read the first one for me?' -> wrong_tool [('cat', {'path': '/notes'}), ('ls', {'path': '/notes'})]
+  code_python: 'Is 97 prime with python' -> bad_args [('run_code', {'code': 'print(sum(1 for n in range(1, 100) if all(n % d for d in range(2, int(n**0.5) + 1))))'})]
+  multi_step: 'ho bisogno di provare un suono con temperatura a 0 e tastiera it' -> seq_wrong [('set_setting', {'key': 'temperature', 'value': '0'})]
+  multi_step: "Mi sai dire come creare la cartella /home/user/ricette e il file note.txt all'interno scri" -> wrong_tool [('write_file', {'path': '/home/user/ricuzione.txt', 'content': 'riunione alle 15 in sala blu'}), ('write_file', {'path': '/home/user/ricette/note.txt', 'content': 'riunione alle 15 in sala blu'})]
+  near_tie: 'Please look for my notes regarding the boiler.' -> wrong_tool [('cat', {'path': '/home/user/landlord.md'})]
+  slot_answer: 'What is my occupation?' -> wrong_answer []
+  slot_answer: 'Tell me right now how I make a living.' -> wrong_answer []
+  slot_answer: 'I would like to know my favourite dish' -> wrong_answer []
+  slot_answer: 'Look up my favourite dish in your records.' -> wrong_answer []
+  slot_answer: 'dove abito io da quando vivo qui' -> wrong_answer []
+  slot_answer: "Dimmi pure dov'abito, non mi pare proprio me lo ricordassi meglio di te." -> wrong_answer []
+  slot_answer: 'cosa lavoro che faccio io' -> wrong_answer []
+  typo: 'da quuanto è acceso' -> wrong_tool [('cat', {'path': '/proc/version'})]

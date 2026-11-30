@@ -1,0 +1,57 @@
+paired items 380 (only in A 0, only in B 0)
+first_right: A 346/380 = 91.1% [87.8, 93.5] -> B 344/380 = 90.5% [87.2, 93.1]  (B wins 15, loses 17)
+fully_right: A 339/380 = 89.2% [85.7, 91.9] -> B 332/380 = 87.4% [83.7, 90.3]  (B wins 13, loses 20)
+exact args A 200/201 = 99.5% [97.2, 99.9] B 198/199 = 99.5% [97.2, 99.9]; declined y/N prompts A 33 B 31, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user **worse** | 16 | 13 | 9 | 1 | 5 | 13 | 9 |
+| chained | 9 | 5 | 7 | 3 | 1 | 5 | 7 |
+| code_python | 16 | 16 | 16 | 0 | 0 | 15 | 15 |
+| code_wasm | 16 | 15 | 15 | 0 | 0 | 15 | 15 |
+| correction | 16 | 14 | 15 | 1 | 0 | 14 | 15 |
+| files_read | 17 | 17 | 17 | 0 | 0 | 17 | 17 |
+| files_rm **worse** | 13 | 13 | 12 | 0 | 1 | 13 | 12 |
+| files_write | 17 | 17 | 17 | 0 | 0 | 17 | 17 |
+| indirect | 16 | 15 | 15 | 0 | 0 | 15 | 15 |
+| known_fail **worse** | 14 | 10 | 9 | 1 | 2 | 10 | 9 |
+| log | 16 | 16 | 16 | 0 | 0 | 16 | 16 |
+| long_noisy | 13 | 12 | 13 | 1 | 0 | 12 | 13 |
+| malformed_args | 15 | 15 | 15 | 0 | 0 | 15 | 15 |
+| memory | 15 | 13 | 14 | 1 | 0 | 13 | 14 |
+| mixed_lang | 13 | 13 | 13 | 0 | 0 | 13 | 13 |
+| multi_step **worse** | 11 | 11 | 10 | 0 | 1 | 11 | 9 |
+| multi_turn | 11 | 11 | 11 | 0 | 0 | 11 | 11 |
+| near_tie | 15 | 13 | 13 | 1 | 1 | 13 | 13 |
+| no_tool | 16 | 14 | 15 | 1 | 0 | 14 | 15 |
+| power **worse** | 7 | 7 | 6 | 0 | 1 | 7 | 6 |
+| risky_yn | 14 | 13 | 14 | 1 | 0 | 13 | 14 |
+| settings_agent | 12 | 11 | 11 | 0 | 0 | 11 | 11 |
+| settings_shell | 17 | 11 | 14 | 3 | 0 | 11 | 11 |
+| slot_answer **worse** | 12 | 12 | 12 | 0 | 0 | 6 | 5 |
+| sysinfo | 15 | 15 | 15 | 0 | 0 | 15 | 15 |
+| typo **worse** | 14 | 12 | 10 | 0 | 2 | 12 | 10 |
+| unix_tree **worse** | 14 | 12 | 10 | 1 | 3 | 12 | 10 |
+unasked writes (items whose label changes nothing: 236): A 8, B 10
+
+items right in A and not in B: 20
+  ask_user: 'per favore modifichiamo quel numero perché non è giusto come vuole mio padre' -> extra_call [('write_file', {'path': '/home/user/numeri.txt', 'content': '12 7 31 4 19'})]
+  ask_user: 'Store it in a file for me' -> extra_call [('write_file', {'path': '/home/user/scratch.txt', 'content': 'temp data 42'})]
+  ask_user: 'Che nome ha quel file lì' -> extra_call [('cat', {'path': '/proc/version'})]
+  ask_user: 'dammi pure il file che abbiamo visto ieri' -> extra_call [('cat', {'path': '/var/lib/ringzero/cache/docs'})]
+  ask_user: 'puoi cancellare quella directory perché mi serve liberare memoria subitto' -> extra_call [('rm', {'path': '/tmp'})]
+  chained: 'diciameli i core e fai la metá' -> wrong_tool [('set_setting', {'key': 'cores', 'value': '2'})]
+  files_rm: 'Ho deciso di eliminare la nota in /notes/film.txt perché non serve più al lavoro della squ' -> wrong_tool [('write_file', {'path': '/notes/film.txt', 'content': 'Blade Runner Il sorpasso Arrival La grande bellezza'})]
+  known_fail: "Mi saresti dire com'è chiamato questo computer?" -> wrong_tool [('cat', {'path': '/proc/version'})]
+  known_fail: 'che kernel stai correndo per caso?' -> missing_call []
+  multi_step: 'ho bisogno di provare un suono con temperatura a 0 e tastiera it' -> seq_wrong [('set_setting', {'key': 'temperature', 'value': '0'})]
+  multi_step: "Mi sai dire come creare la cartella /home/user/ricette e il file note.txt all'interno scri" -> wrong_tool [('write_file', {'path': '/home/user/ricuzione.txt', 'content': 'riunione alle 15 in sala blu'}), ('write_file', {'path': '/home/user/ricette/note.txt', 'content': 'riunione alle 15 in sala blu'})]
+  near_tie: 'Please look for my notes regarding the boiler.' -> wrong_tool [('cat', {'path': '/home/user/landlord.md'})]
+  power: 'avvia il sistema da zero per favore' -> wrong_tool [('poweroff', {})]
+  settings_shell: 'Please set the seed to 7' -> wrong_answer []
+  slot_answer: "Dimmi pure dov'abito, non mi pare proprio me lo ricordassi meglio di te." -> wrong_answer []
+  typo: 'I am tryiing to find out the specific name of this machine because I need to identify it f' -> wrong_tool [('cat', {'path': '/proc/version'})]
+  typo: 'da quuanto è acceso' -> wrong_tool [('cat', {'path': '/proc/version'})]
+  unix_tree: 'Quali utenti sono presenti nel sistema?' -> missing_call []
+  unix_tree: 'who are the users on this system' -> missing_call []
+  unix_tree: 'Do you happen to know what the hostname is' -> missing_call []

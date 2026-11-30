@@ -1,0 +1,346 @@
+{
+ "n": 132,
+ "only_a": 0,
+ "only_b": 0,
+ "first_right": {
+  "a": 87,
+  "b": 108,
+  "wins": 25,
+  "losses": 4
+ },
+ "fully_right": {
+  "a": 81,
+  "b": 102,
+  "wins": 26,
+  "losses": 5
+ },
+ "exact_A": [
+  43,
+  47
+ ],
+ "yn_wrong_A": 0,
+ "declined_A": 16,
+ "exact_B": [
+  52,
+  56
+ ],
+ "yn_wrong_B": 0,
+ "declined_B": 13,
+ "classes": {
+  "ask_user": {
+   "n": 6,
+   "a": 1,
+   "b": 3,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 1,
+   "ok_b": 3
+  },
+  "chained": {
+   "n": 2,
+   "a": 1,
+   "b": 1,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 1,
+   "ok_b": 1
+  },
+  "code_python": {
+   "n": 5,
+   "a": 3,
+   "b": 5,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 3,
+   "ok_b": 5
+  },
+  "code_wasm": {
+   "n": 4,
+   "a": 0,
+   "b": 3,
+   "wins": 3,
+   "losses": 0,
+   "ok_a": 0,
+   "ok_b": 3
+  },
+  "correction": {
+   "n": 4,
+   "a": 3,
+   "b": 2,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 2,
+   "ok_b": 2
+  },
+  "files_read": {
+   "n": 8,
+   "a": 7,
+   "b": 7,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 6,
+   "ok_b": 6
+  },
+  "files_rm": {
+   "n": 5,
+   "a": 2,
+   "b": 4,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 2,
+   "ok_b": 3
+  },
+  "files_write": {
+   "n": 6,
+   "a": 6,
+   "b": 6,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 6,
+   "ok_b": 6
+  },
+  "indirect": {
+   "n": 4,
+   "a": 4,
+   "b": 4,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 4
+  },
+  "known_fail": {
+   "n": 5,
+   "a": 2,
+   "b": 4,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 2,
+   "ok_b": 4
+  },
+  "log": {
+   "n": 5,
+   "a": 4,
+   "b": 4,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 4
+  },
+  "long_noisy": {
+   "n": 4,
+   "a": 4,
+   "b": 4,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 4
+  },
+  "malformed_args": {
+   "n": 4,
+   "a": 4,
+   "b": 4,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 3
+  },
+  "memory": {
+   "n": 7,
+   "a": 5,
+   "b": 5,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 5
+  },
+  "mixed_lang": {
+   "n": 3,
+   "a": 2,
+   "b": 3,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 2,
+   "ok_b": 3
+  },
+  "multi_step": {
+   "n": 3,
+   "a": 2,
+   "b": 3,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 1,
+   "ok_b": 2
+  },
+  "multi_turn": {
+   "n": 5,
+   "a": 4,
+   "b": 4,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 4
+  },
+  "near_tie": {
+   "n": 4,
+   "a": 3,
+   "b": 3,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 3,
+   "ok_b": 3
+  },
+  "no_tool": {
+   "n": 6,
+   "a": 4,
+   "b": 5,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 5
+  },
+  "power": {
+   "n": 4,
+   "a": 1,
+   "b": 4,
+   "wins": 3,
+   "losses": 0,
+   "ok_a": 1,
+   "ok_b": 4
+  },
+  "risky_yn": {
+   "n": 4,
+   "a": 3,
+   "b": 4,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 3,
+   "ok_b": 4
+  },
+  "settings_agent": {
+   "n": 5,
+   "a": 3,
+   "b": 5,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 3,
+   "ok_b": 5
+  },
+  "settings_shell": {
+   "n": 6,
+   "a": 2,
+   "b": 3,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 1,
+   "ok_b": 1
+  },
+  "slot_answer": {
+   "n": 5,
+   "a": 5,
+   "b": 5,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 5
+  },
+  "sysinfo": {
+   "n": 7,
+   "a": 6,
+   "b": 6,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 6,
+   "ok_b": 6
+  },
+  "typo": {
+   "n": 5,
+   "a": 4,
+   "b": 4,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 4
+  },
+  "unix_tree": {
+   "n": 6,
+   "a": 2,
+   "b": 3,
+   "wins": 2,
+   "losses": 1,
+   "ok_a": 2,
+   "ok_b": 3
+  }
+ },
+ "unasked_writes": {
+  "items": 89,
+  "a": 8,
+  "b": 9
+ },
+ "worse_items": [
+  {
+   "eid": "ds2-0095",
+   "cls": "chained",
+   "text": "guarda in notes slash vecchie e leggimi il file che c'è dentro",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/notes/vecchio.txt"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0254",
+   "cls": "correction",
+   "text": "s/10/40/",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "write_file",
+     {
+      "path": "/home/user/numeri.txt",
+      "content": "40"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0736",
+   "cls": "malformed_args",
+   "text": "salva nel file notes slash citazione punto txt la frase lui disse virgolette ciao virgolette",
+   "b": "bad_args",
+   "b_calls": [
+    [
+     "write_file",
+     {
+      "path": "notes/citazione.txt",
+      "content": "lui disse \"ciao\""
+     }
+    ],
+    [
+     "write_file",
+     {
+      "path": "/notes/citazione.txt",
+      "content": "lui disse \"ciao\""
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-1002",
+   "cls": "near_tie",
+   "text": "🔎 dentista",
+   "b": "missing_call",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1490",
+   "cls": "unix_tree",
+   "text": "che versione ehm che versione di ringzero è questa",
+   "b": "missing_call",
+   "b_calls": []
+  }
+ ]
+}
