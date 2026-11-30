@@ -1,0 +1,52 @@
+{
+ "stats": {
+  "v22_records": 9912,
+  "v22_chained": 286,
+  "drop_chained_relabel": 1,
+  "chained_written": 340,
+  "chained_kept": 338,
+  "before_trim": 10249,
+  "trim_rule_dropped": 339,
+  "records": 9910,
+  "llm": 4955,
+  "share_llm": 0.5,
+  "trimmed_rule": 339
+ },
+ "chained_v22": {
+  "call cat": 152,
+  "call meminfo": 70,
+  "next_call meminfo,write_file": 64
+ },
+ "chained_v23": {
+  "call cat": 201,
+  "call meminfo": 111,
+  "next_call meminfo,write_file": 105,
+  "next_call cat,write_file": 50,
+  "call uptime": 14,
+  "next_call uptime,write_file": 14,
+  "call cpuinfo": 24,
+  "next_call cpuinfo,write_file": 24,
+  "call ls": 40,
+  "next_call ls,cat": 40
+ },
+ "trimmed_by_class": {
+  "typo": 19,
+  "malformed_args": 20,
+  "known_fail": 26,
+  "risky_yn": 18,
+  "code_python": 25,
+  "indirect": 26,
+  "long_noisy": 19,
+  "files_read": 24,
+  "memory": 15,
+  "after_result": 15,
+  "unix_tree": 14,
+  "files_rm": 27,
+  "files_write": 14,
+  "multi_turn": 15,
+  "declined": 23,
+  "code_wasm": 21,
+  "log": 16,
+  "power": 2
+ }
+}
