@@ -21,6 +21,9 @@ grep -nEH '\b100\.[0-9]+\.[0-9]+\.[0-9]+\b|\b192\.168\.|fedorascale|fedoralan|ta
 # the repo is public: no host names or addresses in any doc, agent instructions or tool data either
 grep -nEiH '\b100\.[0-9]+\.[0-9]+\.[0-9]+\b|\b192\.168\.|fedoralan|fedorascale|tailscale|/Users/' \
   AGENTS.md CLAUDE.md docs/*.md docs/research/*.md tools/*.py 2>/dev/null && say "private-looking data above (docs, tools)"
+# home paths in any tracked doc or tool file, result JSON under docs/spikes included
+git ls-files -z docs tools | grep -zv '^tools/surfaces_check.sh$' | xargs -0 grep -lE '/Users/[a-z]+/|/home/[a-z]+/(\.cache|\.local|\.config|coding|fleet-work)' 2>/dev/null \
+  && say "home paths in the tracked files above"
 
 # em dashes (en dashes in number ranges are tolerated)
 grep -nH $'\xe2\x80\x94' "${ALL[@]}" 2>/dev/null && say "em dash above"
