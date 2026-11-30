@@ -10,7 +10,8 @@ TRAIN v2.2 has 286 chained records: 152 `cat` first calls (read a file, remember
 T111 relabel teaches the opposite ("Fammi vedere la memoria libera in FILE" -> cat FILE): dropped.
 
 Added (src "fix", templates, never EVAL phrasings; contam.py's leak check drops any that touch EVAL or tooleval300):
-each request becomes two records, the first call (read the source) and the next call (write_file with the value read).
+each request becomes three records, the first call (read the source), the next call (write_file with the value read)
+and the final answer after both results (no further call).
 Sources: meminfo, cpuinfo (core count or model), uptime, /etc/os-release, /etc/hostname, /proc/version, a user file
 (its first line). ringzero has no /proc/loadavg, so it is not a source. Folder then file: ls, then cat the first entry.
 Then rule records are trimmed, most template-like first (v21.trim), until SHARE of the records are model-written."""
@@ -25,9 +26,9 @@ import v21  # noqa: E402
 N_WRITE, N_LS = 130, 40
 
 
-def rec(n, kind, lang, user, steps):
+def rec(n, kind, lang, user, steps, answer=None):
     return {"id": f"c{n:05d}.0.{kind}", "cls": "chained", "kind": kind, "lang": lang, "src": "fix",
-            "conv": {"slot": None, "turns": [{"user": user, "steps": steps, "answer": None}]}}
+            "conv": {"slot": None, "turns": [{"user": user, "steps": steps, "answer": answer}]}}
 
 
 def step(name, args, result=None):
@@ -84,6 +85,13 @@ LS_T = {"it": ["apri {d} e fammi vedere il primo file", "elenca {d} e leggi il p
                "mostrami il primo file che trovi in {d}"],
         "en": ["list {d} and show me the first file", "open the first file you find in {d}", "what's the first file in {d}? read it to me",
                "check {d} and print the first file"]}
+# after the last call of the chain: answer, no further call (TRAIN v2.2 has no multi-step final answer)
+DONE_A = {"it": ["Fatto: ho scritto {v} in {p}.", "Ho salvato {v} nel file {p}.", "Fatto, {p} ora contiene: {v}"],
+          "en": ["Done: I wrote {v} to {p}.", "Saved {v} in {p}.", "Done, {p} now contains: {v}"]}
+LS_A = {"it": ["Il primo file in {d} è {f}. Contiene:\n{b}", "Ecco {f}, il primo file di {d}:\n{b}"],
+        "en": ["The first file in {d} is {f}. It says:\n{b}", "Here is {f}, the first file in {d}:\n{b}"]}
+LS_BODY = ["comprare il pane\nchiamare il tecnico", "riunione alle 10", "titolo,anno\nfilm muto,1927", "idea: app per le piante",
+           "1. lavare l'auto\n2. pagare la bolletta", "bozza della lettera al condominio"]
 LS_FILES = ["appunti.txt", "bozza.md", "elenco.csv", "idee.txt", "lista.txt", "nota.md"]
 
 
@@ -97,15 +105,20 @@ def chained(seed=118):
         u = r.choice(WRAP[lang]).format(t=r.choice(WRITE_T[lang]).format(x=it if lang == "it" else en, p=p))
         u = u[0].upper() + u[1:] if r.random() < 0.3 else u
         first = dict(src, result=None)
-        out.append(rec(n, "call", lang, u, [first])); n += 1
-        out.append(rec(n, "next_call", lang, u, [src, step("write_file", {"path": p, "content": val})])); n += 1
+        out.append(rec(n, "call", lang, u, [first]))
+        out.append(rec(n, "next_call", lang, u, [src, step("write_file", {"path": p, "content": val})]))
+        done = [src, step("write_file", {"path": p, "content": val}, f"wrote {len(val.encode())} bytes to {p}")]
+        out.append(rec(n, "final_answer", lang, u, done, r.choice(DONE_A[lang]).format(p=p, v=val.splitlines()[0]))); n += 1
     for i in range(N_LS):
         lang = r.choice(("it", "en"))
         d = r.choice(DIRS)
         fs = sorted(r.sample(LS_FILES, r.randint(2, 4)))
         u = r.choice(WRAP[lang][:5]).format(t=r.choice(LS_T[lang]).format(d=d))
-        out.append(rec(n, "call", lang, u, [step("ls", {"path": d})])); n += 1
-        out.append(rec(n, "next_call", lang, u, [step("ls", {"path": d}, "".join(f + "\n" for f in fs)), step("cat", {"path": f"{d}/{fs[0]}"})])); n += 1
+        body = r.choice(LS_BODY)
+        out.append(rec(n, "call", lang, u, [step("ls", {"path": d})]))
+        out.append(rec(n, "next_call", lang, u, [step("ls", {"path": d}, "".join(f + "\n" for f in fs)), step("cat", {"path": f"{d}/{fs[0]}"})]))
+        done = [step("ls", {"path": d}, "".join(f + "\n" for f in fs)), step("cat", {"path": f"{d}/{fs[0]}"}, body + "\n")]
+        out.append(rec(n, "final_answer", lang, u, done, r.choice(LS_A[lang]).format(d=d, f=fs[0], b=body))); n += 1
     return out
 
 
@@ -124,9 +137,8 @@ def build(v22p, outp, statp, share=0.5):
     ev = [json.loads(l) for f in ("eval_test.jsonl", "eval_dev.jsonl") for l in open(os.path.join(HERE, "..", "..", "docs", "spikes", "toolds2", f))]
     es = CT.EvalSide([c["text"] for c in ev] + [t["user"] for c in ev for t in c["ctx"]], extra_entities=CT.eval_entities())
     t3 = CT.T300()
-    bad = {x["id"] for x in fix if es.leak_rec(x) or t3.leak_rec(x)}
-    bad |= {x["id"].replace(".call", ".next_call") for x in fix if x["id"] in bad}  # keep the pairs whole
-    fix = [x for x in fix if x["id"] not in bad and x["id"].replace(".next_call", ".call") not in bad]
+    bad = {x["id"].split(".")[0] for x in fix if es.leak_rec(x) or t3.leak_rec(x)}
+    fix = [x for x in fix if x["id"].split(".")[0] not in bad]  # a chain is kept or dropped whole
     st["chained_kept"] = len(fix)
     allr = keep + fix
     st["before_trim"] = len(allr)
