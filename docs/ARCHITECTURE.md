@@ -23,17 +23,17 @@ makes `/etc/hostname` and `/tmp`, and empties `/tmp` at a boot that does not res
 ```mermaid
 flowchart TB
     subgraph FW["Firmware + boot"]
-        BIOS["SeaBIOS / OVMF"] --> LIM["Limine v11<br/>paging, HHDM, MP, framebuffer,<br/>kernel ELF + model.asmbin + embed.asmbin modules"]
+        BIOS["SeaBIOS / OVMF"] --> LIM["Limine v11<br/>paging, HHDM, MP, framebuffer,<br/>kernel ELF + model.asmbin + embed.asmbin modules,<br/>judge.asmbin when the build has it (T109)"]
     end
     LIM --> KMAIN
 
     subgraph K["Rust no_std kernel (ring 0, soft-float)"]
         KMAIN["main.rs kmain<br/>boot sequence"]
-        IDT["idt.rs<br/>exceptions, wake IPI, idle timer"]
+        IDT["idt.rs<br/>exceptions on per-CPU IST stacks (T112),<br/>own GDT + one TSS per CPU, wake IPI, idle timer"]
         MEM["mem.rs<br/>bump arena, lower-half identity map,<br/>uncached MMIO map, 192 MiB kernel heap (linked_list_allocator,<br/>low-heap flag for wasm runs, M8),<br/>wasm slot: one linear memory, realloc in place (M5b)"]
         BLK["blk.rs: virtio-blk (virtio-drivers)<br/>PCI config via 0xCF8, BARs identity-mapped UC,<br/>DMA bounce ring in the arena, polling,<br/>byte stream for fatfs, 1-sector cache, write-through,<br/>1 MiB read-ahead on sequential reads (M4.8c)"]
         FS["fs.rs: FAT32 at / (fatfs 0.4, alloc)<br/>path checks (absolute, no '..', 255 B), 64 KiB writes,<br/>ls cat write mkdir -p rm [-r] df sync (unmount + remount),<br/>append, truncate, streamed read/write, walk, mtime from the RTC"]
-        PROC["procfs.rs: /proc (T54)<br/>read-only virtual files generated at read time:<br/>cpuinfo, meminfo, uptime, version, devices, kmsg, mounts,<br/>bus/pci/devices (PCI bus 0 via 0xCF8); writes -> EROFS"]
+        PROC["procfs.rs: /proc (T54)<br/>read-only virtual files generated at read time:<br/>cpuinfo, meminfo, uptime, version, devices, kmsg, mounts,<br/>judge (T109), bus/pci/devices (PCI bus 0 via 0xCF8); writes -> EROFS"]
         SYSFS["sysfs.rs: /sys (T55)<br/>class/block/vda, bus/pci/devices/ADDR,<br/>devices/system/cpu, power/state (disk -> hibernate)"]
         DEVFS["devfs.rs: /dev (T55)<br/>null, zero, random, urandom, tty, console, vda"]
         LAY["layout.rs (T55)<br/>/var/lib/ringzero paths, migration of a 0.1 disk<br/>(copy, verify, marker, remove), /etc/hostname,<br/>virtual os-release + passwd, /tmp clean"]
@@ -57,13 +57,15 @@ flowchart TB
         DOC["docstate.rs: document states (M4.8c)<br/>/read PATH: file as a user turn + fixed reply,<br/>state of its tokens (ids, KV rows, R) cached in<br/>/var/lib/ringzero/cache/docs, key = boot key +<br/>context ids + file ids; 512 MiB cap, LRU"]
         HIB["hib.rs: hibernation (M4.7b)<br/>/hibernate, !poweroff, disk to /sys/power/state<br/>-> /var/lib/ringzero/hib/image.bin<br/>(tree, chunks, transcript, settings),<br/>resume at boot when the key matches"]
         EMB["embed.rs: second model<br/>Qwen3-Embedding g_ctx saved + swapped per call (+ matmul fp16 mode),<br/>embed(text, is_query): Instruct prefix, + endoftext,<br/>last-token x * w_final, Matryoshka dim, L2"]
+        JDG["judge.rs: third model, optional (T109)<br/>decider-0.8b goal judge, g_ctx saved + swapped per call,<br/>one prefill over the turn state, softmax of the letters A..E,<br/>P(goal reached) vs threshold, verdict ring for /proc/judge"]
+        FLT["fault.rs: fault dump and halt (T112)<br/>NMI to the other CPUs, registers, frame-pointer backtrace<br/>symbolized from the kernel ELF, running slots, last 40 log lines<br/>-> COM1 (direct port writes), framebuffer, 64 KiB RAM area;<br/>next boot: area -> /var/lib/ringzero/crash/last.txt;<br/>guard pages under the boot, run and AP stacks"]
         IDX["memidx.rs: memory index<br/>4096 Q8_0 rows, search = one tp_matmul_q8_0,<br/>score = cos - penalty, BM25 + stopwords, gated RRF fusion,<br/>T72: a date per entry, hub scores from the probe rows,<br/>save / load with a header (/var/lib/ringzero/mem/index.bin, v2)"]
         ENG["engine.rs<br/>FFI, output capture"]
         Q4T["q4test.rs (M7)<br/>boot check: Q4_0 kernel vs Q8_0 kernel<br/>on the unpacked rows, bit-identical"]
     end
 
     subgraph A["NASM engine (ring 0, AVX2/FMA/F16C)"]
-        TR["transformer.asm<br/>Qwen3.5-2B: 6 full-attn + 18 DeltaNet layers<br/>or Qwen3.5-4B: 8 + 24 (DeltaNet 16 K / 32 V heads)<br/>Qwen3-Embedding-0.6B: 28 full-attn layers<br/>(one g_ctx loaded at a time)<br/>.asmbin v3 / v4: desc_tag_q4 marks Q4_0 slots"]
+        TR["transformer.asm<br/>Qwen3.5-2B: 6 full-attn + 18 DeltaNet layers<br/>or Qwen3.5-4B: 8 + 24 (DeltaNet 16 K / 32 V heads)<br/>Qwen3-Embedding-0.6B: 28 full-attn layers<br/>decider-0.8b judge: Qwen3.5-0.8B, optional<br/>(one g_ctx loaded at a time)<br/>.asmbin v3 / v4: desc_tag_q4 marks Q4_0 slots"]
         KV["KV cache (6 full-attn layers)<br/>FP16 via F16C, 32768 tokens, 384 MiB<br/>(RINGZERO_KV=f32: FP32, 768 MiB)"]
         EKV["embedder arena<br/>KV 28 layers x 1024 tokens FP16, 113 MiB"]
         MM["matmul.asm Q8_0 + Q4_0 (M7, W4A8)<br/>tagged weight pointer -> matmul_q4_0_range<br/>batch kernels (AVX2, AVX-VNNI): Q4 row<br/>unpacked once into q4_rowbuf[tid]"]
@@ -160,6 +162,11 @@ flowchart TB
     IDX -- "tp_matmul_q8_0 over the rows" --> WK
     EMB -- "load embedder g_ctx, forward per token,<br/>2B g_ctx back before return" --> TR
     EMB -- "encode_plain (embedder BPE)" --> TOK
+    AG -- "judge on: turn state after a turn with tool calls;<br/>not done: hint + at most 2 more tool rounds" --> JDG
+    JDG -- "load judge g_ctx, prefill blocks,<br/>agent g_ctx back before return" --> TR
+    IDT -- "CPU exception" --> FLT
+    FLT -- "NMI all-but-self (x2APIC ICR)" --> SMP
+    FLT -- "next boot: save the dump" --> FS
     TR -- "embedder forward" --> EKV
     SH -- "plain text" --> AG
     SH -- "/ctx /compact /history" --> CM
@@ -321,6 +328,33 @@ Legend:
   `embed(text, is_query)`: queries get `Instruct: {task}\nQuery:` (English task line), every input gets
   `<|endoftext|>` (151643), the vector is the last token's `x * w_final` (the RMSNorm scale cancels in the L2
   normalization, so the forward skips the lm_head), cut to the Matryoshka dim and L2-normalized.
+- **Goal judge** (judge.rs, T109): the T103 tune of decider-0.8b (Qwen3.5-0.8B, Q8_0 .asmbin v3, 776 MiB) is a
+  third model on the same engine, loaded like the embedder: its own saved `g_ctx` (max_seq 2240, 47 MiB arena),
+  swapped in for one whole judge call on the BSP and swapped out before it returns. It ships only when the build
+  finds its file (`make iso JUDGE=...` copies it to `boot/judge.asmbin`, a third Limine module) and runs only with
+  `!set judge on` (off by default). After a turn with tool calls, `agent.rs judge_state` renders the turn (earlier
+  messages, the request, every executed call and its clipped result, any y/N exchange, never the final answer); one
+  prefill in blocks of the agent model's size and the softmax of the letters A..E at the last position give
+  P(goal reached). Below the threshold (2B agent 0.749, other agents 0.353) the kernel feeds a `[judge] not done
+  yet: ...` hint and allows at most 2 more tool rounds. Turns with a decline, a destructive call or a repeated call
+  are not judged. A boot check compares per-token and block prefill logits bit for bit. Verdicts go to the console,
+  the kernel log and a 64-line ring read by `/proc/judge`. Cost: about 0.65 s per judged turn, 0.8 GiB of RAM
+  when shipped (docs/research/GOAL_JUDGE_KERNEL.md).
+- **Fault dump** (fault.rs, idt.rs, T112): a CPU exception or a Rust panic claims the dump with one
+  compare-and-swap, stops the other CPUs with an NMI to all-but-self through the x2APIC ICR, then writes one dump
+  without waiting on any lock the faulting code may hold: COM1 through direct port writes, the framebuffer and klog
+  ring with their spin locks forced open, no heap allocation. The dump holds the registers (or the panic message), a
+  frame-pointer backtrace (the kernel and MicroPython are built with frame pointers; each frame is checked before it
+  is read) symbolized from the kernel ELF that Limine hands over (`.symtab`, nearest symbol below), the three
+  running slots (agent turn, agentd job, wasm or Python run) and the last 40 log lines. Nothing resumes. The disk is
+  never written mid-fault (the FAT driver needs the heap and its own lock); the dump is also copied into a 64 KiB RAM
+  area at the end of the largest usable region (magic, length, FNV-1a), which survives a warm reset at the same
+  address for the same build and RAM size. Right after the disk is mounted, the next boot writes a valid area to
+  `/var/lib/ringzero/crash/last.txt` and clears the magic. Exceptions run on a 32 KiB IST1 stack per CPU (own GDT,
+  one TSS per CPU), so an overflow that hits a guard page dumps instead of triple faulting: the boot stack is
+  128 KiB from Limine with its lowest page unmapped, the 1 MiB run stack has an unmapped page below it, and each AP
+  unmaps the lowest page of its own 64 KiB stack. `mem::unmap_page` splits a 1 GiB or 2 MiB page to unmap one 4 KiB
+  page. `make iso FAULTTEST=1` adds `!fault KIND` for tools/faulttest.py (docs/research/FAULT_DUMP.md).
 - **agentd** (agentd.rs, mstore.rs, M4.5): the OS does the memory bookkeeping, the 2B only reads and writes it
   through typed tools (`remember`, `forget` with y/N, `recall`). Stores in `/var/lib/ringzero/mem` (T55; `/sys/mem`
   before, migrated by layout.rs) are append-only files of
@@ -422,12 +456,15 @@ Legend:
 1. Firmware (SeaBIOS or UEFI/OVMF) starts Limine from the ISO (El Torito: `limine-bios-cd.bin`
    for BIOS, `limine-uefi-cd.bin` / `BOOTX64.EFI` for UEFI).
 2. Limine reads `limine.conf`, loads `/boot/kernel` (ELF, linked at `0xffffffff80000000`),
-   `/boot/model.asmbin` and `/boot/embed.asmbin` as modules (found by path), sets a GOP/VBE framebuffer, builds 4-level paging with the
+   `/boot/model.asmbin` and `/boot/embed.asmbin` (and `/boot/judge.asmbin` when the build has it) as modules
+   (found by path), hands over the kernel's own ELF file and a 128 KiB boot stack, sets a GOP/VBE framebuffer, builds 4-level paging with the
    HHDM (base revision 3), starts every AP and parks it, then jumps to `kmain` on the BSP in
    long mode with a Limine stack. The IDT is undefined at this point.
 3. `kmain` (kernel/src/main.rs): console on COM1 + framebuffer, boot banner, IDT, CPUID check, `enable_avx_fpu`,
    TSC calibration (PIT ch2), memory map log, arena + model + embedder identity maps, AP release, `model_init`
-   (2B), `embed::init` (embedder context) + boot embedding, `agentd::init` (stores recovered, index loaded or
+   (2B), stack guard pages and IST stacks (fault.rs), the saved fault dump of a previous boot written to
+   `/var/lib/ringzero/crash/last.txt` right after the disk mount, `embed::init` (embedder context) + boot embedding,
+   `judge::init` + its boot check when the module is there, `agentd::init` (stores recovered, index loaded or
    rebuilt, files compared with the index table), golden self-test, bench, agent prefix from the boot snapshot
    cache or a prefill (kernel/src/agent.rs), snapshot #0, the vocab trie of the tool-call grammar
    (kernel/src/gram.rs), the hibernation image resumed when its key matches (kernel/src/hib.rs), then the shell
@@ -579,6 +616,8 @@ Rust kernel (ring 0, soft-float)          NASM engine (ring 0, AVX2/FMA/F16C)
                                              model_init, transformer_forward, tok_* (M1)
   embed.rs: model_init (2nd), g_ctx swap,
             matmul_set_fp16 --------------->  transformer_forward on the embedder context
+  judge.rs: model_init (3rd), g_ctx swap,
+            transformer_prefill ----------->  forward on the judge context (T109)
   memidx.rs: tp_matmul_q8_0 ------------->  index rows x query (engine/smp.asm, all cores)
   llm.rs: prefill_init, transformer_prefill ->  prompt blocks (engine/prefill.asm, M4.8),
           transformer_prefill(.., 2)  ------->  speculative verify, logits per row (M4.8b)
@@ -592,7 +631,9 @@ Rust kernel (ring 0, soft-float)          NASM engine (ring 0, AVX2/FMA/F16C)
 
 Limine MP (x2APIC requested) starts every AP. `smp::start` writes `tid` into each AP's
 `extra_argument` and its `goto_address` = `ap_limine_entry` (engine/smp.asm): own 64 KiB stack,
-`ap_init` (lidt, LAPIC enable), `enable_avx_fpu`, then the asm OS worker loop. The BSP is tid 0 and
+`ap_init` (lidt, LAPIC enable), `enable_avx_fpu`, then the asm OS worker loop. T112: each AP loads its own TSS
+with an IST1 stack for exceptions and unmaps the lowest page of its stack as a guard; on a fault the dumping CPU
+halts every other CPU with an NMI. The BSP is tid 0 and
 runs its own slice inside `tp_*`, so `transformer_forward` is called from the BSP only.
 
 Idle workers spin for `tp_park_tsc` cycles, then, if `tp_park_enable`, count themselves in
@@ -619,4 +660,4 @@ before Rust can call them. `enable_avx_fpu` must run on every core that executes
 | `sample_top_p_bits` float shim (engine/cpu.asm) | NASM |
 | SMP dispatch (`tp_*`), worker loop, AP entry, parking (engine/smp.asm, adapted from the asm OS) | NASM |
 | Console, IDT, CPU checks, TSC calibration, memory maps, AP release, generation loop | Rust |
-| Shell (! and / commands, completion, history), keyboard layouts, kernel log, agent (prompt, tools, parser, loop), context compaction, transcript, tokenizer pre-split, state snapshots (pool, point tree, undo, branches, boot cache), embedder context swap and pooling, memory index (Q8_0 rows, BM25, fusion, persistence), agentd (stores, scheduler, context compiler, consolidation, fact validation) | Rust |
+| Shell (! and / commands, completion, history), keyboard layouts, kernel log, agent (prompt, tools, parser, loop), context compaction, transcript, tokenizer pre-split, state snapshots (pool, point tree, undo, branches, boot cache), embedder and judge context swaps, embedder pooling, judge readout, fault dump (backtrace, symbolizer, crash area), memory index (Q8_0 rows, BM25, fusion, persistence), agentd (stores, scheduler, context compiler, consolidation, fact validation) | Rust |
