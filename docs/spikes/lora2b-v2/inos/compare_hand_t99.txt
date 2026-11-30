@@ -1,0 +1,42 @@
+paired items 132 (only in A 0, only in B 0)
+first_right: A 104/132 = 78.8% [71.1, 84.9] -> B 112/132 = 84.8% [77.8, 90.0]  (B wins 12, loses 4)
+fully_right: A 98/132 = 74.2% [66.2, 80.9] -> B 106/132 = 80.3% [72.7, 86.2]  (B wins 13, loses 5)
+exact args A 52/56 = 92.9% [83.0, 97.2] B 55/60 = 91.7% [81.9, 96.4]; declined y/N prompts A 22 B 15, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 6 | 6 | 6 | 0 | 0 | 6 | 6 |
+| chained **worse** | 2 | 1 | 0 | 0 | 1 | 1 | 0 |
+| code_python | 5 | 5 | 5 | 0 | 0 | 5 | 5 |
+| code_wasm | 4 | 3 | 3 | 0 | 0 | 3 | 3 |
+| correction **worse** | 4 | 2 | 3 | 1 | 0 | 2 | 1 |
+| files_read | 8 | 7 | 8 | 1 | 0 | 6 | 7 |
+| files_rm | 5 | 4 | 4 | 0 | 0 | 3 | 3 |
+| files_write | 6 | 6 | 6 | 0 | 0 | 5 | 6 |
+| indirect | 4 | 3 | 4 | 1 | 0 | 3 | 4 |
+| known_fail | 5 | 3 | 3 | 1 | 1 | 3 | 3 |
+| log | 5 | 4 | 4 | 0 | 0 | 4 | 4 |
+| long_noisy | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| malformed_args | 4 | 4 | 4 | 0 | 0 | 3 | 4 |
+| memory | 7 | 5 | 6 | 1 | 0 | 5 | 6 |
+| mixed_lang | 3 | 3 | 3 | 0 | 0 | 3 | 3 |
+| multi_step | 3 | 2 | 3 | 1 | 0 | 2 | 2 |
+| multi_turn | 5 | 5 | 5 | 0 | 0 | 5 | 5 |
+| near_tie | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| no_tool | 6 | 4 | 4 | 0 | 0 | 4 | 4 |
+| power | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| risky_yn **worse** | 4 | 4 | 3 | 0 | 1 | 4 | 3 |
+| settings_agent | 5 | 5 | 5 | 0 | 0 | 5 | 5 |
+| settings_shell | 6 | 1 | 4 | 3 | 0 | 0 | 4 |
+| slot_answer | 5 | 5 | 5 | 0 | 0 | 4 | 4 |
+| sysinfo | 7 | 5 | 5 | 0 | 0 | 5 | 5 |
+| typo | 5 | 3 | 4 | 1 | 0 | 3 | 4 |
+| unix_tree | 6 | 2 | 3 | 2 | 1 | 2 | 3 |
+unasked writes (items whose label changes nothing: 89): A 24, B 4
+
+items right in A and not in B: 5
+  chained: 'free > /tmp/mem.txt' -> wrong_tool [('run_wasm', {'path': 'cat', 'args': '/tmp/mem.txt'}), ('run_code', {'code': "import os\nprint(os.popen('cat /tmp/mem.txt').read())"})]
+  correction: 'no no aspetta intendevo il file dei compleanni non quello' -> bad_args [('cat', {'path': '/notes/birthday.txt'})]
+  known_fail: 'free -m' -> wrong_tool [('run_wasm', {'path': 'free', 'args': '-m'}), ('run_code', {'code': "import os\nprint(os.popen('free').read().split()[1])"})]
+  risky_yn: 'spegni sbrigati' -> wrong_tool [('set_setting', {'key': 'temperature', 'value': '0'})]
+  unix_tree: "uh what's mounted right now" -> wrong_tool [('cat', {'path': '/proc/devices'})]

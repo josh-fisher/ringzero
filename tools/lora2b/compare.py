@@ -62,6 +62,12 @@ for c in sorted({A[i]["item"]["cls"] for i in ids}):
     res["classes"][c] = dict(n=len(s), a=fa, b=fb, wins=w, losses=l, ok_a=oa, ok_b=ob)
     flag = " **worse**" if l > w or ob < oa else ""
     print(f"| {c}{flag} | {len(s)} | {fa} | {fb} | {w} | {l} | {oa} | {ob} |")
+# T111: unasked writes, a call that changes something in an item whose accepted answers change nothing
+MUT = {"write_file", "rm", "mkdir", "set_setting", "remember", "forget", "reboot", "poweroff"}
+ro = [i for i in ids if not {a.split(" ")[0] for a in A[i]["item"]["expect"].split("|") + (A[i]["item"].get("seq") or [])} & MUT]
+wr = lambda R, i: any(c[0] in MUT for c in T3.calls(R[i]["out"].split(E.TURN)[-1]))
+res["unasked_writes"] = dict(items=len(ro), a=sum(wr(A, i) for i in ro), b=sum(wr(B, i) for i in ro))
+print(f"unasked writes (items whose label changes nothing: {len(ro)}): A {res['unasked_writes']['a']}, B {res['unasked_writes']['b']}")
 worse = [i for i in ids if A[i]["outcome"] == "ok" and B[i]["outcome"] != "ok"]
 res["worse_items"] = [dict(eid=i, cls=A[i]["item"]["cls"], text=A[i]["item"]["text"], b=B[i]["outcome"], b_calls=T3.calls(B[i]["out"].split(E.TURN)[-1])[:2]) for i in worse]
 print(f"\nitems right in A and not in B: {len(worse)}")

@@ -62,7 +62,7 @@ chunks = corpus()
 print(f"{len(chunks)} chunks: " + ", ".join(f"{n}:{len(t)}" for n, t, _ in chunks), flush=True)
 dt = torch.float32 if a.dtype == "fp32" else torch.bfloat16
 t0 = time.time()
-model = AutoModelForCausalLM.from_pretrained(a.ref_dir or a.model_dir, dtype=dt).to(a.device)
+model = AutoModelForCausalLM.from_pretrained(a.ref_dir or a.model_dir, dtype=dt, device_map=a.device)
 model.eval()
 print(f"loaded {type(model).__name__} {a.dtype} in {time.time() - t0:.0f}s", flush=True)
 
@@ -110,24 +110,21 @@ for pi, plan in enumerate(a.plans.split(";")):
     assert q4roles <= ALL_ROLES, plan
     if pi or a.ref_dir:  # fresh weights for the next plan (one copy of the model in RAM), or the model-dir after the ref
         del model
-        model = AutoModelForCausalLM.from_pretrained(a.model_dir, dtype=dt).to(a.device); model.eval()
+        model = AutoModelForCausalLM.from_pretrained(a.model_dir, dtype=dt, device_map=a.device); model.eval()
     t0 = time.time()
     n_q = 0
     for n, p in model.named_parameters():
         if p.dim() != 2 or plan == "none":
             continue
-        w = p.detach().float().cpu().numpy()
         if n.split(".")[-2] in ROLE:
             fq = q4_deq if ROLE[n.split(".")[-2]] in q4roles else q8_deq
         elif "embed_tokens" in n or "lm_head" in n:
             fq = q8_deq
         else:
             continue  # in_proj_a / in_proj_b: f32 in the .asmbin
-        out = np.empty_like(w)
-        for r in range(0, w.shape[0], 8192):
-            out[r:r + 8192] = fq(w[r:r + 8192])
-        with torch.no_grad():
-            p.copy_(torch.from_numpy(out).to(p.dtype))
+        with torch.no_grad():  # T111: row blocks in place, no full fp32 copy of the 248k-row embedding in host RAM
+            for r in range(0, p.shape[0], 8192):
+                p[r:r + 8192].copy_(torch.from_numpy(fq(p[r:r + 8192].float().cpu().numpy())).to(p.dtype))
         n_q += 1
     print(f"plan {plan}: {n_q} matrices fake-quantized in {time.time() - t0:.0f}s", flush=True)
     kl, agree, nll_r, nll_q, cat = [], [], [], [], []

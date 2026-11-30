@@ -1,0 +1,178 @@
+{
+ "n": 200,
+ "only_a": 0,
+ "only_b": 0,
+ "first_right": {
+  "a": 183,
+  "b": 186,
+  "wins": 4,
+  "losses": 1
+ },
+ "fully_right": {
+  "a": 182,
+  "b": 185,
+  "wins": 4,
+  "losses": 1
+ },
+ "exact_A": [
+  143,
+  144
+ ],
+ "yn_wrong_A": 0,
+ "declined_A": 15,
+ "exact_B": [
+  144,
+  145
+ ],
+ "yn_wrong_B": 0,
+ "declined_B": 14,
+ "classes": {
+  "ask_user": {
+   "n": 16,
+   "a": 13,
+   "b": 14,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 14
+  },
+  "chained": {
+   "n": 9,
+   "a": 5,
+   "b": 7,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 5,
+   "ok_b": 7
+  },
+  "code_python": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "code_wasm": {
+   "n": 16,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "correction": {
+   "n": 16,
+   "a": 14,
+   "b": 14,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 14
+  },
+  "files_read": {
+   "n": 17,
+   "a": 17,
+   "b": 17,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 17,
+   "ok_b": 17
+  },
+  "files_rm": {
+   "n": 13,
+   "a": 13,
+   "b": 13,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "files_write": {
+   "n": 17,
+   "a": 17,
+   "b": 17,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 17,
+   "ok_b": 17
+  },
+  "indirect": {
+   "n": 16,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "known_fail": {
+   "n": 14,
+   "a": 10,
+   "b": 10,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 10,
+   "ok_b": 10
+  },
+  "log": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 16,
+   "ok_b": 16
+  },
+  "long_noisy": {
+   "n": 13,
+   "a": 12,
+   "b": 11,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 12,
+   "ok_b": 11
+  },
+  "malformed_args": {
+   "n": 15,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "memory": {
+   "n": 6,
+   "a": 5,
+   "b": 6,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 5,
+   "ok_b": 6
+  }
+ },
+ "unasked_writes": {
+  "items": 130,
+  "a": 1,
+  "b": 0
+ },
+ "worse_items": [
+  {
+   "eid": "ds2-0656",
+   "cls": "long_noisy",
+   "text": "Controlla cosa c'è scritto nel file di registro perché devo ultimare la mia relazione per lunedì e ho bisogno dei dati.",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/var/log/messages"
+     }
+    ]
+   ]
+  }
+ ]
+}

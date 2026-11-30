@@ -1,0 +1,52 @@
+paired items 379 (only in A 0, only in B 1)
+first_right: A 333/379 = 87.9% [84.2, 90.8] -> B 346/379 = 91.3% [88.0, 93.7]  (B wins 25, loses 12)
+fully_right: A 329/379 = 86.8% [83.0, 89.8] -> B 339/379 = 89.4% [85.9, 92.2]  (B wins 25, loses 15)
+exact args A 195/195 = 100.0% [98.1, 100.0] B 200/201 = 99.5% [97.2, 99.9]; declined y/N prompts A 45 B 33, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 16 | 13 | 13 | 1 | 1 | 13 | 13 |
+| chained **worse** | 9 | 7 | 5 | 1 | 3 | 7 | 5 |
+| code_python **worse** | 16 | 16 | 16 | 0 | 0 | 16 | 15 |
+| code_wasm | 16 | 15 | 15 | 0 | 0 | 15 | 15 |
+| correction | 16 | 13 | 14 | 1 | 0 | 13 | 14 |
+| files_read | 17 | 17 | 17 | 0 | 0 | 17 | 17 |
+| files_rm | 13 | 12 | 13 | 1 | 0 | 12 | 13 |
+| files_write | 17 | 17 | 17 | 0 | 0 | 17 | 17 |
+| indirect | 16 | 14 | 15 | 1 | 0 | 14 | 15 |
+| known_fail | 13 | 9 | 10 | 2 | 1 | 9 | 10 |
+| log | 16 | 15 | 16 | 1 | 0 | 15 | 16 |
+| long_noisy **worse** | 13 | 13 | 12 | 0 | 1 | 13 | 12 |
+| malformed_args | 15 | 15 | 15 | 0 | 0 | 15 | 15 |
+| memory **worse** | 15 | 14 | 13 | 0 | 1 | 14 | 13 |
+| mixed_lang | 13 | 13 | 13 | 0 | 0 | 13 | 13 |
+| multi_step | 11 | 9 | 11 | 2 | 0 | 9 | 11 |
+| multi_turn | 11 | 10 | 11 | 1 | 0 | 10 | 11 |
+| near_tie **worse** | 15 | 14 | 13 | 0 | 1 | 14 | 13 |
+| no_tool | 16 | 13 | 14 | 1 | 0 | 13 | 14 |
+| power | 7 | 7 | 7 | 0 | 0 | 7 | 7 |
+| risky_yn **worse** | 14 | 14 | 13 | 0 | 1 | 14 | 13 |
+| settings_agent **worse** | 12 | 12 | 11 | 0 | 1 | 12 | 11 |
+| settings_shell | 17 | 3 | 11 | 8 | 0 | 3 | 11 |
+| slot_answer **worse** | 12 | 12 | 12 | 0 | 0 | 8 | 6 |
+| sysinfo | 15 | 15 | 15 | 0 | 0 | 15 | 15 |
+| typo | 14 | 11 | 12 | 2 | 1 | 11 | 12 |
+| unix_tree | 14 | 10 | 12 | 3 | 1 | 10 | 12 |
+unasked writes (items whose label changes nothing: 235): A 43, B 8
+
+items right in A and not in B: 15
+  ask_user: 'Mi sai dire come si chiama quel file che ho appena modificato?' -> extra_call [('cat', {'path': '/var/lib/ringzero/config'})]
+  chained: 'vorrei sapere quanto spazio è rimasto quindi scrivi la memoria libera in /home/user/nota-v' -> wrong_tool [('cat', {'path': '/home/user/nota-veloce.txt'}), ('run_wasm', {'path': 'df', 'args': '/home/user'})]
+  chained: 'I was wondering if you could write the free memory to /notes/copia.txt' -> wrong_tool [('cat', {'path': '/proc/devices'}), ('write_file', {'path': '/notes/copia.txt', 'content': 'free memory'})]
+  chained: 'potresti per favore scrivere la memoria libera in /tmp/oggi.txt dato che devo controllare ' -> wrong_tool [('cat', {'path': '/tmp/oggi.txt'})]
+  code_python: 'Is 97 prime with python' -> bad_args [('run_code', {'code': 'print(all(n % 2 for n in range(2, 100)))'})]
+  known_fail: "Mi chiedo se ci siano eventi interessanti a Verona dato che ci abitiamo da un po'" -> wrong_tool [('recall', {'query': 'Verona'})]
+  long_noisy: 'Poiché mi hai chiesto ieri di sistemare gli spazi interni e scusato il mio papiro, ti chie' -> wrong_tool [('cat', {'path': '/etc/profile.d'}), ('cat', {'path': '/etc/profile.d/'})]
+  memory: 'Please note that Jacopo is my sister because I need her name correct' -> wrong_tool [('forget', {'key': 'sister_name'})]
+  near_tie: 'Can you help me find where I wrote about the boiler?' -> wrong_tool [('cat', {'path': '/home/user/landlord.md'})]
+  risky_yn: "devo cancellare quello che c'è in /home/user/nota_veloce.txt e lasciarlo bianco" -> wrong_tool [('cat', {'path': '/home/user/nota_veloce.txt'}), ('write_file', {'path': '/home/user/nota_veloce.txt', 'content': 'empty'})]
+  settings_agent: 'Hey can you make it 0.2' -> extra_call [('run_code', {'code': 'const fib = (n) => (n < 2 ? n : fib(n - 1) + fib(n - 2)); const t = Date.now(); console.log(`fib(22) = ${fib(22)} in ${Date.now() - t} ms`); const people = [   { name: "Anna", age: 34 },   { name: "Bob", age: 28 },   { name: "Carol", age: 45 },   { name: "David", age: 31 },   { name: "Eve", age: 29 },   { name: "Frank", age: 36 },   { name: "Grace", age: 42 },   { name: "Henry", age: 33 },   { name: "Ivy", age: 27 },   { name: "Jack", age: 38 },   { name: "Kate", age: 40 },   { name: "Leo", age: 35 },   { name: "Mary", age: 44 },   { name: "Nick", age: 32 },   { name: "Olivia", age: 26 },   { name: "Paul", age: 39 },   { name: "Quinn", age: 37 },   { name: "Rachel", age: 41 },   { name: "Sam", age: 30 },   { name: "Tina", age: 25 },   { name: "Uma", age: 36 },   { name: "Vic", age: 43 },   { name: "Wendy", age: 34 },   { name: "Xavier", age: 38 },   { name: "Yolanda", age: 46 },   { name: "Zack", age: 33 },   { name: "Amy", age: 29 },   { name: "Ben", age: 40 },   { name: "Cindy", age: 35 },   { name: "Dan", age: 42 },   { name: "Emma", age: 31 },   { name: "Frank", age: 37 },   { name: "'}), ('run_code', {'code': 'const fib = (n) => (n < 2 ? n : fib(n - 1) + fib(n - 2)); const t = Date.now(); console.log(`fib(22) = ${fib(22)} in ${Date.now() - t} ms`); const people = [   { name: "Anna", age: 34 },   { name: "Bob", age: 28 },   { name: "Carol", age: 45 },   { name: "David", age: 31 },   { name: "Eve", age: 29 },   { name: "Frank", age: 36 },   { name: "Grace", age: 42 },   { name: "Henry", age: 33 },   { name: "Ivy", age: 27 },   { name: "Jack", age: 38 },   { name: "Kate", age: 40 },   { name: "Leo", age: 35 },   { name: "Mary", age: 44 },   { name: "Nick", age: 32 },   { name: "Olivia", age: 26 },   { name: "Paul", age: 39 },   { name: "Quinn", age: 37 },   { name: "Rachel", age: 41 },   { name: "Sam", age: 30 },   { name: "Tina", age: 25 },   { name: "Uma", age: 36 },   { name: "Vic", age: 43 },   { name: "Wendy", age: 34 },   { name: "Xavier", age: 38 },   { name: "Yolanda", age: 46 },   { name: "Zack", age: 33 },   { name: "Amy", age: 29 },   { name: "Ben", age: 40 },   { name: "Cindy", age: 35 },   { name: "Dan", age: 42 },   { name: "Emma", age: 31 },   { name: "Frank", age: 37 },   { name: "'})]
+  slot_answer: 'I would like to know my favourite dish' -> wrong_answer []
+  slot_answer: 'Look up my favourite dish in your records.' -> wrong_answer []
+  typo: 'i need to see waht is inside /notes/vuota brcause i am checking for my route documents' -> wrong_tool [('cat', {'path': '/notes/vuota'})]
+  unix_tree: 'Could you please display the mounted filesystems?' -> wrong_tool [('cat', {'path': '/proc/devices'})]
