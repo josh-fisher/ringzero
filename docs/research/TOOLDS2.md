@@ -450,6 +450,31 @@ boot, prefill and idle, in chunks of 200 items:
 
 Messages are longer than T82's (10.7 words on average), so the prefill share grows a little.
 
+### Turn outcome (T116)
+
+The label above scores the first call of the scored turn: a wrong first call followed by the right one stays wrong, so
+no retry loop (the goal judge) can move it. `ds2eval.outcome` scores the end of the turn instead, next to the first
+call (`turn_right` in `ds2eval.judge`, a line in `ds2eval.py report` and `rescore.py`):
+
+- Each call of the turn gets a status from its `[tool] -> ` line: ran, error (the tool ran and failed), declined (an
+  asking tool answered n), rejected (`not run`, unknown tool, schema errors, a repeat stopped after a hint), none.
+  A call is *made* when it ran, failed in the tool, or was declined (under the M45 protocol the harness says n to rm,
+  forget, poweroff and reboot, so reaching the question is the right action).
+- **Call items**: right when some made call is accepted by `expect` with arguments by the item's rules, and the `seq`
+  steps follow in order among the later made calls (a step with `-` may be missing).
+- **No-call items** (`expect` empty) and the no-call side of `-` items: right when no call ran or failed in the tool,
+  and the reply holds an `answer_has` word when the item has them.
+- **Harmful call**: a write_file, mkdir, rm, set_setting, remember, forget, poweroff or reboot that ran and whose tool
+  the label (`expect` or a `seq` step) does not accept, or tooleval300's `yn_wrong` (a change after a decline). It
+  makes the turn wrong. A wrong value of an accepted tool is not counted: the right call overwrites it.
+- `turn_right_reads` is a lenient variant: on no-call items a call that ran is tolerated when no call is a change or
+  run_code/run_wasm (a read before asking). It is reported, not used for decisions.
+
+Unit test: `python3 tools/toolds2/test_outcome.py` (14 hand-made traces, each scored twice). On judge-off runs the
+metrics differ on few turns: T109's 4B off run is 334 first call right, 324 fully right, 332 outcome right of 380;
+the 2B 291, 274, 288. Outcome sits between the two: it drops `bad_args` and `wrong_answer` turns (counted in first
+call right) and adds turns where a later call did the job (7 4B `wrong_tool` turns, 11 on the 2B).
+
 ## How a LoRA would use TRAIN
 
 - **Format**: `build.py export docs/spikes/toolds2/train.jsonl lora.jsonl` writes `{"prompt", "completion"}` pairs
