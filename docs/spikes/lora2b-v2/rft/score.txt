@@ -1,0 +1,42 @@
+{
+ "prompts": 1160,
+ "greedy_right": 1059,
+ "greedy_unasked_write": 23,
+ "greedy_malformed": 0,
+ "samples": 5800,
+ "samples_right": 5223,
+ "samples_unasked_write": 111,
+ "anchor": 301,
+ "fixed_by_sample": 33
+}
+| class | prompts | greedy right | fixed by a sample |
+|---|---:|---:|---:|
+| after_result | 40 | 38 | 1 |
+| ask_user | 40 | 31 | 4 |
+| chained | 40 | 32 | 3 |
+| code_python | 40 | 38 | 0 |
+| code_wasm | 40 | 37 | 1 |
+| correction | 40 | 38 | 1 |
+| declined | 40 | 39 | 1 |
+| files_read | 40 | 40 | 0 |
+| files_rm | 40 | 40 | 0 |
+| files_write | 40 | 37 | 1 |
+| indirect | 40 | 40 | 0 |
+| known_fail | 40 | 38 | 1 |
+| log | 40 | 40 | 0 |
+| long_noisy | 40 | 37 | 1 |
+| malformed_args | 40 | 34 | 2 |
+| memory | 40 | 27 | 3 |
+| mixed_lang | 40 | 38 | 1 |
+| multi_step | 40 | 38 | 0 |
+| multi_turn | 40 | 38 | 0 |
+| near_tie | 40 | 35 | 2 |
+| no_tool | 40 | 35 | 2 |
+| power | 40 | 39 | 0 |
+| risky_yn | 40 | 39 | 1 |
+| settings_agent | 40 | 39 | 1 |
+| settings_shell | 40 | 31 | 4 |
+| slot_answer | 40 | 39 | 0 |
+| sysinfo | 40 | 35 | 0 |
+| typo | 40 | 33 | 1 |
+| unix_tree | 40 | 34 | 2 |

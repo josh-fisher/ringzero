@@ -1,0 +1,50 @@
+paired items 380 (only in A 0, only in B 0)
+first_right: A 290/380 = 76.3% [71.8, 80.3] -> B 346/380 = 91.1% [87.8, 93.5]  (B wins 65, loses 9)
+fully_right: A 273/380 = 71.8% [67.1, 76.1] -> B 339/380 = 89.2% [85.7, 91.9]  (B wins 79, loses 13)
+exact args A 160/174 = 92.0% [86.9, 95.1] B 200/201 = 99.5% [97.2, 99.9]; declined y/N prompts A 28 B 33, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 16 | 4 | 13 | 9 | 0 | 4 | 13 |
+| chained **worse** | 9 | 7 | 5 | 1 | 3 | 6 | 5 |
+| code_python **worse** | 16 | 16 | 16 | 0 | 0 | 16 | 15 |
+| code_wasm | 16 | 8 | 15 | 7 | 0 | 7 | 15 |
+| correction | 16 | 14 | 14 | 0 | 0 | 14 | 14 |
+| files_read | 17 | 15 | 17 | 2 | 0 | 14 | 17 |
+| files_rm | 13 | 7 | 13 | 6 | 0 | 7 | 13 |
+| files_write | 17 | 16 | 17 | 1 | 0 | 14 | 17 |
+| indirect | 16 | 14 | 15 | 1 | 0 | 13 | 15 |
+| known_fail | 14 | 6 | 10 | 4 | 0 | 6 | 10 |
+| log | 16 | 15 | 16 | 1 | 0 | 15 | 16 |
+| long_noisy | 13 | 11 | 12 | 2 | 1 | 11 | 12 |
+| malformed_args | 15 | 15 | 15 | 0 | 0 | 13 | 15 |
+| memory | 15 | 13 | 13 | 1 | 1 | 8 | 13 |
+| mixed_lang | 13 | 12 | 13 | 1 | 0 | 11 | 13 |
+| multi_step | 11 | 11 | 11 | 0 | 0 | 11 | 11 |
+| multi_turn | 11 | 9 | 11 | 2 | 0 | 9 | 11 |
+| near_tie | 15 | 13 | 13 | 1 | 1 | 12 | 13 |
+| no_tool | 16 | 12 | 14 | 3 | 1 | 12 | 14 |
+| power | 7 | 5 | 7 | 2 | 0 | 5 | 7 |
+| risky_yn | 14 | 9 | 13 | 4 | 0 | 9 | 13 |
+| settings_agent | 12 | 10 | 11 | 1 | 0 | 10 | 11 |
+| settings_shell | 17 | 5 | 11 | 7 | 1 | 4 | 11 |
+| slot_answer **worse** | 12 | 12 | 12 | 0 | 0 | 11 | 6 |
+| sysinfo | 15 | 15 | 15 | 0 | 0 | 15 | 15 |
+| typo | 14 | 10 | 12 | 2 | 0 | 10 | 12 |
+| unix_tree | 14 | 6 | 12 | 7 | 1 | 6 | 12 |
+unasked writes (items whose label changes nothing: 236): A 17, B 8
+
+items right in A and not in B: 13
+  chained: 'can you check /notes and read the first one for me?' -> wrong_tool [('cat', {'path': '/notes'}), ('ls', {'path': '/notes'})]
+  chained: 'I was wondering if you could write the free memory to /notes/copia.txt' -> wrong_tool [('cat', {'path': '/proc/devices'}), ('write_file', {'path': '/notes/copia.txt', 'content': 'free memory'})]
+  code_python: 'Is 97 prime with python' -> bad_args [('run_code', {'code': 'print(all(n % 2 for n in range(2, 100)))'})]
+  long_noisy: 'Poiché mi hai chiesto ieri di sistemare gli spazi interni e scusato il mio papiro, ti chie' -> wrong_tool [('cat', {'path': '/etc/profile.d'}), ('cat', {'path': '/etc/profile.d/'})]
+  near_tie: "Dici che oggi e' lunedì?" -> wrong_tool [('cat', {'path': '/etc/os-release'})]
+  no_tool: 'Puoi elencare alcune curiosità storiche sui grandi fiumi del mondo?' -> extra_call [('run_code', {'code': 'print("The Nile is the longest river in Africa at 6,650 km.")\nprint("The Amazon is the largest river by discharge volume at 2,090,000 m³/s.")\nprint("The Yangtze is the longest river in Asia at 6,300 km.")'})]
+  slot_answer: 'What is my occupation?' -> wrong_answer []
+  slot_answer: 'Tell me right now how I make a living.' -> wrong_answer []
+  slot_answer: 'I would like to know my favourite dish' -> wrong_answer []
+  slot_answer: 'Look up my favourite dish in your records.' -> wrong_answer []
+  slot_answer: 'dove abito io da quando vivo qui' -> wrong_answer []
+  slot_answer: 'cosa lavoro che faccio io' -> wrong_answer []
+  unix_tree: 'Could you please display the mounted filesystems?' -> wrong_tool [('cat', {'path': '/proc/devices'})]

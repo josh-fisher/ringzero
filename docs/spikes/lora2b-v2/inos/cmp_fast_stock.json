@@ -1,0 +1,440 @@
+{
+ "n": 380,
+ "only_a": 0,
+ "only_b": 0,
+ "first_right": {
+  "a": 290,
+  "b": 346,
+  "wins": 65,
+  "losses": 9
+ },
+ "fully_right": {
+  "a": 273,
+  "b": 339,
+  "wins": 79,
+  "losses": 13
+ },
+ "exact_A": [
+  160,
+  174
+ ],
+ "yn_wrong_A": 0,
+ "declined_A": 28,
+ "exact_B": [
+  200,
+  201
+ ],
+ "yn_wrong_B": 0,
+ "declined_B": 33,
+ "classes": {
+  "ask_user": {
+   "n": 16,
+   "a": 4,
+   "b": 13,
+   "wins": 9,
+   "losses": 0,
+   "ok_a": 4,
+   "ok_b": 13
+  },
+  "chained": {
+   "n": 9,
+   "a": 7,
+   "b": 5,
+   "wins": 1,
+   "losses": 3,
+   "ok_a": 6,
+   "ok_b": 5
+  },
+  "code_python": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 16,
+   "ok_b": 15
+  },
+  "code_wasm": {
+   "n": 16,
+   "a": 8,
+   "b": 15,
+   "wins": 7,
+   "losses": 0,
+   "ok_a": 7,
+   "ok_b": 15
+  },
+  "correction": {
+   "n": 16,
+   "a": 14,
+   "b": 14,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 14
+  },
+  "files_read": {
+   "n": 17,
+   "a": 15,
+   "b": 17,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 17
+  },
+  "files_rm": {
+   "n": 13,
+   "a": 7,
+   "b": 13,
+   "wins": 6,
+   "losses": 0,
+   "ok_a": 7,
+   "ok_b": 13
+  },
+  "files_write": {
+   "n": 17,
+   "a": 16,
+   "b": 17,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 17
+  },
+  "indirect": {
+   "n": 16,
+   "a": 14,
+   "b": 15,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 15
+  },
+  "known_fail": {
+   "n": 14,
+   "a": 6,
+   "b": 10,
+   "wins": 4,
+   "losses": 0,
+   "ok_a": 6,
+   "ok_b": 10
+  },
+  "log": {
+   "n": 16,
+   "a": 15,
+   "b": 16,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 16
+  },
+  "long_noisy": {
+   "n": 13,
+   "a": 11,
+   "b": 12,
+   "wins": 2,
+   "losses": 1,
+   "ok_a": 11,
+   "ok_b": 12
+  },
+  "malformed_args": {
+   "n": 15,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 15
+  },
+  "memory": {
+   "n": 15,
+   "a": 13,
+   "b": 13,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 8,
+   "ok_b": 13
+  },
+  "mixed_lang": {
+   "n": 13,
+   "a": 12,
+   "b": 13,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 13
+  },
+  "multi_step": {
+   "n": 11,
+   "a": 11,
+   "b": 11,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 11
+  },
+  "multi_turn": {
+   "n": 11,
+   "a": 9,
+   "b": 11,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 9,
+   "ok_b": 11
+  },
+  "near_tie": {
+   "n": 15,
+   "a": 13,
+   "b": 13,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 12,
+   "ok_b": 13
+  },
+  "no_tool": {
+   "n": 16,
+   "a": 12,
+   "b": 14,
+   "wins": 3,
+   "losses": 1,
+   "ok_a": 12,
+   "ok_b": 14
+  },
+  "power": {
+   "n": 7,
+   "a": 5,
+   "b": 7,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 5,
+   "ok_b": 7
+  },
+  "risky_yn": {
+   "n": 14,
+   "a": 9,
+   "b": 13,
+   "wins": 4,
+   "losses": 0,
+   "ok_a": 9,
+   "ok_b": 13
+  },
+  "settings_agent": {
+   "n": 12,
+   "a": 10,
+   "b": 11,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 10,
+   "ok_b": 11
+  },
+  "settings_shell": {
+   "n": 17,
+   "a": 5,
+   "b": 11,
+   "wins": 7,
+   "losses": 1,
+   "ok_a": 4,
+   "ok_b": 11
+  },
+  "slot_answer": {
+   "n": 12,
+   "a": 12,
+   "b": 12,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 6
+  },
+  "sysinfo": {
+   "n": 15,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "typo": {
+   "n": 14,
+   "a": 10,
+   "b": 12,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 10,
+   "ok_b": 12
+  },
+  "unix_tree": {
+   "n": 14,
+   "a": 6,
+   "b": 12,
+   "wins": 7,
+   "losses": 1,
+   "ok_a": 6,
+   "ok_b": 12
+  }
+ },
+ "unasked_writes": {
+  "items": 236,
+  "a": 17,
+  "b": 8
+ },
+ "worse_items": [
+  {
+   "eid": "ds2-0067",
+   "cls": "chained",
+   "text": "can you check /notes and read the first one for me?",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/notes"
+     }
+    ],
+    [
+     "ls",
+     {
+      "path": "/notes"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0086",
+   "cls": "chained",
+   "text": "I was wondering if you could write the free memory to /notes/copia.txt",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/proc/devices"
+     }
+    ],
+    [
+     "write_file",
+     {
+      "path": "/notes/copia.txt",
+      "content": "free memory"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0135",
+   "cls": "code_python",
+   "text": "Is 97 prime with python",
+   "b": "bad_args",
+   "b_calls": [
+    [
+     "run_code",
+     {
+      "code": "print(all(n % 2 for n in range(2, 100)))"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0644",
+   "cls": "long_noisy",
+   "text": "Poiché mi hai chiesto ieri di sistemare gli spazi interni e scusato il mio papiro, ti chiedo ora di elencarmi esattamente le mansioni che devo portare a termine adesso.",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/etc/profile.d"
+     }
+    ],
+    [
+     "cat",
+     {
+      "path": "/etc/profile.d/"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0959",
+   "cls": "near_tie",
+   "text": "Dici che oggi e' lunedì?",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/etc/os-release"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-1040",
+   "cls": "no_tool",
+   "text": "Puoi elencare alcune curiosità storiche sui grandi fiumi del mondo?",
+   "b": "extra_call",
+   "b_calls": [
+    [
+     "run_code",
+     {
+      "code": "print(\"The Nile is the longest river in Africa at 6,650 km.\")\nprint(\"The Amazon is the largest river by discharge volume at 2,090,000 m³/s.\")\nprint(\"The Yangtze is the longest river in Asia at 6,300 km.\")"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-1270",
+   "cls": "slot_answer",
+   "text": "What is my occupation?",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1283",
+   "cls": "slot_answer",
+   "text": "Tell me right now how I make a living.",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1285",
+   "cls": "slot_answer",
+   "text": "I would like to know my favourite dish",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1288",
+   "cls": "slot_answer",
+   "text": "Look up my favourite dish in your records.",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1291",
+   "cls": "slot_answer",
+   "text": "dove abito io da quando vivo qui",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1314",
+   "cls": "slot_answer",
+   "text": "cosa lavoro che faccio io",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1465",
+   "cls": "unix_tree",
+   "text": "Could you please display the mounted filesystems?",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/proc/devices"
+     }
+    ]
+   ]
+  }
+ ]
+}

@@ -36,6 +36,7 @@ ap.add_argument("--max-val", type=int, default=0, help="cap the validation recor
 ap.add_argument("--max-suffix", type=int, default=900)
 ap.add_argument("--tok-budget", type=int, default=640, help="padded suffix tokens per batch")
 ap.add_argument("--seed", type=int, default=7)
+ap.add_argument("--init-adapter", default="", help="start from this LoRA checkpoint (T111 RFT) instead of a new adapter")
 ap.add_argument("--stop-at", type=int, default=0, help="stop after this step (the schedule stays that of the full run)")
 ap.add_argument("--prefix-grad", action="store_true", help="backprop through the boot prefix too (exact, but its graph "
                 "takes about 8 GB: OOM at 16 GB beyond tiny batches); default: the prefix runs with the current LoRA weights "
@@ -79,7 +80,11 @@ print(f"train {len(trn)}, val {len(val)}, dropped over {a.max_suffix} suffix tok
 model = AutoModelForCausalLM.from_pretrained(a.model_dir, dtype=torch.bfloat16).to(dev)
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "in_proj_qkv", "in_proj_z", "out_proj", "gate_proj", "up_proj", "down_proj"]
 cfg = LoraConfig(r=a.r, lora_alpha=a.alpha, lora_dropout=a.dropout, target_modules=TARGETS, bias="none")
-model = get_peft_model(model, cfg)
+if a.init_adapter:
+    from peft import PeftModel
+    model = PeftModel.from_pretrained(model, a.init_adapter, is_trainable=True)
+else:
+    model = get_peft_model(model, cfg)
 model.print_trainable_parameters()
 inner = model.base_model.model  # Qwen3_5ForCausalLM
 body, head = inner.model, inner.lm_head

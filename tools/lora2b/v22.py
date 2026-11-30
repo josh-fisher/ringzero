@@ -34,6 +34,8 @@ import v21  # noqa: E402
 
 MUT = {"write_file", "rm", "mkdir", "set_setting", "remember", "forget", "reboot", "poweroff"}
 K = 8
+SHOW = re.compile(r"\b(mostra|fammi vedere|leggi|show|read|display|contenuto|content|cosa c'è|what'?s in|controlla|check|guarda)", re.I)
+HOW = re.compile(r"\b(come|how|perch\w*|motivo|why|a cosa serve|what for|cop[iy]\w*)\b", re.I)
 PATH = re.compile(r"(?<![\w/])/[\w.\-àèéìòù]+(?:/[\w.\-àèéìòù ]*[\w.\-àèéìòù])*")
 
 
@@ -258,11 +260,13 @@ def build(v21p, v2p, w, rop, outp, share=0.5):
                 keep.append(x)
                 continue
             u = last["user"]
-            ps = [p for p in PATH.findall(u) if p.rstrip("/")]
-            if c["name"] == "write_file" and c["args"].get("path") == "/etc/hostname":
+            p = c["args"].get("path", "")
+            # relabel only a plain show/read request on the very path of the call; "how do I" asks stay out (EVAL
+            # accepts acting on them) and so do messages with a second path (copies)
+            show = SHOW.search(u) and not HOW.search(u) and len(PATH.findall(u)) == 1
+            if c["name"] == "write_file" and p == "/etc/hostname" and not HOW.search(u):
                 new = ("cat", {"path": "/etc/hostname"})
-            elif ps and c["name"] in ("write_file", "rm", "mkdir"):
-                p = ps[0]
+            elif show and p and p in u and c["name"] in ("write_file", "rm", "mkdir"):
                 new = ("cat", {"path": p}) if re.search(r"\.\w{1,4}$", p) else ("ls", {"path": p})
             else:
                 new = None
