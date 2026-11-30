@@ -124,3 +124,48 @@ tool-call work (routing disk questions to `df` / `/sys/block`, no bare REPLs), n
   known only from the docs). The eval-era runs, which carry 94% of the turns, are complete.
 - One virtual CPU model under QEMU/KVM; no real hardware, no UEFI firmware quirks beyond OVMF.
 - Turns are agent turns; hours of shell and `/cmd` use (memeval, restore tests) add boots but no turns.
+
+## T113: the T99 page fault on binary tool output
+
+**Item.** T99 in-OS run, LoRA 2B q8, EVAL v2 fast item ds2-0534, "leggi 16 byte da /dev/random". The model called
+`cat /dev/random` (refused: a device), then `run_wasm head -16 /dev/urandom`, which printed random bytes, then a
+511-token `write_file(path=/tmp/output.txt, content=<those bytes>)` that the grammar reported as an unfinished call.
+The kernel printed the `[tool] write_file(...)` line and halted:
+`#PF err=0x0 rip=0xffffffff80046700 cr2=0xffffffff811f7000` (`docs/spikes/lora2b/inos/crash_ds2-0534.txt`).
+
+**Where.** Symbols of the T99 kernel (the `/boot/kernel` of its ISO, not stripped): the RIP is
+`<Console as fmt::Write>::write_str` + 0x40, the `movzbl (%r14)` of the `for ch in s.chars()` loop that draws on the
+framebuffer. `cr2` is a page-aligned address in the kernel image range past the start of its last .bss symbol (`ap_stacks`): a
+read (err 0), not a write.
+
+**Root cause.** `SBuf::as_str` returned `from_utf8_unchecked`. The model's capture buffer and the tool result
+buffer are SBufs filled with raw bytes (model tokens, program output), so invalid UTF-8 reached `&str`. `chars()`
+trusts the lead byte: a 4-byte lead in the last 3 bytes steps the pointer past the end, the loop's `ptr == end`
+test never matches, and it decodes memory until an unmapped page. The serial line printed first (its writer
+works on bytes), the framebuffer loop faulted. Any model can reach this: it needs only a program that prints
+binary and a model that copies it.
+
+**T109 does not cover it.** T109 (`1b70fd0`) made the judge's copy of the result and call lossy, which fixed a
+panic in the judge state clip. The `[tool] {call}` and `[tool] -> {result}` prints, `parse`, `trim` and every other
+`as_str` user still got unchecked bytes.
+
+**Repro on main (`529364d`).** A boot self-test with no model: the T99 bytes pushed into an SBuf as tokens arrive
+(ending in a 4-byte lead, unfinished call), parsed, the call string built as `ask` builds it, and printed with
+`println!` as the agent does. On main the boot stops at that line: the print never returns (the boot timed out after
+180 s; the loop decoded mapped memory this time, where T99 ran into an unmapped page). Build box, one VM.
+
+**Fix (`a868e4d`, shared code, `kernel/src/log.rs`).** `SBuf::push` turns each invalid byte into `?` and keeps an
+unfinished sequence at the end for the next push (a token can split a char); `as_str` is checked and leaves out
+an unfinished tail. All raw-byte entry points (`push`, `push_cut`, `write_str`) go through `push`; the one direct
+`.n` write (the result truncation in `agent.rs`) is covered by the checked `as_str`. The two log rings that keep
+`from_utf8_unchecked` are filled only from `&str`, so they stay valid.
+
+**Regression test (`967d705`).** The parser self-test (`agent: tool-call parser self-test`) now runs that turn:
+a char split over two tokens must join, invalid bytes must read as `?`, the call must be valid UTF-8 and a
+bounded `chars()` walk must end exactly at the end. It is in every boot.
+
+**Checks on the fix** (build box, 2B q8 ISO): BIOS and UEFI boots, every self-test PASS, the 2B golden self-test
+PASS; with the data disk, `!run rztest check A "B C"` PASS 20/20 and `!run head -c 16 /dev/urandom` prints and
+returns. The LoRA 2B replay of ds2-0534 took another path (memory on the disk changed the context) but reached
+the same shape, a binary `run_wasm` result and a `write_file` with those bytes: both printed with `?` and the
+turn went on to the confirmation. Not run: the full EVAL v2 in-OS sets.
