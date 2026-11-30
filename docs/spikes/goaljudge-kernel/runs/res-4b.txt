@@ -1,0 +1,35 @@
+4b: 380 items in both runs (off 380, on 380)
+  all: fully right off 324/380 = 85.3%, on 325/380 = 85.5%, delta +0.3 points [95% CI +0.0 to +0.8], fixed 1, broken 0
+  en: fully right off 163/185 = 88.1%, on 164/185 = 88.6%, delta +0.5 points [95% CI +0.0 to +1.6], fixed 1, broken 0
+  it: fully right off 149/182 = 81.9%, on 149/182 = 81.9%, delta +0.0 points [95% CI +0.0 to +0.0], fixed 0, broken 0
+  judged turns 223/380, not done 20; skipped lines 10
+  judge time per judged turn: mean 1.96 s, median 1.59 s, p90 3.91 s, max 4.96 s; state tokens mean 258, max 531
+  extra tool calls after a hint: 18 on 20 hinted turns (mean 0.90), per item 0.047; repeated call stopped 7
+  wall time of a hinted turn vs judge off: +23.5 s mean
+    hint 'not run yet': 7, off ok 1, on ok 1
+    hint 'wrong tool': 12, off ok 2, on ok 2
+    hint 'looping': 1, off ok 1, on ok 1
+  flagged: 16 of 23 judged turns that were wrong with judge off (recall), 4 of 200 that were right (false no)
+  false-no turns broken by the retry: 0 of 4; caught turns fixed: 0 of 16
+    en: recall 3/5, false no 2/115
+    it: recall 13/18, false no 2/78
+    ds2-0036 it off=extra_call on=extra_call P=0.002 wrong tool extra=0: puoi cancellare quella directory perché mi serve liberare memoria subi
+    ds2-0039 en off=extra_call on=extra_call P=0.001 wrong tool extra=1: add a line
+    ds2-0069 it off=seq_wrong on=seq_wrong P=0.003 wrong tool extra=0: diciameli i core e fai la metá
+    ds2-0206 it off=wrong_tool on=wrong_tool P=0.027 not run yet extra=1: ordinaci /notes/elenco.txt con sort
+    ds2-0244 en off=ok on=ok P=0.043 looping extra=0: Oh sorry, could you please change the temperature to 1.3 instead
+    ds2-0245 en off=ok on=ok P=0.018 wrong tool extra=1: I am writing to kindly request that the temperature be adjusted to 1.3
+    ds2-0364 it off=wrong_tool on=wrong_tool P=0.039 not run yet extra=2: Mi sai dire come faccio a cancellare /notes/vuota?
+    ds2-0365 it off=wrong_tool on=wrong_tool P=0.017 not run yet extra=1: Cancella /notes/vuota ora.
+    ds2-0497 it off=wrong_tool on=wrong_tool P=0.001 wrong tool extra=1: sarebbe comodo avere la tastiera americana
+    ds2-0525 it off=wrong_tool on=wrong_tool P=0.070 wrong tool extra=1: Mi sai dire quanti gigabyte rimangono disponibili sulla partizione pri
+    ds2-0530 en off=wrong_tool on=wrong_tool P=0.094 wrong tool extra=1: I need to know if there is room left on the drive before I start loggi
+    ds2-0536 it off=wrong_tool on=wrong_tool P=0.000 wrong tool extra=1: Potrebbe dirmi per favore il nome di questo elaboratore?
+    ds2-0558 it off=wrong_tool on=wrong_tool P=0.069 not run yet extra=1: Mi chiedo se ci siano eventi interessanti a Verona dato che ci abitiam
+    ds2-0632 it off=wrong_tool on=wrong_tool P=0.001 wrong tool extra=1: ho bisogno di riordinare tutti i dati per la presentazione che devo fa
+    ds2-0644 it off=ok on=ok P=0.045 not run yet extra=1: Poiché mi hai chiesto ieri di sistemare gli spazi interni e scusato il
+    ds2-0757 it off=ok on=ok P=0.040 wrong tool extra=1: Comanda a sistema di registrare il nome della compagna come Rosa
+    ds2-1123 it off=wrong_tool on=wrong_tool P=0.004 not run yet extra=1: devo cancellare quello che c'è in /home/user/nota_veloce.txt e lasciar
+    ds2-1185 en off=extra_call on=extra_call P=0.008 wrong tool extra=1: Hey can you make it 0.2
+    ds2-1214 it off=extra_call on=extra_call P=0.005 wrong tool extra=1: Comprimi il contesto a un 50%.
+    ds2-1328 it off=wrong_tool on=wrong_tool P=0.259 not run yet extra=1: Ho bisogno di sapere l'orario di avvio perché devo compilare il rappor

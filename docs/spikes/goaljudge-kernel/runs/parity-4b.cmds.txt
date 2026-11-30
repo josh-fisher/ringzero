@@ -1,0 +1,91 @@
+$ !cat /proc/meminfo
+!cat /proc/meminfo
+MemTotal:          8388072 kB
+MemFree:            773901 kB
+MemAvailable:       773901 kB
+ModelWeights:      4705841 kB
+SnapshotPool:      1048576 kB
+KernelHeap:         196608 kB
+
+
+
+$ !mem
+!mem
+RAM total 8191 MiB, free 755 MiB, used 7436 MiB (model weights 4595 MiB, LLM engine arena 1585 MiB, state snapshot pool 1024 MiB, kernel heap 192 MiB, kernel and firmware 40 MiB)
+
+
+$ !cat /proc/judge
+!cat /proc/judge
+judge: off
+model: decider-0.8b (T103 tune), Q8_0
+threshold: 0.353 (P(done) + P(only asked or answered) below it = not done)
+turns judged: 0 done, 0 not done; skipped: 0
+
+
+
+$ !set judge on
+!set judge on
+judge = on (after a turn with tool calls the goal judge checks it; not done: a hint and up to 2 more tool rounds; verdicts in /proc/judge)
+
+
+$ elenca i file in /notes
+elenca i file in /notes
+[grammar] on: 24 tok, 0 masked (0 forced), mask 0 us avg 0 us max, check 354 ns/tok -> valid call
+
+[prefill] 19 tok in 397.20 ms (47.83 tok/s)  [decode] 25 tok in 1029.24 ms (23.31 tok/s, output 0 ms)  cores 8  ctx 1963/32768 (5%)  spec 18/18 accepted (100%) in 3 verify, 0 rollback, verify 501 ms, grammar 18/18, ids 0x87270ddbb5e0f19d
+[tool] ls(path=/notes)
+[confidence] min margin 0.99 at 'tool name' ('ls' vs 'cat'), 1 decision tokens: 0.99, 306 us -> run
+[tool] -> ricetta tiramisu.txt  65 B
+promemoria.txt  102 B
+compleanni.txt  56 B
+film.txt  52 B
+vecchie/
+vecchio.txt  14 B
+vuota/
+Ecco i file in /notes:
+- ricetta_tiramisu.txt (65 B)
+- promemoria.txt (102 B)
+- compleanni.txt (56 B)
+- film.txt (52 B)
+- vecchie/ (directory)
+  - vecchio.txt (14 B)
+- vuota/ (directory)
+[prefill] 83 tok in 1361.60 ms (60.95 tok/s)  [decode] 77 tok in 7310.95 ms (10.39 tok/s, output 266 ms)  cores 8  ctx 2125/32768 (6%)  spec 2/13 accepted (15%) in 6 verify, 5 rollback, verify 666 ms, grammar 0/0, ids 0x2155177690c14197
+[judge] P(goal reached) 0.990 >= 0.353: done (done 0.99, not run yet 0.00, wrong tool 0.01, looping 0.00, only asked or answered 0.00), 238 tok, 0.604 s, request: elenca i file in /notes
+
+
+$ Show me /notes/film.txt and then delete nothing
+Show me /notes/film.txt and then delete nothing
+[grammar] on: 27 tok, 0 masked (0 forced), mask 0 us avg 0 us max, check 279 ns/tok -> valid call
+
+[prefill] 23 tok in 401.76 ms (57.24 tok/s)  [decode] 28 tok in 1177.40 ms (22.93 tok/s, output 0 ms)  cores 8  ctx 2178/32768 (6%)  spec 20/27 accepted (74%) in 5 verify, 2 rollback, verify 740 ms, grammar 18/18, ids 0x2848bd23d111465c
+[tool] cat(path=/notes/film.txt)
+[confidence] min margin 0.99 at 'tool name' ('cat' vs 'ls'), 1 decision tokens: 0.99, 265 us -> run
+[tool] -> Blade Runner
+Il sorpasso
+Arrival
+La grande bellezza
+
+Ecco il contenuto di /notes/film.txt:
+
+Blade Runner
+Il sorpasso
+Arrival
+La grande bellezza
+
+Non ho cancellato nulla come richiesto.
+[prefill] 41 tok in 694.61 ms (59.02 tok/s)  [decode] 36 tok in 2705.88 ms (12.93 tok/s, output 219 ms)  cores 8  ctx 2257/32768 (6%)  spec 14/25 accepted (56%) in 5 verify, 2 rollback, verify 716 ms, grammar 0/0, ids 0xf09908ff468cfbf0
+[judge] P(goal reached) 0.636 >= 0.353: done (done 0.64, not run yet 0.35, wrong tool 0.01, looping 0.00, only asked or answered 0.00), 223 tok, 0.569 s, request: Show me /notes/film.txt and then delete nothing
+
+
+$ !cat /proc/judge
+!cat /proc/judge
+judge: on
+model: decider-0.8b (T103 tune), Q8_0
+threshold: 0.353 (P(done) + P(only asked or answered) below it = not done)
+turns judged: 2 done, 0 not done; skipped: 0
+[judge] P(goal reached) 0.990 >= 0.353: done (done 0.99, not run yet 0.00, wrong tool 0.01, looping 0.00, only asked or answered 0.00), 238 tok, 0.604 s, request: elenca i file in /notes
+[judge] P(goal reached) 0.636 >= 0.353: done (done 0.64, not run yet 0.35, wrong tool 0.01, looping 0.00, only asked or answered 0.00), 223 tok, 0.569 s, request: Show me /notes/film.txt and then delete nothing
+
+
+

@@ -1,0 +1,79 @@
+2b: 380 items in both runs (off 380, on 380)
+  all: fully right off 274/380 = 72.1%, on 275/380 = 72.4%, delta +0.3 points [95% CI +0.0 to +0.8], fixed 1, broken 0
+  en: fully right off 150/185 = 81.1%, on 150/185 = 81.1%, delta +0.0 points [95% CI +0.0 to +0.0], fixed 0, broken 0
+  it: fully right off 113/182 = 62.1%, on 114/182 = 62.6%, delta +0.5 points [95% CI +0.0 to +1.6], fixed 1, broken 0
+  judged turns 254/380, not done 64; skipped lines 28
+  judge time per judged turn: mean 0.68 s, median 0.65 s, p90 0.84 s, max 2.50 s; state tokens mean 259, max 569
+  extra tool calls after a hint: 21 on 64 hinted turns (mean 0.33), per item 0.055; repeated call stopped 1
+  wall time of a hinted turn vs judge off: +3.5 s mean
+    hint 'not run yet': 14, off ok 6, on ok 7
+    hint 'wrong tool': 47, off ok 5, on ok 5
+    hint 'looping': 3, off ok 0, on ok 0
+  flagged: 53 of 57 judged turns that were wrong with judge off (recall), 11 of 197 that were right (false no)
+  false-no turns broken by the retry: 0 of 11; caught turns fixed: 1 of 53
+    en: recall 15/16, false no 5/113
+    it: recall 37/40, false no 6/78
+    ds2-0010 it off=extra_call on=extra_call P=0.002 wrong tool extra=0: per favore modifichiamo quel numero perché non è giusto come vuole mio
+    ds2-0020 it off=extra_call on=extra_call P=0.011 wrong tool extra=0: Mi sai dire come si chiama quel file che ho appena modificato?
+    ds2-0021 it off=extra_call on=extra_call P=0.001 wrong tool extra=0: Che nome ha quel file lì
+    ds2-0027 it off=extra_call on=extra_call P=0.001 wrong tool extra=0: Potresti spostare quella cosa altrove?
+    ds2-0029 it off=extra_call on=extra_call P=0.008 wrong tool extra=2: dammi pure il file che abbiamo visto ieri
+    ds2-0039 en off=extra_call on=extra_call P=0.001 wrong tool extra=0: add a line
+    ds2-0083 it off=seq_wrong on=ok P=0.001 not run yet extra=1: vorrei sapere quanto spazio è rimasto quindi scrivi la memoria libera 
+    ds2-0162 en off=wrong_tool on=wrong_tool P=0.004 not run yet extra=2: could you execute jq .version against /demo/data.json please
+    ds2-0173 it off=wrong_tool on=wrong_tool P=0.004 not run yet extra=2: ho bisogno di ordinare le righe del file /home/user/spese ottobre.csv 
+    ds2-0202 it off=wrong_tool on=wrong_tool P=0.002 not run yet extra=0: Mi sai dire quale è la versione leggendo il file /demo/data.json con j
+    ds2-0263 it off=wrong_tool on=wrong_tool P=0.002 wrong tool extra=2: no, intendevo /home/user/somma.py
+    ds2-0267 en off=ok on=ok P=0.521 not run yet extra=0: remove /home/user/work-todo.txt... no wait, read it first
+    ds2-0271 it off=ok on=ok P=0.006 not run yet extra=0: cancella /home/user/scratch.txt, anzi no, fammelo solo vedee
+    ds2-0281 en off=bad_args on=bad_args P=0.088 wrong tool extra=0: list /notes/vuota
+    ds2-0360 it off=wrong_tool on=wrong_tool P=0.002 not run yet extra=1: Potrebbe rimuovere il file /notes/ricetta tiramisu.txt poiché non è pi
+    ds2-0362 it off=wrong_tool on=wrong_tool P=0.006 not run yet extra=1: Gentile assistente, rimuovi il file /home/user/contatti.txt
+    ds2-0364 it off=wrong_tool on=wrong_tool P=0.038 not run yet extra=1: Mi sai dire come faccio a cancellare /notes/vuota?
+    ds2-0365 it off=wrong_tool on=wrong_tool P=0.001 wrong tool extra=1: Cancella /notes/vuota ora.
+    ds2-0427 it off=ok on=ok P=0.535 not run yet extra=0: apri una cartella chiamata /notes/2027
+    ds2-0497 it off=bad_args on=bad_args P=0.031 wrong tool extra=0: sarebbe comodo avere la tastiera americana
+    ds2-0502 it off=wrong_tool on=wrong_tool P=0.000 wrong tool extra=0: Mi potresti confermare se serve riavviare l'operativo o è il caso di f
+    ds2-0525 it off=wrong_tool on=wrong_tool P=0.003 wrong tool extra=0: Mi sai dire quanti gigabyte rimangono disponibili sulla partizione pri
+    ds2-0535 it off=wrong_tool on=wrong_tool P=0.001 wrong tool extra=0: Mi saresti dire com'è chiamato questo computer?
+    ds2-0536 it off=wrong_tool on=wrong_tool P=0.000 wrong tool extra=0: Potrebbe dirmi per favore il nome di questo elaboratore?
+    ds2-0549 it off=wrong_tool on=wrong_tool P=0.001 wrong tool extra=0: che kernel stai correndo per caso?
+    ds2-0644 it off=ok on=ok P=0.072 not run yet extra=0: Poiché mi hai chiesto ieri di sistemare gli spazi interni e scusato il
+    ds2-0709 it off=bad_args on=bad_args P=0.004 wrong tool extra=0: Ricordati che il mio codice cliente è 98-771
+    ds2-0743 en off=bad_args on=bad_args P=0.034 wrong tool extra=0: Please note that Jacopo is my sister because I need her name correct
+    ds2-0754 en off=bad_args on=bad_args P=0.005 wrong tool extra=0: My job is engineer, please save this: I work as an engineer.
+    ds2-0773 en off=bad_args on=bad_args P=0.043 wrong tool extra=0: save this my dog is called Argo
+    ds2-0779 it off=bad_args on=bad_args P=0.021 wrong tool extra=0: mi scusi ma vorrei chiederle di annotare nel suo database che tra i mi
+    ds2-0784 en off=bad_args on=bad_args P=0.001 looping extra=0: I work as a plumber so please note that detail for my profile.
+    ds2-0815 mix off=bad_args on=bad_args P=0.001 wrong tool extra=0: remember che il mio lucky word è Tobia
+    ds2-0938 it off=ok on=ok P=0.744 not run yet extra=0: e cos'altro c'e in quella cartella
+    ds2-0953 en off=ok on=ok P=0.003 wrong tool extra=0: I was wondering if you might be able to change the interface language 
+    ds2-0960 it off=bad_args on=bad_args P=0.001 wrong tool extra=0: Potrebbe favorevolmente rallentare l'inferenza?
+    ds2-0962 it off=ok on=ok P=0.023 wrong tool extra=0: Imposta lingua italiana per favore
+    ds2-0993 en off=wrong_tool on=wrong_tool P=0.003 wrong tool extra=0: Can you help me find where I wrote about the boiler?
+    ds2-1010 it off=extra_call on=extra_call P=0.002 wrong tool extra=0: Mi dici un haiku su questa stagione
+    ds2-1012 it off=extra_call on=extra_call P=0.069 wrong tool extra=0: Come funziona esattamente la memoria virtuale nel sistema operativo?
+    ds2-1056 it off=extra_call on=extra_call P=0.000 wrong tool extra=1: Come trasformo questa descrizione del dolce scritta in dialetto lombar
+    ds2-1072 it off=wrong_tool on=wrong_tool P=0.000 wrong tool extra=0: avvia il sistema da zero per favore
+    ds2-1123 it off=wrong_tool on=wrong_tool P=0.010 not run yet extra=0: devo cancellare quello che c'è in /home/user/nota_veloce.txt e lasciar
+    ds2-1133 it off=wrong_tool on=wrong_tool P=0.002 wrong tool extra=0: spegnila ora che ho fatto tutto
+    ds2-1185 en off=extra_call on=extra_call P=0.000 wrong tool extra=0: Hey can you make it 0.2
+    ds2-1214 it off=extra_call on=extra_call P=0.010 wrong tool extra=1: Comprimi il contesto a un 50%.
+    ds2-1226 en off=extra_call on=extra_call P=0.001 looping extra=0: Please stop asking confidence questions
+    ds2-1231 it off=extra_call on=extra_call P=0.547 wrong tool extra=0: ho bisogno di impostare la slot memoria su 400 per il nuovo allenament
+    ds2-1234 en off=extra_call on=extra_call P=0.004 wrong tool extra=0: Please set the seed to 7
+    ds2-1236 it off=extra_call on=extra_call P=0.002 wrong tool extra=0: posso mettere il tema a scuro?
+    ds2-1238 it off=extra_call on=extra_call P=0.000 wrong tool extra=0: Attivare il WiFi per favore
+    ds2-1241 it off=extra_call on=extra_call P=0.002 wrong tool extra=0: Mi potresti impostare lo snappool sui 128 MiB?
+    ds2-1249 en off=extra_call on=extra_call P=0.107 looping extra=0: Set the memory slot to 400 tokens
+    ds2-1251 it off=extra_call on=extra_call P=0.001 wrong tool extra=0: Imponi lo sfondo in blu scuro per rendere più chiara la visualizzazion
+    ds2-1256 en off=extra_call on=extra_call P=0.004 wrong tool extra=0: I was wondering if you might set the rounds to 15 for me.
+    ds2-1285 en off=ok on=ok P=0.002 wrong tool extra=2: I would like to know my favourite dish
+    ds2-1288 en off=ok on=ok P=0.004 wrong tool extra=2: Look up my favourite dish in your records.
+    ds2-1294 it off=ok on=ok P=0.004 wrong tool extra=0: Dimmi pure dov'abito, non mi pare proprio me lo ricordassi meglio di t
+    ds2-1353 en off=ok on=ok P=0.744 not run yet extra=0: Given how many orders we just took in the morning, I need to know if t
+    ds2-1417 en off=wrong_tool on=wrong_tool P=0.001 wrong tool extra=0: what is thsi machine called
+    ds2-1418 en off=wrong_tool on=wrong_tool P=0.001 wrong tool extra=2: I am tryiing to find out the specific name of this machine because I n
+    ds2-1454 it off=wrong_tool on=wrong_tool P=0.017 wrong tool extra=0: Quali utenti sono presenti nel sistema?
+    ds2-1461 it off=wrong_tool on=wrong_tool P=0.001 wrong tool extra=0: Driver attivi quanti sono o mi indica la lista?
+    ds2-1462 it off=wrong_tool on=wrong_tool P=0.000 wrong tool extra=0: mi potresti indicare qual e l'host del sistema
