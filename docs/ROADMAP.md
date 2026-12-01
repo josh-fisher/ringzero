@@ -5,6 +5,10 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-01.
 ```text
 
 📋 Tasks (Tree View)
+○ 🟠 Multi-step end-to-end task benchmark, judged on the final disk state
+│   └── ✓ 🟠 Systemist v2: on-policy data from eval failures (chained, ask_user, unasked writes), retrain 2B and 4B [blocked by T125]
+✓ 🟠 Settings survive an upgrade (persist !set values as a file)
+✓ 🟠 Memory recall: LLM rerank of the top-k embedder hits (spike)
 ✓ 🟠 Prepare the 0.1.2 release package (no publishing)
 ✓ 🟠 Sealed test (EVAL v2 test split, 722) for 0.1.2: stock vs systemist, 2B and 4B
 │   └── ○ 🟢 Systemist outside ringzero: public tool-calling benchmark, stock vs systemist (2B, 4B)
@@ -154,5 +158,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-01.
 ✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
 ○ 🔵 Jetson bare-metal: parked (stage 0 QEMU test, then USB boot) [E7]
 
-ℹ️ 121 task(s) shown
+ℹ️ 125 task(s) shown
 ```
