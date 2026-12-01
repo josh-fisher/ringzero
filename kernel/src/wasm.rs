@@ -1258,6 +1258,11 @@ pub fn tool<const N: usize>(path: &str, args: &str, o: &mut SBuf<N>) -> bool {
     });
     match r {
         Ok(r) => {
+            // T131: the human's no first, so the model (and a reader of "[tool] -> ...") sees it before the output
+            if unsafe { DENIED } {
+                let _ = write!(o, "NOT ALLOWED: the user answered no, so the program was not allowed to change files. Nothing was \
+                    changed. Do not run it again; tell the user it was not done. The program's output:\n");
+            }
             let out = unsafe { &*core::ptr::addr_of!(OUT) };
             let all = out.as_str().trim_end().as_bytes();
             let keep = tok_cut(all);
@@ -1279,11 +1284,7 @@ pub fn tool<const N: usize>(path: &str, args: &str, o: &mut SBuf<N>) -> bool {
                 }
             };
             o.push(b"]");
-            if unsafe { DENIED } {
-                let _ = write!(o, "\nNOT ALLOWED: the user answered no, so the program was not allowed to change files. Nothing was \
-                    changed. Do not run it again; tell the user it was not done.");
-                return true;
-            }
+            return unsafe { DENIED };
         }
         Err(e) => {
             let _ = write!(o, "error: {}", e);
