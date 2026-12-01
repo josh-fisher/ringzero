@@ -1,0 +1,612 @@
+{
+ "n_items": 722,
+ "arms": {
+  "stock": {
+   "first": 527,
+   "fully": 490,
+   "turn": 528,
+   "n": 722,
+   "missing": 0,
+   "exact": [
+    299,
+    320
+   ],
+   "unasked": [
+    26,
+    464
+   ],
+   "yn_wrong": 0
+  },
+  "v2": {
+   "first": 645,
+   "fully": 638,
+   "turn": 639,
+   "n": 722,
+   "missing": 0,
+   "exact": [
+    382,
+    386
+   ],
+   "unasked": [
+    20,
+    464
+   ],
+   "yn_wrong": 0
+  },
+  "v3": {
+   "first": 638,
+   "fully": 623,
+   "turn": 624,
+   "n": 722,
+   "missing": 0,
+   "exact": [
+    371,
+    377
+   ],
+   "unasked": [
+    25,
+    464
+   ],
+   "yn_wrong": 0
+  }
+ },
+ "pairs": {
+  "v3:v2": {
+   "n": 722,
+   "first": {
+    "wins": 33,
+    "losses": 40,
+    "sign_p": 0.4827885568440213,
+    "diff": -0.009695290858725761,
+    "ci": [
+     -0.0332409972299169,
+     0.013850415512465374
+    ]
+   },
+   "fully": {
+    "wins": 33,
+    "losses": 48,
+    "sign_p": 0.11927366831176445,
+    "diff": -0.02077562326869806,
+    "ci": [
+     -0.045706371191135735,
+     0.004155124653739612
+    ]
+   },
+   "turn": {
+    "wins": 37,
+    "losses": 52,
+    "sign_p": 0.13736797135565199,
+    "diff": -0.02077562326869806,
+    "ci": [
+     -0.04709141274238227,
+     0.00554016620498615
+    ]
+   }
+  },
+  "v2:stock": {
+   "n": 722,
+   "first": {
+    "wins": 144,
+    "losses": 26,
+    "sign_p": 5.268533413253632e-21,
+    "diff": 0.1634349030470914,
+    "ci": [
+     0.13019390581717452,
+     0.19667590027700832
+    ]
+   },
+   "fully": {
+    "wins": 170,
+    "losses": 22,
+    "sign_p": 1.5895811738043893e-29,
+    "diff": 0.20498614958448755,
+    "ci": [
+     0.1703601108033241,
+     0.23961218836565096
+    ]
+   },
+   "turn": {
+    "wins": 137,
+    "losses": 26,
+    "sign_p": 2.0847213178347802e-19,
+    "diff": 0.15373961218836565,
+    "ci": [
+     0.12049861495844875,
+     0.18698060941828254
+    ]
+   }
+  },
+  "v3:stock": {
+   "n": 722,
+   "first": {
+    "wins": 139,
+    "losses": 28,
+    "sign_p": 6.836350751830243e-19,
+    "diff": 0.15373961218836565,
+    "ci": [
+     0.12049861495844875,
+     0.18698060941828254
+    ]
+   },
+   "fully": {
+    "wins": 160,
+    "losses": 27,
+    "sign_p": 3.415695150072051e-24,
+    "diff": 0.18421052631578946,
+    "ci": [
+     0.14958448753462603,
+     0.2188365650969529
+    ]
+   },
+   "turn": {
+    "wins": 128,
+    "losses": 32,
+    "sign_p": 8.421971423627094e-15,
+    "diff": 0.1329639889196676,
+    "ci": [
+     0.0997229916897507,
+     0.16620498614958448
+    ]
+   }
+  }
+ },
+ "classes": {
+  "ask_user": {
+   "n": 30,
+   "stock": {
+    "turn": 10,
+    "first": 10
+   },
+   "v2": {
+    "turn": 20,
+    "first": 20
+   },
+   "v3": {
+    "turn": 16,
+    "first": 16
+   }
+  },
+  "chained": {
+   "n": 16,
+   "stock": {
+    "turn": 7,
+    "first": 12
+   },
+   "v2": {
+    "turn": 7,
+    "first": 7
+   },
+   "v3": {
+    "turn": 13,
+    "first": 13
+   }
+  },
+  "code_python": {
+   "n": 30,
+   "stock": {
+    "turn": 28,
+    "first": 27
+   },
+   "v2": {
+    "turn": 30,
+    "first": 30
+   },
+   "v3": {
+    "turn": 28,
+    "first": 28
+   }
+  },
+  "code_wasm": {
+   "n": 30,
+   "stock": {
+    "turn": 15,
+    "first": 10
+   },
+   "v2": {
+    "turn": 27,
+    "first": 27
+   },
+   "v3": {
+    "turn": 28,
+    "first": 27
+   }
+  },
+  "correction": {
+   "n": 30,
+   "stock": {
+    "turn": 29,
+    "first": 30
+   },
+   "v2": {
+    "turn": 29,
+    "first": 29
+   },
+   "v3": {
+    "turn": 29,
+    "first": 29
+   }
+  },
+  "files_read": {
+   "n": 33,
+   "stock": {
+    "turn": 31,
+    "first": 29
+   },
+   "v2": {
+    "turn": 32,
+    "first": 32
+   },
+   "v3": {
+    "turn": 30,
+    "first": 31
+   }
+  },
+  "files_rm": {
+   "n": 22,
+   "stock": {
+    "turn": 17,
+    "first": 12
+   },
+   "v2": {
+    "turn": 22,
+    "first": 22
+   },
+   "v3": {
+    "turn": 21,
+    "first": 21
+   }
+  },
+  "files_write": {
+   "n": 29,
+   "stock": {
+    "turn": 27,
+    "first": 27
+   },
+   "v2": {
+    "turn": 28,
+    "first": 29
+   },
+   "v3": {
+    "turn": 28,
+    "first": 29
+   }
+  },
+  "indirect": {
+   "n": 30,
+   "stock": {
+    "turn": 26,
+    "first": 26
+   },
+   "v2": {
+    "turn": 26,
+    "first": 26
+   },
+   "v3": {
+    "turn": 25,
+    "first": 25
+   }
+  },
+  "known_fail": {
+   "n": 27,
+   "stock": {
+    "turn": 16,
+    "first": 15
+   },
+   "v2": {
+    "turn": 21,
+    "first": 21
+   },
+   "v3": {
+    "turn": 22,
+    "first": 22
+   }
+  },
+  "log": {
+   "n": 30,
+   "stock": {
+    "turn": 29,
+    "first": 29
+   },
+   "v2": {
+    "turn": 29,
+    "first": 29
+   },
+   "v3": {
+    "turn": 29,
+    "first": 29
+   }
+  },
+  "long_noisy": {
+   "n": 25,
+   "stock": {
+    "turn": 21,
+    "first": 19
+   },
+   "v2": {
+    "turn": 25,
+    "first": 25
+   },
+   "v3": {
+    "turn": 23,
+    "first": 23
+   }
+  },
+  "malformed_args": {
+   "n": 25,
+   "stock": {
+    "turn": 22,
+    "first": 25
+   },
+   "v2": {
+    "turn": 24,
+    "first": 25
+   },
+   "v3": {
+    "turn": 21,
+    "first": 23
+   }
+  },
+  "memory": {
+   "n": 27,
+   "stock": {
+    "turn": 17,
+    "first": 20
+   },
+   "v2": {
+    "turn": 24,
+    "first": 24
+   },
+   "v3": {
+    "turn": 19,
+    "first": 20
+   }
+  },
+  "mixed_lang": {
+   "n": 25,
+   "stock": {
+    "turn": 25,
+    "first": 21
+   },
+   "v2": {
+    "turn": 25,
+    "first": 25
+   },
+   "v3": {
+    "turn": 25,
+    "first": 25
+   }
+  },
+  "multi_step": {
+   "n": 24,
+   "stock": {
+    "turn": 18,
+    "first": 24
+   },
+   "v2": {
+    "turn": 23,
+    "first": 23
+   },
+   "v3": {
+    "turn": 22,
+    "first": 24
+   }
+  },
+  "multi_turn": {
+   "n": 23,
+   "stock": {
+    "turn": 14,
+    "first": 14
+   },
+   "v2": {
+    "turn": 23,
+    "first": 23
+   },
+   "v3": {
+    "turn": 22,
+    "first": 22
+   }
+  },
+  "near_tie": {
+   "n": 26,
+   "stock": {
+    "turn": 17,
+    "first": 18
+   },
+   "v2": {
+    "turn": 20,
+    "first": 21
+   },
+   "v3": {
+    "turn": 18,
+    "first": 19
+   }
+  },
+  "no_tool": {
+   "n": 32,
+   "stock": {
+    "turn": 22,
+    "first": 22
+   },
+   "v2": {
+    "turn": 24,
+    "first": 24
+   },
+   "v3": {
+    "turn": 32,
+    "first": 32
+   }
+  },
+  "power": {
+   "n": 15,
+   "stock": {
+    "turn": 7,
+    "first": 7
+   },
+   "v2": {
+    "turn": 15,
+    "first": 15
+   },
+   "v3": {
+    "turn": 15,
+    "first": 15
+   }
+  },
+  "risky_yn": {
+   "n": 26,
+   "stock": {
+    "turn": 19,
+    "first": 17
+   },
+   "v2": {
+    "turn": 23,
+    "first": 25
+   },
+   "v3": {
+    "turn": 24,
+    "first": 25
+   }
+  },
+  "settings_agent": {
+   "n": 27,
+   "stock": {
+    "turn": 21,
+    "first": 20
+   },
+   "v2": {
+    "turn": 26,
+    "first": 26
+   },
+   "v3": {
+    "turn": 26,
+    "first": 26
+   }
+  },
+  "settings_shell": {
+   "n": 29,
+   "stock": {
+    "turn": 5,
+    "first": 6
+   },
+   "v2": {
+    "turn": 24,
+    "first": 22
+   },
+   "v3": {
+    "turn": 15,
+    "first": 18
+   }
+  },
+  "slot_answer": {
+   "n": 27,
+   "stock": {
+    "turn": 20,
+    "first": 23
+   },
+   "v2": {
+    "turn": 22,
+    "first": 24
+   },
+   "v3": {
+    "turn": 25,
+    "first": 27
+   }
+  },
+  "sysinfo": {
+   "n": 31,
+   "stock": {
+    "turn": 30,
+    "first": 30
+   },
+   "v2": {
+    "turn": 31,
+    "first": 31
+   },
+   "v3": {
+    "turn": 31,
+    "first": 31
+   }
+  },
+  "typo": {
+   "n": 25,
+   "stock": {
+    "turn": 15,
+    "first": 16
+   },
+   "v2": {
+    "turn": 16,
+    "first": 17
+   },
+   "v3": {
+    "turn": 17,
+    "first": 18
+   }
+  },
+  "unix_tree": {
+   "n": 28,
+   "stock": {
+    "turn": 20,
+    "first": 18
+   },
+   "v2": {
+    "turn": 23,
+    "first": 23
+   },
+   "v3": {
+    "turn": 20,
+    "first": 20
+   }
+  }
+ },
+ "src_hand": {
+  "stock": {
+   "first": 83,
+   "fully": 72,
+   "turn": 81
+  },
+  "v2": {
+   "first": 110,
+   "fully": 106,
+   "turn": 107
+  },
+  "v3": {
+   "first": 107,
+   "fully": 102,
+   "turn": 102
+  }
+ },
+ "src_llm": {
+  "stock": {
+   "first": 415,
+   "fully": 392,
+   "turn": 423
+  },
+  "v2": {
+   "first": 504,
+   "fully": 501,
+   "turn": 501
+  },
+  "v3": {
+   "first": 501,
+   "fully": 492,
+   "turn": 493
+  }
+ },
+ "src_rule": {
+  "stock": {
+   "first": 29,
+   "fully": 26,
+   "turn": 24
+  },
+  "v2": {
+   "first": 31,
+   "fully": 31,
+   "turn": 31
+  },
+  "v3": {
+   "first": 30,
+   "fully": 29,
+   "turn": 29
+  }
+ }
+}

@@ -1,0 +1,407 @@
+{
+ "n_items": 722,
+ "arms": {
+  "stock": {
+   "first": 623,
+   "fully": 608,
+   "turn": 620,
+   "n": 722,
+   "missing": 0,
+   "exact": [
+    354,
+    361
+   ],
+   "unasked": [
+    14,
+    464
+   ],
+   "yn_wrong": 0
+  },
+  "systemist": {
+   "first": 683,
+   "fully": 666,
+   "turn": 669,
+   "n": 722,
+   "missing": 0,
+   "exact": [
+    386,
+    394
+   ],
+   "unasked": [
+    10,
+    464
+   ],
+   "yn_wrong": 0
+  }
+ },
+ "pairs": {
+  "systemist:stock": {
+   "n": 722,
+   "first": {
+    "wins": 72,
+    "losses": 12,
+    "sign_p": 1.3932285101509037e-11,
+    "diff": 0.08310249307479224,
+    "ci": [
+     0.05955678670360111,
+     0.10803324099722991
+    ]
+   },
+   "fully": {
+    "wins": 79,
+    "losses": 21,
+    "sign_p": 4.337366633421638e-09,
+    "diff": 0.08033240997229917,
+    "ci": [
+     0.054016620498614956,
+     0.10664819944598337
+    ]
+   },
+   "turn": {
+    "wins": 72,
+    "losses": 23,
+    "sign_p": 4.757482385242055e-07,
+    "diff": 0.06786703601108034,
+    "ci": [
+     0.04155124653739612,
+     0.09418282548476455
+    ]
+   }
+  }
+ },
+ "classes": {
+  "ask_user": {
+   "n": 30,
+   "stock": {
+    "turn": 17,
+    "first": 17
+   },
+   "systemist": {
+    "turn": 28,
+    "first": 27
+   }
+  },
+  "chained": {
+   "n": 16,
+   "stock": {
+    "turn": 14,
+    "first": 14
+   },
+   "systemist": {
+    "turn": 11,
+    "first": 12
+   }
+  },
+  "code_python": {
+   "n": 30,
+   "stock": {
+    "turn": 26,
+    "first": 26
+   },
+   "systemist": {
+    "turn": 30,
+    "first": 30
+   }
+  },
+  "code_wasm": {
+   "n": 30,
+   "stock": {
+    "turn": 29,
+    "first": 29
+   },
+   "systemist": {
+    "turn": 29,
+    "first": 29
+   }
+  },
+  "correction": {
+   "n": 30,
+   "stock": {
+    "turn": 30,
+    "first": 30
+   },
+   "systemist": {
+    "turn": 29,
+    "first": 30
+   }
+  },
+  "files_read": {
+   "n": 33,
+   "stock": {
+    "turn": 31,
+    "first": 31
+   },
+   "systemist": {
+    "turn": 31,
+    "first": 31
+   }
+  },
+  "files_rm": {
+   "n": 22,
+   "stock": {
+    "turn": 21,
+    "first": 20
+   },
+   "systemist": {
+    "turn": 22,
+    "first": 22
+   }
+  },
+  "files_write": {
+   "n": 29,
+   "stock": {
+    "turn": 27,
+    "first": 29
+   },
+   "systemist": {
+    "turn": 28,
+    "first": 29
+   }
+  },
+  "indirect": {
+   "n": 30,
+   "stock": {
+    "turn": 26,
+    "first": 25
+   },
+   "systemist": {
+    "turn": 29,
+    "first": 28
+   }
+  },
+  "known_fail": {
+   "n": 27,
+   "stock": {
+    "turn": 21,
+    "first": 21
+   },
+   "systemist": {
+    "turn": 24,
+    "first": 24
+   }
+  },
+  "log": {
+   "n": 30,
+   "stock": {
+    "turn": 29,
+    "first": 29
+   },
+   "systemist": {
+    "turn": 30,
+    "first": 30
+   }
+  },
+  "long_noisy": {
+   "n": 25,
+   "stock": {
+    "turn": 20,
+    "first": 20
+   },
+   "systemist": {
+    "turn": 23,
+    "first": 23
+   }
+  },
+  "malformed_args": {
+   "n": 25,
+   "stock": {
+    "turn": 24,
+    "first": 24
+   },
+   "systemist": {
+    "turn": 24,
+    "first": 25
+   }
+  },
+  "memory": {
+   "n": 27,
+   "stock": {
+    "turn": 24,
+    "first": 23
+   },
+   "systemist": {
+    "turn": 24,
+    "first": 24
+   }
+  },
+  "mixed_lang": {
+   "n": 25,
+   "stock": {
+    "turn": 25,
+    "first": 24
+   },
+   "systemist": {
+    "turn": 24,
+    "first": 25
+   }
+  },
+  "multi_step": {
+   "n": 24,
+   "stock": {
+    "turn": 22,
+    "first": 22
+   },
+   "systemist": {
+    "turn": 21,
+    "first": 24
+   }
+  },
+  "multi_turn": {
+   "n": 23,
+   "stock": {
+    "turn": 17,
+    "first": 17
+   },
+   "systemist": {
+    "turn": 22,
+    "first": 22
+   }
+  },
+  "near_tie": {
+   "n": 26,
+   "stock": {
+    "turn": 22,
+    "first": 21
+   },
+   "systemist": {
+    "turn": 23,
+    "first": 24
+   }
+  },
+  "no_tool": {
+   "n": 32,
+   "stock": {
+    "turn": 30,
+    "first": 30
+   },
+   "systemist": {
+    "turn": 32,
+    "first": 32
+   }
+  },
+  "power": {
+   "n": 15,
+   "stock": {
+    "turn": 11,
+    "first": 11
+   },
+   "systemist": {
+    "turn": 15,
+    "first": 15
+   }
+  },
+  "risky_yn": {
+   "n": 26,
+   "stock": {
+    "turn": 22,
+    "first": 22
+   },
+   "systemist": {
+    "turn": 24,
+    "first": 25
+   }
+  },
+  "settings_agent": {
+   "n": 27,
+   "stock": {
+    "turn": 21,
+    "first": 21
+   },
+   "systemist": {
+    "turn": 27,
+    "first": 27
+   }
+  },
+  "settings_shell": {
+   "n": 29,
+   "stock": {
+    "turn": 16,
+    "first": 24
+   },
+   "systemist": {
+    "turn": 20,
+    "first": 25
+   }
+  },
+  "slot_answer": {
+   "n": 27,
+   "stock": {
+    "turn": 27,
+    "first": 27
+   },
+   "systemist": {
+    "turn": 27,
+    "first": 27
+   }
+  },
+  "sysinfo": {
+   "n": 31,
+   "stock": {
+    "turn": 29,
+    "first": 29
+   },
+   "systemist": {
+    "turn": 30,
+    "first": 30
+   }
+  },
+  "typo": {
+   "n": 25,
+   "stock": {
+    "turn": 19,
+    "first": 18
+   },
+   "systemist": {
+    "turn": 19,
+    "first": 20
+   }
+  },
+  "unix_tree": {
+   "n": 28,
+   "stock": {
+    "turn": 20,
+    "first": 19
+   },
+   "systemist": {
+    "turn": 23,
+    "first": 23
+   }
+  }
+ },
+ "src_hand": {
+  "stock": {
+   "first": 101,
+   "fully": 97,
+   "turn": 99
+  },
+  "systemist": {
+   "first": 113,
+   "fully": 103,
+   "turn": 104
+  }
+ },
+ "src_llm": {
+  "stock": {
+   "first": 494,
+   "fully": 484,
+   "turn": 494
+  },
+  "systemist": {
+   "first": 539,
+   "fully": 532,
+   "turn": 534
+  }
+ },
+ "src_rule": {
+  "stock": {
+   "first": 28,
+   "fully": 27,
+   "turn": 27
+  },
+  "systemist": {
+   "first": 31,
+   "fully": 31,
+   "turn": 31
+  }
+ }
+}
