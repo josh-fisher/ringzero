@@ -8,14 +8,17 @@
 // directory: the agent's file tools cannot write there (agent::fs_tool) and programs can only read it (wasm.rs),
 // so only the user installs a tool. The format follows /var/lib/ringzero/settings: key=value lines, # comments.
 //
+// (the notes on the right are not part of the format: a value runs to the end of its line, '#' included)
 //   name=loan                       tool name: a-z, 0-9, _ (at most 24 bytes), not a built-in tool's name
-//   program=loan                    /bin/PROGRAM.wasm (default: the name)
+//   program=loan                    exactly /bin/PROGRAM.wasm (default: the name); missing = the call fails
 //   effects=none                    none (computes only) | writes (changes files: a low-confidence call asks)
 //                                   | asks (every call asks y/N, like rm)
 //   description=...                 what the tool does, for the model (one line, at most 400 bytes)
 //   param=NAME TYPE required|optional DESCRIPTION
-//                                   TYPE: number (decimal), integer, string, path, enum(a|b|c); at most 4,
-//                                   in argument order, required ones first
+//                                   TYPE: number (-?digits[.digits]), integer, string, path, enum(a|b|c)
+//                                   (at most 32 values, printable ASCII without spaces or '<'); at most 4
+//                                   parameters, in argument order, required ones first
+// A tool's JSON line is at most 2048 bytes and all of them together fit agent::manifest_room().
 use crate::agent::{Spec, Ty};
 use crate::klog;
 use crate::log::SBuf;
@@ -34,12 +37,29 @@ const MAX_PARAMS: usize = 4;
 const NAME_MAX: usize = 24;
 const DESC_MAX: usize = 400;
 const FILE_MAX: usize = 4096;
+/// One tool's JSON line; all of them together stay within agent::manifest_room().
+const JSON_MAX: usize = 2048;
+/// gram::open builds an enum's candidate set as a u32 bit mask.
+const ENUM_MAX: usize = 32;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Effects {
     None,
     Writes,
     Asks,
+}
+
+/// What a call of exec did: /undo's list and the refusal handling go by this, not by the result text.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Outcome {
+    /// not a manifest tool
+    NotManifest,
+    /// the arguments or the program were refused: nothing ran
+    Refused,
+    /// the user answered no to an effects=asks tool: nothing ran
+    Declined,
+    /// the program ran (any exit code)
+    Ran,
 }
 
 struct Tool {
@@ -90,6 +110,9 @@ pub fn load() {
     let mut files: Vec<String> = list.into_iter().filter(|(n, dir, _)| !dir && n.ends_with(".tool")).map(|e| e.0).collect();
     files.sort();
     let mut loaded: Vec<Tool> = Vec::new();
+    // the JSON lines join the 32 KiB prefix buffer (agent::build_prefix), which SBuf::push would cut silently
+    let room = crate::agent::manifest_room();
+    let mut used = 0;
     for f in files {
         let path = format!("{}/{}", DIR, f);
         if loaded.len() == MAX_TOOLS {
@@ -101,6 +124,14 @@ pub fn load() {
                 return Err(format!("over {} bytes", FILE_MAX));
             }
             parse(&b, &loaded)
+        });
+        let r = r.and_then(|t| {
+            let n = t.json.len() + 1;
+            if used + n > room {
+                return Err(format!("the tool lines would need {} of the prompt's {} bytes for manifest tools", used + n, room));
+            }
+            used += n;
+            Ok(t)
         });
         match r {
             Ok(t) => {
@@ -141,11 +172,18 @@ fn ty(v: &str) -> Result<Ty, String> {
             let Some(inner) = v.strip_prefix("enum(").and_then(|r| r.strip_suffix(')')) else {
                 return Err(format!("type '{}': number, integer, string, path or enum(a|b|c)", v));
             };
-            let vals: Vec<&'static str> = inner.split('|').map(str::trim).map(leak).collect();
-            if vals.iter().any(|x| x.is_empty() || x.len() > NAME_MAX || x.contains(char::is_whitespace)) {
-                return Err(format!("enum values '{}': one word each, at most {} bytes", inner, NAME_MAX));
+            let vals: Vec<&str> = inner.split('|').map(str::trim).collect();
+            // the grammar ends an enum value at whitespace or '<' (gram::G::step), so a value cannot hold one
+            if vals.iter().any(|x| x.is_empty() || x.len() > NAME_MAX || !x.bytes().all(|c| c.is_ascii_graphic() && c != b'<')) {
+                return Err(format!("enum values '{}': printable ASCII without spaces or '<', at most {} bytes each", inner, NAME_MAX));
             }
-            Ty::Str(Box::leak(vals.into_boxed_slice()))
+            if vals.len() > ENUM_MAX {
+                return Err(format!("{} enum values, at most {}", vals.len(), ENUM_MAX));
+            }
+            if (1..vals.len()).any(|i| vals[..i].contains(&vals[i])) {
+                return Err(format!("enum values '{}': a value twice", inner));
+            }
+            Ty::Str(Box::leak(vals.into_iter().map(leak).collect::<Vec<_>>().into_boxed_slice()))
         }
     })
 }
@@ -265,7 +303,11 @@ fn parse(b: &[u8], loaded: &[Tool]) -> Result<Tool, String> {
     if crate::agent::BUILTIN_SPECS.iter().any(|s| s.0 == name) || loaded.iter().any(|t| t.name == name) {
         return Err(format!("the tool name '{}' is taken", name));
     }
-    let json = leak(&to_json(name, desc, &params));
+    let json = to_json(name, desc, &params);
+    if json.len() > JSON_MAX {
+        return Err(format!("its JSON line is {} bytes, at most {}: shorter descriptions", json.len(), JSON_MAX));
+    }
+    let json = leak(&json);
     let spec: Vec<(&'static str, Ty, bool)> = params.iter().map(|p| (p.0, p.1, p.2)).collect();
     Ok(Tool { name, program: program.unwrap_or(name), effects, params: Box::leak(spec.into_boxed_slice()), json })
 }
@@ -273,7 +315,7 @@ fn parse(b: &[u8], loaded: &[Tool]) -> Result<Tool, String> {
 /// The program's argv for a call: the program, then the values in manifest order. A left-out optional parameter
 /// ends the arguments, so a value after one is an error for the model (positional arguments cannot skip).
 fn argv(t: &Tool, args: &[(&str, &str)]) -> Result<Vec<String>, String> {
-    let mut words = alloc::vec![String::from(t.program)];
+    let mut words = alloc::vec![format!("/bin/{}.wasm", t.program)];
     let mut gap: Option<&str> = None;
     for (p, _, _) in t.params {
         match args.iter().find(|(k, _)| k == p) {
@@ -291,24 +333,29 @@ fn argv(t: &Tool, args: &[(&str, &str)]) -> Result<Vec<String>, String> {
 
 /// Run manifest tool `name` with the call's arguments (validated against its spec by agent::validate).
 /// false = `name` is not a manifest tool.
-pub fn exec<const N: usize>(name: &str, args: &[(&str, &str)], o: &mut SBuf<N>) -> bool {
-    let Some(t) = tools().iter().find(|t| t.name == name) else { return false };
+pub fn exec<const N: usize>(name: &str, args: &[(&str, &str)], o: &mut SBuf<N>) -> Outcome {
+    let Some(t) = tools().iter().find(|t| t.name == name) else { return Outcome::NotManifest };
     let words = match argv(t, args) {
         Ok(w) => w,
         Err(e) => {
             let _ = write!(o, "error: {}", e);
-            return true;
+            return Outcome::Refused;
         }
     };
+    // exactly the declared module: wasm::program would take /bin/NAME (no .wasm) first, or coreutils when it is missing
+    if !crate::fs::entry(&words[0]).is_ok_and(|(dir, _, _)| !dir) {
+        let _ = write!(o, "error: the tool {} needs {}, which is not on the disk", name, words[0]);
+        return Outcome::Refused;
+    }
     if t.effects == Effects::Asks {
         let q = format!("\n[agent] wants to run the tool {} ({}). Proceed?", name, words[1..].join(" "));
         if !crate::shell::confirm(&q) {
             let _ = write!(o, "{}", crate::agent::DECLINED);
-            return true;
+            return Outcome::Declined;
         }
     }
     crate::wasm::tool_argv(&words, o);
-    true
+    Outcome::Ran
 }
 
 /// Boot self-test: a manifest parses into the expected spec and JSON line; malformed ones are refused.
@@ -325,20 +372,27 @@ pub fn selftest() -> bool {
                 \"required\": [\"amount\", \"years\"]}}}",
         Err(_) => false,
     };
-    let bad: [&[u8]; 6] = [
+    let bad: [&[u8]; 9] = [
         b"name=rm\ndescription=x\n",                                                 // a built-in's name
         b"name=Loan\ndescription=x\n",                                               // not a-z first
         b"name=a\ndescription=x\nparam=p float required\n",                          // unknown type
         b"name=a\ndescription=x\nparam=p number optional\nparam=q number required\n", // required after optional
         b"name=a\nparam=p number required\n",                                        // no description
         b"name=a\ndescription=x\ncolour=red\n",                                      // unknown key
+        b"name=a\ndescription=x\nparam=p enum(a|<b) required\n",                     // '<' ends a value in the grammar
+        b"name=a\ndescription=x\nparam=p enum(a|b|a) required\n",                    // a value twice
+        b"name=a\ndescription=x\nparam=p enum(a0|a1|a2|a3|a4|a5|a6|a7|a8|a9|b0|b1|b2|b3|b4|b5|b6|b7|b8|b9|\
+            c0|c1|c2|c3|c4|c5|c6|c7|c8|c9|d0|d1|d2) required\n",                     // 33 values: the mask is a u32
     ];
+    // numbers: the grammar's -?digits[.digits] only
+    let ok3 = ["0", "-12", "5.75", "-0.5"].iter().all(|v| crate::agent::num_form(v))
+        && !["", "-", ".5", "5.", "1e3", "1.2.3", "--1", "inf", "NaN", "+1"].iter().any(|v| crate::agent::num_form(v));
     // argv: values in manifest order, a left-out optional ends them, a value after the gap is refused
     let ok2 = match parse(b"name=t\ndescription=x\nparam=a string required\nparam=b number optional\nparam=c number optional\n", &[]) {
         Ok(t) => argv(&t, &[("c", "3"), ("a", "x y")]).is_err()
-            && argv(&t, &[("a", "x y")]).is_ok_and(|w| w == ["t", "x y"])
-            && argv(&t, &[("c", "3"), ("b", "2"), ("a", "x")]).is_ok_and(|w| w == ["t", "x", "2", "3"]),
+            && argv(&t, &[("a", "x y")]).is_ok_and(|w| w == ["/bin/t.wasm", "x y"])
+            && argv(&t, &[("c", "3"), ("b", "2"), ("a", "x")]).is_ok_and(|w| w == ["/bin/t.wasm", "x", "2", "3"]),
         Err(_) => false,
     };
-    ok1 && ok2 && bad.iter().all(|b| parse(b, &[]).is_err())
+    ok1 && ok2 && ok3 && bad.iter().all(|b| parse(b, &[]).is_err())
 }

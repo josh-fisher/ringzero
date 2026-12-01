@@ -357,7 +357,31 @@ fn build_prefix() -> usize {
     }
     t.push(TEMPLATE_TOOLS_TAIL.as_bytes());
     let _ = write!(t, "\n\n{}<|im_end|>\n", SYSTEM);
+    if t.n == t.b.len() {
+        // SBuf::push cuts silently; tools::load keeps the manifest lines within MANIFEST_ROOM, so this is a bug
+        klog!(b'E', "agent: the boot prefix filled its {} byte buffer and was cut", t.b.len());
+    }
     llm::encode(&t.b[..t.n], toks())
+}
+
+/// Bytes of the boot prefix text without the manifest tools' lines (tools::load checks its budget against it).
+pub(crate) fn prefix_base_len() -> usize {
+    TEMPLATE_TOOLS_HEAD.len() + TOOLS.iter().map(|j| j.len() + 1).sum::<usize>() + TEMPLATE_TOOLS_TAIL.len()
+        + SYSTEM.len() + "\n\n<|im_end|>\n".len()
+}
+
+/// Room in the 32 KiB prefix buffer for the manifest tools' JSON lines. Half of what is left after the built-in
+/// prefix: the other half stays for the compaction summary and the turns that build on the same buffer.
+pub(crate) fn manifest_room() -> usize {
+    (32768usize.saturating_sub(prefix_base_len())) / 2
+}
+
+/// A number value: -?digits[.digits], the form the grammar writes (f64 parsing alone also takes ".5", "5." and "1e3").
+pub(crate) fn num_form(v: &str) -> bool {
+    let d = v.strip_prefix('-').unwrap_or(v);
+    let (int, frac) = d.split_once('.').map_or((d, None), |(a, b)| (a, Some(b)));
+    let digits = |s: &str| !s.is_empty() && s.bytes().all(|c| c.is_ascii_digit());
+    digits(int) && frac.is_none_or(digits) && v.parse::<f64>().is_ok()
 }
 
 /// Boot snapshot cache: the prefilled prefix state on the disk (snap.rs), keyed by model, prefix and engine.
@@ -481,8 +505,7 @@ fn validate<const N: usize>(c: &Call, err: &mut SBuf<N>) -> Option<usize> {
         };
         let bad = match ty {
             Ty::Int => v.parse::<i64>().is_err(),
-            // the grammar's form (no exponent, inf or nan), which parse::<f64> alone would accept
-            Ty::Num => !v.bytes().all(|b| b.is_ascii_digit() || b == b'.' || b == b'-') || v.parse::<f64>().is_err(),
+            Ty::Num => !num_form(v),
             Ty::Str(allowed) => !allowed.is_empty() && !allowed.contains(v),
             Ty::Path | Ty::Setting => false, // fs::check and set_setting give the clearer error
         };
@@ -620,10 +643,11 @@ fn exec<const N: usize>(c: &Call, o: &mut SBuf<N>) -> Outcome {
             let _ = write!(fx, "{}set_setting {}={}", if fx.n > 0 { ", " } else { "" }, k, v);
         }
         // manifest tools (tools.rs): the program runs in the WASI sandbox with the call's values as its arguments
+        // /undo's list gets every call whose program ran (exit 0 or not: it may have changed files before failing),
+        // never a refused or declined one
         name => {
-            if crate::tools::exec(name, &c.args[..c.n], o)
+            if crate::tools::exec(name, &c.args[..c.n], o) == crate::tools::Outcome::Ran
                 && crate::tools::effects(name).is_some_and(|e| e != crate::tools::Effects::None)
-                && !o.as_str().starts_with("NOT RUN")
             {
                 let _ = write!(fx, "{}{}", if fx.n > 0 { ", " } else { "" }, name);
             }

@@ -300,8 +300,10 @@ boot (at most 8 tools, 4 parameters each); a bad one is skipped with a `tools: .
 
 ```
 name=loan
-program=loan                     # /bin/loan.wasm (default: the name)
-effects=none                     # none | writes (low-confidence calls ask) | asks (every call asks y/N)
+# exactly /bin/loan.wasm (default: the name)
+program=loan
+# none | writes (low-confidence calls ask) | asks (every call asks y/N)
+effects=none
 description=Loan and mortgage calculator: the monthly payment and total interest of a fixed-rate loan; ...
 param=amount number required the amount borrowed
 param=rate_percent number required yearly interest rate in percent, e.g. 6.5
@@ -309,7 +311,11 @@ param=years number required length of the loan in years
 param=extra_per_month number optional extra paid every month on top of the payment
 ```
 
-Types: number (decimal, `-?digits[.digits]`), integer, string, path, enum(a|b|c). Only the user installs a tool: the
+Comments are whole lines starting with `#`: a value runs to the end of its line. Types: number (`-?digits[.digits]`),
+integer, string, path, enum(a|b|c) (at most 32 values, printable ASCII without spaces or `<`). A tool's JSON line is at
+most 2048 bytes, and together they fit half of the prefix buffer's room after the built-in prompt; a manifest past
+that is skipped. A missing `/bin/PROGRAM.wasm` makes the call fail (it never runs another program). A WASI program
+cannot rename `/`, `/var` or `/var/lib` either, so it cannot swap in a staged copy of `/var/lib/ringzero`. Only the user installs a tool: the
 agent's file tools refuse `/var/lib/ringzero` and programs can only read it (install with mtools while the guest is
 stopped: `mmd -i disk.img ::/var/lib/ringzero/tools; mcopy -i disk.img loan.tool ::/var/lib/ringzero/tools/`). Each
 tool's JSON line joins the boot prefix (the loan tool: 1917 -> 2091 tokens), so a changed tool set prefills the
