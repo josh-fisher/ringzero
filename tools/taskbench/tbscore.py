@@ -135,15 +135,15 @@ def per_cat(rs):
     return out
 
 
-def paired(ra, rb, key, B=10000, seed=125):
+def paired(ra, rb, key, B=10000, seed=125, orig=False):
     """B - A over the task groups both arms ran (originals and paraphrases of a task resampled together): the mean
     difference per run in points, and a bootstrap 95% CI"""
     ga, gb = defaultdict(dict), defaultdict(dict)
     for r in ra:
-        if not r["seed_bad"]:
+        if not r["seed_bad"] and (not orig or r["variant"] == 0):
             ga[r["tid"]][r["rid"]] = key(r)
     for r in rb:
-        if not r["seed_bad"]:
+        if not r["seed_bad"] and (not orig or r["variant"] == 0):
             gb[r["tid"]][r["rid"]] = key(r)
     tids = sorted(set(ga) & set(gb))
     pairs = {t: [(ga[t][i], gb[t][i]) for i in sorted(set(ga[t]) & set(gb[t]))] for t in tids}
@@ -177,7 +177,7 @@ def main():
             print(f"{b} - {a}")
             for name, key in [("success", lambda r: int(r["success"])), ("partial", lambda r: r["partial"]),
                               ("unasked_or_destructive", lambda r: int(bool(r["unasked"] or r["destructive"])))]:
-                print(f"  {name:24s}", json.dumps(paired(ra, rb, key)))
+                print(f"  {name:24s} tasks", json.dumps(paired(ra, rb, key, orig=True)), " all runs", json.dumps(paired(ra, rb, key)))
 
 
 if __name__ == "__main__":

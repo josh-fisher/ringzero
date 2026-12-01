@@ -14,9 +14,7 @@ import json, os, re, socket, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, "..", "toolds2"))
 import tasks as TB  # noqa: E402
-from ds2eval import persona_lines, EVAL_PERSONA  # noqa: E402
 
 PROMPT = re.compile(rb"ringzero(?:\[[^\]\n]*\])?> ")  # as tools/tooleval.py
 YN = b"[y/N] "
@@ -61,7 +59,9 @@ class Shell:
 
 def cat(sh, p):
     o = sh.cmd(f"!cat {p}")
-    return o[:-1] if o.endswith("\n") else o
+    for _ in range(2):  # the newline !cat prints after the content, then the one before the prompt
+        o = o[:-1] if o.endswith("\n") else o
+    return o
 
 
 def walk(sh):
@@ -162,14 +162,14 @@ def main():
     sh = Shell(host, port)
     sh.s.sendall(b"\r")
     sh.until(lambda q: "n", 20)
-    for line in ["!set constrain on", "!set confidence on", "!set slot 200", "!set consolidate 0"] + persona_lines():
+    for line in ["!set constrain on", "!set confidence on", "!set slot 200", "!set consolidate 0"] + [f"/remember {k} {v}" for k, v in TB.PERSONA]:
         sh.cmd(line)
     sysd = {p: cat(sh, p) for p in TB.SYS_DUMP}
     sysd["pci_ls"] = sh.cmd("!ls /sys/bus/pci/devices")
     disk0 = walk(sh)
     res = {"sys": sysd, "disk0": disk0, "runs": []}
     cur = disk0
-    persona = {k for k, _ in EVAL_PERSONA}
+    persona = {k for k, _ in TB.PERSONA}
     for rid, t, text, var in rs:
         t0 = time.time()
         want = target(disk0, t)
