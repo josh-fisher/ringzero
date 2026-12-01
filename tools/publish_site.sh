@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # no private data on a public page
-if grep -nEi '100\.[0-9]+\.[0-9]+\.[0-9]+|192\.168\.|fedora|tailscale|/Users/|/home/' site/*.html site/*.css; then
+if grep -rnEi --include='*.html' --include='*.css' '100\.[0-9]+\.[0-9]+\.[0-9]+|192\.168\.|fedora|tailscale|/Users/|/home/' site; then
   echo "publish_site: private-looking data above, not publishing" >&2; exit 1
 fi
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT

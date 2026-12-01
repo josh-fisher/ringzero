@@ -181,12 +181,17 @@ wasm-apps: $(DISK)
 # the ISO's MBR disk id, so a second run on the
 # same tree and inputs gives the same bytes. Needs the models (make model, both editions) and KVM (manual vectors;
 # the 2B goes first so pass 1 boots a 6G guest).
+# 0.1.2: the editions ship the systemist tunes (docs/research/SEALED_TEST_012.md) and the goal judge (off by default);
+# beta refuses to build without them. BETA_2B= / BETA_4B= name other agent files (e.g. the stock ones).
 BETA ?= $(BUILD)/beta
+BETA_2B ?= models/systemist-2b-q8_0-v3.asmbin
+BETA_4B ?= models/systemist-4b-q4_0mlp-v4.asmbin
 beta: export SOURCE_DATE_EPOCH ?= $(shell git log -1 --format=%ct 2>/dev/null || echo 1764201600)
 beta:
+	@for f in $(BETA_2B) $(BETA_4B) $(JUDGE); do test -f $$f || { echo "beta: missing $$f"; exit 1; }; done
 	mkdir -p $(BETA)
-	$(MAKE) iso MODEL=2b QUANT=q8 ISO=$(BETA)/ringzero-beta-2b-q8.iso
-	$(MAKE) iso MODEL=4b QUANT=q4 ISO=$(BETA)/ringzero-beta-4b-q4.iso
+	$(MAKE) iso MODEL=2b QUANT=q8 MODEL_FILE=$(BETA_2B) ISO=$(BETA)/ringzero-beta-2b-q8.iso
+	$(MAKE) iso MODEL=4b QUANT=q4 MODEL_FILE=$(BETA_4B) ISO=$(BETA)/ringzero-beta-4b-q4.iso
 	rm -f $(BETA)/disk.img
 	$(MAKE) wasm-apps DISK=$(BETA)/disk.img
 	cd $(BETA) && sha256sum ringzero-beta-4b-q4.iso ringzero-beta-2b-q8.iso disk.img | tee SHA256SUMS
