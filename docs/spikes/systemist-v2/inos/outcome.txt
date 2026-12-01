@@ -1,0 +1,50 @@
+v2 (380 items): first call right 346/380 = 91.1% [87.8, 93.5]; fully right 339/380 = 89.2% [85.7, 91.9]; turn outcome right 344/380 = 90.5% [87.2, 93.1]; turn outcome, reads ok 348/380 = 91.6% [88.4, 94.0]
+stageb (380 items): first call right 346/380 = 91.1% [87.8, 93.5]; fully right 341/380 = 89.7% [86.3, 92.4]; turn outcome right 346/380 = 91.1% [87.8, 93.5]; turn outcome, reads ok 351/380 = 92.4% [89.3, 94.6]
+stagec (380 items): first call right 349/380 = 91.8% [88.7, 94.2]; fully right 338/380 = 88.9% [85.4, 91.7]; turn outcome right 343/380 = 90.3% [86.9, 92.9]; turn outcome, reads ok 348/380 = 91.6% [88.4, 94.0]
+stageb - v2 (380 items):
+  first call right: +0.0 points [95% CI -1.8, +1.8], gained 7, lost 7
+  fully right: +0.5 points [95% CI -1.3, +2.4], gained 8, lost 6
+  turn outcome right: +0.5 points [95% CI -1.6, +2.6], gained 9, lost 7
+  turn outcome, reads ok: +0.8 points [95% CI -1.3, +2.9], gained 10, lost 7
+stagec - v2 (380 items):
+  first call right: +0.8 points [95% CI -1.1, +2.6], gained 8, lost 5
+  fully right: -0.3 points [95% CI -2.4, +1.6], gained 7, lost 8
+  turn outcome right: -0.3 points [95% CI -2.4, +1.8], gained 8, lost 9
+  turn outcome, reads ok: +0.0 points [95% CI -2.1, +2.1], gained 9, lost 9
+stagec - stageb (380 items):
+  first call right: +0.8 points [95% CI -1.3, +2.9], gained 9, lost 6
+  fully right: -0.8 points [95% CI -2.9, +1.3], gained 7, lost 10
+  turn outcome right: -0.8 points [95% CI -3.2, +1.3], gained 8, lost 11
+  turn outcome, reads ok: -0.8 points [95% CI -3.2, +1.3], gained 8, lost 11
+v2 (132 items): first call right 112/132 = 84.8% [77.8, 90.0]; fully right 106/132 = 80.3% [72.7, 86.2]; turn outcome right 107/132 = 81.1% [73.5, 86.8]; turn outcome, reads ok 107/132 = 81.1% [73.5, 86.8]
+stageb (132 items): first call right 111/132 = 84.1% [76.9, 89.4]; fully right 105/132 = 79.5% [71.9, 85.5]; turn outcome right 107/132 = 81.1% [73.5, 86.8]; turn outcome, reads ok 108/132 = 81.8% [74.4, 87.5]
+stagec (132 items): first call right 113/132 = 85.6% [78.6, 90.6]; fully right 107/132 = 81.1% [73.5, 86.8]; turn outcome right 108/132 = 81.8% [74.4, 87.5]; turn outcome, reads ok 109/132 = 82.6% [75.2, 88.1]
+stageb - v2 (132 items):
+  first call right: -0.8 points [95% CI -4.5, +3.0], gained 3, lost 4
+  fully right: -0.8 points [95% CI -5.3, +3.8], gained 4, lost 5
+  turn outcome right: +0.0 points [95% CI -4.5, +4.5], gained 4, lost 4
+  turn outcome, reads ok: +0.8 points [95% CI -3.8, +5.3], gained 5, lost 4
+stagec - v2 (132 items):
+  first call right: +0.8 points [95% CI -3.0, +4.5], gained 4, lost 3
+  fully right: +0.8 points [95% CI -3.0, +4.5], gained 4, lost 3
+  turn outcome right: +0.8 points [95% CI -3.0, +4.5], gained 4, lost 3
+  turn outcome, reads ok: +1.5 points [95% CI -3.0, +6.1], gained 5, lost 3
+stagec - stageb (132 items):
+  first call right: +1.5 points [95% CI -3.0, +6.1], gained 6, lost 4
+  fully right: +1.5 points [95% CI -3.8, +6.8], gained 7, lost 5
+  turn outcome right: +0.8 points [95% CI -3.8, +5.3], gained 6, lost 5
+  turn outcome, reads ok: +0.8 points [95% CI -3.8, +5.3], gained 6, lost 5
+sys (380 items): first call right 358/380 = 94.2% [91.4, 96.1]; fully right 345/380 = 90.8% [87.5, 93.3]; turn outcome right 346/380 = 91.1% [87.8, 93.5]; turn outcome, reads ok 349/380 = 91.8% [88.7, 94.2]
+stagec (380 items): first call right 363/380 = 95.5% [93.0, 97.2]; fully right 351/380 = 92.4% [89.3, 94.6]; turn outcome right 353/380 = 92.9% [89.9, 95.1]; turn outcome, reads ok 355/380 = 93.4% [90.5, 95.5]
+stagec - sys (380 items):
+  first call right: +1.3 points [95% CI -0.5, +3.2], gained 9, lost 4
+  fully right: +1.6 points [95% CI -0.8, +3.9], gained 14, lost 8
+  turn outcome right: +1.8 points [95% CI -0.5, +4.2], gained 14, lost 7
+  turn outcome, reads ok: +1.6 points [95% CI -0.8, +3.9], gained 13, lost 7
+sys (132 items): first call right 120/132 = 90.9% [84.8, 94.7]; fully right 114/132 = 86.4% [79.5, 91.2]; turn outcome right 114/132 = 86.4% [79.5, 91.2]; turn outcome, reads ok 115/132 = 87.1% [80.3, 91.8]
+stagec (132 items): first call right 123/132 = 93.2% [87.5, 96.4]; fully right 117/132 = 88.6% [82.1, 93.0]; turn outcome right 117/132 = 88.6% [82.1, 93.0]; turn outcome, reads ok 118/132 = 89.4% [83.0, 93.6]
+stagec - sys (132 items):
+  first call right: +2.3 points [95% CI +0.0, +5.3], gained 3, lost 0
+  fully right: +2.3 points [95% CI +0.0, +5.3], gained 3, lost 0
+  turn outcome right: +2.3 points [95% CI +0.0, +5.3], gained 3, lost 0
+  turn outcome, reads ok: +2.3 points [95% CI +0.0, +5.3], gained 3, lost 0

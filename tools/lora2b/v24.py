@@ -6,7 +6,7 @@ the 0.1.2 systemist models on EVAL v2 dev fast and hand (never the sealed split,
   v24.py judge-in W RW_OUT              filter the rewrites, read-only judge prompts -> W/ro_in.jsonl
   v24.py build W RW_OUT RO_OUT BASE.jsonl OUT.jsonl [STATS.json]
   v24.py count FILE.jsonl               new records by class and kind
-  v24.py replay LORA.jsonl OUT.jsonl [--k N]   (stage b) the new records of an exported TRAIN v2.4 plus N base records
+  v24.py replay LORA.jsonl OUT.jsonl [--k N] [--all CLS,CLS --train TRAIN.jsonl]   (stages b, c) the new records of an exported TRAIN v2.4 plus N base records
                                         drawn at random (seed 122), to continue the shipped adapter on (N = new count)
 
 Patterns (docs/research/SYSTEMIST_V2.md section 1) and the record families written for them:
@@ -467,9 +467,14 @@ if __name__ == "__main__":
         base = [x for x in rows if not re.match(r"g\d{5}\.", x["id"])]
         k = int(a[a.index("--k") + 1]) if "--k" in a else len(new)
         out = new + random.Random(122).sample(base, k)
+        if "--all" in a:  # stage c: every base answer record of these classes too (stage b wrote on chat and shell asks)
+            cls = set(a[a.index("--all") + 1].split(","))
+            have = {x["id"] for x in out}
+            cl = {x["id"]: x["cls"] for x in v21.load(a[a.index("--train") + 1])}  # the export has no class: TRAIN has
+            out += [x for x in base if x["id"] not in have and x["id"].split(".")[2] == "answer" and cl.get(x["id"]) in cls]
         random.Random(1).shuffle(out)
         v21.dump(out, a[2])
-        print(f"{len(new)} new + {k} base records -> {a[2]}")
+        print(f"{len(new)} new + {len(out) - len(new)} base records -> {a[2]}")
     elif a and a[0] == "count":
         print(json.dumps(Counter(f"{x['cls']} {x['kind']} {x['src']}" for x in v21.load(a[1]) if x["id"].startswith("g")), indent=1))
     else:

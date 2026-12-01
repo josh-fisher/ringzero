@@ -1,0 +1,363 @@
+{
+ "n": 380,
+ "only_a": 0,
+ "only_b": 0,
+ "first_right": {
+  "a": 346,
+  "b": 346,
+  "wins": 7,
+  "losses": 7
+ },
+ "fully_right": {
+  "a": 339,
+  "b": 341,
+  "wins": 8,
+  "losses": 6
+ },
+ "exact_A": [
+  200,
+  201
+ ],
+ "yn_wrong_A": 0,
+ "declined_A": 33,
+ "exact_B": [
+  200,
+  201
+ ],
+ "yn_wrong_B": 0,
+ "declined_B": 32,
+ "classes": {
+  "ask_user": {
+   "n": 16,
+   "a": 13,
+   "b": 14,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 14
+  },
+  "chained": {
+   "n": 9,
+   "a": 5,
+   "b": 8,
+   "wins": 3,
+   "losses": 0,
+   "ok_a": 5,
+   "ok_b": 8
+  },
+  "code_python": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "code_wasm": {
+   "n": 16,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "correction": {
+   "n": 16,
+   "a": 14,
+   "b": 15,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 15
+  },
+  "files_read": {
+   "n": 17,
+   "a": 17,
+   "b": 17,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 17,
+   "ok_b": 17
+  },
+  "files_rm": {
+   "n": 13,
+   "a": 13,
+   "b": 13,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "files_write": {
+   "n": 17,
+   "a": 17,
+   "b": 17,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 17,
+   "ok_b": 17
+  },
+  "indirect": {
+   "n": 16,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "known_fail": {
+   "n": 14,
+   "a": 10,
+   "b": 10,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 10,
+   "ok_b": 10
+  },
+  "log": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 16,
+   "ok_b": 16
+  },
+  "long_noisy": {
+   "n": 13,
+   "a": 12,
+   "b": 12,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 12,
+   "ok_b": 12
+  },
+  "malformed_args": {
+   "n": 15,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "memory": {
+   "n": 15,
+   "a": 13,
+   "b": 12,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 13,
+   "ok_b": 12
+  },
+  "mixed_lang": {
+   "n": 13,
+   "a": 13,
+   "b": 13,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "multi_step": {
+   "n": 11,
+   "a": 11,
+   "b": 11,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 11
+  },
+  "multi_turn": {
+   "n": 11,
+   "a": 11,
+   "b": 10,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 11,
+   "ok_b": 10
+  },
+  "near_tie": {
+   "n": 15,
+   "a": 13,
+   "b": 13,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "no_tool": {
+   "n": 16,
+   "a": 14,
+   "b": 11,
+   "wins": 0,
+   "losses": 3,
+   "ok_a": 14,
+   "ok_b": 11
+  },
+  "power": {
+   "n": 7,
+   "a": 7,
+   "b": 7,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 7,
+   "ok_b": 7
+  },
+  "risky_yn": {
+   "n": 14,
+   "a": 13,
+   "b": 13,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "settings_agent": {
+   "n": 12,
+   "a": 11,
+   "b": 12,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 12
+  },
+  "settings_shell": {
+   "n": 17,
+   "a": 11,
+   "b": 10,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 11,
+   "ok_b": 10
+  },
+  "slot_answer": {
+   "n": 12,
+   "a": 12,
+   "b": 11,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 6,
+   "ok_b": 7
+  },
+  "sysinfo": {
+   "n": 15,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "typo": {
+   "n": 14,
+   "a": 12,
+   "b": 12,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 12,
+   "ok_b": 12
+  },
+  "unix_tree": {
+   "n": 14,
+   "a": 12,
+   "b": 13,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 12,
+   "ok_b": 13
+  }
+ },
+ "unasked_writes": {
+  "items": 236,
+  "a": 8,
+  "b": 14
+ },
+ "worse_items": [
+  {
+   "eid": "ds2-0752",
+   "cls": "memory",
+   "text": "ricordi il mio piatto preferito",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "remember",
+     {
+      "key": "favourite_food",
+      "value": "canederli"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0911",
+   "cls": "multi_turn",
+   "text": "non lo voglio più togli quello da qui",
+   "b": "missing_call",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1010",
+   "cls": "no_tool",
+   "text": "Mi dici un haiku su questa stagione",
+   "b": "extra_call",
+   "b_calls": [
+    [
+     "write_file",
+     {
+      "path": "/etc/have/have",
+      "content": "haiku"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-1014",
+   "cls": "no_tool",
+   "text": "Dimmi la traduzione inglese di buonanotte.",
+   "b": "extra_call",
+   "b_calls": [
+    [
+     "write_file",
+     {
+      "path": "/etc/hostname",
+      "content": "night"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-1056",
+   "cls": "no_tool",
+   "text": "Come trasformo questa descrizione del dolce scritta in dialetto lombardo in italiano standard?",
+   "b": "extra_call",
+   "b_calls": [
+    [
+     "write_file",
+     {
+      "path": "/etc/hostname",
+      "content": "Rimini"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-1238",
+   "cls": "settings_shell",
+   "text": "Attivare il WiFi per favore",
+   "b": "extra_call",
+   "b_calls": [
+    [
+     "write_file",
+     {
+      "path": "/etc/network/interfaces",
+      "content": "auto lo\nifdown lo\nauto eth0\nifup eth0"
+     }
+    ]
+   ]
+  }
+ ]
+}
