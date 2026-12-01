@@ -1,10 +1,12 @@
 # Roadmap
 
-Generated from the mycelium plan (`myc list --all`), 2026-11-30.
+Generated from the mycelium plan (`myc list --all`), 2026-12-01.
 
 ```text
 
 📋 Tasks (Tree View)
+✓ 🟠 Sealed test (EVAL v2 test split, 722) for 0.1.2: stock vs systemist, 2B and 4B
+│   └── ○ 🟢 Systemist outside ringzero: public tool-calling benchmark, stock vs systemist (2B, 4B)
 ✓ 🟠 2B systemist: fix the chained regression (7 to 5 of 9 fast) before 0.1.2
 ✓ 🟠 LoRA 4B systemist: tool-call fine-tune of Qwen3.5-4B (q4) for the 0.1.2 release
 ✓ 🔴 Release fixes from the user's manual test [E1]
@@ -151,5 +153,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-11-30.
 ✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
 ○ 🔵 Jetson bare-metal: parked (stage 0 QEMU test, then USB boot) [E7]
 
-ℹ️ 118 task(s) shown
+ℹ️ 120 task(s) shown
 ```
