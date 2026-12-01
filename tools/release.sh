@@ -9,7 +9,8 @@
 #      hf/ for the runtime repo (ISOs, sums, card, models/ with the shipped .asmbin files and their sums) and one
 #      folder per model repo in hf-models/ (the card from release/hf-models/REPO/, the weights staged in
 #      HF_MODELS/REPO: merged safetensors, config, tokenizer and lora/; docs/research/SEALED_TEST_012.md, T121)
-#   4. prints gh / hf / collection / site commands to run after the checks (boot tests, upgrade test, tooleval)
+#   4. prints gh / hf / collection / site commands to run after the checks (boot tests, upgrade test, tooleval),
+#      also saved as OUT/PUBLISH.txt
 # Env: WASM_DIR (reuse built WASI programs), LOCK (lock file), HF_MODELS (staged weights, default build/hf-models).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -22,7 +23,7 @@ git diff --quiet HEAD -- . ':!.mycelium' || die "uncommitted changes (commit fir
 python3 tools/spec_gen.py --check || die "generated blocks differ from openspec/specs: run tools/spec_gen.py and commit"
 tools/surfaces_check.sh >/dev/null || die "tools/surfaces_check.sh failed"
 HFM=$(realpath "${HF_MODELS:-build/hf-models}")
-REPOS=$(cd release/hf-models && ls -d */ | tr -d /)
+REPOS=$(cd release/hf-models && ls -d */ | tr -d / | sort -r)   # 4B, 2B, judge: the collection order
 for r in $REPOS; do ls "$HFM/$r"/*.safetensors "$HFM/$r/lora/adapter_model.safetensors" >/dev/null 2>&1 \
   || die "no staged weights in $HFM/$r (merged *.safetensors and lora/)"; done
 ASM="models/systemist-4b-q4_0mlp-v4.asmbin models/systemist-2b-q8_0-v3.asmbin models/decider-0.8b-judge-q8_0-v3.asmbin
@@ -50,7 +51,7 @@ done
 cd - >/dev/null
 ls -l "$OUT"; cat "$OUT/SHA256SUMS" "$OUT/hf/models/SHA256SUMS"; du -shL "$OUT"/hf-models/*
 
-cat <<EOF
+cat <<EOF | tee "$OUT/PUBLISH.txt"
 
 release: $OUT ready for $V ($(git rev-parse --short HEAD)). Before publishing: INFO.md "Releases" checks.
 Publish (from this checkout, after review):
