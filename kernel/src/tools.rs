@@ -355,6 +355,13 @@ pub fn exec<const N: usize>(name: &str, args: &[(&str, &str)], o: &mut SBuf<N>) 
         }
     }
     crate::wasm::tool_argv(&words, o);
+    // agent::ask reads a result that starts with "NOT RUN" as the user's no: the program's own text must not
+    if o.as_str().starts_with("NOT RUN") {
+        let s = String::from(o.as_str());
+        o.clear();
+        o.push(b"(program output) ");
+        o.push(s.as_bytes());
+    }
     Outcome::Ran
 }
 

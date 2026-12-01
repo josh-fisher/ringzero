@@ -9,6 +9,12 @@
       (delete_note: asks at margin 1.00, no keeps the file, y deletes it), the argv gap rule (selftest),
       write_file and a program's touch into /var/lib/ringzero/tools refused
 - [ ] 2.4 tooleval and sealed-test runs with a manifest installed (does an extra tool change the built-in calls?)
+## 2b. Review (CodeRabbit on PR #1)
+- [x] exact /bin/PROGRAM.wasm and a missing-module error; JSON line and total prompt budget; number form;
+      enum characters, at most 32 values, no duplicates; /undo list from tools::Outcome; INFO example comments
+- [x] WASI rename refuses /, /var and /var/lib (staged-copy swap of /var/lib/ringzero)
+- [x] program output that starts with "NOT RUN" gets "(program output) " (manifest tools)
+- [ ] ask's decline detection from a structured outcome for every tool: separate issue (pre-existing, all tools)
 ## 3. Docs
 - [x] 3.1 agent-tools delta spec, INFO.md programs section
 - [ ] 3.2 MANUAL.md, README.md, ARCHITECTURE.md, site, /help (a command to list the loaded tools)

@@ -9,7 +9,7 @@ Source: kernel/src/tools.rs load; kernel/src/main.rs kmain
 - **THEN** the boot log has `tools: loan from /var/lib/ringzero/tools/loan.tool: /bin/loan.wasm, 4 parameters, effects None` and `agent: system prompt + 19 tools (1 from manifests)`
 
 ### Requirement: Manifest format
-A manifest SHALL be `key=value` lines and `#` comments with the keys name (a-z first, then a-z, 0-9 or _, at most 24 bytes), program (default: the name), description (required, at most 400 bytes), effects (none, writes or asks; default none) and param. A param line SHALL be `NAME TYPE required|optional DESCRIPTION` with TYPE number, integer, string, path or enum(a|b|c); at most 4, required ones first.
+A manifest SHALL be `key=value` lines and whole-line `#` comments with the keys name (a-z first, then a-z, 0-9 or _, at most 24 bytes), program (default: the name), description (required, at most 400 bytes), effects (none, writes or asks; default none) and param: `NAME TYPE required|optional DESCRIPTION`, TYPE number, integer, string, path or enum(a|b|c) (at most 32 distinct values without spaces or '<'); at most 4, required first.
 Source: kernel/src/tools.rs parse, ident, ty, word
 
 #### Scenario: The loan manifest
@@ -23,6 +23,14 @@ Source: kernel/src/tools.rs load, parse
 #### Scenario: An unknown type
 - **WHEN** a manifest declares `param=x float required`
 - **THEN** the boot log has `tools: /var/lib/ringzero/tools/broken.tool skipped: line 3: type 'float': ...` and the other tools load
+
+### Requirement: Manifest tools fit the prompt buffer
+A manifest tool's JSON line SHALL be at most 2048 bytes, and all of them together SHALL fit half of the 32 KiB prefix buffer's room after the built-in prompt; a manifest past either limit SHALL be skipped with a `tools: PATH skipped: ...` line, so no schema, the template tail or the system prompt is ever cut.
+Source: kernel/src/tools.rs load, parse, JSON_MAX; kernel/src/agent.rs manifest_room, build_prefix
+
+#### Scenario: Too many long manifests
+- **WHEN** the manifests' JSON lines together exceed the room
+- **THEN** the boot log has `tools: PATH skipped: the tool lines would need ...` for each one past it and the prompt is complete
 
 ### Requirement: Manifest tools in the prompt and the grammar
 Each loaded manifest tool SHALL be a JSON line in the system prompt's tool list, in the layout of the built-in ones: number parameters as "number", integer as "integer", the others as "string", enum values as "enum", the required ones in "required". The grammar and the call validation SHALL use the same tool table.
@@ -41,8 +49,12 @@ Source: kernel/src/gram.rs G::step; kernel/src/agent.rs validate
 - **THEN** the call is `loan(amount=450000, rate_percent=5.75, years=25, extra_per_month=300)`
 
 ### Requirement: Manifest tools run in the WASI sandbox
-A call of a manifest tool SHALL run `/bin/PROGRAM.wasm` with the call's values as its arguments in manifest order, with the time budget, output budget and result line of run_wasm.
+A call of a manifest tool SHALL run exactly `/bin/PROGRAM.wasm` with the call's values as its arguments in manifest order, with the time budget, output budget and result line of run_wasm. A missing module SHALL return an error to the model and run no other program. Output that starts with "NOT RUN" SHALL get the prefix "(program output) ", so it never reads as the user's no.
 Source: kernel/src/tools.rs exec, argv; kernel/src/wasm.rs tool_argv, report
+
+#### Scenario: The program is missing
+- **WHEN** the manifest dice is installed without `/bin/dice.wasm` and the agent calls `dice(sides=6)`
+- **THEN** the result is `error: the tool dice needs /bin/dice.wasm, which is not on the disk`
 
 #### Scenario: Optional parameter left out
 - **WHEN** the user asks for the monthly payment of a 300,000 loan at 6.5% over 30 years
@@ -69,9 +81,13 @@ Source: kernel/src/agent.rs fx, asks, ask_low, exec; kernel/src/tools.rs exec
 - **THEN** the shell asks `the agent is not sure about this call. Run it?` while a loan call runs with the low-confidence notice
 
 ### Requirement: Only the user installs a tool
-The manifests SHALL be read only from `/var/lib/ringzero/tools`, which the agent's write_file, mkdir and rm refuse and WASI programs can only read, so neither the model nor a program can add a tool or change its description.
-Source: kernel/src/tools.rs DIR; kernel/src/agent.rs fs_tool; kernel/src/wasm.rs (T55 read-only data)
+The manifests SHALL be read only from `/var/lib/ringzero/tools`, which the agent's write_file, mkdir and rm refuse and WASI programs can only read. A WASI rename SHALL also refuse `/`, `/var` and `/var/lib` as source or target, so a program cannot swap in a staged copy of `/var/lib/ringzero`.
+Source: kernel/src/tools.rs DIR; kernel/src/agent.rs fs_tool; kernel/src/wasm.rs data_ro, data_tree, path_rename
 
 #### Scenario: The agent tries to install a tool
 - **WHEN** the user asks the agent to create `/var/lib/ringzero/tools/evil.tool`
 - **THEN** write_file returns `permission denied: ringzero's own data (use remember and forget)` and `!run touch` on the same path fails with Permission denied
+
+#### Scenario: A program renames /var
+- **WHEN** the user runs `!run mv /var /x`
+- **THEN** mv fails with Permission denied and /var/lib/ringzero is unchanged
