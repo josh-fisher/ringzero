@@ -6,15 +6,15 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-01.
 
 📋 Tasks (Tree View)
 ✓ 🟠 Memory: index-time question keys + Instruct query prefix + BM25 RRF
-○ 🟠 Multi-step end-to-end task benchmark, judged on the final disk state
-│   ├── ✓ 🟠 Systemist v2: on-policy data from eval failures (chained, ask_user, unasked writes), retrain 2B and 4B [blocked by T125]
-│   │   └── ○ 🟢 Systemist data round: near-miss declines and no-call variants (with SFT control)
-│   └── ○ 🟠 Spike: gate before the turn + intent field + nullable args (no retrain) [blocked by T125]
+✓ 🟠 Multi-step end-to-end task benchmark, judged on the final disk state
+│   ├── ○ 🟠 Systemist v2: on-policy data from eval failures (chained, ask_user, unasked writes), retrain 2B and 4B
+│   │   └── ○ 🟢 Systemist data round: near-miss declines and no-call variants (with SFT control) [blocked by T122]
+│   └── ○ 🟠 Spike: gate before the turn + intent field + nullable args (no retrain)
 ✓ 🟠 Settings survive an upgrade (persist !set values as a file)
 ✓ 🟠 Memory recall: LLM rerank of the top-k embedder hits (spike)
 ✓ 🟠 Prepare the 0.1.2 release package (no publishing)
 ✓ 🟠 Sealed test (EVAL v2 test split, 722) for 0.1.2: stock vs systemist, 2B and 4B
-│   └── ○ 🟢 Systemist outside ringzero: public tool-calling benchmark, stock vs systemist (2B, 4B)
+│   └── ✓ 🟢 Systemist outside ringzero: public tool-calling benchmark, stock vs systemist (2B, 4B)
 ✓ 🟠 2B systemist: fix the chained regression (7 to 5 of 9 fast) before 0.1.2
 ✓ 🟠 LoRA 4B systemist: tool-call fine-tune of Qwen3.5-4B (q4) for the 0.1.2 release
 ✓ 🔴 Release fixes from the user's manual test [E1]
