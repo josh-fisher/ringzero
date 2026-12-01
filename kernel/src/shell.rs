@@ -613,8 +613,9 @@ pub fn set_setting<const N: usize>(key: &str, val: &str, o: &mut SBuf<N>) -> boo
             false
         }
     };
-    if ok {
+    if ok && !crate::setfile::loading() {
         crate::log::record(b'I', o.as_str());
+        crate::setfile::changed(key); // T124
     }
     ok
 }

@@ -118,7 +118,7 @@ Source: kernel/src/agent.rs TOOLS, SPECS, AGENT_KEYS, exec; kernel/src/gram.rs s
 - **THEN** validation refuses the call and confidence does not change
 
 ### Requirement: Settings survive hibernation only in part
-A resumed hibernation image SHALL restore temperature, think, constrain, compact, color, rounds, the compaction count, the transcript and the snapshot pool cap; every other setting SHALL start at its default on each boot. An image written before color was saved (extra version 1) SHALL still resume, with color on, and one written before rounds was saved (extra version 2) SHALL resume with the build default of rounds.
+A resumed hibernation image SHALL restore temperature, think, constrain, compact, color, rounds, the compaction count, the transcript and the snapshot pool cap; the other settings SHALL start at their defaults. An image written before color was saved (extra version 1) SHALL still resume, with color on, and one written before rounds was saved (extra version 2) SHALL resume with the build default of rounds.
 Source: kernel/src/hib.rs key, apply, XVER; kernel/src/snap.rs hib_save, txt
 
 #### Scenario: Keyboard after resume
@@ -225,3 +225,27 @@ Source: kernel/src/shell.rs set_setting; kernel/src/judge.rs ON
 #### Scenario: On without the module
 - **WHEN** the ISO has no judge module and the user types `!set judge on`
 - **THEN** the shell prints `judge = on, but no judge model is loaded (judge.asmbin)` and turns run as with judge off
+
+### Requirement: Settings file written
+Every applied change of temperature, think, compact, constrain, color or rounds (from `!set`, its shortcuts or the agent's set_setting) SHALL write all six to `/var/lib/ringzero/settings`, a comment line then one `key=value` line each, by writing `settings.new` there and renaming it over `settings`. Changes of the other settings SHALL not write the file.
+Source: kernel/src/setfile.rs KEYS, changed; kernel/src/shell.rs set_setting
+
+#### Scenario: File after a change
+- **WHEN** the user types `!set rounds 5`
+- **THEN** `!cat /var/lib/ringzero/settings` shows `rounds=5` and the five other saved settings
+
+### Requirement: Settings file loaded
+A boot that resumes no hibernation image (none, or a key that differs, as after an upgrade) SHALL apply the settings file (`settings.new` if `settings` is missing) through set_setting; an unknown key or a refused value SHALL be skipped with one `settings: ... skipped` log line. The boot logs `settings: N values loaded from <path>`, or `settings: no /var/lib/ringzero/settings, defaults`.
+Source: kernel/src/setfile.rs load; kernel/src/hib.rs boot
+
+#### Scenario: Upgrade keeps the settings
+- **WHEN** the user types `!set temperature 0.7` and `!set rounds 5`, powers off, and boots a newer kernel that does not resume the image
+- **THEN** the log has `settings: 6 values loaded from /var/lib/ringzero/settings` and temperature is 0.7, rounds 5
+
+#### Scenario: Bad line skipped
+- **WHEN** the file has `rounds=99` and `cores=2` and the boot resumes no image
+- **THEN** both lines are skipped with a log line each, rounds keeps its default and the other values load
+
+#### Scenario: No file
+- **WHEN** the disk has no settings file and the boot resumes no image
+- **THEN** the log has `settings: no /var/lib/ringzero/settings, defaults` and every setting has its default

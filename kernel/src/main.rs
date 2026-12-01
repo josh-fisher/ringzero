@@ -31,6 +31,7 @@ mod memidx;
 mod memrank; // T72 design A ranking rules
 mod mstore;
 mod q4test;
+mod setfile; // T124 /var/lib/ringzero/settings
 mod shell;
 mod smp;
 mod snap;
