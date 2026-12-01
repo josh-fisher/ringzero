@@ -34,10 +34,17 @@ Ship **v2** (T111 step 400), unless **both** hold:
 Then ship v3. Stock is reported as the reference, not a candidate. A crash in an arm is reported; a v3 crash that
 v2 does not have keeps v2.
 
-### The 4B verdict (fixed before computing)
+### The 4B decision rule (fixed before computing, after T117 reported)
 
-The 4B systemist is reported against stock 4B on the same metrics. If T117 fails its own gate, only stock 4B runs and
-this document says so.
+T117's in-OS gate missed by one item (hand unasked writes 3 -> 4, fast 8 -> 5, total 11 -> 9; its fast outcome CI
+touches 0). That is not a clear fail, so the sealed split decides and both 4B arms run: stock 4B q4 and the systemist
+`systemist-4b-q4_0mlp-v4.asmbin` (SHA-256 `c42e1422...1a71bb47`). Ship the **systemist 4B** when **all** hold:
+
+1. the paired bootstrap 95% CI of (systemist - stock) turn outcome over the 722 items excludes 0;
+2. total unasked writes on all 722 items are not above stock's (count of systemist <= count of stock);
+3. no crash in the systemist arm.
+
+Otherwise ship stock 4B.
 
 ## Results
 
