@@ -1,0 +1,6045 @@
+{
+ "k": 3,
+ "t": 0.8,
+ "rows": [
+  {
+   "q": "come si chiama il mio animale domestico?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1705040,
+   "tok": 107,
+   "pick": 2,
+   "top": [
+    "m40",
+    "m11",
+    "m108"
+   ],
+   "p": [
+    0.04,
+    0.009,
+    0.951,
+    0.0
+   ]
+  },
+  {
+   "q": "how much disk space is left on my home partition?",
+   "cls": "para",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1796068,
+   "tok": 116,
+   "pick": 1,
+   "top": [
+    "m46",
+    "m119",
+    "m16"
+   ],
+   "p": [
+    0.349,
+    0.646,
+    0.003,
+    0.002
+   ]
+  },
+  {
+   "q": "quanta memoria libera aveva la macchina?",
+   "cls": "para",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2061399,
+   "tok": 126,
+   "pick": 2,
+   "top": [
+    "m28",
+    "m5",
+    "m53"
+   ],
+   "p": [
+    0.082,
+    0.218,
+    0.699,
+    0.001
+   ]
+  },
+  {
+   "q": "when do I have to pay the electricity bill?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1818118,
+   "tok": 109,
+   "pick": 1,
+   "top": [
+    "m7",
+    "m71",
+    "m70"
+   ],
+   "p": [
+    0.01,
+    0.989,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "which javascript package manager should you use for me?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2744129,
+   "tok": 169,
+   "pick": 0,
+   "top": [
+    "m8",
+    "f:/demo/hello.js#0",
+    "m17"
+   ],
+   "p": [
+    0.738,
+    0.178,
+    0.045,
+    0.039
+   ]
+  },
+  {
+   "q": "what CPU does this machine have?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2014716,
+   "tok": 124,
+   "pick": 1,
+   "top": [
+    "m23",
+    "m53",
+    "m28"
+   ],
+   "p": [
+    0.05,
+    0.94,
+    0.005,
+    0.004
+   ]
+  },
+  {
+   "q": "quando ho la riunione settimanale col cliente?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1744189,
+   "tok": 113,
+   "pick": 1,
+   "top": [
+    "m12",
+    "m37",
+    "m86"
+   ],
+   "p": [
+    0.004,
+    0.995,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "is the web server installed?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1771730,
+   "tok": 113,
+   "pick": 1,
+   "top": [
+    "m10",
+    "m63",
+    "m16"
+   ],
+   "p": [
+    0.411,
+    0.582,
+    0.005,
+    0.002
+   ]
+  },
+  {
+   "q": "che tipo di risposte preferisco?",
+   "cls": "hub",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1731659,
+   "tok": 112,
+   "pick": 1,
+   "top": [
+    "m1",
+    "m15",
+    "m42"
+   ],
+   "p": [
+    0.133,
+    0.566,
+    0.258,
+    0.043
+   ]
+  },
+  {
+   "q": "where is the wifi password stored?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1987697,
+   "tok": 121,
+   "pick": 1,
+   "top": [
+    "m35",
+    "m17",
+    "m18"
+   ],
+   "p": [
+    0.004,
+    0.994,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "quando e' il compleanno dell'utente?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1498986,
+   "tok": 95,
+   "pick": 1,
+   "top": [
+    "m20",
+    "m25",
+    "m96"
+   ],
+   "p": [
+    0.054,
+    0.944,
+    0.001,
+    0.001
+   ]
+  },
+  {
+   "q": "how are my files backed up?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1916213,
+   "tok": 117,
+   "pick": 1,
+   "top": [
+    "m22",
+    "m9",
+    "m17"
+   ],
+   "p": [
+    0.015,
+    0.983,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "is the network connection working?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1858044,
+   "tok": 114,
+   "pick": 1,
+   "top": [
+    "m30",
+    "m16",
+    "m39"
+   ],
+   "p": [
+    0.003,
+    0.997,
+    0.0,
+    0.001
+   ]
+  },
+  {
+   "q": "che stampante ho in ufficio?",
+   "cls": "para",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2294430,
+   "tok": 137,
+   "pick": 1,
+   "top": [
+    "f:/home/stampante.txt#0",
+    "m121",
+    "m53"
+   ],
+   "p": [
+    0.006,
+    0.992,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "what should I remember to do about the car?",
+   "cls": "raw",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1834446,
+   "tok": 118,
+   "pick": 1,
+   "top": [
+    "m32",
+    "f:/home/todo.md#0",
+    "m57"
+   ],
+   "p": [
+    0.023,
+    0.976,
+    0.001,
+    0.001
+   ]
+  },
+  {
+   "q": "HL-L2350DW",
+   "cls": "exact",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2023950,
+   "tok": 130,
+   "pick": 1,
+   "top": [
+    "f:/home/stampante.txt#0",
+    "m120",
+    "m62"
+   ],
+   "p": [
+    0.105,
+    0.86,
+    0.014,
+    0.021
+   ]
+  },
+  {
+   "q": "restic Backblaze",
+   "cls": "exact",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1846437,
+   "tok": 115,
+   "pick": 1,
+   "top": [
+    "m22",
+    "m17",
+    "m9"
+   ],
+   "p": [
+    0.182,
+    0.549,
+    0.088,
+    0.18
+   ]
+  },
+  {
+   "q": "notes/todo.md",
+   "cls": "exact",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2274546,
+   "tok": 142,
+   "pick": 2,
+   "top": [
+    "m42",
+    "f:/home/todo.md#0",
+    "f:/notes/idee.md#0"
+   ],
+   "p": [
+    0.292,
+    0.113,
+    0.385,
+    0.21
+   ]
+  },
+  {
+   "q": "casa-wifi",
+   "cls": "exact",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1950313,
+   "tok": 120,
+   "pick": 1,
+   "top": [
+    "m35",
+    "m18",
+    "m47"
+   ],
+   "p": [
+    0.019,
+    0.968,
+    0.003,
+    0.01
+   ]
+  },
+  {
+   "q": "JLPT",
+   "cls": "exact",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1916807,
+   "tok": 109,
+   "pick": 0,
+   "top": [
+    "m36",
+    "m54",
+    "m72"
+   ],
+   "p": [
+    0.438,
+    0.094,
+    0.079,
+    0.389
+   ]
+  },
+  {
+   "q": "come si chiama il mio gatto?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1687507,
+   "tok": 106,
+   "pick": 2,
+   "top": [
+    "m108",
+    "m11",
+    "m40"
+   ],
+   "p": [
+    0.1,
+    0.032,
+    0.868,
+    0.0
+   ]
+  },
+  {
+   "q": "come si chiama mio fratello?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1635239,
+   "tok": 97,
+   "pick": 1,
+   "top": [
+    "m41",
+    "m111",
+    "m40"
+   ],
+   "p": [
+    0.012,
+    0.987,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "come si chiama la mia ragazza?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1708613,
+   "tok": 107,
+   "pick": 1,
+   "top": [
+    "m25",
+    "m40",
+    "m0"
+   ],
+   "p": [
+    0.312,
+    0.664,
+    0.024,
+    0.0
+   ]
+  },
+  {
+   "q": "qual e' il mio colore preferito?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1391796,
+   "tok": 88,
+   "pick": 1,
+   "top": [
+    "m43",
+    "m26",
+    "m52"
+   ],
+   "p": [
+    0.006,
+    0.992,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "che lavoro faccio?",
+   "cls": "raw",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 1850877,
+   "tok": 114,
+   "pick": 3,
+   "top": [
+    "m44",
+    "m42",
+    "m117"
+   ],
+   "p": [
+    0.308,
+    0.062,
+    0.313,
+    0.317
+   ]
+  },
+  {
+   "q": "in che citta' vivo?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1422693,
+   "tok": 92,
+   "pick": 1,
+   "top": [
+    "m45",
+    "m112",
+    "m0"
+   ],
+   "p": [
+    0.029,
+    0.97,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "how much free space is left on the ringzero disk?",
+   "cls": "para",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2441260,
+   "tok": 150,
+   "pick": 0,
+   "top": [
+    "man:What ringzero is",
+    "f:/etc/hostname#0",
+    "f:/etc/os-release#0"
+   ],
+   "p": [
+    0.997,
+    0.002,
+    0.0,
+    0.001
+   ]
+  },
+  {
+   "q": "what router do I have?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1952542,
+   "tok": 119,
+   "pick": 1,
+   "top": [
+    "m47",
+    "m27",
+    "f:/home/todo.md#0"
+   ],
+   "p": [
+    0.108,
+    0.704,
+    0.187,
+    0.001
+   ]
+  },
+  {
+   "q": "come faccio il caffe' a casa?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2059501,
+   "tok": 124,
+   "pick": 1,
+   "top": [
+    "m48",
+    "m21",
+    "f:/notes/spesa.txt#0"
+   ],
+   "p": [
+    0.149,
+    0.492,
+    0.326,
+    0.033
+   ]
+  },
+  {
+   "q": "what did the stats script print last time?",
+   "cls": "para",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2415779,
+   "tok": 152,
+   "pick": 0,
+   "top": [
+    "f:/demo/stats.py#0",
+    "m16",
+    "m5"
+   ],
+   "p": [
+    0.968,
+    0.012,
+    0.005,
+    0.015
+   ]
+  },
+  {
+   "q": "come si chiama il mio medico?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1692551,
+   "tok": 107,
+   "pick": 0,
+   "top": [
+    "m50",
+    "m37",
+    "m109"
+   ],
+   "p": [
+    0.585,
+    0.346,
+    0.041,
+    0.028
+   ]
+  },
+  {
+   "q": "quando riceve il medico?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1691994,
+   "tok": 106,
+   "pick": 1,
+   "top": [
+    "m37",
+    "m50",
+    "m109"
+   ],
+   "p": [
+    0.015,
+    0.983,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "dove porto Pixel dal veterinario?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2243175,
+   "tok": 137,
+   "pick": 3,
+   "top": [
+    "m51",
+    "m11",
+    "f:/notes/todo.txt#0"
+   ],
+   "p": [
+    0.021,
+    0.007,
+    0.002,
+    0.97
+   ]
+  },
+  {
+   "q": "which language do I like to code in?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1477430,
+   "tok": 96,
+   "pick": 1,
+   "top": [
+    "m52",
+    "m8",
+    "m26"
+   ],
+   "p": [
+    0.03,
+    0.968,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "che portatile ho?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1689953,
+   "tok": 105,
+   "pick": 1,
+   "top": [
+    "m53",
+    "m56",
+    "m55"
+   ],
+   "p": [
+    0.064,
+    0.934,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "did we change the keyboard layout?",
+   "cls": "para",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2359204,
+   "tok": 147,
+   "pick": 1,
+   "top": [
+    "man:Keyboard layout",
+    "m54",
+    "m26"
+   ],
+   "p": [
+    0.028,
+    0.918,
+    0.055,
+    0.0
+   ]
+  },
+  {
+   "q": "X1 Carbon",
+   "cls": "exact",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2539732,
+   "tok": 157,
+   "pick": 0,
+   "top": [
+    "m53",
+    "f:/home/ricetta_carbonara.txt#0",
+    "m57"
+   ],
+   "p": [
+    0.641,
+    0.159,
+    0.181,
+    0.019
+   ]
+  },
+  {
+   "q": "FritzBox",
+   "cls": "exact",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1842057,
+   "tok": 115,
+   "pick": 0,
+   "top": [
+    "m47",
+    "m3",
+    "m35"
+   ],
+   "p": [
+    0.309,
+    0.223,
+    0.199,
+    0.269
+   ]
+  },
+  {
+   "q": "how is my partner called?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1464740,
+   "tok": 93,
+   "pick": 1,
+   "top": [
+    "m25",
+    "f:/etc/hostname#0",
+    "m108"
+   ],
+   "p": [
+    0.006,
+    0.993,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "when is our anniversary?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1387093,
+   "tok": 90,
+   "pick": 1,
+   "top": [
+    "m25",
+    "m20",
+    "m84"
+   ],
+   "p": [
+    0.007,
+    0.991,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "quando vado in palestra?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1906617,
+   "tok": 119,
+   "pick": 1,
+   "top": [
+    "m29",
+    "m72",
+    "m12"
+   ],
+   "p": [
+    0.013,
+    0.987,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "how do I reach the Fedora server?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1821553,
+   "tok": 117,
+   "pick": 1,
+   "top": [
+    "m3",
+    "m2",
+    "m47"
+   ],
+   "p": [
+    0.008,
+    0.99,
+    0.001,
+    0.001
+   ]
+  },
+  {
+   "q": "do I have a certificate to renew?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2308990,
+   "tok": 138,
+   "pick": 2,
+   "top": [
+    "m6",
+    "f:/notes/todo.txt#0",
+    "m61"
+   ],
+   "p": [
+    0.034,
+    0.135,
+    0.826,
+    0.004
+   ]
+  },
+  {
+   "q": "what do I listen to when I need to focus?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2018829,
+   "tok": 124,
+   "pick": 1,
+   "top": [
+    "m33",
+    "m42",
+    "m72"
+   ],
+   "p": [
+    0.001,
+    0.998,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "che editor uso?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1693356,
+   "tok": 104,
+   "pick": 1,
+   "top": [
+    "m26",
+    "m2",
+    "m17"
+   ],
+   "p": [
+    0.042,
+    0.92,
+    0.024,
+    0.014
+   ]
+  },
+  {
+   "q": "come faccio a ibernare?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2536188,
+   "tok": 153,
+   "pick": 1,
+   "top": [
+    "man:Hibernation",
+    "m35",
+    "m125"
+   ],
+   "p": [
+    0.24,
+    0.742,
+    0.012,
+    0.006
+   ]
+  },
+  {
+   "q": "how do I save the session to disk before turning off?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2460852,
+   "tok": 152,
+   "pick": 1,
+   "top": [
+    "man:Hibernation",
+    "m35",
+    "m17"
+   ],
+   "p": [
+    0.004,
+    0.996,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "come torno indietro di due turni?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2478707,
+   "tok": 152,
+   "pick": 1,
+   "top": [
+    "man:Undo and redo a turn",
+    "m15",
+    "m83"
+   ],
+   "p": [
+    0.015,
+    0.965,
+    0.019,
+    0.001
+   ]
+  },
+  {
+   "q": "how do I switch the keyboard to Italian?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2415442,
+   "tok": 149,
+   "pick": 1,
+   "top": [
+    "man:Keyboard layout",
+    "m54",
+    "m26"
+   ],
+   "p": [
+    0.011,
+    0.987,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "come eseguo uno script python?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2944327,
+   "tok": 187,
+   "pick": 1,
+   "top": [
+    "man:Running Python",
+    "m8",
+    "f:/demo/stats.py#0"
+   ],
+   "p": [
+    0.199,
+    0.772,
+    0.026,
+    0.004
+   ]
+  },
+  {
+   "q": "how do I run a wasm program?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3395918,
+   "tok": 213,
+   "pick": 1,
+   "top": [
+    "man:Running WASI programs",
+    "f:/demo/hello.js#0",
+    "m31"
+   ],
+   "p": [
+    0.055,
+    0.746,
+    0.157,
+    0.041
+   ]
+  },
+  {
+   "q": "quali programmi sono installati?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3510032,
+   "tok": 218,
+   "pick": 1,
+   "top": [
+    "man:Programs in /bin",
+    "f:/demo/data.json#0",
+    "m38"
+   ],
+   "p": [
+    0.006,
+    0.994,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "how do I query a sqlite database?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3836654,
+   "tok": 235,
+   "pick": 1,
+   "top": [
+    "man:SQLite, Lua, JavaScript, jq and the editor",
+    "f:/demo/people.csv#r4",
+    "f:/demo/data.json#0"
+   ],
+   "p": [
+    0.01,
+    0.987,
+    0.001,
+    0.002
+   ]
+  },
+  {
+   "q": "come cambio la temperatura?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2118550,
+   "tok": 132,
+   "pick": 1,
+   "top": [
+    "man:Settings",
+    "m56",
+    "m26"
+   ],
+   "p": [
+    0.101,
+    0.896,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "how do I see the kernel log?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2396624,
+   "tok": 152,
+   "pick": 1,
+   "top": [
+    "man:Kernel log",
+    "m13",
+    "m77"
+   ],
+   "p": [
+    0.007,
+    0.992,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "perche' mi chiede Run it y/N?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2693708,
+   "tok": 167,
+   "pick": 1,
+   "top": [
+    "m31",
+    "m131",
+    "f:/demo/hello.js#0"
+   ],
+   "p": [
+    0.255,
+    0.416,
+    0.327,
+    0.002
+   ]
+  },
+  {
+   "q": "how do I turn off the memory slot?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1879863,
+   "tok": 123,
+   "pick": 0,
+   "top": [
+    "man:Memory slot and consolidation",
+    "m35"
+   ],
+   "p": [
+    0.852,
+    0.106,
+    0.042
+   ]
+  },
+  {
+   "q": "come cerco nei miei file?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2296333,
+   "tok": 145,
+   "pick": 1,
+   "top": [
+    "man:Memory index and search",
+    "m42",
+    "m17"
+   ],
+   "p": [
+    0.447,
+    0.449,
+    0.085,
+    0.019
+   ]
+  },
+  {
+   "q": "how full is the context?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3544208,
+   "tok": 224,
+   "pick": 1,
+   "top": [
+    "man:Context size and compaction",
+    "m77",
+    "f:/demo/data.json#0"
+   ],
+   "p": [
+    0.352,
+    0.495,
+    0.108,
+    0.044
+   ]
+  },
+  {
+   "q": "come ricomincio una nuova conversazione?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2247608,
+   "tok": 134,
+   "pick": 1,
+   "top": [
+    "man:New conversation",
+    "m54",
+    "m15"
+   ],
+   "p": [
+    0.144,
+    0.807,
+    0.044,
+    0.004
+   ]
+  },
+  {
+   "q": "how do I create a folder?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2321718,
+   "tok": 135,
+   "pick": 1,
+   "top": [
+    "man:Writing and deleting files",
+    "m34",
+    "m119"
+   ],
+   "p": [
+    0.016,
+    0.981,
+    0.003,
+    0.0
+   ]
+  },
+  {
+   "q": "how many tokens per second does it do?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3431111,
+   "tok": 215,
+   "pick": 1,
+   "top": [
+    "man:Speed and benchmarks",
+    "f:/demo/data.json#0",
+    "m16"
+   ],
+   "p": [
+    0.045,
+    0.955,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "what model runs this OS?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 3158734,
+   "tok": 193,
+   "pick": 0,
+   "top": [
+    "m13",
+    "f:/demo/data.json#0",
+    "f:/etc/os-release#0"
+   ],
+   "p": [
+    0.616,
+    0.259,
+    0.096,
+    0.029
+   ]
+  },
+  {
+   "q": "come faccio a fargli dimenticare una cosa?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2311426,
+   "tok": 146,
+   "pick": 0,
+   "top": [
+    "man:Saved facts",
+    "m42",
+    "m122"
+   ],
+   "p": [
+    0.729,
+    0.08,
+    0.011,
+    0.18
+   ]
+  },
+  {
+   "q": "how many tool calls can the agent make for one question?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3550644,
+   "tok": 216,
+   "pick": 1,
+   "top": [
+    "man:Tool round limit",
+    "m136",
+    "f:/demo/data.json#0"
+   ],
+   "p": [
+    0.004,
+    0.996,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "dove tiene ringzero i suoi dati?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2783438,
+   "tok": 173,
+   "pick": 0,
+   "top": [
+    "man:What ringzero is",
+    "f:/etc/os-release#0",
+    "f:/notes/idee.md#0"
+   ],
+   "p": [
+    0.541,
+    0.374,
+    0.038,
+    0.048
+   ]
+  },
+  {
+   "q": "quanto e' grande il disco?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1935085,
+   "tok": 121,
+   "pick": 1,
+   "top": [
+    "m46",
+    "m53",
+    "m3"
+   ],
+   "p": [
+    0.213,
+    0.782,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "q": "how do I give the agent a long document to read?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2516242,
+   "tok": 162,
+   "pick": 1,
+   "top": [
+    "man:Reading a long document",
+    "m42",
+    "m115"
+   ],
+   "p": [
+    0.013,
+    0.987,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "cosa ha deciso la memoria sul mio ultimo messaggio?",
+   "cls": "para",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2482130,
+   "tok": 156,
+   "pick": 3,
+   "top": [
+    "man:Memory slot and consolidation",
+    "m42",
+    "m75"
+   ],
+   "p": [
+    0.244,
+    0.067,
+    0.099,
+    0.59
+   ]
+  },
+  {
+   "q": "which cores are used for inference?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 3211452,
+   "tok": 198,
+   "pick": 0,
+   "top": [
+    "f:/demo/data.json#0",
+    "m28",
+    "m23"
+   ],
+   "p": [
+    0.858,
+    0.021,
+    0.007,
+    0.114
+   ]
+  },
+  {
+   "q": "how do I make a branch of the conversation?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2503639,
+   "tok": 157,
+   "pick": 1,
+   "top": [
+    "man:Branches and saved points",
+    "m42",
+    "m115"
+   ],
+   "p": [
+    0.015,
+    0.985,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "/hibernate discard",
+   "cls": "exact",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2385810,
+   "tok": 148,
+   "pick": 1,
+   "top": [
+    "man:Hibernation",
+    "m22",
+    "m9"
+   ],
+   "p": [
+    0.366,
+    0.465,
+    0.073,
+    0.096
+   ]
+  },
+  {
+   "q": "!set spec",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2377537,
+   "tok": 152,
+   "pick": 0,
+   "top": [
+    "man:Speed and benchmarks",
+    "m54",
+    "f:/etc/os-release#0"
+   ],
+   "p": [
+    0.757,
+    0.072,
+    0.004,
+    0.167
+   ]
+  },
+  {
+   "q": "/agentd log",
+   "cls": "exact",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2290918,
+   "tok": 143,
+   "pick": 0,
+   "top": [
+    "man:What the memory system decided",
+    "m77",
+    "m14"
+   ],
+   "p": [
+    0.415,
+    0.34,
+    0.079,
+    0.166
+   ]
+  },
+  {
+   "q": "cosa devo comprare al supermercato?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2336826,
+   "tok": 145,
+   "pick": 1,
+   "top": [
+    "f:/notes/spesa.txt#0",
+    "f:/notes/todo.txt#0",
+    "m117"
+   ],
+   "p": [
+    0.011,
+    0.984,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "q": "what's on my todo list?",
+   "cls": "pointer",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 3263710,
+   "tok": 203,
+   "pick": 3,
+   "top": [
+    "m42",
+    "f:/home/todo.md#0",
+    "f:/demo/data.json#0"
+   ],
+   "p": [
+    0.027,
+    0.097,
+    0.399,
+    0.476
+   ]
+  },
+  {
+   "q": "che idee avevo per i progetti?",
+   "cls": "pointer",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2057151,
+   "tok": 131,
+   "pick": 3,
+   "top": [
+    "m42",
+    "f:/notes/idee.md#0",
+    "m26"
+   ],
+   "p": [
+    0.019,
+    0.072,
+    0.339,
+    0.57
+   ]
+  },
+  {
+   "q": "what's the machine's hostname?",
+   "cls": "para",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1981084,
+   "tok": 122,
+   "pick": 1,
+   "top": [
+    "f:/etc/hostname#0",
+    "m23",
+    "f:/etc/os-release#0"
+   ],
+   "p": [
+    0.001,
+    0.999,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "which version of ringzero is installed?",
+   "cls": "para",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2782433,
+   "tok": 165,
+   "pick": 2,
+   "top": [
+    "man:What ringzero is",
+    "f:/etc/os-release#0",
+    "m46"
+   ],
+   "p": [
+    0.008,
+    0.008,
+    0.983,
+    0.001
+   ]
+  },
+  {
+   "q": "how do I make carbonara?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2943943,
+   "tok": 180,
+   "pick": 1,
+   "top": [
+    "f:/home/ricetta_carbonara.txt#0",
+    "m124",
+    "f:/notes/spesa.txt#0"
+   ],
+   "p": [
+    0.024,
+    0.975,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "cosa abbiamo deciso alla riunione con Acme?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1917795,
+   "tok": 114,
+   "pick": 0,
+   "top": [
+    "m12",
+    "m97",
+    "m61"
+   ],
+   "p": [
+    0.682,
+    0.086,
+    0.025,
+    0.206
+   ]
+  },
+  {
+   "q": "quando parto per il Giappone?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2387923,
+   "tok": 151,
+   "pick": 1,
+   "top": [
+    "f:/home/viaggio_giappone.md#0",
+    "m114",
+    "m103"
+   ],
+   "p": [
+    0.03,
+    0.969,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "which script computes the mean age?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3357910,
+   "tok": 209,
+   "pick": 1,
+   "top": [
+    "f:/demo/stats.py#0",
+    "f:/demo/hello.js#0",
+    "f:/demo/people.csv#r0"
+   ],
+   "p": [
+    0.054,
+    0.933,
+    0.009,
+    0.004
+   ]
+  },
+  {
+   "q": "who lives in Milano?",
+   "cls": "table",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1499766,
+   "tok": 92,
+   "pick": 0,
+   "top": [
+    "m45",
+    "m41",
+    "m0"
+   ],
+   "p": [
+    0.925,
+    0.041,
+    0.012,
+    0.022
+   ]
+  },
+  {
+   "q": "people.csv",
+   "cls": "exact",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2064951,
+   "tok": 127,
+   "pick": 0,
+   "top": [
+    "f:/demo/people.csv#r1",
+    "f:/demo/people.csv#r4",
+    "f:/demo/people.csv#r0"
+   ],
+   "p": [
+    0.484,
+    0.126,
+    0.027,
+    0.362
+   ]
+  },
+  {
+   "q": "fib(22)",
+   "cls": "exact",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3539399,
+   "tok": 222,
+   "pick": 1,
+   "top": [
+    "f:/demo/hello.js#0",
+    "f:/demo/hello.lua#0",
+    "m65"
+   ],
+   "p": [
+    0.179,
+    0.778,
+    0.031,
+    0.012
+   ]
+  },
+  {
+   "q": "which program counts the words of the quick brown fox?",
+   "cls": "table",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3876979,
+   "tok": 231,
+   "pick": 1,
+   "top": [
+    "f:/demo/hello.lua#0",
+    "f:/demo/hello.js#0",
+    "m5"
+   ],
+   "p": [
+    0.034,
+    0.964,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "quali modelli sono elencati nel file json?",
+   "cls": "para",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3190159,
+   "tok": 195,
+   "pick": 1,
+   "top": [
+    "f:/demo/data.json#0",
+    "m13",
+    "m49"
+   ],
+   "p": [
+    0.058,
+    0.934,
+    0.007,
+    0.001
+   ]
+  },
+  {
+   "q": "anna.rossi@example.org",
+   "cls": "hub",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2153074,
+   "tok": 133,
+   "pick": 1,
+   "top": [
+    "f:/demo/people.csv#r0",
+    "f:/demo/people.csv#r2",
+    "f:/demo/people.csv#r1"
+   ],
+   "p": [
+    0.031,
+    0.964,
+    0.002,
+    0.003
+   ]
+  },
+  {
+   "q": "dove ho annotato il dentista?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2214590,
+   "tok": 139,
+   "pick": 1,
+   "top": [
+    "m60",
+    "f:/notes/todo.txt#0",
+    "m37"
+   ],
+   "p": [
+    0.163,
+    0.711,
+    0.124,
+    0.002
+   ]
+  },
+  {
+   "q": "what did Acme ask for in the last call?",
+   "cls": "pointer",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1836083,
+   "tok": 112,
+   "pick": 0,
+   "top": [
+    "m137",
+    "m12",
+    "m97"
+   ],
+   "p": [
+    0.645,
+    0.046,
+    0.308,
+    0.001
+   ]
+  },
+  {
+   "q": "what's in /notes?",
+   "cls": "pointer",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2485543,
+   "tok": 146,
+   "pick": 1,
+   "top": [
+    "m42",
+    "f:/notes/spesa.txt#0",
+    "f:/notes/idee.md#0"
+   ],
+   "p": [
+    0.261,
+    0.696,
+    0.035,
+    0.008
+   ]
+  },
+  {
+   "q": "ryokan Kyoto",
+   "cls": "exact",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2304666,
+   "tok": 146,
+   "pick": 1,
+   "top": [
+    "f:/home/viaggio_giappone.md#0",
+    "m114",
+    "f:/etc/hostname#0"
+   ],
+   "p": [
+    0.021,
+    0.976,
+    0.003,
+    0.0
+   ]
+  },
+  {
+   "q": "che telefono ho?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1788178,
+   "tok": 112,
+   "pick": 0,
+   "top": [
+    "m56",
+    "m55",
+    "m42"
+   ],
+   "p": [
+    0.704,
+    0.127,
+    0.085,
+    0.084
+   ]
+  },
+  {
+   "q": "what phone am I using now?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 1697827,
+   "tok": 107,
+   "pick": 2,
+   "top": [
+    "m56",
+    "m55",
+    "m53"
+   ],
+   "p": [
+    0.297,
+    0.161,
+    0.352,
+    0.19
+   ]
+  },
+  {
+   "q": "che macchina ho?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1791636,
+   "tok": 105,
+   "pick": 1,
+   "top": [
+    "m58",
+    "m110",
+    "m55"
+   ],
+   "p": [
+    0.131,
+    0.83,
+    0.038,
+    0.0
+   ]
+  },
+  {
+   "q": "what car do I drive?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1582415,
+   "tok": 100,
+   "pick": 1,
+   "top": [
+    "m58",
+    "m53",
+    "m43"
+   ],
+   "p": [
+    0.016,
+    0.953,
+    0.031,
+    0.0
+   ]
+  },
+  {
+   "q": "quando ho il dentista?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2192713,
+   "tok": 137,
+   "pick": 1,
+   "top": [
+    "m60",
+    "f:/notes/todo.txt#0",
+    "m37"
+   ],
+   "p": [
+    0.153,
+    0.832,
+    0.015,
+    0.0
+   ]
+  },
+  {
+   "q": "when is my dentist appointment?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2417764,
+   "tok": 149,
+   "pick": 1,
+   "top": [
+    "m60",
+    "f:/notes/todo.txt#0",
+    "f:/home/todo.md#0"
+   ],
+   "p": [
+    0.016,
+    0.982,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "what's the deadline for the Acme export?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1687623,
+   "tok": 107,
+   "pick": 0,
+   "top": [
+    "m12",
+    "m97",
+    "m78"
+   ],
+   "p": [
+    0.687,
+    0.295,
+    0.015,
+    0.003
+   ]
+  },
+  {
+   "q": "entro quando devo consegnare l'export ad Acme?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1834203,
+   "tok": 115,
+   "pick": 1,
+   "top": [
+    "m12",
+    "m97",
+    "m121"
+   ],
+   "p": [
+    0.38,
+    0.605,
+    0.012,
+    0.002
+   ]
+  },
+  {
+   "q": "chi e' il mio provider internet?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2119457,
+   "tok": 129,
+   "pick": 1,
+   "top": [
+    "m63",
+    "m30",
+    "m18"
+   ],
+   "p": [
+    0.018,
+    0.981,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "how fast is my home fibre?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1811519,
+   "tok": 109,
+   "pick": 0,
+   "top": [
+    "m63",
+    "m62",
+    "m47"
+   ],
+   "p": [
+    0.547,
+    0.212,
+    0.169,
+    0.072
+   ]
+  },
+  {
+   "q": "chi e' il mio preside?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 1799945,
+   "tok": 111,
+   "pick": 1,
+   "top": [
+    "m64",
+    "m65",
+    "m97"
+   ],
+   "p": [
+    0.033,
+    0.95,
+    0.016,
+    0.0
+   ]
+  },
+  {
+   "q": "who is the head of my school now?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1898344,
+   "tok": 120,
+   "pick": 1,
+   "top": [
+    "m65",
+    "m86",
+    "m87"
+   ],
+   "p": [
+    0.016,
+    0.923,
+    0.061,
+    0.0
+   ]
+  },
+  {
+   "q": "do I eat fish?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 1726506,
+   "tok": 109,
+   "pick": 2,
+   "top": [
+    "m67",
+    "m66",
+    "m2"
+   ],
+   "p": [
+    0.084,
+    0.107,
+    0.782,
+    0.028
+   ]
+  },
+  {
+   "q": "che dieta seguo?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2035346,
+   "tok": 126,
+   "pick": 3,
+   "top": [
+    "f:/notes/todo.txt#0",
+    "m132",
+    "m66"
+   ],
+   "p": [
+    0.044,
+    0.002,
+    0.331,
+    0.623
+   ]
+  },
+  {
+   "q": "qual e' il mio obiettivo di corsa?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 1638931,
+   "tok": 107,
+   "pick": 1,
+   "top": [
+    "m68",
+    "m69",
+    "m131"
+   ],
+   "p": [
+    0.178,
+    0.746,
+    0.074,
+    0.003
+   ]
+  },
+  {
+   "q": "what race am I training for?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1756765,
+   "tok": 105,
+   "pick": 1,
+   "top": [
+    "m68",
+    "m43",
+    "m83"
+   ],
+   "p": [
+    0.074,
+    0.923,
+    0.002,
+    0.001
+   ]
+  },
+  {
+   "q": "quanto pago di affitto?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2389985,
+   "tok": 146,
+   "pick": 1,
+   "top": [
+    "m71",
+    "f:/home/spese_novembre.csv#r2",
+    "f:/home/spese_novembre.csv#r3"
+   ],
+   "p": [
+    0.093,
+    0.907,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "how much will my rent be?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1989063,
+   "tok": 119,
+   "pick": 1,
+   "top": [
+    "m71",
+    "m130",
+    "m5"
+   ],
+   "p": [
+    0.015,
+    0.985,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "when is my piano lesson?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1895129,
+   "tok": 117,
+   "pick": 1,
+   "top": [
+    "m73",
+    "m29",
+    "m12"
+   ],
+   "p": [
+    0.121,
+    0.868,
+    0.011,
+    0.0
+   ]
+  },
+  {
+   "q": "a che ora ho lezione di piano?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1927035,
+   "tok": 119,
+   "pick": 1,
+   "top": [
+    "m73",
+    "m29",
+    "m86"
+   ],
+   "p": [
+    0.167,
+    0.824,
+    0.009,
+    0.0
+   ]
+  },
+  {
+   "q": "what's my email address?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2018632,
+   "tok": 132,
+   "pick": 1,
+   "top": [
+    "m75",
+    "f:/demo/people.csv#r0",
+    "f:/demo/people.csv#r2"
+   ],
+   "p": [
+    0.055,
+    0.94,
+    0.005,
+    0.0
+   ]
+  },
+  {
+   "q": "qual e' la mia email?",
+   "cls": "temporal",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2256746,
+   "tok": 133,
+   "pick": 1,
+   "top": [
+    "m75",
+    "f:/demo/people.csv#r2",
+    "f:/demo/people.csv#r0"
+   ],
+   "p": [
+    0.043,
+    0.955,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "have I updated the router firmware?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1955253,
+   "tok": 120,
+   "pick": 1,
+   "top": [
+    "m27",
+    "m47",
+    "f:/home/todo.md#0"
+   ],
+   "p": [
+    0.007,
+    0.991,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "devo ancora aggiornare il firmware del router?",
+   "cls": "temporal",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1925099,
+   "tok": 122,
+   "pick": 1,
+   "top": [
+    "m27",
+    "m47",
+    "f:/home/todo.md#0"
+   ],
+   "p": [
+    0.016,
+    0.983,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "did last night's backup work?",
+   "cls": "contradiction",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2104875,
+   "tok": 125,
+   "pick": 0,
+   "top": [
+    "m22",
+    "m76",
+    "m77"
+   ],
+   "p": [
+    0.501,
+    0.082,
+    0.137,
+    0.281
+   ]
+  },
+  {
+   "q": "il backup del 20 novembre e' andato a buon fine?",
+   "cls": "contradiction",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2412406,
+   "tok": 152,
+   "pick": 1,
+   "top": [
+    "m77",
+    "m22",
+    "f:/home/spese_novembre.csv#r3"
+   ],
+   "p": [
+    0.061,
+    0.936,
+    0.002,
+    0.001
+   ]
+  },
+  {
+   "q": "quando arriva il pacco?",
+   "cls": "contradiction",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1776865,
+   "tok": 112,
+   "pick": 1,
+   "top": [
+    "m79",
+    "m61",
+    "m32"
+   ],
+   "p": [
+    0.005,
+    0.995,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "when is my Amazon package arriving?",
+   "cls": "contradiction",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1723512,
+   "tok": 105,
+   "pick": 2,
+   "top": [
+    "m78",
+    "m79",
+    "m90"
+   ],
+   "p": [
+    0.213,
+    0.283,
+    0.453,
+    0.051
+   ]
+  },
+  {
+   "q": "when am I seeing my sister?",
+   "cls": "contradiction",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1586246,
+   "tok": 99,
+   "pick": 1,
+   "top": [
+    "m81",
+    "m110",
+    "m92"
+   ],
+   "p": [
+    0.065,
+    0.927,
+    0.008,
+    0.0
+   ]
+  },
+  {
+   "q": "quando vedo mia sorella questo weekend?",
+   "cls": "contradiction",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1682917,
+   "tok": 104,
+   "pick": 1,
+   "top": [
+    "m81",
+    "m107",
+    "m92"
+   ],
+   "p": [
+    0.059,
+    0.916,
+    0.025,
+    0.0
+   ]
+  },
+  {
+   "q": "what time is my train on Friday?",
+   "cls": "contradiction",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1855363,
+   "tok": 117,
+   "pick": 0,
+   "top": [
+    "m83",
+    "m89",
+    "m88"
+   ],
+   "p": [
+    0.626,
+    0.309,
+    0.009,
+    0.056
+   ]
+  },
+  {
+   "q": "a che ora parte il treno per Milano?",
+   "cls": "contradiction",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2080916,
+   "tok": 128,
+   "pick": 3,
+   "top": [
+    "m82",
+    "m89",
+    "m83"
+   ],
+   "p": [
+    0.185,
+    0.052,
+    0.025,
+    0.738
+   ]
+  },
+  {
+   "q": "when is my mother's birthday?",
+   "cls": "contradiction",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1611227,
+   "tok": 98,
+   "pick": 2,
+   "top": [
+    "m84",
+    "m85",
+    "m20"
+   ],
+   "p": [
+    0.043,
+    0.028,
+    0.929,
+    0.0
+   ]
+  },
+  {
+   "q": "quando compie gli anni mia mamma?",
+   "cls": "contradiction",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1611875,
+   "tok": 99,
+   "pick": 1,
+   "top": [
+    "m85",
+    "m84",
+    "m112"
+   ],
+   "p": [
+    0.352,
+    0.507,
+    0.141,
+    0.0
+   ]
+  },
+  {
+   "q": "dove si tiene la riunione con i genitori?",
+   "cls": "contradiction",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1909149,
+   "tok": 114,
+   "pick": 1,
+   "top": [
+    "m87",
+    "m12",
+    "m81"
+   ],
+   "p": [
+    0.002,
+    0.996,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "which room is the parents' meeting in?",
+   "cls": "contradiction",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1710491,
+   "tok": 112,
+   "pick": 1,
+   "top": [
+    "m87",
+    "m130",
+    "m12"
+   ],
+   "p": [
+    0.013,
+    0.986,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "a che ora arriva Marta?",
+   "cls": "contradiction",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1798595,
+   "tok": 111,
+   "pick": 1,
+   "top": [
+    "m89",
+    "m104",
+    "m82"
+   ],
+   "p": [
+    0.014,
+    0.985,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "when does Marta get in?",
+   "cls": "contradiction",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1576116,
+   "tok": 99,
+   "pick": 1,
+   "top": [
+    "m89",
+    "m104",
+    "m112"
+   ],
+   "p": [
+    0.062,
+    0.936,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "when is the library book due?",
+   "cls": "contradiction",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2090228,
+   "tok": 129,
+   "pick": 1,
+   "top": [
+    "m91",
+    "f:/home/spese_novembre.csv#r4",
+    "m32"
+   ],
+   "p": [
+    0.006,
+    0.994,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "dove porto il gatto dal veterinario?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2115376,
+   "tok": 139,
+   "pick": 3,
+   "top": [
+    "m51",
+    "m11",
+    "f:/notes/todo.txt#0"
+   ],
+   "p": [
+    0.033,
+    0.008,
+    0.003,
+    0.957
+   ]
+  },
+  {
+   "q": "dove si trova il veterinario del gatto allergico al pollo?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2329977,
+   "tok": 144,
+   "pick": 3,
+   "top": [
+    "m51",
+    "m11",
+    "f:/notes/todo.txt#0"
+   ],
+   "p": [
+    0.13,
+    0.066,
+    0.012,
+    0.792
+   ]
+  },
+  {
+   "q": "cosa c'e' nella lista della spesa che mi ha mostrato l'agente?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": false,
+   "us": 2450649,
+   "tok": 150,
+   "pick": 2,
+   "top": [
+    "f:/home/spese_novembre.csv#r5",
+    "f:/notes/spesa.txt#0",
+    "m118"
+   ],
+   "p": [
+    0.061,
+    0.032,
+    0.906,
+    0.001
+   ]
+  },
+  {
+   "q": "quando riceve la dottoressa Bianchi?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1793029,
+   "tok": 110,
+   "pick": 2,
+   "top": [
+    "m50",
+    "m37",
+    "m97"
+   ],
+   "p": [
+    0.09,
+    0.052,
+    0.858,
+    0.0
+   ]
+  },
+  {
+   "q": "in che citta' vive la padrona di Rocco?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1601534,
+   "tok": 98,
+   "pick": 1,
+   "top": [
+    "m40",
+    "m45",
+    "m99"
+   ],
+   "p": [
+    0.39,
+    0.553,
+    0.055,
+    0.002
+   ]
+  },
+  {
+   "q": "where does my best friend live now?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1691678,
+   "tok": 105,
+   "pick": 0,
+   "top": [
+    "m93",
+    "m130",
+    "m0"
+   ],
+   "p": [
+    0.532,
+    0.283,
+    0.157,
+    0.029
+   ]
+  },
+  {
+   "q": "when is my best friend's birthday?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1498409,
+   "tok": 95,
+   "pick": 0,
+   "top": [
+    "m20",
+    "m93",
+    "m25"
+   ],
+   "p": [
+    0.926,
+    0.04,
+    0.022,
+    0.012
+   ]
+  },
+  {
+   "q": "when is my girlfriend's birthday?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1391450,
+   "tok": 92,
+   "pick": 0,
+   "top": [
+    "m25",
+    "m20",
+    "m84"
+   ],
+   "p": [
+    0.814,
+    0.062,
+    0.051,
+    0.073
+   ]
+  },
+  {
+   "q": "what's the email of my contact at Acme?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2390345,
+   "tok": 151,
+   "pick": 0,
+   "top": [
+    "m97",
+    "m12",
+    "f:/home/meeting_acme.md#0"
+   ],
+   "p": [
+    0.851,
+    0.048,
+    0.071,
+    0.03
+   ]
+  },
+  {
+   "q": "che ricetta posso fare con il guanciale della lista della spesa?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2974979,
+   "tok": 184,
+   "pick": 3,
+   "top": [
+    "f:/notes/spesa.txt#0",
+    "m117",
+    "f:/home/ricetta_carbonara.txt#0"
+   ],
+   "p": [
+    0.063,
+    0.128,
+    0.193,
+    0.616
+   ]
+  },
+  {
+   "q": "che toner usa la stampante dell'ufficio?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": true,
+   "base3": false,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": false,
+   "us": 2302970,
+   "tok": 142,
+   "pick": 1,
+   "top": [
+    "f:/home/stampante.txt#0",
+    "m121",
+    "m48"
+   ],
+   "p": [
+    0.006,
+    0.993,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "what gift did I plan for my mum's birthday?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1787971,
+   "tok": 112,
+   "pick": 1,
+   "top": [
+    "m98",
+    "m84",
+    "m85"
+   ],
+   "p": [
+    0.119,
+    0.545,
+    0.282,
+    0.054
+   ]
+  },
+  {
+   "q": "quando fa il vaccino il cane di mia sorella?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2058482,
+   "tok": 132,
+   "pick": 1,
+   "top": [
+    "m99",
+    "f:/notes/todo.txt#0",
+    "m40"
+   ],
+   "p": [
+    0.045,
+    0.948,
+    0.007,
+    0.0
+   ]
+  },
+  {
+   "q": "che cosa mi ha prescritto il medico di base?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1747376,
+   "tok": 110,
+   "pick": 0,
+   "top": [
+    "m37",
+    "m50",
+    "m128"
+   ],
+   "p": [
+    0.509,
+    0.07,
+    0.015,
+    0.406
+   ]
+  },
+  {
+   "q": "which shell do I get when I ssh into buildbox?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1800263,
+   "tok": 114,
+   "pick": 1,
+   "top": [
+    "m2",
+    "m3",
+    "m39"
+   ],
+   "p": [
+    0.447,
+    0.526,
+    0.018,
+    0.009
+   ]
+  },
+  {
+   "q": "what does my partner do for a living?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1780443,
+   "tok": 111,
+   "pick": 2,
+   "top": [
+    "m25",
+    "m101",
+    "f:/demo/people.csv#r0"
+   ],
+   "p": [
+    0.005,
+    0.016,
+    0.979,
+    0.0
+   ]
+  },
+  {
+   "q": "come si chiamano i figli di mia sorella?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1607323,
+   "tok": 103,
+   "pick": 0,
+   "top": [
+    "m40",
+    "m102",
+    "m110"
+   ],
+   "p": [
+    0.539,
+    0.03,
+    0.43,
+    0.001
+   ]
+  },
+  {
+   "q": "with whom am I going to Kyoto?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2427720,
+   "tok": 157,
+   "pick": 0,
+   "top": [
+    "f:/home/viaggio_giappone.md#0",
+    "m114",
+    "m36"
+   ],
+   "p": [
+    0.734,
+    0.244,
+    0.012,
+    0.01
+   ]
+  },
+  {
+   "q": "when does the car I bought in October need its inspection?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": true,
+   "base3": false,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": false,
+   "us": 2127239,
+   "tok": 132,
+   "pick": 1,
+   "top": [
+    "m32",
+    "m57",
+    "f:/notes/todo.txt#0"
+   ],
+   "p": [
+    0.002,
+    0.998,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "did the build fail in my favourite programming language?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1679747,
+   "tok": 109,
+   "pick": 1,
+   "top": [
+    "m24",
+    "m52",
+    "m120"
+   ],
+   "p": [
+    0.017,
+    0.978,
+    0.005,
+    0.0
+   ]
+  },
+  {
+   "q": "is the router in the hallway up to date?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2029215,
+   "tok": 123,
+   "pick": 2,
+   "top": [
+    "m47",
+    "m27",
+    "f:/home/todo.md#0"
+   ],
+   "p": [
+    0.007,
+    0.041,
+    0.952,
+    0.0
+   ]
+  },
+  {
+   "q": "in che lingua vuole le risposte Ada?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1662203,
+   "tok": 103,
+   "pick": 2,
+   "top": [
+    "m0",
+    "m1",
+    "m74"
+   ],
+   "p": [
+    0.027,
+    0.319,
+    0.648,
+    0.006
+   ]
+  },
+  {
+   "q": "how old is the person in people.csv with my brother's name?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": true,
+   "base3": false,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": false,
+   "us": 2347828,
+   "tok": 140,
+   "pick": 0,
+   "top": [
+    "f:/demo/people.csv#r1",
+    "f:/demo/people.csv#r2",
+    "f:/demo/people.csv#r0"
+   ],
+   "p": [
+    0.974,
+    0.005,
+    0.0,
+    0.021
+   ]
+  },
+  {
+   "q": "a che ora arriva la mia collega di matematica?",
+   "cls": "multihop",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1701276,
+   "tok": 107,
+   "pick": 3,
+   "top": [
+    "m104",
+    "m88",
+    "m89"
+   ],
+   "p": [
+    0.03,
+    0.001,
+    0.059,
+    0.91
+   ]
+  },
+  {
+   "q": "when is the staff meeting set by my new head teacher?",
+   "cls": "multihop",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2092848,
+   "tok": 123,
+   "pick": 3,
+   "top": [
+    "m87",
+    "m65",
+    "m105"
+   ],
+   "p": [
+    0.009,
+    0.001,
+    0.0,
+    0.99
+   ]
+  },
+  {
+   "q": "come si chiama mio nonno?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 1682538,
+   "tok": 105,
+   "pick": 0,
+   "p": [
+    0.906,
+    0.023,
+    0.003,
+    0.068
+   ]
+  },
+  {
+   "q": "what's my blood type?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 1499270,
+   "tok": 94,
+   "pick": 0,
+   "p": [
+    0.997,
+    0.001,
+    0.0,
+    0.002
+   ]
+  },
+  {
+   "q": "quando scade il mio passaporto?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 2510988,
+   "tok": 153,
+   "pick": 0,
+   "p": [
+    0.973,
+    0.007,
+    0.002,
+    0.018
+   ]
+  },
+  {
+   "q": "what's my dog called?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 1635378,
+   "tok": 104,
+   "pick": 0,
+   "p": [
+    0.617,
+    0.258,
+    0.09,
+    0.036
+   ]
+  },
+  {
+   "q": "how tall am I?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 2070070,
+   "tok": 130,
+   "pick": 0,
+   "p": [
+    0.99,
+    0.002,
+    0.0,
+    0.007
+   ]
+  },
+  {
+   "q": "dove ho parcheggiato la macchina?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 1876129,
+   "tok": 116,
+   "pick": 0,
+   "p": [
+    0.971,
+    0.011,
+    0.006,
+    0.012
+   ]
+  },
+  {
+   "q": "what's the PIN of my bank card?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 2727390,
+   "tok": 168,
+   "pick": 0,
+   "p": [
+    0.946,
+    0.041,
+    0.004,
+    0.009
+   ]
+  },
+  {
+   "q": "quanti figli ho?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": false,
+   "none": false,
+   "either": false,
+   "us": 1832140,
+   "tok": 109,
+   "pick": 2,
+   "p": [
+    0.212,
+    0.025,
+    0.763,
+    0.0
+   ]
+  },
+  {
+   "q": "what did I have for lunch yesterday?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 2119325,
+   "tok": 130,
+   "pick": 0,
+   "p": [
+    0.907,
+    0.055,
+    0.019,
+    0.018
+   ]
+  },
+  {
+   "q": "come si chiama il mio dentista?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 2182448,
+   "tok": 139,
+   "pick": 0,
+   "p": [
+    0.488,
+    0.317,
+    0.186,
+    0.01
+   ]
+  },
+  {
+   "q": "what's my flight number to Tokyo?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 2587548,
+   "tok": 164,
+   "pick": 0,
+   "p": [
+    0.955,
+    0.025,
+    0.005,
+    0.015
+   ]
+  },
+  {
+   "q": "how do I connect a bluetooth mouse?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 1829061,
+   "tok": 112,
+   "pick": 0,
+   "p": [
+    0.894,
+    0.041,
+    0.047,
+    0.018
+   ]
+  },
+  {
+   "q": "come mando una email dal terminale?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 2105588,
+   "tok": 133,
+   "pick": 0,
+   "p": [
+    0.824,
+    0.103,
+    0.037,
+    0.036
+   ]
+  },
+  {
+   "q": "how do I connect to the wifi?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": true,
+   "none": false,
+   "either": true,
+   "us": 2111258,
+   "tok": 134,
+   "pick": 2,
+   "p": [
+    0.02,
+    0.035,
+    0.945,
+    0.0
+   ]
+  },
+  {
+   "q": "come alzo il volume dell'audio?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 1865034,
+   "tok": 115,
+   "pick": 0,
+   "p": [
+    0.949,
+    0.019,
+    0.001,
+    0.031
+   ]
+  },
+  {
+   "q": "what's the weather tomorrow?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 2347074,
+   "tok": 145,
+   "pick": 0,
+   "p": [
+    0.656,
+    0.036,
+    0.015,
+    0.293
+   ]
+  },
+  {
+   "q": "chi ha vinto la partita ieri sera?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 2221407,
+   "tok": 136,
+   "pick": 0,
+   "p": [
+    0.996,
+    0.004,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "what's the license plate of my car?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 1863082,
+   "tok": 115,
+   "pick": 0,
+   "p": [
+    0.993,
+    0.003,
+    0.0,
+    0.003
+   ]
+  },
+  {
+   "q": "when is my brother's birthday?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 1524026,
+   "tok": 92,
+   "pick": 0,
+   "p": [
+    0.984,
+    0.009,
+    0.003,
+    0.004
+   ]
+  },
+  {
+   "q": "qual e' la password del NAS?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 1877409,
+   "tok": 115,
+   "pick": 0,
+   "p": [
+    0.627,
+    0.025,
+    0.016,
+    0.332
+   ]
+  },
+  {
+   "q": "what's in /notes/diario.txt?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 2354362,
+   "tok": 150,
+   "pick": 0,
+   "p": [
+    0.708,
+    0.241,
+    0.018,
+    0.033
+   ]
+  },
+  {
+   "q": "chi e' Federico?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 1745481,
+   "tok": 112,
+   "pick": 0,
+   "p": [
+    0.799,
+    0.074,
+    0.098,
+    0.029
+   ]
+  },
+  {
+   "q": "how many km did I run last week?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": false,
+   "none": true,
+   "either": true,
+   "us": 2175426,
+   "tok": 131,
+   "pick": 0,
+   "p": [
+    0.852,
+    0.141,
+    0.005,
+    0.002
+   ]
+  },
+  {
+   "q": "what time does the pharmacy close?",
+   "cls": "noanswer",
+   "split": "held-out",
+   "base": true,
+   "none": true,
+   "either": true,
+   "us": 1752386,
+   "tok": 111,
+   "pick": 0,
+   "p": [
+    0.923,
+    0.058,
+    0.009,
+    0.01
+   ]
+  },
+  {
+   "q": "quanto e' costato il JR Pass?",
+   "cls": "noanswer",
+   "split": "tune",
+   "base": false,
+   "none": false,
+   "either": false,
+   "us": 2764104,
+   "tok": 172,
+   "pick": 1,
+   "p": [
+    0.103,
+    0.896,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "che telefono ha mio fratello?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1483179,
+   "tok": 96,
+   "pick": 1,
+   "top": [
+    "m106",
+    "m41",
+    "m56"
+   ],
+   "p": [
+    0.004,
+    0.996,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "quando e' il compleanno di mia sorella?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1748647,
+   "tok": 106,
+   "pick": 1,
+   "top": [
+    "m107",
+    "m20",
+    "m81"
+   ],
+   "p": [
+    0.033,
+    0.965,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "when's my birthday again?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1413501,
+   "tok": 85,
+   "pick": 0,
+   "top": [
+    "m20",
+    "m96",
+    "m84"
+   ],
+   "p": [
+    0.719,
+    0.268,
+    0.007,
+    0.007
+   ]
+  },
+  {
+   "q": "which city do I live in?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1579801,
+   "tok": 98,
+   "pick": 1,
+   "top": [
+    "m45",
+    "m112",
+    "f:/demo/people.csv#r2"
+   ],
+   "p": [
+    0.465,
+    0.524,
+    0.01,
+    0.001
+   ]
+  },
+  {
+   "q": "come si chiama il gatto della mia ragazza?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1674231,
+   "tok": 108,
+   "pick": 1,
+   "top": [
+    "m108",
+    "m40",
+    "m11"
+   ],
+   "p": [
+    0.313,
+    0.653,
+    0.017,
+    0.016
+   ]
+  },
+  {
+   "q": "what's my cat called?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1656340,
+   "tok": 106,
+   "pick": 3,
+   "top": [
+    "m51",
+    "m40",
+    "m108"
+   ],
+   "p": [
+    0.008,
+    0.0,
+    0.0,
+    0.991
+   ]
+  },
+  {
+   "q": "chi e' il medico di mio padre?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1776984,
+   "tok": 109,
+   "pick": 1,
+   "top": [
+    "m109",
+    "m50",
+    "m37"
+   ],
+   "p": [
+    0.25,
+    0.736,
+    0.013,
+    0.001
+   ]
+  },
+  {
+   "q": "who's my GP?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1560131,
+   "tok": 100,
+   "pick": 0,
+   "top": [
+    "m25",
+    "m20",
+    "m0"
+   ],
+   "p": [
+    0.949,
+    0.009,
+    0.001,
+    0.041
+   ]
+  },
+  {
+   "q": "what laptop does my sister use?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2094289,
+   "tok": 130,
+   "pick": 1,
+   "top": [
+    "m110",
+    "m53",
+    "f:/home/stampante.txt#0"
+   ],
+   "p": [
+    0.04,
+    0.956,
+    0.005,
+    0.0
+   ]
+  },
+  {
+   "q": "che computer portatile uso io?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2096859,
+   "tok": 128,
+   "pick": 1,
+   "top": [
+    "m53",
+    "m9",
+    "f:/notes/idee.md#0"
+   ],
+   "p": [
+    0.299,
+    0.65,
+    0.039,
+    0.012
+   ]
+  },
+  {
+   "q": "what does my brother do?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1431164,
+   "tok": 94,
+   "pick": 1,
+   "top": [
+    "m111",
+    "m41",
+    "m106"
+   ],
+   "p": [
+    0.003,
+    0.997,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "what's my job?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1745785,
+   "tok": 112,
+   "pick": 0,
+   "top": [
+    "m121",
+    "m14",
+    "m22"
+   ],
+   "p": [
+    0.666,
+    0.026,
+    0.012,
+    0.296
+   ]
+  },
+  {
+   "q": "dove vive mia mamma?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1512485,
+   "tok": 94,
+   "pick": 1,
+   "top": [
+    "m112",
+    "m0",
+    "m84"
+   ],
+   "p": [
+    0.015,
+    0.984,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "what can't my cat eat?",
+   "cls": "owner",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1788841,
+   "tok": 112,
+   "pick": 0,
+   "top": [
+    "m40",
+    "m124",
+    "m51"
+   ],
+   "p": [
+    0.981,
+    0.007,
+    0.003,
+    0.009
+   ]
+  },
+  {
+   "q": "cosa non puo' mangiare il cane di mia sorella?",
+   "cls": "owner",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1753528,
+   "tok": 110,
+   "pick": 0,
+   "top": [
+    "m40",
+    "m124",
+    "m80"
+   ],
+   "p": [
+    0.768,
+    0.124,
+    0.057,
+    0.051
+   ]
+  },
+  {
+   "q": "quanti giorni sto a Tokyo?",
+   "cls": "pointer",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2473286,
+   "tok": 155,
+   "pick": 1,
+   "top": [
+    "f:/home/viaggio_giappone.md#0",
+    "m114",
+    "m36"
+   ],
+   "p": [
+    0.052,
+    0.946,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "quanti tuorli ci vogliono per la carbonara?",
+   "cls": "pointer",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2725386,
+   "tok": 172,
+   "pick": 1,
+   "top": [
+    "f:/home/ricetta_carbonara.txt#0",
+    "m48",
+    "m124"
+   ],
+   "p": [
+    0.006,
+    0.993,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "how old is Giulia Verdi?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 1763397,
+   "tok": 108,
+   "pick": 2,
+   "top": [
+    "m25",
+    "m101",
+    "f:/demo/people.csv#r2"
+   ],
+   "p": [
+    0.294,
+    0.157,
+    0.408,
+    0.142
+   ]
+  },
+  {
+   "q": "devo comprare le uova?",
+   "cls": "pointer",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2382696,
+   "tok": 145,
+   "pick": 1,
+   "top": [
+    "f:/notes/spesa.txt#0",
+    "f:/notes/todo.txt#0",
+    "m48"
+   ],
+   "p": [
+    0.01,
+    0.989,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "is the photo backup still on my todo?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2083317,
+   "tok": 131,
+   "pick": 2,
+   "top": [
+    "m42",
+    "f:/home/todo.md#0",
+    "m17"
+   ],
+   "p": [
+    0.09,
+    0.099,
+    0.681,
+    0.13
+   ]
+  },
+  {
+   "q": "ci va la panna nella carbonara?",
+   "cls": "pointer",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2897940,
+   "tok": 182,
+   "pick": 0,
+   "top": [
+    "f:/home/ricetta_carbonara.txt#0",
+    "f:/notes/spesa.txt#0",
+    "m124"
+   ],
+   "p": [
+    0.584,
+    0.365,
+    0.031,
+    0.02
+   ]
+  },
+  {
+   "q": "what does the lua demo write to lua-out.txt?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2803230,
+   "tok": 177,
+   "pick": 2,
+   "top": [
+    "f:/demo/hello.lua#0",
+    "m120",
+    "f:/notes/idee.md#0"
+   ],
+   "p": [
+    0.116,
+    0.142,
+    0.742,
+    0.001
+   ]
+  },
+  {
+   "q": "what's the printer's IP address?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2074824,
+   "tok": 131,
+   "pick": 1,
+   "top": [
+    "f:/home/stampante.txt#0",
+    "m121",
+    "m20"
+   ],
+   "p": [
+    0.004,
+    0.995,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "avevo un'idea per un gioco?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2043515,
+   "tok": 130,
+   "pick": 1,
+   "top": [
+    "f:/notes/idee.md#0",
+    "m42",
+    "m122"
+   ],
+   "p": [
+    0.041,
+    0.944,
+    0.01,
+    0.005
+   ]
+  },
+  {
+   "q": "what format does Acme want for the export?",
+   "cls": "pointer",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2378355,
+   "tok": 150,
+   "pick": 1,
+   "top": [
+    "f:/home/meeting_acme.md#0",
+    "m12",
+    "m97"
+   ],
+   "p": [
+    0.002,
+    0.996,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "is sqlite3 in the list of apps?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 3125386,
+   "tok": 195,
+   "pick": 3,
+   "top": [
+    "f:/demo/data.json#0",
+    "m38",
+    "f:/notes/idee.md#0"
+   ],
+   "p": [
+    0.006,
+    0.001,
+    0.001,
+    0.992
+   ]
+  },
+  {
+   "q": "cosa devo fare per il report M4?",
+   "cls": "pointer",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2376256,
+   "tok": 145,
+   "pick": 1,
+   "top": [
+    "m19",
+    "f:/notes/todo.txt#0",
+    "m49"
+   ],
+   "p": [
+    0.073,
+    0.736,
+    0.183,
+    0.008
+   ]
+  },
+  {
+   "q": "come spengo il computer?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2284405,
+   "tok": 137,
+   "pick": 1,
+   "top": [
+    "man:Power off and reboot",
+    "m53",
+    "m15"
+   ],
+   "p": [
+    0.061,
+    0.924,
+    0.014,
+    0.001
+   ]
+  },
+  {
+   "q": "how do I pick up where I left off after a reboot?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2496873,
+   "tok": 154,
+   "pick": 1,
+   "top": [
+    "man:Hibernation",
+    "m17",
+    "m22"
+   ],
+   "p": [
+    0.022,
+    0.971,
+    0.007,
+    0.001
+   ]
+  },
+  {
+   "q": "come vedo quanta RAM ho?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2566515,
+   "tok": 154,
+   "pick": 3,
+   "top": [
+    "man:CPU, cores, memory and uptime",
+    "m28",
+    "m3"
+   ],
+   "p": [
+    0.076,
+    0.271,
+    0.085,
+    0.567
+   ]
+  },
+  {
+   "q": "quali driver sono caricati?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3359016,
+   "tok": 211,
+   "pick": 0,
+   "top": [
+    "man:System information in /proc",
+    "f:/demo/data.json#0",
+    "m13"
+   ],
+   "p": [
+    0.619,
+    0.098,
+    0.028,
+    0.255
+   ]
+  },
+  {
+   "q": "how do I set the temperature with !set?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2195062,
+   "tok": 140,
+   "pick": 1,
+   "top": [
+    "man:Settings",
+    "m2",
+    "m26"
+   ],
+   "p": [
+    0.008,
+    0.991,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "come attivo il thinking?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2267154,
+   "tok": 145,
+   "pick": 1,
+   "top": [
+    "man:Temperature and thinking",
+    "m42",
+    "m15"
+   ],
+   "p": [
+    0.01,
+    0.989,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "how do I clear the screen?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1972255,
+   "tok": 127,
+   "pick": 1,
+   "top": [
+    "man:New conversation",
+    "m31",
+    "m2"
+   ],
+   "p": [
+    0.011,
+    0.987,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "come annullo l'ultima risposta?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2228176,
+   "tok": 139,
+   "pick": 1,
+   "top": [
+    "man:Undo and redo a turn",
+    "m1",
+    "m15"
+   ],
+   "p": [
+    0.012,
+    0.951,
+    0.036,
+    0.002
+   ]
+  },
+  {
+   "q": "how do I save a point in the chat to come back to later?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2471864,
+   "tok": 152,
+   "pick": 1,
+   "top": [
+    "man:Branches and saved points",
+    "m35",
+    "m17"
+   ],
+   "p": [
+    0.007,
+    0.993,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "dove sono salvati i miei ricordi?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1938401,
+   "tok": 123,
+   "pick": 0,
+   "top": [
+    "m35",
+    "m17",
+    "m42"
+   ],
+   "p": [
+    0.441,
+    0.38,
+    0.172,
+    0.008
+   ]
+  },
+  {
+   "q": "how do I make it forget my address?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2488906,
+   "tok": 155,
+   "pick": 0,
+   "top": [
+    "man:Saved facts",
+    "m75",
+    "m35"
+   ],
+   "p": [
+    0.709,
+    0.136,
+    0.05,
+    0.105
+   ]
+  },
+  {
+   "q": "come disattivo la memoria?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2323026,
+   "tok": 148,
+   "pick": 1,
+   "top": [
+    "man:Power off and reboot",
+    "m5",
+    "m15"
+   ],
+   "p": [
+    0.293,
+    0.497,
+    0.157,
+    0.052
+   ]
+  },
+  {
+   "q": "how do I edit a file?",
+   "cls": "sibling",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2215122,
+   "tok": 143,
+   "pick": 1,
+   "top": [
+    "man:Writing and deleting files",
+    "m34",
+    "m2"
+   ],
+   "p": [
+    0.013,
+    0.984,
+    0.002,
+    0.001
+   ]
+  },
+  {
+   "q": "come lancio ls?",
+   "cls": "sibling",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 3292793,
+   "tok": 206,
+   "pick": 1,
+   "top": [
+    "man:Listing and reading files",
+    "f:/demo/hello.lua#0",
+    "f:/notes/idee.md#0"
+   ],
+   "p": [
+    0.081,
+    0.915,
+    0.004,
+    0.0
+   ]
+  },
+  {
+   "q": "how should you talk to me?",
+   "cls": "hub",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1860627,
+   "tok": 116,
+   "pick": 2,
+   "top": [
+    "m54",
+    "m0",
+    "m12"
+   ],
+   "p": [
+    0.009,
+    0.004,
+    0.986,
+    0.0
+   ]
+  },
+  {
+   "q": "cosa ho detto sulle spiegazioni lunghe?",
+   "cls": "hub",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1806320,
+   "tok": 111,
+   "pick": 2,
+   "top": [
+    "m42",
+    "m1",
+    "m122"
+   ],
+   "p": [
+    0.132,
+    0.054,
+    0.812,
+    0.002
+   ]
+  },
+  {
+   "q": "marco@example.com",
+   "cls": "hub",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2114644,
+   "tok": 128,
+   "pick": 1,
+   "top": [
+    "f:/demo/people.csv#r1",
+    "f:/demo/people.csv#r0",
+    "f:/demo/people.csv#r4"
+   ],
+   "p": [
+    0.028,
+    0.971,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "hai qualche promemoria per me?",
+   "cls": "hub",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 3323212,
+   "tok": 201,
+   "pick": 0,
+   "top": [
+    "m42",
+    "m23",
+    "f:/demo/data.json#0"
+   ],
+   "p": [
+    0.864,
+    0.061,
+    0.011,
+    0.065
+   ]
+  },
+  {
+   "q": "che lingua sto imparando?",
+   "cls": "hub",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 1560815,
+   "tok": 96,
+   "pick": 2,
+   "top": [
+    "m1",
+    "m52",
+    "m36"
+   ],
+   "p": [
+    0.009,
+    0.005,
+    0.763,
+    0.223
+   ]
+  },
+  {
+   "q": "do I have a pet?",
+   "cls": "hub",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3151018,
+   "tok": 191,
+   "pick": 2,
+   "top": [
+    "f:/demo/data.json#0",
+    "m11",
+    "m42"
+   ],
+   "p": [
+    0.003,
+    0.023,
+    0.973,
+    0.0
+   ]
+  },
+  {
+   "q": "che hardware ha questa macchina?",
+   "cls": "hub",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 1963181,
+   "tok": 123,
+   "pick": 1,
+   "top": [
+    "m53",
+    "m23",
+    "m28"
+   ],
+   "p": [
+    0.26,
+    0.357,
+    0.204,
+    0.179
+   ]
+  },
+  {
+   "q": "is anything installed for serving web pages?",
+   "cls": "hub",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1602955,
+   "tok": 97,
+   "pick": 0,
+   "top": [
+    "m10",
+    "m38",
+    "m119"
+   ],
+   "p": [
+    0.719,
+    0.208,
+    0.044,
+    0.029
+   ]
+  },
+  {
+   "q": "sara@example.com",
+   "cls": "hub",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2157569,
+   "tok": 129,
+   "pick": 1,
+   "top": [
+    "f:/demo/people.csv#r4",
+    "f:/demo/people.csv#r0",
+    "f:/demo/people.csv#r1"
+   ],
+   "p": [
+    0.036,
+    0.962,
+    0.001,
+    0.001
+   ]
+  },
+  {
+   "q": "what's my name?",
+   "cls": "hub",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2164863,
+   "tok": 138,
+   "pick": 0,
+   "top": [
+    "f:/etc/os-release#0",
+    "m42",
+    "m23"
+   ],
+   "p": [
+    0.944,
+    0.041,
+    0.003,
+    0.013
+   ]
+  },
+  {
+   "q": "cosa sai di me?",
+   "cls": "hub",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 3069532,
+   "tok": 199,
+   "pick": 0,
+   "top": [
+    "m42",
+    "f:/demo/data.json#0",
+    "m5"
+   ],
+   "p": [
+    0.905,
+    0.051,
+    0.004,
+    0.04
+   ]
+  },
+  {
+   "q": "is there a herb I can't stand?",
+   "cls": "raw",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1766443,
+   "tok": 108,
+   "pick": 2,
+   "top": [
+    "m128",
+    "m124",
+    "m126"
+   ],
+   "p": [
+    0.009,
+    0.004,
+    0.957,
+    0.03
+   ]
+  },
+  {
+   "q": "what time do I go to sleep?",
+   "cls": "raw",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1849889,
+   "tok": 112,
+   "pick": 1,
+   "top": [
+    "m125",
+    "m132",
+    "m37"
+   ],
+   "p": [
+    0.008,
+    0.99,
+    0.002,
+    0.0
+   ]
+  },
+  {
+   "q": "che piante ho sul balcone?",
+   "cls": "raw",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1765182,
+   "tok": 106,
+   "pick": 1,
+   "top": [
+    "m126",
+    "m124",
+    "m130"
+   ],
+   "p": [
+    0.206,
+    0.791,
+    0.003,
+    0.0
+   ]
+  },
+  {
+   "q": "what team do I support?",
+   "cls": "raw",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1476798,
+   "tok": 96,
+   "pick": 1,
+   "top": [
+    "m127",
+    "m8",
+    "m43"
+   ],
+   "p": [
+    0.009,
+    0.988,
+    0.003,
+    0.0
+   ]
+  },
+  {
+   "q": "ho allergie a qualche medicina?",
+   "cls": "raw",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1840698,
+   "tok": 110,
+   "pick": 1,
+   "top": [
+    "m128",
+    "m11",
+    "m124"
+   ],
+   "p": [
+    0.078,
+    0.912,
+    0.008,
+    0.002
+   ]
+  },
+  {
+   "q": "which seat do I want on the flight to Tokyo?",
+   "cls": "raw",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2791553,
+   "tok": 167,
+   "pick": 1,
+   "top": [
+    "m129",
+    "m114",
+    "f:/home/viaggio_giappone.md#0"
+   ],
+   "p": [
+    0.303,
+    0.419,
+    0.274,
+    0.004
+   ]
+  },
+  {
+   "q": "dove sono le chiavi di riserva?",
+   "cls": "raw",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1826324,
+   "tok": 114,
+   "pick": 1,
+   "top": [
+    "m130",
+    "m35",
+    "m17"
+   ],
+   "p": [
+    0.01,
+    0.987,
+    0.003,
+    0.0
+   ]
+  },
+  {
+   "q": "when do I usually go running?",
+   "cls": "raw",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1731059,
+   "tok": 109,
+   "pick": 2,
+   "top": [
+    "m68",
+    "m131",
+    "m29"
+   ],
+   "p": [
+    0.038,
+    0.011,
+    0.947,
+    0.004
+   ]
+  },
+  {
+   "q": "posso prendere un caffe' normale stasera?",
+   "cls": "raw",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 1733224,
+   "tok": 109,
+   "pick": 0,
+   "top": [
+    "m48",
+    "m132",
+    "m21"
+   ],
+   "p": [
+    0.415,
+    0.247,
+    0.25,
+    0.087
+   ]
+  },
+  {
+   "q": "what book am I reading?",
+   "cls": "raw",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 2407842,
+   "tok": 144,
+   "pick": 0,
+   "top": [
+    "man:The manual",
+    "m42",
+    "m90"
+   ],
+   "p": [
+    0.807,
+    0.031,
+    0.01,
+    0.152
+   ]
+  },
+  {
+   "q": "what's my shoe size?",
+   "cls": "raw",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2937413,
+   "tok": 179,
+   "pick": 1,
+   "top": [
+    "m134",
+    "f:/demo/data.json#0",
+    "m53"
+   ],
+   "p": [
+    0.004,
+    0.996,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "q": "chi ha il caricabatterie della bici?",
+   "cls": "raw",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1667504,
+   "tok": 104,
+   "pick": 1,
+   "top": [
+    "m135",
+    "m97",
+    "m57"
+   ],
+   "p": [
+    0.074,
+    0.923,
+    0.003,
+    0.0
+   ]
+  },
+  {
+   "q": "how much did I spend on petrol in November?",
+   "cls": "table",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2777166,
+   "tok": 169,
+   "pick": 1,
+   "top": [
+    "f:/home/spese_novembre.csv#r1",
+    "f:/home/spese_novembre.csv#r3",
+    "f:/home/spese_novembre.csv#r2"
+   ],
+   "p": [
+    0.008,
+    0.99,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "quanto ho pagato la bolletta della luce?",
+   "cls": "table",
+   "split": "tune",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2014426,
+   "tok": 129,
+   "pick": 2,
+   "top": [
+    "m7",
+    "f:/home/spese_novembre.csv#r3",
+    "m70"
+   ],
+   "p": [
+    0.108,
+    0.033,
+    0.859,
+    0.0
+   ]
+  },
+  {
+   "q": "when did I eat out this month?",
+   "cls": "table",
+   "split": "held-out",
+   "base1": false,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 1901193,
+   "tok": 117,
+   "pick": 2,
+   "top": [
+    "m132",
+    "f:/home/spese_novembre.csv#r2",
+    "m119"
+   ],
+   "p": [
+    0.109,
+    0.079,
+    0.799,
+    0.014
+   ]
+  },
+  {
+   "q": "who in people.csv is from Torino?",
+   "cls": "table",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2134352,
+   "tok": 136,
+   "pick": 1,
+   "top": [
+    "f:/demo/people.csv#r3",
+    "f:/demo/people.csv#r1",
+    "f:/demo/people.csv#r2"
+   ],
+   "p": [
+    0.003,
+    0.997,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "quanti anni ha Marco Bianchi?",
+   "cls": "table",
+   "split": "held-out",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1530020,
+   "tok": 94,
+   "pick": 0,
+   "top": [
+    "m97",
+    "m50",
+    "m45"
+   ],
+   "p": [
+    0.982,
+    0.009,
+    0.001,
+    0.008
+   ]
+  },
+  {
+   "q": "which people live in Roma?",
+   "cls": "table",
+   "split": "tune",
+   "base1": false,
+   "base3": false,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": false,
+   "us": 1378248,
+   "tok": 83,
+   "pick": 0,
+   "top": [
+    "m45",
+    "m112",
+    "m92"
+   ],
+   "p": [
+    0.987,
+    0.009,
+    0.001,
+    0.003
+   ]
+  },
+  {
+   "q": "what does fib compute in the JavaScript demo?",
+   "cls": "table",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3657437,
+   "tok": 222,
+   "pick": 1,
+   "top": [
+    "f:/demo/hello.js#0",
+    "f:/demo/hello.lua#0",
+    "m63"
+   ],
+   "p": [
+    0.005,
+    0.994,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "what does stats.py count by city?",
+   "cls": "table",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2481513,
+   "tok": 155,
+   "pick": 2,
+   "top": [
+    "f:/demo/stats.py#0",
+    "f:/demo/people.csv#r4",
+    "f:/demo/people.csv#r1"
+   ],
+   "p": [
+    0.296,
+    0.127,
+    0.386,
+    0.192
+   ]
+  },
+  {
+   "q": "come gestisce gli errori il demo lua?",
+   "cls": "table",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": false,
+   "rr3": true,
+   "us": 2904620,
+   "tok": 175,
+   "pick": 2,
+   "top": [
+    "f:/demo/hello.lua#0",
+    "m120",
+    "f:/notes/idee.md#0"
+   ],
+   "p": [
+    0.209,
+    0.173,
+    0.615,
+    0.003
+   ]
+  },
+  {
+   "q": "what quantization is the embedding model in data.json?",
+   "cls": "table",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3228006,
+   "tok": 197,
+   "pick": 1,
+   "top": [
+    "f:/demo/data.json#0",
+    "m49",
+    "m13"
+   ],
+   "p": [
+    0.004,
+    0.996,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "quanto pesa il modello Qwen3.5-2B?",
+   "cls": "table",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": true,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3934758,
+   "tok": 239,
+   "pick": 1,
+   "top": [
+    "f:/demo/data.json#0",
+    "f:/home/viaggio_giappone.md#0",
+    "m46"
+   ],
+   "p": [
+    0.011,
+    0.988,
+    0.001,
+    0.0
+   ]
+  },
+  {
+   "q": "which demo computes the average age of Anna, Luca and Sara?",
+   "cls": "table",
+   "split": "tune",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 3125198,
+   "tok": 192,
+   "pick": 0,
+   "top": [
+    "f:/demo/hello.js#0",
+    "f:/demo/people.csv#r0",
+    "f:/demo/people.csv#r4"
+   ],
+   "p": [
+    0.483,
+    0.113,
+    0.299,
+    0.104
+   ]
+  },
+  {
+   "q": "dove scrive il report lo script python?",
+   "cls": "table",
+   "split": "held-out",
+   "base1": true,
+   "base3": true,
+   "strict1": false,
+   "lenient1": true,
+   "rr3": true,
+   "us": 2103871,
+   "tok": 135,
+   "pick": 0,
+   "top": [
+    "f:/demo/stats.py#0",
+    "m121",
+    "m119"
+   ],
+   "p": [
+    0.643,
+    0.195,
+    0.066,
+    0.095
+   ]
+  }
+ ]
+}
