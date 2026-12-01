@@ -1,0 +1,16 @@
+Checks of the files in this repository (ringzero T121, on a GPU host, 2026-12-01)
+
+1. Engine file from the merged weights
+   tools/export_weights.py --model-dir . --max-seq-len 2048
+   -> f03078dd0e8d3e45422708d6f168bd911e01b858a01933e1f8e8cde5a0107211, the boot/judge.asmbin of ringzero 0.1.2
+
+2. lora/ recovered from the merged weights (tools/lora2b/extract_lora.py)
+   training (T103) kept only the merged bf16 model; for each of the 186 adapted matrices the rank-16 SVD of
+   (merged - base) gives B and A with merged = base + (32 / 16) * B @ A
+   base + adapter re-merged in fp32 and rounded to bf16, against the merged model:
+     88.94% of the values identical, the rest within 0.000977 (one bf16 rounding step)
+   base + adapter loaded with PEFT, against the merged model, 3 texts, 70 positions:
+     same top-1 token on 69 of 70, largest logit difference 0.438
+   The merged model is the one ringzero ships and measured; the adapter reproduces it up to bf16 rounding of the
+   merge. (T105 saw the same size of change between the in-memory LoRA and the merged folder: one P(goal reached)
+   moved by up to 0.1, AUROC equal to three decimals.)

@@ -6,7 +6,7 @@ to it on the same engine for a memory index. The inference engine is the NASM
 assembly from [llm.asm](https://github.com/alesha-pro/llm.asm) by Alexey Fateev (alesha-pro), taken via our fork [tcsenpai/llm.asm](https://github.com/tcsenpai/llm.asm) (branch `qwen35-kernel`, which adds Qwen3.5), linked
 into the kernel as objects.
 
-Status: release 0.1.1 beta, **M4.8 multi-stream decode and document states** (with M4.7 constrained tool calls and hibernation, M5 MicroPython and M5b WASI; edition "ringzero Qwen35@2b-Qwen3@0.6b", tag QweQwe). Boots under BIOS and UEFI, runs the APs in the engine's
+Status: release 0.1.2 beta (the systemist tool-call fine-tunes as the editions' agents, the goal judge shipped off), **M4.8 multi-stream decode and document states** (with M4.7 constrained tool calls and hibernation, M5 MicroPython and M5b WASI; edition "ringzero Qwen35@2b-Qwen3@0.6b", tag QweQwe). Boots under BIOS and UEFI, runs the APs in the engine's
 worker loop, passes the Qwen3.5-2B golden self-test, then serves a shell on COM1 (and PS/2, layouts
 `it`/`us`). Plain text talks to the system agent: the model calls kernel tools (memory, CPU, cores, log,
 uptime, settings, poweroff/reboot with confirmation) in its native tool format, up to 10 tool rounds per question
@@ -71,7 +71,7 @@ FAT entries.
 | `/proc/cpuinfo` | one block per core: processor, model name, cpu MHz (TSC), cpu cores, role; the CPUID flags (sse.., avx, avx2, fma, f16c, bmi2, avx512f, ...) in processor 0 only, the others say `flags: as processor 0` | nobody (read-only) |
 | `/proc/meminfo` | MemTotal, MemFree, MemAvailable, ModelWeights, SnapshotPool, KernelHeap in kB | nobody |
 | `/proc/uptime` | `25.36 seconds (0 h 0 min 25 s)`: the first field stays a number for programs | nobody |
-| `/proc/version` | `ringzero version 0.1.1 beta (EDITION), Rust kernel, x86_64, not Linux` | nobody |
+| `/proc/version` | `ringzero version 0.1.2 beta (EDITION), Rust kernel, x86_64, not Linux` | nobody |
 | `/proc/devices` | the active drivers: 16550 serial, PS/2 keyboard (layout), Limine framebuffer (size), virtio-blk (PCI slot, MiB), fatfs (FAT type, label, size, free), proc, sysfs, devfs | nobody |
 | `/proc/bus/pci/devices` | PCI bus 0 from the config ports: `bus:dev.fn vendor:device class (code), driver` | nobody |
 | `/proc/kmsg` | the kernel log ring (256 lines), oldest first, a snapshot at read time; the `read_log` tool gives the last n | nobody |
@@ -382,7 +382,17 @@ another guest ([docs/M7_Q4_RESULT.md](docs/M7_Q4_RESULT.md)); quality = KLD and 
 Short version: a 16 GB machine runs any row; the 4B Q4 (`q4`) is the best quality per GB, the 4B Q8 the best
 quality, the 2B the fastest. The working model (the one used day to day) is the **4B q4**: best tool selection of the
 three on the tool-call sets at about 21 tok/s ([docs/MODEL_CHOICE.md](docs/MODEL_CHOICE.md)); the build default
-stays the 2B. Two Qwen3.5-4B fine-tunes (NeoHorse-1-4B, QwenPaw-Flash-4B) were tested as replacements and dropped: both fail the M7 quality gate at Q4 ([docs/MODEL_EVAL.md](docs/MODEL_EVAL.md)). Four agent and tool-calling fine-tunes (Agents-A1-4B, Qwen3.5-4B-EU-Tool, AgentMercury-Qwen3.5-4B, SkillGym-Qwen3.5-4B) were tested the same way in T64: none beats the stock 4B on the tool sets, so nothing changed. Every 4B option needs an 8G guest (6G no longer boots it since M5 / M5b). `QUANT=q4` keeps the attention and DeltaNet projections in Q8_0 because quantizing them
+stays the 2B. Two Qwen3.5-4B fine-tunes (NeoHorse-1-4B, QwenPaw-Flash-4B) were tested as replacements and dropped: both fail the M7 quality gate at Q4 ([docs/MODEL_EVAL.md](docs/MODEL_EVAL.md)). Four agent and tool-calling fine-tunes (Agents-A1-4B, Qwen3.5-4B-EU-Tool, AgentMercury-Qwen3.5-4B, SkillGym-Qwen3.5-4B) were tested the same way in T64: none beats the stock 4B on the tool sets, so nothing changed. Since 0.1.2 the release editions (`make beta`, `tools/release.sh`) do not ship the stock weights: their agents are
+the **systemist** LoRA fine-tunes of the same base models on ringzero's tool calls, exported the same way
+(`models/systemist-2b-q8_0-v3.asmbin`, `models/systemist-4b-q4_0mlp-v4.asmbin`; Makefile `BETA_2B`, `BETA_4B`), and
+both carry the goal judge (`models/decider-0.8b-judge-q8_0-v3.asmbin`, off by default). On the sealed test split (722
+requests, docs/research/SEALED_TEST_012.md) turn outcome goes from 73.1% to 88.5% on the 2B q8 and from 85.9% to 92.7%
+on the 4B q4; chained read-then-write requests are the known regression (4B 11 of 16 against stock's 14). The files
+are on Hugging Face (`Pleistocene/ringzero`, `models/`; the merged weights and adapters in
+`Pleistocene/ringzero-qwen3.5-{2b,4b}-systemist` and `Pleistocene/ringzero-decider-0.8b-judge`); `make model` still
+fetches and exports the stock ones, and `make iso MODEL=models/systemist-4b-q4_0mlp-v4.asmbin` boots a systemist
+file directly (edition "custom model"). The judge costs 0.8 GiB of guest RAM: the 4B in 8G keeps about 755 MiB free.
+Every 4B option needs an 8G guest (6G no longer boots it since M5 / M5b). `QUANT=q4` keeps the attention and DeltaNet projections in Q8_0 because quantizing them
 to Q4 doubles the error (`q4all`); embeddings / lm_head are Q8_0 and norms, conv and DeltaNet gates f32 in all options.
 
 ```sh
@@ -572,7 +582,7 @@ gray, y/N questions and errors bright red; user input and answers keep the defau
 the framebuffer parses SGR itself (0, 1 bold glyphs, 2 dim, 22, 30-37, 39, 90-97, 38;5;N, 38;2;R;G;B; other escapes
 are skipped), so WASI programs' own colors (`!run jq -C . /demo/data.json`) show on VNC too. `!set color off` gives
 plain text (programs' own escapes still pass). The serial test drivers in tools/ strip SGR codes before matching.
-The boot banner (R0 die, name, version 0.1.1 from kernel/Cargo.toml and the channel "beta", release name QweQwe from the edition tag, edition, models, machine) uses the same
+The boot banner (R0 die, name, version 0.1.2 from kernel/Cargo.toml and the channel "beta", release name QweQwe from the edition tag, edition, models, machine) uses the same
 colors.
 
 More:
@@ -633,14 +643,18 @@ Versions are 0.1.N (`kernel/Cargo.toml`: the banner, `/proc/version` and `/etc/o
 2. On the build box: `tools/release.sh 0.1.N`. It refuses a dirty tree, a version that does not match
    Cargo.toml or the notes, or a failing `tools/surfaces_check.sh`; runs `make beta` under the shared VM lock into
    `build/release-0.1.N`; names the files `ringzero-0.1.N-{4b-q4,2b-q8}.iso` and `ringzero-0.1.N-disk.img.xz`;
-   writes `SHA256SUMS` and a Hugging Face upload folder `hf/`; prints the publish commands. It publishes nothing.
+   writes `SHA256SUMS` and a Hugging Face upload folder `hf/` (with the shipped `.asmbin` files in `models/`) and
+   one folder per model repository in `hf-models/` (the card from `release/hf-models/REPO/`, the merged safetensors and
+   `lora/` staged beforehand in `HF_MODELS/REPO`, default `build/hf-models`; it refuses when they are missing); prints
+   the publish commands, the collection ones included (`release/hf-models/COLLECTION.md`). It publishes nothing.
 3. Checks on those files, one VM at a time under `flock ~/.ringzero-vm.lock`: `tools/boottest.py` on both ISOs
    (BIOS and UEFI, `SELFTEST PASS`), `!run rztest check A "B C"` on a copy of the new disk, a fresh disk, an
    upgrade from the previous release's disk (data written on the old ISO is there after the first boot of the
    new one), and `tools/tooleval.py` on the 4B q4 (M45 protocol: `SLOT=200`, constrain on, confidence on, a fresh
    disk, 120 s idle), which must equal the last numbers on main.
 4. Review, then run the printed commands: tag and push, `gh release create` (marked latest) with the notes, the disk
-   and the sums, `hf upload` of `hf/` to the model repo, `tools/publish_site.sh`, `tools/publish_wiki.sh`.
+   and the sums, `hf upload` of `hf/` to the runtime repo and of each `hf-models/REPO`, the collection,
+   `tools/publish_site.sh`, `tools/publish_wiki.sh`.
 
 ## Layout
 

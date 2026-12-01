@@ -11,7 +11,11 @@ The ISO images bundle several works under different licenses.
 | wasmi (built into the kernel) | MIT OR Apache-2.0 | https://github.com/wasmi-labs/wasmi |
 | Qwen3.5-4B, Qwen3.5-2B weights (converted) | Apache-2.0 | https://huggingface.co/Qwen |
 | Qwen3-Embedding-0.6B weights (converted) | Apache-2.0 | https://huggingface.co/Qwen/Qwen3-Embedding-0.6B |
+| ringzero systemist fine-tunes of Qwen3.5-4B and Qwen3.5-2B (converted) | Apache-2.0 | https://huggingface.co/Pleistocene |
+| ringzero goal judge, a fine-tune of decider-0.8b (converted) | Apache-2.0 | https://huggingface.co/Mapika/decider-0.8b |
 
-The Qwen weights are redistributed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
-They were converted from the original safetensors to ringzero's .asmbin format (Q8_0 and Q4_0 quantization);
-no other change was made. The full dependency list with versions is in INFO.md in the ringzero repository.
+The model weights are redistributed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+They were converted from safetensors to ringzero's .asmbin format (Q8_0 and Q4_0 quantization). Since 0.1.2 the
+agent models are LoRA fine-tunes of the Qwen3.5 weights (the "systemist" models) and the goal judge is a LoRA
+fine-tune of decider-0.8b; their merged weights and adapters are published in their own repositories. The embedder
+is unchanged. The full dependency list with versions is in INFO.md in the ringzero repository.

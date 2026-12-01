@@ -1,6 +1,6 @@
 # ringzero beta
 
-Test builds of ringzero (current: 0.1.1, release notes in [release/NOTES.md](../release/NOTES.md)): an experimental operating system with a Qwen3.5 language model and the
+Test builds of ringzero (current: 0.1.2, release notes in [release/NOTES.md](../release/NOTES.md)): an experimental operating system with a Qwen3.5 language model and the
 Qwen3-Embedding-0.6B memory model running inside its own kernel (ring 0). It is for people who want to try the
 idea and tell us what breaks. It is not a daily-driver OS: it runs in QEMU/KVM, keeps your files on one FAT32
 disk image, and the model can be wrong.
@@ -9,11 +9,15 @@ disk image, and the model can be wrong.
 
 | File | Edition (boot banner) | Model | Guest RAM | Decode |
 |---|---|---|---:|---:|
-| `ringzero-0.1.1-4b-q4.iso` | `ringzero Qwen35@4b.q4-Qwen3@0.6b` | Qwen3.5-4B, MLP in Q4_0, the rest Q8_0 (**recommended**: best tool use) | 8G | about 20 tok/s |
-| `ringzero-0.1.1-2b-q8.iso` | `ringzero Qwen35@2b-Qwen3@0.6b` | Qwen3.5-2B Q8_0 (faster, weaker tool use) | 6G | about 34 tok/s |
+| `ringzero-0.1.2-4b-q4.iso` | `ringzero Qwen35@4b.q4-Qwen3@0.6b` | Qwen3.5-4B systemist (our tool-call fine-tune), MLP in Q4_0, the rest Q8_0 (**recommended**: best tool use) | 8G | about 20 tok/s |
+| `ringzero-0.1.2-2b-q8.iso` | `ringzero Qwen35@2b-Qwen3@0.6b` | Qwen3.5-2B systemist Q8_0 (faster, weaker tool use) | 6G | about 34 tok/s |
 | `disk.img` | - | the data disk for either ISO: 512 MiB FAT32 with python3, sqlite3, jq, lua, qjs, rg, coreutils, kibi in `/bin`, CPython's library in `/lib/python3.15`, the demo inputs in `/demo` | - | - |
 
-Both editions include Qwen3-Embedding-0.6B for the memory index and the built-in manual with its vectors.
+Both editions include Qwen3-Embedding-0.6B for the memory index, the built-in manual with its vectors and, since
+0.1.2, the goal judge (decider-0.8b tune, `boot/judge.asmbin`, off by default: `!set judge on`). The systemist agents
+are LoRA fine-tunes of Qwen3.5 on ringzero's tool calls; on the sealed test (722 requests) turn outcome goes from
+73.1% to 88.5% (2B) and from 85.9% to 92.7% (4B) against the stock weights ([research/SEALED_TEST_012.md](research/SEALED_TEST_012.md)).
+`make beta` takes them from `BETA_2B` and `BETA_4B` (Makefile) and refuses to build without them or the judge.
 
 `make beta` builds all three into `build/beta` with a `SHA256SUMS` file (as `ringzero-beta-*`); `tools/release.sh
 VERSION` runs it and names the files `ringzero-VERSION-*` (INFO.md, Releases). For 0.1.0: two builds from clean (kernel, MicroPython
@@ -72,7 +76,7 @@ Serial console in the terminal (Ctrl-A X quits QEMU; inside ringzero, `!poweroff
 
 ```sh
 qemu-system-x86_64 -enable-kvm -cpu host -M q35 -m 8G -smp 8 \
-  -cdrom ringzero-0.1.1-4b-q4.iso -boot d -no-reboot -display none -serial mon:stdio \
+  -cdrom ringzero-0.1.2-4b-q4.iso -boot d -no-reboot -display none -serial mon:stdio \
   -drive file=my-disk.img,if=none,id=disk0,format=raw -device virtio-blk-pci,drive=disk0
 ```
 
@@ -80,11 +84,11 @@ A window (framebuffer and PS/2 keyboard; `!kbd us` or `!kbd it` sets the layout)
 
 ```sh
 qemu-system-x86_64 -enable-kvm -cpu host -M q35 -m 8G -smp 8 \
-  -cdrom ringzero-0.1.1-4b-q4.iso -boot d -no-reboot -vga std -display gtk -serial mon:stdio \
+  -cdrom ringzero-0.1.2-4b-q4.iso -boot d -no-reboot -vga std -display gtk -serial mon:stdio \
   -drive file=my-disk.img,if=none,id=disk0,format=raw -device virtio-blk-pci,drive=disk0
 ```
 
-For the 2B edition use `ringzero-0.1.1-2b-q8.iso` and `-m 6G`. `-smp` is the number of cores the engine uses;
+For the 2B edition use `ringzero-0.1.2-2b-q8.iso` and `-m 6G`. `-smp` is the number of cores the engine uses;
 `-cpu host` passes AVX2, FMA and F16C to the guest. The first boot prefills the system prompt (about 20 s on
 the 4B) and caches it on the disk; later boots load it. The prompt is `ringzero[main]>`: type a sentence for
 the agent, `/help` for the commands, `/man TOPIC` for the manual. Examples to paste: [DEMOS.md](DEMOS.md).
@@ -121,6 +125,11 @@ make beta                                    # build/beta: both ISOs, disk.img, 
   on a trusted network only.
 - A hibernation image resumes only on the same edition (model, prompt and engine); another ISO boots fresh.
 - Files written by the agent's tools are at most 64 KiB; `cat` returns at most 8 KiB.
+- The systemist agents (0.1.2) do worse than the stock weights on chained requests ("read X and write it to Y"): 4B
+  11 of 16 turns right against 14; the 2B gets 7 of 16 like stock but its first call is right less often (7 against
+  12). They are measured only inside ringzero.
+- The goal judge is loaded even when off: the 4B in an 8G guest keeps about 755 MiB free, little room for long
+  `/read` documents.
 - 0.1.1 and later move ringzero's data from FAT `/sys` to `/var/lib/ringzero` at their first boot on a 0.1.0 disk
   (the saved hibernation is not resumed across that upgrade; how to check it: release/NOTES.md). The 0.1.0 ISO booted on such a disk afterwards finds an empty
   memory; INFO.md has the copy-back recipe, and what 0.1.0 writes then is kept apart (`/agentd merge-legacy`).

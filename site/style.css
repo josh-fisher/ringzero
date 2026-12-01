@@ -128,3 +128,14 @@ tbody tr:first-child { background: rgba(198, 20, 10, .08); }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* blog */
+.post { max-width: 760px; }
+.post h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin-top: .4em; }
+.post .meta { color: var(--muted); font-size: .95rem; }
+.post h2 { font-size: clamp(1.3rem, 3.2vw, 1.6rem); margin-top: 1.6em; }
+.posts { list-style: none; padding: 0; margin: 0; }
+.posts li { border-left: 3px solid var(--red-deep); padding: 4px 0 4px 16px; margin-bottom: 24px; }
+.posts h2 { font-size: 1.3rem; margin-bottom: .2em; }
+.posts h2::before { display: none; }
+.posts p { color: var(--muted); }

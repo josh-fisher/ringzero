@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ringzero blog</title>
+<meta name="description" content="Release notes and project news from ringzero, an operating system with its language model in ring 0.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="icon" href="../img/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://tcsenpai.github.io/ringzero-site/blog/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ringzero">
+<meta property="og:title" content="ringzero blog">
+<meta property="og:description" content="Release notes and project news from ringzero, an operating system with its language model in ring 0.">
+<meta property="og:image" content="https://tcsenpai.github.io/ringzero-site/img/social-card.jpg">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="../"><img src="../img/logo-256.png" alt="" width="28" height="28"> ringzero</a>
+    <ul>
+      <li><a href="../#features">Features</a></li>
+      <li><a href="../#try">Try it</a></li>
+      <li><a href="../#editions">Editions</a></li>
+      <li><a href="./" aria-current="page">Blog</a></li>
+      <li><a href="https://github.com/tcsenpai/ringzero">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="wrap post">
+  <h1>Blog</h1>
+  <p class="meta">Releases and what we learned building them. The full notes of every version are on the
+    <a href="https://github.com/tcsenpai/ringzero/releases">GitHub releases page</a>.</p>
+  <ul class="posts">
+    <li>
+      <h2><a href="0.1.2.html">ringzero 0.1.2: the models learned the system</a></h2>
+      <p class="meta">1 December 2026</p>
+      <p>Both editions now run our own tool-call fine-tunes of Qwen3.5. On a sealed test of 722 requests the 4B
+        gets the turn right 92.7% of the time instead of 85.9%, the 2B 88.5% instead of 73.1%. Plus a goal judge
+        that ships switched off, and why.</p>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><img src="../img/logo-256.png" alt="" width="24" height="24"> ringzero is on
+      <a href="https://github.com/tcsenpai/ringzero">GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

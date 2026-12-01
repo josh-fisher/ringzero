@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ringzero 0.1.2: the models learned the system</title>
+<meta name="description" content="ringzero 0.1.2 ships tool-call fine-tunes of Qwen3.5 in both editions, a goal judge that is off by default, better memory recall and a fault dump.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="../img/favicon.ico" sizes="any">
+<link rel="icon" href="../img/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://tcsenpai.github.io/ringzero-site/blog/0.1.2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ringzero">
+<meta property="og:title" content="ringzero 0.1.2: the models learned the system">
+<meta property="og:description" content="ringzero 0.1.2 ships tool-call fine-tunes of Qwen3.5 in both editions, a goal judge that is off by default, better memory recall and a fault dump.">
+<meta property="og:image" content="https://tcsenpai.github.io/ringzero-site/img/social-card.jpg">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="../"><img src="../img/logo-256.png" alt="" width="28" height="28"> ringzero</a>
+    <ul>
+      <li><a href="../#features">Features</a></li>
+      <li><a href="../#try">Try it</a></li>
+      <li><a href="../#editions">Editions</a></li>
+      <li><a href="./" aria-current="false">Blog</a></li>
+      <li><a href="https://github.com/tcsenpai/ringzero">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<article class="wrap post">
+  <p class="meta"><a href="./">Blog</a> / 1 December 2026</p>
+  <h1>ringzero 0.1.2: the models learned the system</h1>
+
+  <p>ringzero is an operating system where the language model runs inside the kernel. Until now that model was
+    stock Qwen3.5: it knows Linux in general, but not this system. It did not know that the free memory is in
+    <code>/proc/meminfo</code> here too, that some settings are typed at the shell and not set by the agent, or that
+    "save it somewhere" means asking where. In 0.1.2 both editions run a version of Qwen3.5 trained on exactly
+    that. We call them the systemist models.</p>
+
+  <h2>How much better</h2>
+  <p>We kept 722 test requests aside and did not look at them until the training was over. Then each model ran all
+    of them once, inside the OS, with the same settings. A turn counts as right when the system ends up doing what
+    was asked: the right tool with the right arguments, a question back when something was missing, or a plain
+    answer when nothing should be touched.</p>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">Edition</th><th scope="col" class="n">Stock Qwen3.5</th><th scope="col" class="n">Systemist</th><th scope="col" class="n">Writes nobody asked for</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Edition">4B (recommended)</td><td data-label="Stock Qwen3.5" class="n">85.9%</td><td data-label="Systemist" class="n">92.7%</td><td data-label="Writes nobody asked for" class="n">14 to 10</td></tr>
+        <tr><td data-label="Edition">2B</td><td data-label="Stock Qwen3.5" class="n">73.1%</td><td data-label="Systemist" class="n">88.5%</td><td data-label="Writes nobody asked for" class="n">26 to 20</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The 2B gains the most: it went from guessing to working. The 4B gains less because it started higher. Where
+    they improved most: settings typed at the shell (the 2B from 5 of 29 to 24), power requests, requests spread over
+    several messages, and asking you when the target or the value is missing (the 4B from 17 of 30 to 28). The
+    fine-tunes also changed the model's ordinary text only a little, within the quality limit we set for the
+    quantized files before training.</p>
+
+  <h2>What got worse</h2>
+  <p>Chained requests, like "read this file and write its first line to that one". The 4B gets 11 of 16 right, the
+    stock model 14. The 2B gets 7, the same as stock, but starts with the wrong call more often. We trained a 2B with
+    examples of chains and it fixed them, but it lost more on settings and on asking, so it did not ship. We also
+    have not tested the systemist models outside ringzero: as general chat models they are an unknown.</p>
+  <p>Before training we tried the cheap way, putting examples in the system prompt. It helped the first call a
+    little and the end result not measurably, and three kinds of request got worse, so we dropped it.</p>
+
+  <h2>A judge that ships switched off</h2>
+  <p>Each ISO now carries a third model: a small judge, a fine-tune of decider-0.8b, that reads a finished turn and
+    says whether the request was carried out. Type <code>!set judge on</code> and, when it says no, you see a hint
+    and the agent gets two more tries. It is a good detector: it flags most failed turns and rarely a right one. But
+    in our tests the agent almost never fixed a turn after the hint, so the end result moved by 0.3 points. It costs
+    about 0.65 s per judged turn and 0.8 GB of memory, so it stays off. Its verdicts are in
+    <code>/proc/judge</code> if you want to watch it.</p>
+
+  <h2>The rest</h2>
+  <ul class="plain">
+    <li>The system prompt now names where the system's state lives (<code>/proc</code>, <code>/sys</code>,
+      <code>/etc</code>) and tells the model to ask when something is missing.</li>
+    <li>When you answer "no" to a confirmation, the turn ends there: "Not done. Nothing was changed." No more
+      answers that claim it was done anyway.</li>
+    <li>Memory recall finds the right note far more often: newer notes win over older ones, generic entries rank
+      lower, and spreadsheets are split by row. On our test queries the right note comes first 67.5% of the time
+      instead of 44.7%.</li>
+    <li>If the kernel crashes, every CPU stops and prints one readable report, and the next boot saves it to
+      <code>/var/lib/ringzero/crash/last.txt</code>.</li>
+    <li>A program that prints binary garbage can no longer take the console down with it.</li>
+    <li>The engine also runs as a normal program on 64-bit ARM (Apple silicon, Jetson), with the same results to the
+      bit. That is not part of the ISO yet.</li>
+  </ul>
+
+  <h2>The weights are yours</h2>
+  <p>The three fine-tuned models are on Hugging Face, each with the merged weights and the LoRA adapter, in the
+    <a href="https://huggingface.co/Pleistocene">ringzero collection</a>:
+    <a href="https://huggingface.co/Pleistocene/ringzero-qwen3.5-4b-systemist">4B systemist</a>,
+    <a href="https://huggingface.co/Pleistocene/ringzero-qwen3.5-2b-systemist">2B systemist</a> and the
+    <a href="https://huggingface.co/Pleistocene/ringzero-decider-0.8b-judge">goal judge</a>. The training data is not
+    published yet.</p>
+
+  <h2>Try it</h2>
+  <p>Download <code>ringzero-0.1.2-4b-q4.iso</code> (8 GB guest) or <code>ringzero-0.1.2-2b-q8.iso</code> (6 GB
+    guest) from <a href="https://huggingface.co/Pleistocene/ringzero">Hugging Face</a> and the data disk from the
+    <a href="https://github.com/tcsenpai/ringzero/releases/tag/v0.1.2">GitHub release</a>. Your 0.1.1 disk works as
+    is: notes, facts and memory carry over. How to run it:
+    <a href="https://github.com/tcsenpai/ringzero/blob/main/docs/BETA.md">docs/BETA.md</a>. The full release notes,
+    with every number and its interval:
+    <a href="https://github.com/tcsenpai/ringzero/releases/tag/v0.1.2">v0.1.2</a>.</p>
+</article>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><img src="../img/logo-256.png" alt="" width="24" height="24"> ringzero is on
+      <a href="https://github.com/tcsenpai/ringzero">GitHub</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

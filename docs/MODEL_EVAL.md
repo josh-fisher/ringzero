@@ -228,3 +228,25 @@ raw results (gate JSON, hf_agree logs, gate-boot logs, tooleval JSON and logs, p
 
 Same commands as the T59 Reproduce section, with the model directories of the four repos above
 (`hf download REPO --include "*.json" --include "*.jinja" --include "*.safetensors"`), one model at a time.
+
+# 0.1.2: our own fine-tunes replace the stock agents (T111, T117, T119)
+
+T59 and T64 found no outside fine-tune that beats the stock 4B q4. The systemist LoRAs trained on ringzero's own tool
+calls do, and they pass the same M7 gate on the shipped file. The sealed test split (722 requests, run once, never
+used to train or tune) decided what 0.1.2 ships ([research/SEALED_TEST_012.md](research/SEALED_TEST_012.md)):
+
+| Edition | Agent | Turn outcome | First call right | Unasked writes | M7 drift of the shipped file (KLD, top-1 vs base bf16) |
+|---|---|---:|---:|---:|---|
+| 2B q8 | stock Qwen3.5-2B | 73.1% [69.8, 76.2] | 73.0% | 26 | 0.0011, 98.12% (quantization only) |
+| 2B q8 | **systemist (T111 v2, step 400)**, shipped | **88.5% [86.0, 90.6]** | **89.3%** | **20** | 0.0263, 92.49% (gate 0.04, 92%) |
+| 2B q8 | systemist v3 (T118, chain records), not shipped | 86.4% [83.7, 88.7] | 88.4% | 25 | |
+| 4B q4 | stock Qwen3.5-4B | 85.9% [83.1, 88.2] | 86.3% | 14 | 0.0376, 92.56% (quantization only) |
+| 4B q4 | **systemist (T117, step 600)**, shipped | **92.7% [90.5, 94.3]** | **94.6%** | **10** | 0.0682, 90.06% (gate 0.0765, 86.44%) |
+
+Known regression: chained requests, 4B 11 of 16 against stock's 14 (2B 7 of 16 like stock). Few-shot examples in
+the prompt were tried as a cheaper lever on the stock 4B and rejected ([research/FEWSHOT_RESULT.md](research/FEWSHOT_RESULT.md)).
+The embedder stays stock: its fine-tune was a no-go ([research/EMBEDDER_FT_RESULT.md](research/EMBEDDER_FT_RESULT.md)). Files:
+`models/systemist-2b-q8_0-v3.asmbin` (SHA-256 `2b382359...1a894a51`) and `models/systemist-4b-q4_0mlp-v4.asmbin`
+(`c42e1422...1a71bb47`), built into the editions by `make beta`; weights in standard format on Hugging Face
+(`Pleistocene/ringzero-qwen3.5-{2b,4b}-systemist`, merged safetensors and `lora/`). Exporting those merged weights
+with `tools/export_weights.py` gives the shipped files byte for byte (T121).
