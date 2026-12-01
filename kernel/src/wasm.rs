@@ -58,6 +58,8 @@ static mut DROPPED: usize = 0;
 static mut DEADLINE: u64 = 0;
 static mut NEXT_POLL: u64 = 0;
 static mut WHY: Why = Why::None;
+/// T131: the human said no to this agent run's first change (read by tool for the Declined outcome).
+static mut DENIED: bool = false;
 
 #[derive(Clone, Copy, PartialEq)]
 enum Why {
@@ -166,6 +168,28 @@ struct Host {
     tty: bool,       // M8: a shell run: the console is a terminal (isatty), stdin is typed lines
     line: Vec<u8>,   // typed input not read yet
     last_cr: bool,   // the last typed byte was \r (a following \n is the same Enter)
+    prog: String,    // argv[0], named in the y/N
+    gate: Gate,      // T131: may this run change files
+}
+
+/// T131 (issue #4): a program the agent runs asks y/N before its first change to the filesystem, once per run.
+#[derive(Clone, Copy, PartialEq)]
+enum Gate {
+    Shell, // `!run` from the shell: the human typed the command, no question
+    Ask,   // an agent run, nothing changed yet
+    Yes,
+    No,
+}
+
+/// T131: does opening a file change it? Only a truncate or a create does. Opening for writing alone does not:
+/// sqlite3 opens its db read-write for a SELECT too, so the question waits for the first fd_write or set_size.
+fn open_changes(trunc: bool, create: bool) -> bool {
+    trunc || create
+}
+
+/// T131: the gate of a run: `!run` from the shell never asks, a run for the agent (captured output) asks.
+fn gate_for(capture: bool) -> Gate {
+    if capture { Gate::Ask } else { Gate::Shell }
 }
 
 type C<'a> = Caller<'a, Host>;
@@ -273,6 +297,18 @@ impl Host {
         let p = format!("/{}", parts.join("/"));
         fs::check(&p).map_err(|_| INVAL)?;
         Ok(p)
+    }
+    /// T131: before a change in an agent run, the y/N (once per run; a no fails this and every later change with
+    /// EACCES). `what` names the change: "change /shop.db". The time at the prompt is added to the deadline.
+    fn may_change(&mut self, what: impl FnOnce() -> String) -> R {
+        if self.gate == Gate::Ask {
+            let t0 = smp::rdtsc();
+            let yes = shell::confirm(&format!("\n[agent] {} wants to change files (first: {}). Allow?", self.prog, what()));
+            unsafe { DEADLINE += smp::rdtsc() - t0 };
+            self.gate = if yes { Gate::Yes } else { Gate::No };
+            unsafe { DENIED = !yes };
+        }
+        if self.gate == Gate::No { Err(ACCES) } else { Ok(()) }
     }
     fn new_fd(&mut self, f: Fd) -> u32 {
         match self.fds.iter().skip(3).position(|f| f.is_none()) {
@@ -445,6 +481,12 @@ fn fd_write(c: &mut C, fd: i32, iov: u32, n: u32, nw: u32, off: Option<u64>) -> 
     let (m, h) = mh(c)?;
     let data = gather(m, iov, n)?;
     let tty = h.tty;
+    if let Fd::File(f) = h.fd(fd)? {
+        if f.write {
+            let p = f.path.clone();
+            h.may_change(|| format!("change {}", p))?;
+        }
+    }
     let path = match h.fd(fd)? {
         Fd::Con | Fd::Tty(_) => {
             out(&data);
@@ -618,6 +660,9 @@ fn fd_filestat_set_size(c: &mut C, fd: i32, size: u64) -> R {
     if !f.write {
         return Err(BADF);
     }
+    let p = f.path.clone();
+    h.may_change(|| format!("change {}", p))?;
+    let f = h.file(fd)?;
     fs::set_len(f.handle()?, size).map_err(errno)?;
     let p = f.path.clone();
     h.drop_handles(&p, Some(fd));
@@ -702,6 +747,9 @@ fn path_open(c: &mut C, dirfd: i32, pp: u32, pl: u32, oflags: i32, rights: u64, 
             if write {
                 data_ro(&path)?;
             }
+            if open_changes(trunc, false) {
+                h.may_change(|| format!("empty {}", path))?;
+            }
             if trunc {
                 fs::truncate(&path, 0).map_err(errno)?;
             }
@@ -715,6 +763,9 @@ fn path_open(c: &mut C, dirfd: i32, pp: u32, pl: u32, oflags: i32, rights: u64, 
         }
         Err("not found") if creat && !dir_only => {
             data_ro(&path)?;
+            if open_changes(false, true) {
+                h.may_change(|| format!("create {}", path))?;
+            }
             fs::touch(&path, false).map_err(errno)?;
             OpenFile::new(path, append, true)
         }
@@ -734,14 +785,20 @@ fn path_op(c: &mut C, fd: i32, pp: u32, pl: u32, what: u8) -> R {
         (b'm', Err("not found")) => {
             let parent = path.rsplit_once('/').map(|x| x.0).filter(|p| !p.is_empty()).unwrap_or("/");
             match fs::entry(parent).map_err(errno)? {
-                (true, ..) => fs::mkdir(&path).map(|_| ()).map_err(errno),
+                (true, ..) => {
+                    h.may_change(|| format!("create the directory {}", path))?;
+                    fs::mkdir(&path).map(|_| ()).map_err(errno)
+                }
                 _ => Err(NOTDIR),
             }
         }
         (b'd', Ok((false, ..))) => Err(NOTDIR),
         (b'u', Ok((true, ..))) => Err(ISDIR),
         (b'd' | b'u', Ok(_)) if path == "/" => Err(ACCES),
-        (b'd' | b'u', Ok(_)) => fs::rm(&path, false).map_err(errno),
+        (b'd' | b'u', Ok(_)) => {
+            h.may_change(|| format!("delete {}", path))?;
+            fs::rm(&path, false).map_err(errno)
+        }
         (_, Err(e)) => Err(errno(e)),
         _ => Err(INVAL),
     }
@@ -756,6 +813,9 @@ fn path_rename(c: &mut C, fd: i32, op: u32, ol: u32, fd2: i32, np: u32, nl: u32)
     h.drop_handles(&from, None);
     h.drop_handles(&to, None);
     let src_dir = fs::entry(&from).map_err(errno)?.0;
+    if !from.eq_ignore_ascii_case(&to) {
+        h.may_change(|| format!("rename {} to {}", from, to))?;
+    }
     match fs::entry(&to) {
         Ok(_) if from.eq_ignore_ascii_case(&to) => return Ok(()),
         Ok((true, ..)) if !src_dir => return Err(ISDIR),
@@ -1064,6 +1124,7 @@ fn run(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> 
         (*core::ptr::addr_of_mut!(OUT)).clear();
         DROPPED = 0;
         WHY = Why::None;
+        DENIED = false;
         DEADLINE = t0 + smp::us_to_tsc(budget_ms * 1000);
         NEXT_POLL = 0;
     }
@@ -1094,6 +1155,8 @@ fn run(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> 
         tty: !capture,
         line: Vec::new(),
         last_cr: false,
+        prog: argv0.clone(),
+        gate: gate_for(capture),
     };
     let mut store = Store::new(&engine, host);
     store.limiter(|h| &mut h.limits);
@@ -1173,8 +1236,9 @@ pub fn shell_cmd(arg: &str) {
     }
 }
 
-/// The agent's run_wasm tool: captured stdout + stderr and one status line.
-pub fn tool<const N: usize>(path: &str, args: &str, o: &mut SBuf<N>) {
+/// The agent's run_wasm tool: captured stdout + stderr and one status line. true = the human said no to the run's
+/// first change (T131): it and every later change failed, the program changed nothing.
+pub fn tool<const N: usize>(path: &str, args: &str, o: &mut SBuf<N>) -> bool {
     // M8: the 2B often puts the whole command in path (path=seq 1 3000): the words after the first are arguments
     let (path, args) = match path.trim().split_once(' ') {
         Some((p, rest)) => (p, format!("{} {}", rest, args)),
@@ -1213,11 +1277,17 @@ pub fn tool<const N: usize>(path: &str, args: &str, o: &mut SBuf<N>) {
                 }
             };
             o.push(b"]");
+            if unsafe { DENIED } {
+                let _ = write!(o, "\nNOT ALLOWED: the user answered no, so the program was not allowed to change files. Nothing was \
+                    changed. Do not run it again; tell the user it was not done.");
+                return true;
+            }
         }
         Err(e) => {
             let _ = write!(o, "error: {}", e);
         }
     }
+    false
 }
 
 /// M8: how many bytes of `b` fit in TOK_CAP tokens of the loaded model's tokenizer (all of it when they fit),
@@ -1240,6 +1310,31 @@ fn tok_cut(b: &[u8]) -> usize {
         Some(i) if i > lo / 2 => i,
         _ => lo,
     }
+}
+
+/// T131 boot self-test, no disk or console I/O: which runs ask, which opens change a file, and that a run past a
+/// yes may change files and a run past a no may not (EACCES).
+pub fn gate_selftest() -> bool {
+    let host = |gate| Host {
+        mem: None,
+        limits: StoreLimitsBuilder::new().build(),
+        args: Vec::new(),
+        env: Vec::new(),
+        fds: Vec::new(),
+        t0: 0,
+        epoch_ns: 0,
+        rng: 1,
+        nosys: Vec::new(),
+        tty: gate == Gate::Shell,
+        line: Vec::new(),
+        last_cr: false,
+        prog: String::from("sqlite3"),
+        gate,
+    };
+    let may = |g| host(g).may_change(|| String::from("change /shop.db"));
+    gate_for(true) == Gate::Ask && gate_for(false) == Gate::Shell
+        && !open_changes(false, false) && open_changes(true, false) && open_changes(false, true)
+        && may(Gate::Shell).is_ok() && may(Gate::Yes).is_ok() && may(Gate::No) == Err(ACCES)
 }
 
 /// Boot self-test of the command-line splitter (quotes, `<`).

@@ -360,6 +360,8 @@ extern "C" fn kmain() -> ! {
     upy::init(); // M5: MicroPython heap + stack, before the snapshot pool takes the arena
     wasm::init(); // M5b: the wasm memory slot, same reason
     klog!(b'I', "wasm: command-line splitter self-test {}", if wasm::selftest() { "PASS" } else { "FAIL" });
+    klog!(b'I', "wasm: change gate self-test (an agent run asks before its first change, a read-write open does not) {}",
+        if wasm::gate_selftest() { "PASS" } else { "FAIL" });
     let (gb, gr, ga) = fault::guards();
     klog!(b'I', "fault: stack guard pages: boot stack {}, run stack {}, {} AP stacks; exceptions on per-CPU IST stacks",
         if gb { "yes" } else { "no" }, if gr { "yes" } else { "no" }, ga);
@@ -405,6 +407,8 @@ extern "C" fn kmain() -> ! {
         klog!(b'I', "agent: tool-call parser self-test {}", if agent::selftest() { "PASS" } else { "FAIL" });
         klog!(b'I', "agent: tool outcome self-test (output like NOT RUN or error is not a decline) {}",
             if agent::outcome_selftest() { "PASS" } else { "FAIL" });
+        klog!(b'I', "agent: tool result encode self-test (a forged <|im_start|>system in a result is plain text) {}",
+            if llm::data_selftest() { "PASS" } else { "FAIL" });
         gram::init();
         klog!(b'I', "gram: tool-call grammar self-test {}", if gram::selftest() { "PASS" } else { "FAIL" });
         gram::bench();

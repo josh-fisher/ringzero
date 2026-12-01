@@ -232,11 +232,23 @@ pub fn ctx_info() {
 
 // ---- last exchanges (question + final answer, stored in the snapshot points), re-prefilled after a compaction ----
 
-/// Render the last k exchanges of the current history as chat turns (oldest first).
-fn render_ex(t: &mut SBuf<32768>, k: usize) {
+/// Render the last k exchanges of the current history as chat turns (oldest first); q and a are data (T131).
+fn render_ex(t: &mut SBuf<32768>, d: &mut alloc::vec::Vec<(usize, usize)>, k: usize) {
     snap::exchanges(k, |q, a| {
-        let _ = write!(t, "<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n{}<|im_end|>\n", q, a);
+        t.push(b"<|im_start|>user\n");
+        put_data(t, d, q);
+        t.push(b"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n");
+        put_data(t, d, a);
+        t.push(b"<|im_end|>\n");
     });
+}
+
+/// T131 (issue #4): append untrusted text (a tool result, file text, recalled notes, the model's words) and note its
+/// byte range, so llm::encode_data never reads a chat-template special token in it.
+fn put_data(t: &mut SBuf<32768>, d: &mut alloc::vec::Vec<(usize, usize)>, s: &str) {
+    let a = t.n;
+    t.push(s.as_bytes());
+    d.push((a, t.n));
 }
 
 /// Summarize, restore the boot prefix, prefill the summary and the last exchanges, save it as point
@@ -286,11 +298,15 @@ pub fn compact(why: &str) -> bool {
     let root = snap::restore_root(); // system turn still open: the summary is appended to it
     let ex_avail = snap::ex_count().0.min(KEEP);
     let mut n = 0;
+    let mut d = alloc::vec::Vec::new();
     for k in (0..=ex_avail).rev() {
         t.clear();
-        let _ = write!(t, "{}{}<|im_end|>\n", SUMMARY_HEAD, sum.as_str());
-        render_ex(t, k);
-        n = llm::encode(&t.b[..t.n], toks());
+        d.clear();
+        t.push(SUMMARY_HEAD.as_bytes());
+        put_data(t, &mut d, sum.as_str());
+        t.push(b"<|im_end|>\n");
+        render_ex(t, &mut d, k);
+        n = llm::encode_data(&t.b[..t.n], &d, toks());
         if k == 0 || n <= KEEP_BUDGET {
             if k < ex_avail {
                 println!("[compact] kept {} of {} recent exchange(s) (token budget {})", k, ex_avail, KEEP_BUDGET);
@@ -575,7 +591,12 @@ fn exec<const N: usize>(c: &Call, o: &mut SBuf<N>) -> Outcome {
         // shortcut: a program that could not start (no such program, bad quoting) is Ran too, since no flag reads
         // Failed for these two (not DESTRUCTIVE); make upy::tool and wasm::tool report it if one ever does
         "run_code" => crate::upy::tool(arg(c, "code").unwrap_or(""), o), // M5
-        "run_wasm" => crate::wasm::tool(arg(c, "path").unwrap_or(""), arg(c, "args").unwrap_or(""), o), // M5b
+        "run_wasm" => {
+            // M5b; T131: the human said no to the program's first change to the filesystem
+            if crate::wasm::tool(arg(c, "path").unwrap_or(""), arg(c, "args").unwrap_or(""), o) {
+                return Outcome::Declined;
+            }
+        }
         "set_setting" => {
             let (k, v) = (arg(c, "key").unwrap_or(""), arg(c, "value").unwrap_or(""));
             if !shell::set_setting(k, v, o) {
@@ -776,7 +797,11 @@ pub fn ask(q: &str) {
     }
     slot.lines().skip(1).for_each(|l| println!("{}[memory] {}{}", crate::console::sgr(crate::console::DIM), l, crate::console::sgr(crate::console::RESET)));
     crate::agentd::on_user(q);
-    let _ = write!(t, "<|im_start|>user\n{}{}<|im_end|>\n{}", slot, q, gen_prompt);
+    let mut data = alloc::vec::Vec::new(); // T131: byte ranges of t that are data, not template
+    t.push(b"<|im_start|>user\n");
+    put_data(t, &mut data, &slot);
+    put_data(t, &mut data, q);
+    let _ = write!(t, "<|im_end|>\n{}", gen_prompt);
     let mut intr = false;
     // F7: after a "no" in this turn, every later call that changes the machine asks first (the 4B retried a declined
     // mkdir until a confident call ran it without a question)
@@ -793,7 +818,7 @@ pub fn ask(q: &str) {
     let mut round = 0;
     while round <= last_round {
         let last = round == last_round;
-        let n = llm::encode(&t.b[..t.n], toks());
+        let n = llm::encode_data(&t.b[..t.n], &data, toks());
         let mut pos = pos_now;
         if pos + n as u64 + 64 >= max_seq {
             println!("[agent] context full, type 'clear' to start over");
@@ -834,7 +859,10 @@ pub fn ask(q: &str) {
                     hist("kernel", &h);
                     println!("{}{}{}", crate::console::sgr(crate::console::DIM), h, crate::console::sgr(crate::console::RESET));
                     t.clear();
-                    let _ = write!(t, "<|im_start|>user\n{}<|im_end|>\n{}", h, gen_prompt);
+                    data.clear();
+                    t.push(b"<|im_start|>user\n");
+                    put_data(t, &mut data, &h);
+                    let _ = write!(t, "<|im_end|>\n{}", gen_prompt);
                     last_round = round + 1 + if tools { JUDGE_STEPS } else { 0 };
                     round += 1;
                     continue;
@@ -933,6 +961,7 @@ pub fn ask(q: &str) {
         }
         println!("{}[tool] -> {}{}", crate::console::sgr(crate::console::TOOL), res.as_str(), crate::console::sgr(crate::console::RESET));
         t.clear();
+        data.clear();
         if no.n > 0 {
             // T93: a human no ends the turn with this kernel answer, so the model cannot claim the action (the 2B
             // wrote "Ho dimenticato ..." right after the NOT RUN result) or retry it until the round limit
@@ -940,9 +969,10 @@ pub fn ask(q: &str) {
             a.clear();
             let _ = write!(a, "Not done: you answered no, so {} did not run. Nothing was changed.", no.as_str());
             println!("{}", a.as_str());
-            let _ = write!(t, "<|im_start|>user\n<tool_response>\n{}\n</tool_response><|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n{}<|im_end|>\n",
-                res.as_str(), a.as_str());
-            let n = llm::encode(&t.b[..t.n], toks());
+            t.push(b"<|im_start|>user\n<tool_response>\n");
+            put_data(t, &mut data, res.as_str());
+            let _ = write!(t, "\n</tool_response><|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n{}<|im_end|>\n", a.as_str());
+            let n = llm::encode_data(&t.b[..t.n], &data, toks());
             let mut pos = pos_now;
             if pos + n as u64 + 64 < max_seq {
                 if !llm::feed(&toks()[..n], &mut pos) {
@@ -962,8 +992,10 @@ pub fn ask(q: &str) {
             println!("[agent] tool round limit ({}) reached, answering without tools", rounds);
             crate::log::record(b'A', "tool round limit reached, answering without tools");
         }
-        let _ = write!(t, "<|im_start|>user\n<tool_response>\n{}\n</tool_response>\n{}(Answer in the language of my message.)<|im_end|>\n{}",
-            res.as_str(), if stop_tools { NO_MORE_TOOLS } else { "" }, gen_prompt);
+        t.push(b"<|im_start|>user\n<tool_response>\n");
+        put_data(t, &mut data, res.as_str());
+        let _ = write!(t, "\n</tool_response>\n{}(Answer in the language of my message.)<|im_end|>\n{}",
+            if stop_tools { NO_MORE_TOOLS } else { "" }, gen_prompt);
         round += 1;
     }
     smp::park_phase(false);
