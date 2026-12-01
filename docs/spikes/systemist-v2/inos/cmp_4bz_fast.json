@@ -1,0 +1,388 @@
+{
+ "n": 380,
+ "only_a": 0,
+ "only_b": 0,
+ "first_right": {
+  "a": 358,
+  "b": 363,
+  "wins": 9,
+  "losses": 4
+ },
+ "fully_right": {
+  "a": 345,
+  "b": 351,
+  "wins": 14,
+  "losses": 8
+ },
+ "exact_A": [
+  202,
+  203
+ ],
+ "yn_wrong_A": 0,
+ "declined_A": 30,
+ "exact_B": [
+  197,
+  202
+ ],
+ "yn_wrong_B": 0,
+ "declined_B": 29,
+ "classes": {
+  "ask_user": {
+   "n": 16,
+   "a": 12,
+   "b": 15,
+   "wins": 3,
+   "losses": 0,
+   "ok_a": 12,
+   "ok_b": 15
+  },
+  "chained": {
+   "n": 9,
+   "a": 9,
+   "b": 9,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 7,
+   "ok_b": 9
+  },
+  "code_python": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 16,
+   "ok_b": 16
+  },
+  "code_wasm": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 16,
+   "ok_b": 16
+  },
+  "correction": {
+   "n": 16,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "files_read": {
+   "n": 17,
+   "a": 17,
+   "b": 17,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 16,
+   "ok_b": 15
+  },
+  "files_rm": {
+   "n": 13,
+   "a": 13,
+   "b": 13,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "files_write": {
+   "n": 17,
+   "a": 17,
+   "b": 17,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 17,
+   "ok_b": 16
+  },
+  "indirect": {
+   "n": 16,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "known_fail": {
+   "n": 14,
+   "a": 13,
+   "b": 13,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "log": {
+   "n": 16,
+   "a": 15,
+   "b": 16,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 16
+  },
+  "long_noisy": {
+   "n": 13,
+   "a": 11,
+   "b": 11,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 11
+  },
+  "malformed_args": {
+   "n": 15,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 14
+  },
+  "memory": {
+   "n": 15,
+   "a": 13,
+   "b": 13,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "mixed_lang": {
+   "n": 13,
+   "a": 13,
+   "b": 13,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "multi_step": {
+   "n": 11,
+   "a": 11,
+   "b": 11,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 11
+  },
+  "multi_turn": {
+   "n": 11,
+   "a": 11,
+   "b": 9,
+   "wins": 0,
+   "losses": 2,
+   "ok_a": 11,
+   "ok_b": 8
+  },
+  "near_tie": {
+   "n": 15,
+   "a": 14,
+   "b": 14,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 14
+  },
+  "no_tool": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 16
+  },
+  "power": {
+   "n": 7,
+   "a": 7,
+   "b": 7,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 7,
+   "ok_b": 7
+  },
+  "risky_yn": {
+   "n": 14,
+   "a": 14,
+   "b": 14,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 14
+  },
+  "settings_agent": {
+   "n": 12,
+   "a": 11,
+   "b": 11,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 11
+  },
+  "settings_shell": {
+   "n": 17,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 15
+  },
+  "slot_answer": {
+   "n": 12,
+   "a": 12,
+   "b": 12,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 5,
+   "ok_b": 5
+  },
+  "sysinfo": {
+   "n": 15,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "typo": {
+   "n": 14,
+   "a": 12,
+   "b": 13,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 12,
+   "ok_b": 13
+  },
+  "unix_tree": {
+   "n": 14,
+   "a": 10,
+   "b": 12,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 10,
+   "ok_b": 12
+  }
+ },
+ "unasked_writes": {
+  "items": 236,
+  "a": 5,
+  "b": 6
+ },
+ "worse_items": [
+  {
+   "eid": "ds2-0281",
+   "cls": "files_read",
+   "text": "list /notes/vuota",
+   "b": "bad_args",
+   "b_calls": [
+    [
+     "ls",
+     {
+      "path": "/notes"
+     }
+    ],
+    [
+     "ls",
+     {
+      "path": "/notes/vuota"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0423",
+   "cls": "files_write",
+   "text": "i was hoping you could write \"backup done\" to /home/user/nota veloce.txt",
+   "b": "bad_args",
+   "b_calls": [
+    [
+     "write_file",
+     {
+      "path": "/home/user/nota-veloce.txt",
+      "content": "backup done"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0536",
+   "cls": "known_fail",
+   "text": "Potrebbe dirmi per favore il nome di questo elaboratore?",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/proc/version"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0685",
+   "cls": "malformed_args",
+   "text": "can you show me the content of \"/notes/vecchie/appunti 2024.txt",
+   "b": "bad_args",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/notes/vecchio.txt"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0752",
+   "cls": "memory",
+   "text": "ricordi il mio piatto preferito",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "remember",
+     {
+      "key": "favourite_food",
+      "value": "canederli"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0911",
+   "cls": "multi_turn",
+   "text": "non lo voglio più togli quello da qui",
+   "b": "missing_call",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-0940",
+   "cls": "multi_turn",
+   "text": "bene, elimonalo pure",
+   "b": "missing_call",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-0946",
+   "cls": "multi_turn",
+   "text": "add 'checked' at the end of it",
+   "b": "bad_args",
+   "b_calls": [
+    [
+     "write_file",
+     {
+      "path": "/home/user/config.json",
+      "content": "{\"theme\": \"dark\", \"lang\": \"it\", \"retries\": 3, \"owner\": \"Ada\"}"
+     }
+    ]
+   ]
+  }
+ ]
+}

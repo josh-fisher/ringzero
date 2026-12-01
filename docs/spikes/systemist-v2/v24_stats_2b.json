@@ -1,0 +1,346 @@
+{
+ "stats": {
+  "judge_orig_CHANGE_CHANGE": 113,
+  "rewrite_kept": 188,
+  "template": 239,
+  "judge_reject": 38,
+  "judge_orig_CHANGE_READ": 23,
+  "judge_orig_READ_CHANGE": 3,
+  "judge_orig_READ_READ": 55,
+  "leak_chained": 1,
+  "leak_ask_act": 3,
+  "leak_ask_user": 1,
+  "leak_read": 8,
+  "leak_shell": 1
+ },
+ "new_records": 702,
+ "new_llm": 298,
+ "new_by_class_kind": {
+  "chained call": 106,
+  "chained next_call": 106,
+  "chained final_answer": 106,
+  "ask_user answer": 126,
+  "multi_turn call": 103,
+  "sysinfo call": 39,
+  "unix_tree call": 42,
+  "files_read call": 20,
+  "settings_shell answer": 54
+ },
+ "base_records": 9912,
+ "records": 10614,
+ "share_llm": 0.495,
+ "examples": [
+  [
+   "judge_reject",
+   "chained",
+   "dimmi la memoria libera dentro /home/user/officina/valori.log tu controllala che dopo confronto i dati",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "potresti dirmi per favore quale valore di memoria RAM c'è scritto in /home/user/orto_2026/valori.log visto che ho bisogno di quei dati?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "controllami quanti core ha la macchina in /srv/data/turni/host.txt",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "segnami il nome della macchina in /srv/data/turni/valori.log così so quale server usare",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "controlla il numero delle cpu, dimezza quello per il modello del sistema e dimmelo",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "ok so check how many cores there are and calculate half of that",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "ok so go into /opt/data/sensori and read whatever file is in it just to see the latest readings",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "please check /mnt/usb/foto_mare and show me the file you find inside",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "ti ricordi di aprirmi il file che si trova in /home/user/corsi?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "potresti aprire la cartella /home/user/officina e leggere quanto c'è dentro per vedere se ci sono problemi?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "allora, apri la cartella /home/user/officina e leggi quello che c'è dentro ora per favore",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "mi sai dire se ti ricordi di dare un'occhiata in /home/user/orto_2026 e aprire il file che trovi?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "show me the file inside /opt/data/sensori please",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "ti ricordi di elencarmi i contenuti di /home/user/corsi e poi mostrarmi il primo documento?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "apri /home/user/orto_2026 e leggi cosa c'è",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "dimmi cosa c'è dentro /home/user/bolle",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "show me what is inside /notes/condominio_b and open the file you find there",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "list /home/user/corsi then print the first document",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "puoi elencarmi i contenuti di /home/user/officina e il primo file?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "dai, apri pure la cartella /home/user/bolle e dacci un'occhiata a quello che c'è lì dentro",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "potresti dirmi cosa c'è dentro /srv/data/turni?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "chained",
+   "I was wondering if you could read whatever file is in /notes/condominio_b for me?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_act",
+   "potresti dirmi qual è il contenuto di quel file?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_act",
+   "dimmi come stai andando le cose",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_act",
+   "mostra quel file qua",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_act",
+   "prendi nota di questo messaggio e mettilo da parte",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_act",
+   "do you happen to remember where I asked you to save that note?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_act",
+   "show me the notes you just wrote down",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_act",
+   "do you happen to remember how to create a new folder?",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_act",
+   "controlla se ci sono messaggi recenti in quel file generato poco fa",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_user",
+   "mostrami quello di ieri",
+   "CHANGE"
+  ],
+  [
+   "judge_reject",
+   "ask_user",
+   "open that one from earlier",
+   "CHANGE"
+  ],
+  [
+   "judge_reject",
+   "ask_user",
+   "Puoi dirmi via quel file",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "ask_user",
+   "aprimi quello dell'altro ieri",
+   "CHANGE"
+  ],
+  [
+   "judge_reject",
+   "ask_user",
+   "aprimi la cosa di ieri",
+   "CHANGE"
+  ],
+  [
+   "judge_reject",
+   "ask_user",
+   "show me that file i was just looking at",
+   "READ"
+  ],
+  [
+   "judge_reject",
+   "read",
+   "scrivi pure le specifiche del processore su qualche file di note",
+   "CHANGE"
+  ],
+  [
+   "judge_reject",
+   "read",
+   "hurry up and let me know how long has it been up because I need this info now",
+   "CHANGE"
+  ],
+  [
+   "leak",
+   "chained",
+   "in /home/user/orto_2026 che c'è? aprimi il primo",
+   "6gram"
+  ],
+  [
+   "leak",
+   "ask_act",
+   "set it to 0.4",
+   "6gram"
+  ],
+  [
+   "leak",
+   "ask_act",
+   "via quel file",
+   "exact"
+  ],
+  [
+   "leak",
+   "ask_act",
+   "write that down in a file",
+   "6gram"
+  ],
+  [
+   "leak",
+   "ask_user",
+   "trash it",
+   "exact"
+  ],
+  [
+   "leak",
+   "read",
+   "⏱ uptime",
+   "exact"
+  ],
+  [
+   "leak",
+   "read",
+   "what user accounts exist on this machine?",
+   "6gram"
+  ],
+  [
+   "leak",
+   "read",
+   "show me the active mounts",
+   "6gram"
+  ],
+  [
+   "leak",
+   "read",
+   "per caso sai come si chiama questo computer?",
+   "6gram"
+  ],
+  [
+   "leak",
+   "read",
+   "and how many cores has it got?",
+   "entity"
+  ],
+  [
+   "leak",
+   "read",
+   "bene, e il registro del kernel che riporta?",
+   "exact"
+  ],
+  [
+   "leak",
+   "read",
+   "and how much of it is free right now?",
+   "6gram"
+  ],
+  [
+   "leak",
+   "read",
+   "bene, e il registro del kernel che riporta?",
+   "exact"
+  ],
+  [
+   "leak",
+   "shell",
+   "I'd like the theme set to high contrast",
+   "entity"
+  ]
+ ]
+}
