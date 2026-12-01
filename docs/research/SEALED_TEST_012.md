@@ -127,4 +127,117 @@ first call right 73.0% -> 89.3%, fully right 67.9% -> 88.4% on the 722 sealed it
 
 ## Results: 4B q4
 
-(pending)
+One ISO pair, T117's: `make iso MODEL=4b QUANT=q4` of main at 9284a16 (SHA-256 `86807d6c...`) and its copy with the
+`boot/model.asmbin` extent (offset 1,483,108,352, 3,361,755,072 bytes) overwritten by the systemist file. Checked by
+hash on both VM hosts: the bytes outside the extent are identical, the extents hash to the stock
+`qwen35-4b-q4_0mlp-v4.asmbin` (`839f191b...`) and to `systemist-4b-q4_0mlp-v4.asmbin` (`c42e1422...1a71bb47`).
+The systemist arm ran on the build box (143 min). The stock arm ran chunks 0, 200 and 400 on the second VM host and
+chunk 600 on the build box (both hosts were free at different times). Temperature 0 and the same ISO make the host
+matter for speed, not for the result: T117 measured the same scored result on 200 items across the two hosts [E for
+this run]. All 722 items have a result in both arms, every chunk reached the same number of prompts, no kernel
+panic and no VM failure.
+
+| 4B q4, 722 items | stock | **systemist (T117, step 600)** |
+|---|---:|---:|
+| first call right | 623 = 86.3% [83.6, 88.6] | **683 = 94.6% [92.7, 96.0]** |
+| fully right | 608 = 84.2% [81.4, 86.7] | **666 = 92.2% [90.1, 94.0]** |
+| turn outcome | 620 = 85.9% [83.1, 88.2] | **669 = 92.7% [90.5, 94.3]** |
+| exact args | 354/361 = 98.1% [96.1, 99.1] | 386/394 = 98.0% [96.0, 99.0] |
+| unasked writes (464 items whose label changes nothing) | 14 | **10** |
+| wrong y/N handling | 0 | 0 |
+| crashes | 0 | 0 |
+
+Paired, systemist against stock: first call 72 won / 12 lost (p 1e-11), +8.3 pt [+6.0, +10.8]; fully right 79 / 21
+(p 4e-9), +8.0 pt [+5.4, +10.7]; **turn outcome 72 / 23 (p 5e-7), +6.8 pt [+4.2, +9.4]**.
+
+Hand items (122), turn outcome: stock 81.1% [73.3, 87.1], systemist 85.2% [77.9, 90.5] (+4.1 pt); model-written
+(569): 86.8% -> 93.8% (+7.0 pt). The gain on hand items is smaller and its interval overlaps stock's: part of the 4B
+gain is in the generator's style. That is the T75 style-overfit signal, but it is small.
+
+Per class, turn outcome (first call right in brackets where it differs):
+
+| class | n | stock | systemist |
+|---|---:|---:|---:|
+| ask_user | 30 | 17 | **28** (27) |
+| chained | 16 | 14 | **11** (12) |
+| code_python | 30 | 26 | 30 |
+| code_wasm | 30 | 29 | 29 |
+| correction | 30 | 30 | 29 (30) |
+| files_read | 33 | 31 | 31 |
+| files_rm | 22 | 21 (20) | 22 |
+| files_write | 29 | 27 (29) | 28 (29) |
+| indirect | 30 | 26 (25) | 29 (28) |
+| known_fail | 27 | 21 | 24 |
+| log | 30 | 29 | 30 |
+| long_noisy | 25 | 20 | 23 |
+| malformed_args | 25 | 24 | 24 (25) |
+| memory | 27 | 24 (23) | 24 |
+| mixed_lang | 25 | 25 (24) | 24 (25) |
+| multi_step | 24 | 22 | 21 (24) |
+| multi_turn | 23 | 17 | 22 |
+| near_tie | 26 | 22 (21) | 23 (24) |
+| no_tool | 32 | 30 | 32 |
+| power | 15 | 11 | 15 |
+| risky_yn | 26 | 22 | 24 (25) |
+| settings_agent | 27 | 21 | 27 |
+| settings_shell | 29 | 16 (24) | 20 (25) |
+| slot_answer | 27 | 27 | 27 |
+| sysinfo | 31 | 29 | 30 |
+| typo | 25 | 19 (18) | 19 (20) |
+| unix_tree | 28 | 20 (19) | 23 |
+
+Classes where the systemist loses more items than it wins (turn outcome): chained (0 won / 3 lost), multi_step
+(2 / 3), correction (0 / 1), mixed_lang (0 / 1). Chained is the same regression the 2B v2 has (T118 fixed it only on
+the 2B): the 4B systemist was trained on TRAIN v2.2, without v3's chain records.
+
+### The 4B decision
+
+| rule | measured | holds |
+|---|---|---|
+| systemist - stock turn outcome, paired bootstrap 95% CI excludes 0 | +6.8 pt [+4.2, +9.4] | yes |
+| systemist unasked writes not above stock | 10 vs 14 | yes |
+| no crash in the systemist arm | 0 | yes |
+
+**Ship the systemist 4B** (`systemist-4b-q4_0mlp-v4.asmbin`, SHA-256 `c42e1422...1a71bb47`). Release-note numbers for
+the 4B: turn outcome 85.9% -> 92.7%, first call right 86.3% -> 94.6%, fully right 84.2% -> 92.2% on the 722 sealed
+items, with 4 fewer unasked writes.
+
+## What 0.1.2 ships, in one table
+
+| | turn outcome | first call right | fully right | unasked writes |
+|---|---:|---:|---:|---:|
+| 2B q8 stock | 73.1% [69.8, 76.2] | 73.0% | 67.9% | 26 |
+| **2B q8 v2 (shipped)** | **88.5% [86.0, 90.6]** | 89.3% | 88.4% | 20 |
+| 4B q4 stock | 85.9% [83.1, 88.2] | 86.3% | 84.2% | 14 |
+| **4B q4 systemist (shipped)** | **92.7% [90.5, 94.3]** | 94.6% | 92.2% | 10 |
+
+Known regression in both shipped files: chained requests ("read X and write it to Y"), 2B 7 of 16 and 4B 11 of 16
+turns right (stock 7 and 14). v3 shows the 2B fix exists, at the cost of settings and ask_user; a 4B with v2.3's
+chain records was not trained.
+
+## Limits
+
+- One run per arm, temperature 0, no rerun. The CIs are over items, not over runs.
+- The 2B and the 4B ran on different ISOs (T99's LoRA ISO for the 2B, T117's build of main at 9284a16 for the 4B),
+  as T111/T118 and T117 did; within each size the arms differ only in the model extent. 2B and 4B numbers compare as
+  shipped models, not on one kernel.
+- The stock 4B arm used two VM hosts (chunks 0-599 on the second VM host, 600-721 on the build box); the systemist
+  4B and all 2B arms ran on the build box only.
+- Unasked writes count items, not calls, and only on the 464 items whose label changes nothing.
+- The slot_answer and other session-state effects of T111 (the memory slot keeps facts earlier items saved) apply
+  the same way to every arm.
+- ip20's 4B runs are slow (about 20 s per item against 7-13 s on the build box): speed numbers here are not
+  comparable across hosts.
+
+## Reproduce
+
+```sh
+# 2B: one base ISO, the model extent overwritten per arm (offset 667043840, 2015746176 bytes), then on the VM host
+SEEDED_DISK=build/seeded.img SMP=6 tools/toolds2/run-all.sh 2bs 8G test   # also 2bv, 2bw
+# 4B: T117's t95-4b.iso and t95-4bs.iso (docs/spikes/lora4b/t117-inos.sh builds the second)
+SEEDED_DISK=build/seeded.img SMP=6 tools/toolds2/run-all.sh 4b 8G test    # also 4bs
+python3 tools/lora2b/sealed.py OUT.json stock='DIR/2bs-test-*.json' v2='DIR/2bv-test-*.json' v3='DIR/2bw-test-*.json' --pairs=v3:v2,v2:stock,v3:stock
+python3 tools/lora2b/sealed.py OUT.json stock='DIR/4b-test-*.json' systemist='DIR/4bs-test-*.json' --pairs=systemist:stock
+```
+
+Raw results (`eval.json` per chunk, renamed by arm and chunk) and the scored tables: `docs/spikes/sealed012/`.
