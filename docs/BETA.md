@@ -173,6 +173,25 @@ last kernel changes after them (the `/help` text, the snapshot pool fix) were ch
 | 21 | Documented QEMU command (serial) | **pass** | the "How to run" command boots the 4B ISO to the prompt with a fresh disk |
 | 22 | User sign-off after their own runs | **open** | |
 
+## Checks for 0.1.2
+
+Run on 2026-12-01 on the Linux build box, QEMU/KVM, 8 vCPUs, one guest at a time under the VM lock, on `make beta`
+of the release branch (the systemist agents and the judge, docs/research/SEALED_TEST_012.md). The final files of
+`tools/release.sh 0.1.2` were built after the commit that records these results (the build takes the commit time as
+its epoch) and booted again.
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | Boot, both ISOs, BIOS and UEFI, fresh disk (2B at 6G, 4B at 8G) | **pass** | 2B: `SELFTEST PASS` (the systemist 2B gives the golden reply too; banner at 14.9 s BIOS, 26.0 s UEFI); 4B: `SELFTEST n/a` (the golden reference is the 2B), prompt reached (banner at 16.2 s BIOS, 34.6 s UEFI); banner and `/proc/version` say `0.1.2 beta` |
+| 2 | Judge shipped, off by default | **pass** | banner `judge decider-0.8b (776 MiB), !set judge on`; `judge: state and readout self-test PASS`; thresholds 0.749 (2B) and 0.353 (4B); `/proc/judge` `judge: off`; `!set judge on` -> `judge = on (...)`, `/proc/judge` `judge: on` |
+| 3 | A judged turn, 4B | **pass** | "how many cores does this machine have?" -> `cpuinfo()`, "This machine has 8 CPU cores ..."; `[judge] P(goal reached) 0.990 >= 0.353: done`, 0.9 s; `/proc/judge` `turns judged: 1 done` |
+| 4 | rztest (`!run rztest check A "B C"`) | **pass** | `rztest: PASS 24/24` on all four boots |
+| 5 | Guest RAM with the judge, 4B in 8G | **pass** | `/proc/meminfo` after boot: `MemAvailable: 769125 kB` (751 MiB) |
+| 6 | Model files | **pass** | `boot/model.asmbin` SHA-256 `2b382359...1a894a51` (2B) and `c42e1422...1a71bb47` (4B), `boot/judge.asmbin` `f03078dd...a0107211`; the same files re-exported from the merged weights staged for Hugging Face are byte-identical |
+| 7 | `tools/surfaces_check.sh`, `tools/spec_gen.py --check`, `openspec validate --specs --strict` | **pass** | |
+
+Not run for 0.1.2: the upgrade from a 0.1.1 disk and the tooleval M45 run (the sealed test covers the agents).
+
 ## Checks for 0.1.1
 
 Run on 2026-11-28 on the Linux build box, QEMU/KVM, 8 vCPUs, one test guest at a time next to an unrelated
