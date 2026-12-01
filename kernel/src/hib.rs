@@ -92,10 +92,14 @@ pub fn boot() {
     }
     let t0 = smp::rdtsc();
     match snap::hib_load(PATH, key()) {
-        Err("no image") => crate::layout::tmp_clean(),
+        Err("no image") => {
+            crate::layout::tmp_clean();
+            crate::setfile::load(); // T124
+        }
         Err(e) => {
             klog!(b'W', "hib: image {} not resumed ({}), fresh conversation; /hibernate discard deletes it", PATH, e);
             crate::layout::tmp_clean();
+            crate::setfile::load(); // T124
         }
         Ok((stored, e)) => {
             apply(&e);
