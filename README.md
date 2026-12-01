@@ -195,6 +195,7 @@ Programs on the data disk (fetched or built by `make wasm-apps`, not shipped in 
 
 Models (downloaded by `make model`, not shipped): [Qwen3.5-2B and Qwen3.5-4B](https://huggingface.co/Qwen),
 [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) by the Qwen team, Apache-2.0.
+The goal judge is a fine-tune of [decider-0.8b](https://huggingface.co/Mapika/decider-0.8b) by Mapika, Apache-2.0.
 
 Versions, licenses and every transitive dependency: [INFO.md](INFO.md#license).
 
