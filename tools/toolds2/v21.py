@@ -4,8 +4,11 @@ through llm_job.py).
 
   v21.py prompts TRAIN.jsonl W [--share 0.6]     pick rule records per class up to SHARE model-written, rewrite prompts
                                                  (5 records per prompt) -> W/sel.jsonl, W/rw_in.jsonl
-  v21.py prompts2 TRAIN.jsonl W RW_OUT.jsonl      round 2: the selected records round 1 did not answer, asks left out,
-                                                 a change-the-wording rule -> W/rw_in2.jsonl
+  v21.py prompts2 TRAIN.jsonl W RW_OUT.jsonl [--redo-rejected]
+                                                 round 2: the selected records round 1 did not answer, asks left out,
+                                                 a change-the-wording rule -> W/rw_in2.jsonl; --redo-rejected (T117, a
+                                                 generator that copies more): also those whose rewrite the filters dropped
+                                                 (run judge on round 1 first: W/cand.jsonl holds the kept ones)
   v21.py judge W RW_OUT[,RW_OUT2] TRAIN.jsonl                   T75 filters on the rewrites -> W/cand.jsonl, blind label check of the
                                                  kept rewrites -> W/jd1_in.jsonl
   v21.py judge2 W JD1_OUT.jsonl                  the rewrites the check disagrees with: the same check on their original
@@ -121,10 +124,13 @@ def parse_numbered(out, n):
     return got
 
 
-def cmd_prompts2(train, w, rw_outs):
-    """Round 2: the selected records no prompt of round 1 answered, without the asks (their answers are not swapped)."""
+def cmd_prompts2(train, w, rw_outs, redo=False):
+    """Round 2: the selected records no prompt of round 1 answered, without the asks (their answers are not swapped).
+    redo: also the records whose round-1 rewrite was filtered out (only W/cand.jsonl counts as done)."""
     R = {x["id"]: x for x in load(train)}
     done = {rid for f in rw_outs for o in load(f) for x in load(os.path.join(w, "rw_in.jsonl")) if x["id"] == o["id"] for rid in x["ids"]}
+    if redo:
+        done &= {c["id"] for c in load(os.path.join(w, "cand.jsonl"))}
     rng = random.Random(98)
     seeds = [seed_of(R[c["id"]]) for c in load(os.path.join(w, "sel.jsonl")) if c["id"] not in done
              and not (R[c["id"]]["cls"] == "ask_user" and R[c["id"]]["kind"] == "answer")]
@@ -339,7 +345,7 @@ if __name__ == "__main__":
     if a[0] == "prompts":
         cmd_prompts(a[1], a[2], float(a[a.index("--share") + 1]) if "--share" in a else 0.6)
     elif a[0] == "prompts2":
-        cmd_prompts2(a[1], a[2], a[3].split(","))
+        cmd_prompts2(a[1], a[2], a[3].split(","), redo="--redo-rejected" in a)
     elif a[0] == "judge":
         cmd_judge(a[1], a[2], a[3])
     elif a[0] == "judge2":

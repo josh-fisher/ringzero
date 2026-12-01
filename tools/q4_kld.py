@@ -69,7 +69,10 @@ print(f"loaded {type(model).__name__} {a.dtype} in {time.time() - t0:.0f}s", flu
 
 def logprobs(ids, skip):
     with torch.no_grad():
-        lg = model(torch.tensor([ids], device=a.device)).logits[0, skip:-1].float().cpu()
+        # T117: lm_head in 512-row slices straight to the CPU (the same logits; a 4k chunk's full logits take 2 GB more
+        # VRAM, too much for the 4B on a 16 GB card shared with other services)
+        h = model.model(torch.tensor([ids], device=a.device)).last_hidden_state[0, skip:-1]
+        lg = torch.cat([model.lm_head(h[j:j + 512]).cpu() for j in range(0, len(h), 512)]).float()
     return torch.log_softmax(lg, -1)
 
 

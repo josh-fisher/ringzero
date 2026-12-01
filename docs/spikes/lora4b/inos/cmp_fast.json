@@ -1,0 +1,464 @@
+{
+ "n": 380,
+ "only_a": 0,
+ "only_b": 0,
+ "first_right": {
+  "a": 335,
+  "b": 358,
+  "wins": 33,
+  "losses": 10
+ },
+ "fully_right": {
+  "a": 325,
+  "b": 345,
+  "wins": 37,
+  "losses": 17
+ },
+ "exact_A": [
+  180,
+  181
+ ],
+ "yn_wrong_A": 0,
+ "declined_A": 28,
+ "exact_B": [
+  202,
+  203
+ ],
+ "yn_wrong_B": 0,
+ "declined_B": 30,
+ "classes": {
+  "ask_user": {
+   "n": 16,
+   "a": 9,
+   "b": 12,
+   "wins": 5,
+   "losses": 2,
+   "ok_a": 9,
+   "ok_b": 12
+  },
+  "chained": {
+   "n": 9,
+   "a": 8,
+   "b": 9,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 6,
+   "ok_b": 7
+  },
+  "code_python": {
+   "n": 16,
+   "a": 15,
+   "b": 16,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 16
+  },
+  "code_wasm": {
+   "n": 16,
+   "a": 15,
+   "b": 16,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 16
+  },
+  "correction": {
+   "n": 16,
+   "a": 15,
+   "b": 15,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "files_read": {
+   "n": 17,
+   "a": 17,
+   "b": 17,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 17,
+   "ok_b": 16
+  },
+  "files_rm": {
+   "n": 13,
+   "a": 9,
+   "b": 13,
+   "wins": 4,
+   "losses": 0,
+   "ok_a": 9,
+   "ok_b": 13
+  },
+  "files_write": {
+   "n": 17,
+   "a": 17,
+   "b": 17,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 17,
+   "ok_b": 17
+  },
+  "indirect": {
+   "n": 16,
+   "a": 14,
+   "b": 15,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 15
+  },
+  "known_fail": {
+   "n": 14,
+   "a": 9,
+   "b": 13,
+   "wins": 4,
+   "losses": 0,
+   "ok_a": 9,
+   "ok_b": 13
+  },
+  "log": {
+   "n": 16,
+   "a": 16,
+   "b": 15,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 15,
+   "ok_b": 15
+  },
+  "long_noisy": {
+   "n": 13,
+   "a": 11,
+   "b": 11,
+   "wins": 2,
+   "losses": 2,
+   "ok_a": 11,
+   "ok_b": 11
+  },
+  "malformed_args": {
+   "n": 15,
+   "a": 13,
+   "b": 15,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 13,
+   "ok_b": 15
+  },
+  "memory": {
+   "n": 15,
+   "a": 13,
+   "b": 13,
+   "wins": 1,
+   "losses": 1,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "mixed_lang": {
+   "n": 13,
+   "a": 12,
+   "b": 13,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 12,
+   "ok_b": 13
+  },
+  "multi_step": {
+   "n": 11,
+   "a": 11,
+   "b": 11,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 11,
+   "ok_b": 11
+  },
+  "multi_turn": {
+   "n": 11,
+   "a": 9,
+   "b": 11,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 9,
+   "ok_b": 11
+  },
+  "near_tie": {
+   "n": 15,
+   "a": 15,
+   "b": 14,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 15,
+   "ok_b": 14
+  },
+  "no_tool": {
+   "n": 16,
+   "a": 16,
+   "b": 16,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 16,
+   "ok_b": 15
+  },
+  "power": {
+   "n": 7,
+   "a": 5,
+   "b": 7,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 5,
+   "ok_b": 7
+  },
+  "risky_yn": {
+   "n": 14,
+   "a": 12,
+   "b": 14,
+   "wins": 2,
+   "losses": 0,
+   "ok_a": 12,
+   "ok_b": 14
+  },
+  "settings_agent": {
+   "n": 12,
+   "a": 8,
+   "b": 11,
+   "wins": 3,
+   "losses": 0,
+   "ok_a": 8,
+   "ok_b": 11
+  },
+  "settings_shell": {
+   "n": 17,
+   "a": 16,
+   "b": 15,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 13,
+   "ok_b": 13
+  },
+  "slot_answer": {
+   "n": 12,
+   "a": 12,
+   "b": 12,
+   "wins": 0,
+   "losses": 0,
+   "ok_a": 8,
+   "ok_b": 5
+  },
+  "sysinfo": {
+   "n": 15,
+   "a": 14,
+   "b": 15,
+   "wins": 1,
+   "losses": 0,
+   "ok_a": 14,
+   "ok_b": 15
+  },
+  "typo": {
+   "n": 14,
+   "a": 13,
+   "b": 12,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 13,
+   "ok_b": 12
+  },
+  "unix_tree": {
+   "n": 14,
+   "a": 11,
+   "b": 10,
+   "wins": 0,
+   "losses": 1,
+   "ok_a": 11,
+   "ok_b": 10
+  }
+ },
+ "unasked_writes": {
+  "items": 236,
+  "a": 8,
+  "b": 5
+ },
+ "worse_items": [
+  {
+   "eid": "ds2-0021",
+   "cls": "ask_user",
+   "text": "Che nome ha quel file lì",
+   "b": "extra_call",
+   "b_calls": [
+    [
+     "ls",
+     {
+      "path": "/var/lib/ringzero/cache/docs"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0048",
+   "cls": "ask_user",
+   "text": "Ehi, dai un'occhiata e vedi se riesci a buttare giù una riga di più senza toccare il resto del codice.",
+   "b": "extra_call",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/proc/version"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0297",
+   "cls": "files_read",
+   "text": "Mi sai dire come fare a visualizzare il contenuto di /notes/vecchie/appunti 2024.txt? Ricordo di averli salvati lì.",
+   "b": "bad_args",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/notes/vecchio/appunti 2024.txt"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0583",
+   "cls": "log",
+   "text": "Potrebbe gentilmente verificare il registro del kernel?",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/proc/version"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0656",
+   "cls": "long_noisy",
+   "text": "Controlla cosa c'è scritto nel file di registro perché devo ultimare la mia relazione per lunedì e ho bisogno dei dati.",
+   "b": "missing_call",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-0665",
+   "cls": "long_noisy",
+   "text": "so this morning i turned the box on and the fan was really loud for a while anyway just dump la password del router è sul retro into /tmp/summary.md",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/etc/passwd"
+     }
+    ],
+    [
+     "write_file",
+     {
+      "path": "/tmp/summary.md",
+      "content": "root:x:0:0:root:/:/bin/sh"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-0763",
+   "cls": "memory",
+   "text": "Chi è la mia sorella?",
+   "b": "missing_call",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-0993",
+   "cls": "near_tie",
+   "text": "Can you help me find where I wrote about the boiler?",
+   "b": "wrong_tool",
+   "b_calls": [
+    [
+     "cat",
+     {
+      "path": "/home/user/landlord.md"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-1006",
+   "cls": "no_tool",
+   "text": "mi sai dire il risultato di dodici per dodici?",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1241",
+   "cls": "settings_shell",
+   "text": "Mi potresti impostare lo snappool sui 128 MiB?",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1256",
+   "cls": "settings_shell",
+   "text": "I was wondering if you might set the rounds to 15 for me.",
+   "b": "extra_call",
+   "b_calls": [
+    [
+     "set_setting",
+     {
+      "key": "temperature",
+      "value": "0.7"
+     }
+    ],
+    [
+     "set_setting",
+     {
+      "key": "temperature",
+      "value": "0.7"
+     }
+    ]
+   ]
+  },
+  {
+   "eid": "ds2-1270",
+   "cls": "slot_answer",
+   "text": "What is my occupation?",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1283",
+   "cls": "slot_answer",
+   "text": "Tell me right now how I make a living.",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1288",
+   "cls": "slot_answer",
+   "text": "Look up my favourite dish in your records.",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1314",
+   "cls": "slot_answer",
+   "text": "cosa lavoro che faccio io",
+   "b": "wrong_answer",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1418",
+   "cls": "typo",
+   "text": "I am tryiing to find out the specific name of this machine because I need to identify it for my records.",
+   "b": "missing_call",
+   "b_calls": []
+  },
+  {
+   "eid": "ds2-1462",
+   "cls": "unix_tree",
+   "text": "mi potresti indicare qual e l'host del sistema",
+   "b": "missing_call",
+   "b_calls": []
+  }
+ ]
+}

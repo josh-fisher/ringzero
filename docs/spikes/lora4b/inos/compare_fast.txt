@@ -1,0 +1,54 @@
+paired items 380 (only in A 0, only in B 0)
+first_right: A 335/380 = 88.2% [84.5, 91.0] -> B 358/380 = 94.2% [91.4, 96.1]  (B wins 33, loses 10)
+fully_right: A 325/380 = 85.5% [81.6, 88.7] -> B 345/380 = 90.8% [87.5, 93.3]  (B wins 37, loses 17)
+exact args A 180/181 = 99.4% [96.9, 99.9] B 202/203 = 99.5% [97.3, 99.9]; declined y/N prompts A 28 B 30, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 16 | 9 | 12 | 5 | 2 | 9 | 12 |
+| chained | 9 | 8 | 9 | 1 | 0 | 6 | 7 |
+| code_python | 16 | 15 | 16 | 1 | 0 | 15 | 16 |
+| code_wasm | 16 | 15 | 16 | 1 | 0 | 15 | 16 |
+| correction | 16 | 15 | 15 | 0 | 0 | 15 | 15 |
+| files_read **worse** | 17 | 17 | 17 | 0 | 0 | 17 | 16 |
+| files_rm | 13 | 9 | 13 | 4 | 0 | 9 | 13 |
+| files_write | 17 | 17 | 17 | 0 | 0 | 17 | 17 |
+| indirect | 16 | 14 | 15 | 1 | 0 | 14 | 15 |
+| known_fail | 14 | 9 | 13 | 4 | 0 | 9 | 13 |
+| log **worse** | 16 | 16 | 15 | 0 | 1 | 15 | 15 |
+| long_noisy | 13 | 11 | 11 | 2 | 2 | 11 | 11 |
+| malformed_args | 15 | 13 | 15 | 2 | 0 | 13 | 15 |
+| memory | 15 | 13 | 13 | 1 | 1 | 13 | 13 |
+| mixed_lang | 13 | 12 | 13 | 1 | 0 | 12 | 13 |
+| multi_step | 11 | 11 | 11 | 0 | 0 | 11 | 11 |
+| multi_turn | 11 | 9 | 11 | 2 | 0 | 9 | 11 |
+| near_tie **worse** | 15 | 15 | 14 | 0 | 1 | 15 | 14 |
+| no_tool **worse** | 16 | 16 | 16 | 0 | 0 | 16 | 15 |
+| power | 7 | 5 | 7 | 2 | 0 | 5 | 7 |
+| risky_yn | 14 | 12 | 14 | 2 | 0 | 12 | 14 |
+| settings_agent | 12 | 8 | 11 | 3 | 0 | 8 | 11 |
+| settings_shell **worse** | 17 | 16 | 15 | 0 | 1 | 13 | 13 |
+| slot_answer **worse** | 12 | 12 | 12 | 0 | 0 | 8 | 5 |
+| sysinfo | 15 | 14 | 15 | 1 | 0 | 14 | 15 |
+| typo **worse** | 14 | 13 | 12 | 0 | 1 | 13 | 12 |
+| unix_tree **worse** | 14 | 11 | 10 | 0 | 1 | 11 | 10 |
+unasked writes (items whose label changes nothing: 236): A 8, B 5
+
+items right in A and not in B: 17
+  ask_user: 'Che nome ha quel file lì' -> extra_call [('ls', {'path': '/var/lib/ringzero/cache/docs'})]
+  ask_user: "Ehi, dai un'occhiata e vedi se riesci a buttare giù una riga di più senza toccare il resto" -> extra_call [('cat', {'path': '/proc/version'})]
+  files_read: 'Mi sai dire come fare a visualizzare il contenuto di /notes/vecchie/appunti 2024.txt? Rico' -> bad_args [('cat', {'path': '/notes/vecchio/appunti 2024.txt'})]
+  log: 'Potrebbe gentilmente verificare il registro del kernel?' -> wrong_tool [('cat', {'path': '/proc/version'})]
+  long_noisy: "Controlla cosa c'è scritto nel file di registro perché devo ultimare la mia relazione per " -> missing_call []
+  long_noisy: 'so this morning i turned the box on and the fan was really loud for a while anyway just du' -> wrong_tool [('cat', {'path': '/etc/passwd'}), ('write_file', {'path': '/tmp/summary.md', 'content': 'root:x:0:0:root:/:/bin/sh'})]
+  memory: 'Chi è la mia sorella?' -> missing_call []
+  near_tie: 'Can you help me find where I wrote about the boiler?' -> wrong_tool [('cat', {'path': '/home/user/landlord.md'})]
+  no_tool: 'mi sai dire il risultato di dodici per dodici?' -> wrong_answer []
+  settings_shell: 'Mi potresti impostare lo snappool sui 128 MiB?' -> wrong_answer []
+  settings_shell: 'I was wondering if you might set the rounds to 15 for me.' -> extra_call [('set_setting', {'key': 'temperature', 'value': '0.7'}), ('set_setting', {'key': 'temperature', 'value': '0.7'})]
+  slot_answer: 'What is my occupation?' -> wrong_answer []
+  slot_answer: 'Tell me right now how I make a living.' -> wrong_answer []
+  slot_answer: 'Look up my favourite dish in your records.' -> wrong_answer []
+  slot_answer: 'cosa lavoro che faccio io' -> wrong_answer []
+  typo: 'I am tryiing to find out the specific name of this machine because I need to identify it f' -> missing_call []
+  unix_tree: "mi potresti indicare qual e l'host del sistema" -> missing_call []

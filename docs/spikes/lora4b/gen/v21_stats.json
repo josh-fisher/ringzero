@@ -1,0 +1,139 @@
+{
+ "stats": {
+  "label_keep_judge_disagrees_on_both": 598,
+  "label_ok": 1952,
+  "label_not_checked_answer_after_result": 153,
+  "label_drop_rewrite_changed_request": 509,
+  "judge_unparsed": 14,
+  "label_keep_original_unjudged": 17,
+  "leak_reverted_entity": 22,
+  "leak_reverted_6gram": 146,
+  "leak_reverted_exact": 12,
+  "exact_dup": 3,
+  "near_dup": 322,
+  "validator_fail": 0,
+  "trim_rule_dropped": 5689,
+  "records": 8830,
+  "llm": 4592,
+  "rule": 4238,
+  "llm_share": 0.52,
+  "swapped": 2540
+ },
+ "per_class": {
+  "after_result": {
+   "llm": 131,
+   "rule": 124
+  },
+  "ask_user": {
+   "rule": 200
+  },
+  "chained": {
+   "rule": 121,
+   "llm": 128
+  },
+  "code_python": {
+   "llm": 237,
+   "rule": 224
+  },
+  "code_wasm": {
+   "llm": 170,
+   "rule": 161
+  },
+  "correction": {
+   "rule": 104,
+   "llm": 96
+  },
+  "declined": {
+   "llm": 198,
+   "rule": 187
+  },
+  "files_read": {
+   "llm": 203,
+   "rule": 192
+  },
+  "files_rm": {
+   "rule": 234,
+   "llm": 248
+  },
+  "files_write": {
+   "rule": 109,
+   "llm": 116
+  },
+  "indirect": {
+   "rule": 203,
+   "llm": 215
+  },
+  "known_fail": {
+   "llm": 235,
+   "rule": 222
+  },
+  "log": {
+   "rule": 116,
+   "llm": 123
+  },
+  "long_noisy": {
+   "llm": 191,
+   "rule": 180
+  },
+  "malformed_args": {
+   "llm": 155,
+   "rule": 146
+  },
+  "memory": {
+   "llm": 176,
+   "rule": 166
+  },
+  "mixed_lang": {
+   "rule": 144,
+   "llm": 56
+  },
+  "multi_step": {
+   "llm": 117,
+   "rule": 110
+  },
+  "multi_turn": {
+   "llm": 130,
+   "rule": 123
+  },
+  "near_tie": {
+   "rule": 127,
+   "llm": 73
+  },
+  "no_tool": {
+   "llm": 426,
+   "rule": 13
+  },
+  "power": {
+   "llm": 109,
+   "rule": 103
+  },
+  "risky_yn": {
+   "rule": 161,
+   "llm": 170
+  },
+  "settings_agent": {
+   "rule": 109,
+   "llm": 91
+  },
+  "settings_shell": {
+   "llm": 142,
+   "rule": 134
+  },
+  "slot_answer": {
+   "llm": 136,
+   "rule": 33
+  },
+  "sysinfo": {
+   "llm": 129,
+   "rule": 122
+  },
+  "typo": {
+   "llm": 263,
+   "rule": 249
+  },
+  "unix_tree": {
+   "rule": 121,
+   "llm": 128
+  }
+ }
+}

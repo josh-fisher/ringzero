@@ -1,0 +1,7 @@
+stock (380 items): first call right 335/380 = 88.2% [84.5, 91.0]; fully right 325/380 = 85.5% [81.6, 88.7]; turn outcome right 333/380 = 87.6% [83.9, 90.6]; turn outcome, reads ok 337/380 = 88.7% [85.1, 91.5]
+systemist (380 items): first call right 358/380 = 94.2% [91.4, 96.1]; fully right 345/380 = 90.8% [87.5, 93.3]; turn outcome right 346/380 = 91.1% [87.8, 93.5]; turn outcome, reads ok 349/380 = 91.8% [88.7, 94.2]
+systemist - stock (380 items):
+  first call right: +6.1 points [95% CI +2.9, +9.5], gained 33, lost 10
+  fully right: +5.3 points [95% CI +1.6, +8.9], gained 37, lost 17
+  turn outcome right: +3.4 points [95% CI -0.3, +7.1], gained 32, lost 19
+  turn outcome, reads ok: +3.2 points [95% CI -0.3, +6.6], gained 28, lost 16
