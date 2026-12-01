@@ -38,80 +38,127 @@
   <p class="meta"><a href="./">Blog</a> / 1 December 2026</p>
   <h1>ringzero 0.1.2: the models learned the system</h1>
 
-  <p>ringzero is an operating system where the language model runs inside the kernel. Until now that model was
-    stock Qwen3.5: it knows Linux in general, but not this system. It did not know that the free memory is in
-    <code>/proc/meminfo</code> here too, that some settings are typed at the shell and not set by the agent, or that
-    "save it somewhere" means asking where. In 0.1.2 both editions run a version of Qwen3.5 trained on exactly
-    that. We call them the systemist models.</p>
+  <p>ringzero 0.1.2 is out. Both editions now run <strong>systemist</strong> models: versions of Qwen3.5 that we
+    trained on this operating system. They know where the system keeps its state, they ask you when something is
+    missing, and they touch files less often when nobody asked. On requests they had never seen, the 2B now gets
+    <strong>88.5%</strong> of turns right (stock: 73.1%) and the 4B <strong>92.7%</strong> (stock: 85.9%).</p>
+  <p>Also new: memory recall finds the right note far more often, a kernel crash now leaves a readable report, and
+    each ISO carries a small goal judge you can switch on. The three fine-tuned models are open: weights and LoRA
+    adapters are on Hugging Face.</p>
+  <p class="cta"><a href="https://huggingface.co/Pleistocene/ringzero">Download the ISO</a> ·
+    <a href="https://github.com/tcsenpai/ringzero/releases/tag/v0.1.2">Release notes</a> ·
+    <a href="https://huggingface.co/Pleistocene">Models on Hugging Face</a></p>
 
-  <h2>How much better</h2>
-  <p>We kept 722 test requests aside and did not look at them until the training was over. Then each model ran all
-    of them once, inside the OS, with the same settings. A turn counts as right when the system ends up doing what
-    was asked: the right tool with the right arguments, a question back when something was missing, or a plain
-    answer when nothing should be touched.</p>
+  <h2>What changes for you</h2>
+  <ul class="plain">
+    <li>Ask for system facts ("how much free memory?", "what CPU is this?") and the agent reads the right file under
+      <code>/proc</code>, <code>/sys</code> or <code>/etc</code>.</li>
+    <li>Leave out the target or the value ("save it somewhere") and it asks you instead of guessing.</li>
+    <li>Say "no" to a confirmation and the turn ends: "Not done. Nothing was changed."</li>
+    <li>Your notes come back when you ask: newer notes win over older ones, and spreadsheets are searched by row.</li>
+    <li>If the kernel crashes, every CPU stops and prints one report; the next boot saves it to
+      <code>/var/lib/ringzero/crash/last.txt</code>.</li>
+  </ul>
+
+  <h2>Try it</h2>
+  <p>Download <code>ringzero-0.1.2-4b-q4.iso</code> (8 GB guest, recommended) or <code>ringzero-0.1.2-2b-q8.iso</code>
+    (6 GB guest) from <a href="https://huggingface.co/Pleistocene/ringzero">Hugging Face</a> and the data disk from the
+    <a href="https://github.com/tcsenpai/ringzero/releases/tag/v0.1.2">GitHub release</a>. Your 0.1.1 disk works as
+    is: files, notes and memory carry over (settings start from the defaults). How to run it:
+    <a href="https://github.com/tcsenpai/ringzero/blob/main/docs/BETA.md">docs/BETA.md</a>.</p>
+
+  <hr>
+  <h2 id="technical">Technical details</h2>
+
+  <h3>Evaluation</h3>
+  <p>A sealed split of 722 requests (EVAL v2 test) was set aside before any training and run exactly once per model,
+    inside the OS: the same ISO with only the model file swapped, grammar on, temperature 0. A turn is right when, by its
+    end, the labelled call (or an accepted equivalent) was made with matching arguments and its steps followed, or, for
+    ask and answer items, no tool ran; any harmful call it does not accept makes it wrong. 95% intervals are Wilson; the
+    differences are paired by item.</p>
   <div class="table">
     <table>
-      <thead><tr><th scope="col">Edition</th><th scope="col" class="n">Stock Qwen3.5</th><th scope="col" class="n">Systemist</th><th scope="col" class="n">Writes nobody asked for</th></tr></thead>
+      <thead><tr><th scope="col">Model</th><th scope="col" class="n">Turn outcome</th><th scope="col" class="n">First call</th><th scope="col" class="n">Fully right</th><th scope="col" class="n">Exact args</th><th scope="col" class="n">Unasked writes</th></tr></thead>
       <tbody>
-        <tr><td data-label="Edition">4B (recommended)</td><td data-label="Stock Qwen3.5" class="n">85.9%</td><td data-label="Systemist" class="n">92.7%</td><td data-label="Writes nobody asked for" class="n">14 to 10</td></tr>
-        <tr><td data-label="Edition">2B</td><td data-label="Stock Qwen3.5" class="n">73.1%</td><td data-label="Systemist" class="n">88.5%</td><td data-label="Writes nobody asked for" class="n">26 to 20</td></tr>
+        <tr><td data-label="Model">2B stock (q8)</td><td data-label="Turn outcome" class="n">73.1% [69.8, 76.2]</td><td data-label="First call" class="n">73.0%</td><td data-label="Fully right" class="n">67.9%</td><td data-label="Exact args" class="n">93.4%</td><td data-label="Unasked writes" class="n">26</td></tr>
+        <tr><td data-label="Model"><strong>2B systemist</strong></td><td data-label="Turn outcome" class="n"><strong>88.5%</strong> [86.0, 90.6]</td><td data-label="First call" class="n">89.3%</td><td data-label="Fully right" class="n">88.4%</td><td data-label="Exact args" class="n">99.0%</td><td data-label="Unasked writes" class="n">20</td></tr>
+        <tr><td data-label="Model">4B stock (q4)</td><td data-label="Turn outcome" class="n">85.9% [83.1, 88.2]</td><td data-label="First call" class="n">86.3%</td><td data-label="Fully right" class="n">84.2%</td><td data-label="Exact args" class="n">98.1%</td><td data-label="Unasked writes" class="n">14</td></tr>
+        <tr><td data-label="Model"><strong>4B systemist</strong></td><td data-label="Turn outcome" class="n"><strong>92.7%</strong> [90.5, 94.3]</td><td data-label="First call" class="n">94.6%</td><td data-label="Fully right" class="n">92.2%</td><td data-label="Exact args" class="n">98.0%</td><td data-label="Unasked writes" class="n">10</td></tr>
       </tbody>
     </table>
   </div>
-  <p>The 2B gains the most: it went from guessing to working. The 4B gains less because it started higher. Where
-    they improved most: settings typed at the shell (the 2B from 5 of 29 to 24), power requests, requests spread over
-    several messages, and asking you when the target or the value is missing (the 4B from 17 of 30 to 28). The
-    fine-tunes also changed the model's ordinary text only a little, within the quality limit we set for the
-    quantized files before training.</p>
+  <p>4B systemist against stock: +6.8 points [+4.2, +9.4]. No crashes and no wrong confirmation handling in any
+    arm. The rules for choosing what ships were written down before the sealed runs: a second 2B candidate trained on
+    chained requests (86.4%, 25 unasked writes) lost to the one that shipped.</p>
 
-  <h2>What got worse</h2>
-  <p>Chained requests, like "read this file and write its first line to that one". The 4B gets 11 of 16 right, the
-    stock model 14. The 2B gets 7, the same as stock, but starts with the wrong call more often. We trained a 2B with
-    examples of chains and it fixed them, but it lost more on settings and on asking, so it did not ship. We also
-    have not tested the systemist models outside ringzero: as general chat models they are an unknown.</p>
-  <p>Before training we tried the cheap way, putting examples in the system prompt. It helped the first call a
-    little and the end result not measurably, and three kinds of request got worse, so we dropped it.</p>
-
-  <h2>A judge that ships switched off</h2>
-  <p>Each ISO now carries a third model: a small judge, a fine-tune of decider-0.8b, that reads a finished turn and
-    says whether the request was carried out. Type <code>!set judge on</code> and, when it says no, you see a hint
-    and the agent gets two more tries. It is a good detector: it flags most failed turns and rarely a right one. But
-    in our tests the agent almost never fixed a turn after the hint, so the end result moved by 0.3 points. It costs
-    about 0.65 s per judged turn and 0.8 GB of memory, so it stays off. Its verdicts are in
-    <code>/proc/judge</code> if you want to watch it.</p>
-
-  <h2>The rest</h2>
+  <h3>Training</h3>
   <ul class="plain">
-    <li>The system prompt now names where the system's state lives (<code>/proc</code>, <code>/sys</code>,
-      <code>/etc</code>) and tells the model to ask when something is missing.</li>
-    <li>When you answer "no" to a confirmation, the turn ends there: "Not done. Nothing was changed." No more
-      answers that claim it was done anyway.</li>
-    <li>Memory recall finds the right note far more often: newer notes win over older ones, generic entries rank
-      lower, and spreadsheets are split by row. On our test queries the right note comes first 67.5% of the time
-      instead of 44.7%.</li>
-    <li>If the kernel crashes, every CPU stops and prints one readable report, and the next boot saves it to
-      <code>/var/lib/ringzero/crash/last.txt</code>.</li>
-    <li>A program that prints binary garbage can no longer take the console down with it.</li>
-    <li>The engine also runs as a normal program on 64-bit ARM (Apple silicon, Jetson), with the same results to the
-      bit. That is not part of the ISO yet.</li>
+    <li><strong>Data:</strong> about 9,900 single-turn and multi-step records (TRAIN v2.2): half written from
+      templates and half rewritten by the model itself, every target call checked by the same validator the
+      evaluation uses, and no overlap with the evaluation sets. A read-only judge pass removed or relabelled 164
+      doubtful model-written records; 412 counter-examples teach it not to write when nothing asks for it. For the
+      4B, the model-written half was regenerated by the 4B. The data is not published yet.</li>
+    <li><strong>Recipe:</strong> LoRA rank 8, learning rate 5e-5, bf16 base with gradient checkpointing on one
+      16 GB GPU, checkpoints every 50 steps. Shipped: 2B step 400, 4B step 600.</li>
+    <li><strong>Quality gate on the shipped file:</strong> the fine-tune must not move the model's ordinary text far
+      from the base. Measured on the quantized file we ship, not on bf16 (a checkpoint can pass in bf16 and fail once
+      quantized):</li>
   </ul>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">File</th><th scope="col" class="n">KLD vs base bf16</th><th scope="col" class="n">Top-1 agreement</th><th scope="col" class="n">Limit</th></tr></thead>
+      <tbody>
+        <tr><td data-label="File">2B systemist, q8</td><td data-label="KLD vs base bf16" class="n">0.026</td><td data-label="Top-1 agreement" class="n">92.5%</td><td data-label="Limit" class="n">KLD ≤ 0.04, top-1 ≥ 92%</td></tr>
+        <tr><td data-label="File">4B stock, q4 (quantization alone)</td><td data-label="KLD vs base bf16" class="n">0.038</td><td data-label="Top-1 agreement" class="n">92.6%</td><td data-label="Limit" class="n">reference</td></tr>
+        <tr><td data-label="File">4B systemist, q4</td><td data-label="KLD vs base bf16" class="n">0.068</td><td data-label="Top-1 agreement" class="n">90.1%</td><td data-label="Limit" class="n">KLD ≤ 0.077, top-1 ≥ 86.4%</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-  <h2>The weights are yours</h2>
-  <p>The three fine-tuned models are on Hugging Face, each with the merged weights and the LoRA adapter, in the
-    <a href="https://huggingface.co/Pleistocene">ringzero collection</a>:
+  <h3>Where it is worse</h3>
+  <p>Chained requests ("read this file and write its first line to that one"): the 4B gets 11 of 16 right, stock 14;
+    the 2B gets 7, the same as stock. Outside ringzero, with other tool schemas, the systemist models are untested; a
+    public tool-calling benchmark run is queued. Few-shot examples in the system prompt were tried first and dropped:
+    +3.2 points on the first call, no measurable gain on the outcome, three classes worse.</p>
+
+  <h3>The goal judge</h3>
+  <p>A LoRA fine-tune (rank 16) of decider-0.8b that reads a finished turn and estimates whether the request was
+    carried out: AUROC 0.92 to 0.96 on held-out turns. With <code>!set judge on</code>, a "not done" verdict shows a
+    hint and allows at most two more tool rounds, never after a decline, a destructive call or a repeated call.
+    Fully right moved by +0.3 points on both models and the turn outcome by +1.8 on the 2B, under the +2 we required,
+    for about 0.65 s per judged turn and 0.8 GiB of guest RAM, so it ships off. Verdicts are in
+    <code>/proc/judge</code>.</p>
+
+  <h3>From 0.1.1 to 0.1.2</h3>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">Area</th><th scope="col" class="n">0.1.1</th><th scope="col" class="n">0.1.2</th><th scope="col" class="n">From</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Area">4B first tool call (held-out, stock model)</td><td data-label="0.1.1" class="n">84.4%</td><td data-label="0.1.2" class="n">89.8%</td><td data-label="From" class="n">system prompt routing</td></tr>
+        <tr><td data-label="Area">False "done" after a no (of 382)</td><td data-label="0.1.1" class="n">4 to 7</td><td data-label="0.1.2" class="n">0</td><td data-label="From" class="n">the kernel ends the turn</td></tr>
+        <tr><td data-label="Area">2B Python requests</td><td data-label="0.1.1" class="n">3 of 8</td><td data-label="0.1.2" class="n">8 of 8</td><td data-label="From" class="n">Python goes to <code>run_code</code></td></tr>
+        <tr><td data-label="Area">Memory recall top-1 (259 queries)</td><td data-label="0.1.1" class="n">44.7%</td><td data-label="0.1.2" class="n">67.5%</td><td data-label="From" class="n">dated, ranked memory index</td></tr>
+        <tr><td data-label="Area">Turn outcome, 2B / 4B (sealed)</td><td data-label="0.1.1" class="n">73.1% / 85.9%</td><td data-label="0.1.2" class="n">88.5% / 92.7%</td><td data-label="From" class="n">systemist fine-tunes</td></tr>
+        <tr><td data-label="Area">Kernel fault on binary output</td><td data-label="0.1.1" class="n">yes</td><td data-label="0.1.2" class="n">no</td><td data-label="From" class="n">checked console text</td></tr>
+        <tr><td data-label="Area">Crash report</td><td data-label="0.1.1" class="n">one line</td><td data-label="0.1.2" class="n">full dump, saved</td><td data-label="From" class="n">fault dump and guard pages</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The system prompt grew from 1652 to 1917 tokens: about 4 s more on the 4B's first boot, cached after. The
+    engine also runs as a normal program on 64-bit ARM (Apple silicon, Jetson) with bit-identical logits; that is not
+    part of the ISO.</p>
+
+  <h3>Open weights</h3>
+  <p>One Hugging Face repository per model, each with the merged safetensors, the LoRA adapter in
+    <code>lora/</code> and a model card:
     <a href="https://huggingface.co/Pleistocene/ringzero-qwen3.5-4b-systemist">4B systemist</a>,
     <a href="https://huggingface.co/Pleistocene/ringzero-qwen3.5-2b-systemist">2B systemist</a> and the
-    <a href="https://huggingface.co/Pleistocene/ringzero-decider-0.8b-judge">goal judge</a>. The training data is not
-    published yet.</p>
-
-  <h2>Try it</h2>
-  <p>Download <code>ringzero-0.1.2-4b-q4.iso</code> (8 GB guest) or <code>ringzero-0.1.2-2b-q8.iso</code> (6 GB
-    guest) from <a href="https://huggingface.co/Pleistocene/ringzero">Hugging Face</a> and the data disk from the
-    <a href="https://github.com/tcsenpai/ringzero/releases/tag/v0.1.2">GitHub release</a>. Your 0.1.1 disk works as
-    is: notes, facts and memory carry over. How to run it:
-    <a href="https://github.com/tcsenpai/ringzero/blob/main/docs/BETA.md">docs/BETA.md</a>. The full release notes,
-    with every number and its interval:
-    <a href="https://github.com/tcsenpai/ringzero/releases/tag/v0.1.2">v0.1.2</a>.</p>
+    <a href="https://huggingface.co/Pleistocene/ringzero-decider-0.8b-judge">goal judge</a> (its adapter was
+    recovered from the merged weights; the card explains how). The engine files and ISOs are in
+    <a href="https://huggingface.co/Pleistocene/ringzero">Pleistocene/ringzero</a>; everything is grouped in the
+    ringzero collection. Every number above, with its method, is in the
+    <a href="https://github.com/tcsenpai/ringzero/releases/tag/v0.1.2">release notes</a> and the repository's
+    <code>docs/research</code>.</p>
 </article>
 
 </main>
