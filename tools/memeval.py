@@ -444,7 +444,7 @@ def howto(q):
                                          for a, b in zip(w, w[1:]))
 
 
-def search(q, keys, texts, cos, gate=True):
+def search(q, keys, texts, cos, gate=True, hits=HITS):
     """memidx::search: top HITS as (key, cos, via); via 'emb' or 'bm25' (BM25 had a say: the 0.40 floor)."""
     n = len(keys)
     ord_e = sorted(range(n), key=lambda d: (-cos[d], d))
@@ -459,7 +459,7 @@ def search(q, keys, texts, cos, gate=True):
         order = sorted(range(n), key=lambda d: (-rrf[d], rank_e[d]))
     else:
         bm = [0.0] * n
-    return [(keys[d], cos[d], "bm25" if bm[d] > 0 else "emb") for d in order[:HITS]]
+    return [(keys[d], cos[d], "bm25" if bm[d] > 0 else "emb") for d in order[:hits]]
 
 
 def answer(r, h, mode):
@@ -636,11 +636,58 @@ def ctx(out):
     os.remove(out + ".partial")
 
 
+QK_ASK = {  # T127: what agentd asks the resident LLM at index time (the same text the kernel sends)
+    "memory": "Write 2 to 4 short questions that someone could ask about the content of this note, as they would "
+              "type them, then each fact of the note as one short sentence. One per line, nothing else.\n"
+              "Example. Note: [said] mio cugino Piero ha comprato una moto\nChe moto ha comprato mio cugino?\n"
+              "Chi ha comprato una moto?\nMy cousin Piero bought a motorbike.\n\nNote:",
+    "files": "Write 2 to 4 short questions that someone could ask about the content of this file chunk, as they would "
+             "type them, then each fact of the chunk as one short sentence. One per line, nothing else.\n"
+             "Example. Chunk: [/home/auto.txt] tagliando ogni 15000 km, olio 5W30\nOgni quanto va fatto il tagliando?\n"
+             "Che olio usa l'auto?\nThe car needs a service every 15000 km.\n\nChunk:",
+}
+QKEYS = None  # --qkeys FILE: the 2B's lines (qkeys), the extra keys of view qk_rows
+
+
+def qk_lines(s):
+    """The key lines of one 2B answer: list markers dropped, short lines out, at most 6 (the kernel's cap)."""
+    out = [re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", l).strip() for l in s.splitlines()]
+    return [l for l in out if len(l) > 8][:6]
+
+
+def qkeys(out):
+    """T127: the stock Qwen3.5-2B (thinking off, greedy, GPU bf16) writes 2-4 questions and the facts of every
+    memory and file chunk of the rows view, from the entry text alone (what agentd has at remember / index time)."""
+    import time, torch
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+    name = "Qwen/Qwen3.5-2B"
+    tok = AutoTokenizer.from_pretrained(name)
+    lm = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16).to("cuda").eval()
+    head, tail = "<|im_start|>user\n", "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    done = {}
+    for k, p, t in corpus_rows():
+        if p == "manual":
+            continue
+        body = tok(head + f"{QK_ASK[p]} {t}" + tail, add_special_tokens=False)["input_ids"]
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            g = lm.generate(input_ids=torch.tensor([body], device="cuda"), max_new_tokens=96, do_sample=False)
+        new = g[0, len(body):].tolist()
+        txt = tok.decode(new, skip_special_tokens=True).strip()
+        done[k] = {"pool": p, "line": txt, "prompt": len(body), "out": len(new), "s": round(time.perf_counter() - t0, 2)}
+        print(len(done), k, len(body), len(new), " | ".join(qk_lines(txt))[:110], flush=True)
+    json.dump({"model": name, "entries": done}, open(out, "w"), indent=1)
+
+
 def views(cx=None):
     """Corpus views as [(key, pool, index text, embedded/BM25 text)]. base = T69; rows = CSV by rows (A.3);
     ctx and ctx_rows = the same with the 2B's line before each memory and file chunk, plus one entry per generated
-    manual question pointing at its section (several vectors, one section)."""
+    manual question pointing at its section (several vectors, one section). qk_rows (T127) = rows plus one entry
+    per question or fact line of the 2B (QKEYS), pointing at its memory or chunk."""
     V = {"base": [(k, p, t, t) for k, p, t in rr.corpus()], "rows": [(k, p, t, t) for k, p, t in corpus_rows()]}
+    if QKEYS:
+        E = json.load(open(QKEYS))["entries"]
+        V["qk_rows"] = V["rows"] + [(k, p, t, l) for k, p, t, _ in V["rows"] if k in E for l in qk_lines(E[k]["line"])]
     if cx:
         E = cx["entries"]
         for name in ("base", "rows"):
@@ -719,6 +766,8 @@ class View:
         self.keys, self.cos, self.dd = x["keys"], x["cos"], x["dd"]
         assert self.keys == [k for k, *_ in v], f"view {name}: stored keys differ, re-embed"
         self.n = len(self.keys)
+        first = {}
+        self.base = [first.setdefault(k, i) for i, k in enumerate(self.keys)]  # T127: a key's own row (its text's vector)
         self.text, self.etext = [t for _, _, t, _ in v], [e for *_, e in v]
         self.line = [cx["entries"][k]["line"] if cx and p != "manual" else "" for k, p, _, _ in v]
         self.pool = ["manual" if k.startswith("man:") else "files" if k.startswith("f:") else "memory" for k in self.keys]
@@ -754,6 +803,8 @@ def adjusted(view, r, qi, cfg):
     s = list(view.cos[qi])
     for d in range(view.n):
         s[d] -= g("hub", 0) * view.hub[d]
+        if view.base[d] != d:  # T127: an extra key (question or fact line) counts δ less than the entry's own text
+            s[d] -= g("qk_pen", 0)
         if view.pool[d] == "memory" and (g("own1") or g("own2")):
             e_own = owner(view.own_src(d, g("own_ctx")), al)
             if e_own - q_own:
@@ -767,14 +818,15 @@ def rank(view, r, qi, cfg):
     """The answer list for query r under cfg (a dict of rules; missing = off): [(key, score, via, index)]."""
     g = cfg.get
     s = adjusted(view, r, qi, cfg)
-    h = search(r["q"], list(range(view.n)), view.etext, s, "always" if g("bm25") == "always" else True)
+    h = search(r["q"], list(range(view.n)), view.etext, s, "always" if g("bm25") == "always" else True, view.n)
     seen, lst = set(), []
-    for d, sc, via in h:  # several vectors of one manual section: the best one stands for it
+    for d, sc, via in h:  # several vectors of one entry: the best one stands for it (T127: before the HITS cut)
         k = view.keys[d]
         if k in seen:
             continue
         seen.add(k)
         lst.append((k, sc, via, d))
+    lst = lst[:HITS]
     man = [x for x in lst if view.pool[x[3]] == "manual"]
     own = [x for x in lst if view.pool[x[3]] != "manual"]
     if g("ptr") is not None and own:  # A.1: a memory naming a file loses to that file's best chunk
@@ -791,7 +843,7 @@ def rank(view, r, qi, cfg):
         t = own[0]
         same_file = lambda y: g("drop_sup") and view.pool[y[3]] == "files" and view.keys[y[3]].split("#")[0] == view.keys[t[3]].split("#")[0]
         grp = [y for y in own[:8] if view.date[y[3]] and view.date[t[3]] and y[1] >= t[1] - m
-               and (y is t or (view.dd[t[3]][y[3]] >= tau and not same_file(y)))]  # T72: chunks of one file never
+               and (y is t or (view.dd[view.base[t[3]]][view.base[y[3]]] >= tau and not same_file(y)))]  # T72: chunks of one file never
         if grp:
             w = max(grp, key=lambda y: (view.date[y[3]], view.order[y[3]]))
             own = [w] + [y for y in own if y is not w and not (g("drop_sup") and y in grp)]  # T72: older ones out
@@ -985,17 +1037,22 @@ def ported(vec, cfg_path, cx_path, out_path=None):
     """Frozen config A as agentd runs it. An entry without a date in DATE is dated by /index add at the time it is
     typed (after every date of the set), so it is the newest; floors read the raw cosine. OUT_PATH (T75): per class
     and split top-1, top-3, n and the Wilson CI of each design, and per query top-1 / top-3, as JSON."""
-    V = load_views(vec, cx_path)["rows"]
-    dated = [d or ("9999" if V.pool[i] != "manual" else "") for i, d in enumerate(V.date)]
+    Vs = load_views(vec, None if cx_path == "-" else cx_path)
     cfg = {k: tuple(v) if isinstance(v, list) else v for k, v in json.load(open(cfg_path))["A"]["cfg"].items()}
     out = {}
-    for name, c in (("frozen A (host), floors on the raw cosine", cfg), ("A as ported", dict(cfg, raw_floor=1, drop_sup=1))):
+    port = dict(cfg, raw_floor=1, drop_sup=1)
+    runs = [("frozen A (host), floors on the raw cosine", "rows", cfg), ("A as ported", "rows", port),
+            ("T127 BM25 always", "rows", dict(port, bm25="always"))]
+    if "qk_rows" in Vs:
+        runs += [("T127 question keys", "qk_rows", port), ("T127 keys + BM25 always", "qk_rows", dict(port, bm25="always"))]
+    for name, vn, c in runs:
+        V = Vs[vn]
         if c.get("drop_sup"):
-            V.date = dated
+            V.date = [d or ("9999" if V.pool[i] != "manual" else "") for i, d in enumerate(V.date)]
         S = []
         for qi, r in enumerate(queries()):
             lst = rank(V, r, qi, c)
-            raw = [(k, V.cos[qi][d], v) for k, _, v, d in lst]
+            raw = [(k, V.cos[qi][V.base[d] if c.get("base_floor") else d], v) for k, _, v, d in lst]
             S.append((r, score(r, raw)))
         out[name] = S
         print(name)
@@ -1090,12 +1147,15 @@ if __name__ == "__main__":
     if "--embedder" in a:  # T74 eval hook: run / embed with a fine-tuned checkpoint instead of the stock embedder
         rr.EMBEDDER = a.pop(a.index("--embedder") + 1)
         a.remove("--embedder")
+    if "--qkeys" in a:  # T127: the 2B's question and fact lines (qkeys OUT), the extra keys of view qk_rows
+        QKEYS = a.pop(a.index("--qkeys") + 1)
+        a.remove("--qkeys")
     if "--queries" in a:  # T75: another query set over the same corpus (the style-shift set, style_shift.py --json)
         _qf = a.pop(a.index("--queries") + 1)
         a.remove("--queries")
         _Q = [dict(r, gold=set(r["gold"]), need=set(r["need"])) for r in json.load(open(_qf))]
         queries = lambda: [dict(r) for r in _Q]  # noqa: E731  (every caller reads the module-level name)
-    {"run": lambda: run(a[2]), "report": lambda: report(a[2]), "check": check, "ctx": lambda: ctx(a[2]),
+    {"run": lambda: run(a[2]), "report": lambda: report(a[2]), "check": check, "ctx": lambda: ctx(a[2]), "qkeys": lambda: qkeys(a[2]),
      "embed": lambda: embed_views(a[2], a[3] if len(a) > 3 else None),
      "tune": lambda: tune(a[2], a[3], a[4] if len(a) > 4 else None),
      "ab": lambda: ab(a[2], a[3], a[4], a[5] if len(a) > 5 else None), "cost": lambda: cost(a[2], a[3]),

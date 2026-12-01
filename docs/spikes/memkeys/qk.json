@@ -1,0 +1,1146 @@
+{
+ "model": "Qwen/Qwen3.5-2B",
+ "entries": {
+  "m0": {
+   "pool": "memory",
+   "line": "What is your name?\nWhere do you live?\nHow do you prefer to be addressed?",
+   "prompt": 122,
+   "out": 23,
+   "s": 1.39
+  },
+  "m1": {
+   "pool": "memory",
+   "line": "Qual \u00e8 il nome del mio cugino?\nChi ha comprato una moto?\nQual \u00e8 il colore della moto?\nQual \u00e8 l'anno della moto?",
+   "prompt": 118,
+   "out": 38,
+   "s": 1.05
+  },
+  "m2": {
+   "pool": "memory",
+   "line": "What shell is running on the Fedora box?\nWhy do bash heredocs not work on this Fedora box?\nWhat is the default shell on the Fedora box?\nWhy do you say that bash heredocs do not work on Fedora?",
+   "prompt": 121,
+   "out": 51,
+   "s": 1.41
+  },
+  "m3": {
+   "pool": "memory",
+   "line": "Che server Fedora si raggiunge con ssh buildbox?\nQuanto RAM ha il server Fedora?\nCome si raggiunge il server Fedora?\nQuanto spazio di memoria ha il server Fedora?",
+   "prompt": 123,
+   "out": 43,
+   "s": 1.21
+  },
+  "m4": {
+   "pool": "memory",
+   "line": "What is the current disk usage?\nHow much free space is available?\nWhat is the root directory path?\nWhat percentage of the disk is used?",
+   "prompt": 126,
+   "out": 35,
+   "s": 0.97
+  },
+  "m5": {
+   "pool": "memory",
+   "line": "What is the total amount of free space?\nHow much free space is available?\nWhat is the total amount of space?\nHow much space is used?",
+   "prompt": 130,
+   "out": 36,
+   "s": 0.99
+  },
+  "m6": {
+   "pool": "memory",
+   "line": "When do I need to renew the TLS certificate?\nWhat is the deadline for renewing the TLS certificate?\nHow often should I renew the TLS certificate?\nWhat is the recommended time to renew the TLS certificate?",
+   "prompt": 120,
+   "out": 47,
+   "s": 1.29
+  },
+  "m7": {
+   "pool": "memory",
+   "line": "Che cosa devo fare con la luce?\nQuando devo pagare la bolletta?\nQual \u00e8 la scadenza della luce?\nQuando devo pagare la luce?",
+   "prompt": 123,
+   "out": 35,
+   "s": 0.96
+  },
+  "m8": {
+   "pool": "memory",
+   "line": "What is the preferred Python tool?\nDoes the user prefer bun over npm and uv?\nWhat tools does the user prefer for Python projects?\nDoes the user prefer bun over npm and uv?",
+   "prompt": 115,
+   "out": 43,
+   "s": 1.19
+  },
+  "m9": {
+   "pool": "memory",
+   "line": "Che Syncthing stai usando per sincronizzare il tuo vault?\nPerch\u00e9 hai scelto Syncthing per il tuo Obsidian vault?\nCome hai sincronizzato il tuo vault tra i computer?\nQual \u00e8 il tuo vault Obsidian?",
+   "prompt": 122,
+   "out": 52,
+   "s": 1.44
+  },
+  "m10": {
+   "pool": "memory",
+   "line": "What is the status of the nginx directory?\nIs nginx installed on the system?\nWhat command was used to check the directory?\nWhat was the result of the ls command?",
+   "prompt": 121,
+   "out": 40,
+   "s": 1.11
+  },
+  "m11": {
+   "pool": "memory",
+   "line": "Chi ha comprato una moto?\nIl gatto dell'utente si chiama Pixel.\nIl gatto dell'utente \u00e8 allergico al pollo.\nIl gatto dell'utente \u00e8 allergico al pollo.",
+   "prompt": 121,
+   "out": 47,
+   "s": 1.29
+  },
+  "m12": {
+   "pool": "memory",
+   "line": "What time do we meet with Acme?\nWhen do we meet with Acme?\nWhat is the time for the meeting with Acme?\nWhen is the meeting with Acme?",
+   "prompt": 121,
+   "out": 42,
+   "s": 1.16
+  },
+  "m13": {
+   "pool": "memory",
+   "line": "What happens if the kernel module is missing?\nDoes the system panic if the module is absent?\nWhat is the consequence of a missing kernel module?\nWill the system crash if the module is not loaded?",
+   "prompt": 117,
+   "out": 46,
+   "s": 1.27
+  },
+  "m14": {
+   "pool": "memory",
+   "line": "What branch is AIOS development happening on?\nWho is developing AIOS?\nWhere is AIOS being developed?\nWhat is the branch name for AIOS development?",
+   "prompt": 117,
+   "out": 38,
+   "s": 1.05
+  },
+  "m15": {
+   "pool": "memory",
+   "line": "What did my cousin Piero buy?\nWho bought a motorbike?\nDid my cousin buy a car?\nWhat did my cousin buy?",
+   "prompt": 117,
+   "out": 32,
+   "s": 0.88
+  },
+  "m16": {
+   "pool": "memory",
+   "line": "What is the uptime of the server?\nWhat is the load average of the server?\nHow many days has the server been running?\nWhat is the current load on the server?",
+   "prompt": 121,
+   "out": 41,
+   "s": 1.13
+  },
+  "m17": {
+   "pool": "memory",
+   "line": "What is the name of the password manager?\nWhat is the command line interface used to access it?\nIs the account read-only?",
+   "prompt": 120,
+   "out": 31,
+   "s": 0.85
+  },
+  "m18": {
+   "pool": "memory",
+   "line": "Che stampante ha l'ufficio?\nQual \u00e8 il modello della stampante?\nCome \u00e8 collegata la stampante?\nQual \u00e8 la marca della stampante?",
+   "prompt": 127,
+   "out": 38,
+   "s": 1.04
+  },
+  "m19": {
+   "pool": "memory",
+   "line": "What is the M4 milestone report for the agent subsystem?\nWhat does the M4 milestone report for the agent subsystem contain?\nWhat is the M4 milestone report for the agent subsystem?\nWhat is the M4 milestone report for the agent subsystem?",
+   "prompt": 117,
+   "out": 55,
+   "s": 1.5
+  },
+  "m20": {
+   "pool": "memory",
+   "line": "What is your birthday?\nWhen is your birthday?\nWhat date is your birthday?\nWhat is your birth date?",
+   "prompt": 113,
+   "out": 28,
+   "s": 0.78
+  },
+  "m21": {
+   "pool": "memory",
+   "line": "Che tipo di caff\u00e8 preferisce l'utente?\nQual \u00e8 il tipo di caff\u00e8 preferito?\nQual \u00e8 il tipo di caff\u00e8 che l'utente beve?\nQual \u00e8 il tipo di caff\u00e8 che l'utente preferisce?",
+   "prompt": 120,
+   "out": 49,
+   "s": 1.36
+  },
+  "m22": {
+   "pool": "memory",
+   "line": "What is the backup job scheduled for?\nWhen does the backup job run?\nWhat tool is used for the backup?\nWhere is the backup stored?",
+   "prompt": 126,
+   "out": 35,
+   "s": 0.97
+  },
+  "m23": {
+   "pool": "memory",
+   "line": "What does the note say about the computer?\nThe note says the computer has 24 threads.\nWhat processor is mentioned in the note?\nThe note mentions an AMD Ryzen 9 5900X.",
+   "prompt": 129,
+   "out": 49,
+   "s": 1.36
+  },
+  "m24": {
+   "pool": "memory",
+   "line": "Che cosa ha comprato mio cugino?\nChi ha comprato una moto?\nMy cousin Piero bought a motorbike.",
+   "prompt": 123,
+   "out": 30,
+   "s": 0.83
+  },
+  "m25": {
+   "pool": "memory",
+   "line": "What is your partner's name?\nWhen is your anniversary?\nWho is your partner's name?\nWhen is your anniversary?",
+   "prompt": 118,
+   "out": 30,
+   "s": 0.83
+  },
+  "m26": {
+   "pool": "memory",
+   "line": "What is the preferred editor?\nWhat is the theme?\nWhat is the content?\nWhat is the note?",
+   "prompt": 117,
+   "out": 27,
+   "s": 0.75
+  },
+  "m27": {
+   "pool": "memory",
+   "line": "Che cosa ha aggiornato il router?\nQuando \u00e8 stato aggiornato il firmware?\nChi ha aggiornato il router?\nQual \u00e8 stato l'ultimo aggiornamento del router?",
+   "prompt": 116,
+   "out": 36,
+   "s": 0.99
+  },
+  "m28": {
+   "pool": "memory",
+   "line": "How much RAM does the QEMU guest have?\nHow many vCPUs does the QEMU guest have?\nWhat is the total memory size of the QEMU guest?\nHow many virtual CPUs are configured in the QEMU guest?",
+   "prompt": 126,
+   "out": 52,
+   "s": 1.42
+  },
+  "m29": {
+   "pool": "memory",
+   "line": "When does the user go to the gym?\nWhat days does the user go to the gym?\nWhat time does the user go to the gym?\nWhat days and times does the user go to the gym?",
+   "prompt": 126,
+   "out": 47,
+   "s": 1.29
+  },
+  "m30": {
+   "pool": "memory",
+   "line": "What is the average ping time?\nHow many packets were lost?\nWhat is the packet loss percentage?",
+   "prompt": 129,
+   "out": 25,
+   "s": 0.69
+  },
+  "m31": {
+   "pool": "memory",
+   "line": "What is the main topic of this note?\nDo you want to run destructive commands?\nWhat is the specific instruction given?\nIs the user asking for confirmation?",
+   "prompt": 116,
+   "out": 37,
+   "s": 1.02
+  },
+  "m32": {
+   "pool": "memory",
+   "line": "Che revisione deve fare l'utente?\nQuando deve fare la revisione dell'auto?\nChi deve fare la revisione dell'auto?\nQual \u00e8 l'auto dell'utente?",
+   "prompt": 118,
+   "out": 44,
+   "s": 1.21
+  },
+  "m33": {
+   "pool": "memory",
+   "line": "What is your favorite music for focus?\nWhat are your favorite albums?\nWhat is the genre of your favorite albums?\nWhat is the artist of your favorite albums?",
+   "prompt": 119,
+   "out": 38,
+   "s": 1.05
+  },
+  "m34": {
+   "pool": "memory",
+   "line": "What is the status of the todo list?\nHow many items are open in the notes?\nWhat is the content of the file notes/todo.md?\nWhy does the file contain 14 open items?",
+   "prompt": 119,
+   "out": 46,
+   "s": 1.26
+  },
+  "m35": {
+   "pool": "memory",
+   "line": "What is the password for the home Wi-Fi?\nWhere is the home Wi-Fi password saved?\nWhat is the name of the folder where the password is stored?\nWhat is the name of the password manager used?",
+   "prompt": 125,
+   "out": 48,
+   "s": 1.33
+  },
+  "m36": {
+   "pool": "memory",
+   "line": "What is the name of the person who bought the motorbike?\nWho bought a motorbike?\nWhat did my cousin Piero buy?\nWhat did my cousin buy?",
+   "prompt": 117,
+   "out": 38,
+   "s": 1.05
+  },
+  "m37": {
+   "pool": "memory",
+   "line": "Chi ha prenotato il medico di base?\nQuando riceve il medico di base?\nChi \u00e8 il medico di base?\nQual \u00e8 il giorno in cui il medico di base riceve?",
+   "prompt": 120,
+   "out": 43,
+   "s": 1.19
+  },
+  "m38": {
+   "pool": "memory",
+   "line": "What is Docker compose used for?\nIs Docker compose preferred for multi-service apps?\nWhy is Docker compose preferred for multi-service apps?\nWhat is Docker compose?",
+   "prompt": 113,
+   "out": 37,
+   "s": 1.02
+  },
+  "m39": {
+   "pool": "memory",
+   "line": "What is the status of the SSH service?\nIs the SSH service currently running?\nWhat does the systemctl status sshd command show?\nDoes the SSH service report active?",
+   "prompt": 116,
+   "out": 39,
+   "s": 1.08
+  },
+  "m40": {
+   "pool": "memory",
+   "line": "What is the name of your sister's dog?\nWho is your sister's dog?\nWhat is the name of your sister's dog?\nWhat is the name of your sister's dog?",
+   "prompt": 121,
+   "out": 43,
+   "s": 1.19
+  },
+  "m41": {
+   "pool": "memory",
+   "line": "Chi \u00e8 mio fratello?\nDove vive mio fratello?\nChe nome ha mio fratello?\nA quale citt\u00e0 vive mio fratello?",
+   "prompt": 118,
+   "out": 30,
+   "s": 0.83
+  },
+  "m42": {
+   "pool": "memory",
+   "line": "What is in /notes?\nThe agent listed todo.txt, spesa.txt and idee.md.\nWhat files are in /notes?\nThe agent listed todo.txt, spesa.txt and idee.md.\nWhat is in the /notes folder?\nThe agent listed todo.txt, spesa.txt and idee.md.",
+   "prompt": 130,
+   "out": 65,
+   "s": 1.78
+  },
+  "m43": {
+   "pool": "memory",
+   "line": "What is your favorite color?\nWhat is your favorite color?\nWhat is your favorite color?\nWhat is your favorite color?",
+   "prompt": 111,
+   "out": 30,
+   "s": 0.83
+  },
+  "m44": {
+   "pool": "memory",
+   "line": "Che lavoro fai?\nDove studi?\nCome ti chiami?",
+   "prompt": 121,
+   "out": 18,
+   "s": 0.5
+  },
+  "m45": {
+   "pool": "memory",
+   "line": "What is the home city of this person?\nWhere is this person from?\nWhat is the name of the person in this note?\nWho is the person in this note?",
+   "prompt": 111,
+   "out": 40,
+   "s": 1.1
+  },
+  "m46": {
+   "pool": "memory",
+   "line": "What is the disk size?\nHow much free space is available?\nWhat is the total disk size?\nWhat is the disk status?",
+   "prompt": 131,
+   "out": 32,
+   "s": 0.88
+  },
+  "m47": {
+   "pool": "memory",
+   "line": "What router is in the hallway?\nWhat is the admin page URL?\nWhere is the router located?\nWhat is the model of the router?",
+   "prompt": 126,
+   "out": 34,
+   "s": 0.94
+  },
+  "m48": {
+   "pool": "memory",
+   "line": "What coffee did you make?\nHow many cups of coffee did you make?\nWhat kind of coffee did you make?\nWhat brand of coffee did you make?",
+   "prompt": 124,
+   "out": 37,
+   "s": 1.02
+  },
+  "m49": {
+   "pool": "memory",
+   "line": "What did the user run?\nWhat was the mean age?\nWhere was the report written?\nWhat file was created?",
+   "prompt": 135,
+   "out": 29,
+   "s": 0.81
+  },
+  "m50": {
+   "pool": "memory",
+   "line": "Chi \u00e8 il medico di base?\nLa dottoressa Bianchi \u00e8 il medico di base.\nChi \u00e8 il medico di base?\nLa dottoressa Bianchi \u00e8 il medico di base.",
+   "prompt": 122,
+   "out": 46,
+   "s": 1.29
+  },
+  "m51": {
+   "pool": "memory",
+   "line": "What is the name of the veterinarian?\nWhere is the veterinarian located?\nWho is the veterinarian?\nWhat is the address of the veterinarian?",
+   "prompt": 126,
+   "out": 33,
+   "s": 0.92
+  },
+  "m52": {
+   "pool": "memory",
+   "line": "What is your favorite programming language?\nWhat language do you use?\nWhich language is your favorite?\nWhat is your favorite programming language?",
+   "prompt": 113,
+   "out": 32,
+   "s": 0.88
+  },
+  "m53": {
+   "pool": "memory",
+   "line": "What laptop is in the note?\nThinkPad X1 Carbon gen 11 with 32 GB.\nHow much RAM does the laptop have?\n32 GB.\nWhat is the model of the laptop?\nThinkPad X1 Carbon gen 11.",
+   "prompt": 123,
+   "out": 60,
+   "s": 1.65
+  },
+  "m54": {
+   "pool": "memory",
+   "line": "What keyboard layout did the agent set?\nWhy did the agent set the keyboard layout?\nWhen did the agent set the keyboard layout?\nWho set the keyboard layout?",
+   "prompt": 126,
+   "out": 38,
+   "s": 1.08
+  },
+  "m55": {
+   "pool": "memory",
+   "line": "What phone model is in the note?\nWhat is the phone number?\nWhat brand is the phone?\nWhat is the last four digits of the phone number?",
+   "prompt": 123,
+   "out": 37,
+   "s": 1.02
+  },
+  "m56": {
+   "pool": "memory",
+   "line": "Che telefono ha cambiato?\nQuale modello ha acquistato?\nQuando \u00e8 stato cambiato?\nHo un iPhone 15.",
+   "prompt": 118,
+   "out": 29,
+   "s": 0.8
+  },
+  "m57": {
+   "pool": "memory",
+   "line": "What car is in the note?\nWhat color is the car?\nWhat year is the car?\nWhat model is the car?",
+   "prompt": 119,
+   "out": 31,
+   "s": 0.86
+  },
+  "m58": {
+   "pool": "memory",
+   "line": "What did the user sell?\nWhat car does the user drive now?\nWhat is the episode number?\nWhat is the user's current vehicle?",
+   "prompt": 126,
+   "out": 34,
+   "s": 0.94
+  },
+  "m59": {
+   "pool": "memory",
+   "line": "Che appuntamento hai?\nQuando \u00e8 l'appuntamento?\nDove hai l'appuntamento?\nCon chi hai l'appuntamento?",
+   "prompt": 121,
+   "out": 30,
+   "s": 0.83
+  },
+  "m60": {
+   "pool": "memory",
+   "line": "Che dentista ha spostato l'appuntamento?\nQuando \u00e8 stato spostato l'appuntamento?\nA quale ora \u00e8 stato spostato l'appuntamento?\nA quale data \u00e8 stato spostato l'appuntamento?",
+   "prompt": 125,
+   "out": 47,
+   "s": 1.29
+  },
+  "m61": {
+   "pool": "memory",
+   "line": "What is the deadline for the CSV export?\nWhen is the deadline for the CSV export?\nWhat is the deadline for the CSV export?\nWhat is the deadline for the CSV export?",
+   "prompt": 126,
+   "out": 42,
+   "s": 1.15
+  },
+  "m62": {
+   "pool": "memory",
+   "line": "What ISP is this?\nWhat is the fiber speed?\nWhat is the name of the ISP?\nWhat is the fiber speed?",
+   "prompt": 117,
+   "out": 31,
+   "s": 0.86
+  },
+  "m63": {
+   "pool": "memory",
+   "line": "Che cosa ha comprato mio cugino?\nChi ha comprato una moto?\nMy cousin Piero bought a motorbike.\nChe cosa ha comprato mio cugino?\nChi ha comprato una moto?\nMy cousin Piero bought a motorbike.\nChe cosa ha comprato mio cugino?\nChi ha comprato una moto?\nMy cousin Piero bought a motorbike.\nChe cosa ha comprato mio cugino?\nChi",
+   "prompt": 123,
+   "out": 96,
+   "s": 2.65
+  },
+  "m64": {
+   "pool": "memory",
+   "line": "What is the name of the head teacher?\nWho is the head teacher?\nIs the head teacher named Paolo Ferri?\nWhat is the name of the head teacher?",
+   "prompt": 119,
+   "out": 39,
+   "s": 1.08
+  },
+  "m65": {
+   "pool": "memory",
+   "line": "What is the name of the new head teacher?\nWho retired from the school?\nWhat is the episode number?\nWho is Paolo Ferri?",
+   "prompt": 129,
+   "out": 34,
+   "s": 0.94
+  },
+  "m66": {
+   "pool": "memory",
+   "line": "Che cosa mangia mio cugino?\nCosa mangia mio cugino?\nCosa mangia mio cugino?\nCosa mangia mio cugino?\nSono vegetariano da due anni.\nNiente carne.\nNiente pesce.",
+   "prompt": 119,
+   "out": 60,
+   "s": 1.64
+  },
+  "m67": {
+   "pool": "memory",
+   "line": "Che cosa ha mangiato mio cugino?\nHa mangiato pesce?\n\u00c8 pescetariano?\nHa ricominciato a mangiare pesce?",
+   "prompt": 122,
+   "out": 36,
+   "s": 0.99
+  },
+  "m68": {
+   "pool": "memory",
+   "line": "What is the running goal?\nHow many kilometers is the goal?\nHow many minutes is the goal?\nWhat is the goal in kilometers?",
+   "prompt": 120,
+   "out": 33,
+   "s": 0.93
+  },
+  "m69": {
+   "pool": "memory",
+   "line": "Che obiettivo ha raggiunto il mio nuovo?\nQuando si prevede di raggiungere il mio nuovo obiettivo?\nChi ha detto che il mio nuovo obiettivo \u00e8 la mezza maratona di Bologna a marzo?\nIl mio nuovo obiettivo \u00e8 la mezza maratona di Bologna a marzo.",
+   "prompt": 122,
+   "out": 58,
+   "s": 1.6
+  },
+  "m70": {
+   "pool": "memory",
+   "line": "How much does the rent cost per month?\nWhat is the monthly rent amount?\nHow much is the rent in euros?\nWhat is the cost of the rent?",
+   "prompt": 116,
+   "out": 38,
+   "s": 1.04
+  },
+  "m71": {
+   "pool": "memory",
+   "line": "Che affitto ha salito a 820 euro?\nDa quando \u00e8 aumentato l'affitto?\nQuanto costa l'affitto al mese?\nDa quanto tempo l'affitto \u00e8 aumentato?",
+   "prompt": 121,
+   "out": 46,
+   "s": 1.26
+  },
+  "m72": {
+   "pool": "memory",
+   "line": "What time is the piano lesson?\nWhen are the piano lessons?\nWho is teaching the piano lessons?\nWhat day is the piano lesson?",
+   "prompt": 126,
+   "out": 33,
+   "s": 0.91
+  },
+  "m73": {
+   "pool": "memory",
+   "line": "What time did the piano lesson move to Saturday?\nWhen was the piano lesson moved to Saturday?\nDid the piano lesson move to Saturday morning?\nWhat day was the piano lesson moved to?",
+   "prompt": 124,
+   "out": 43,
+   "s": 1.18
+  },
+  "m74": {
+   "pool": "memory",
+   "line": "What is the email address?\nWho sent the email?\nWhat is the subject of the email?\nWhat is the sender of the email?",
+   "prompt": 116,
+   "out": 33,
+   "s": 0.91
+  },
+  "m75": {
+   "pool": "memory",
+   "line": "What is your new email address?\nWhat email address do you use?\nWhat email address do you not use anymore?\nWhat email address is your new one?",
+   "prompt": 128,
+   "out": 37,
+   "s": 1.02
+  },
+  "m76": {
+   "pool": "memory",
+   "line": "What was the status of the nightly backup?\nDid the November 20th backup finish without errors?\nWas there any error during the November 20th backup?\nWhat happened to the nightly backup of November 20?",
+   "prompt": 122,
+   "out": 52,
+   "s": 1.44
+  },
+  "m77": {
+   "pool": "memory",
+   "line": "What happened in episode 31?\nWhy did the backup fail?\nWhat was the result of the check?\nWhat was the cause of the failure?",
+   "prompt": 132,
+   "out": 36,
+   "s": 1.0
+  },
+  "m78": {
+   "pool": "memory",
+   "line": "What is the package from Amazon?\nWhen will the Amazon package arrive?\nWho sent the Amazon package?\nWhat is the package from Amazon?",
+   "prompt": 116,
+   "out": 33,
+   "s": 0.91
+  },
+  "m79": {
+   "pool": "memory",
+   "line": "Chi ha scritto il messaggio?\nQuando arriva il pacco?\nQual \u00e8 la destinazione del pacco?\nQual \u00e8 il contenuto del pacco?",
+   "prompt": 122,
+   "out": 34,
+   "s": 0.94
+  },
+  "m80": {
+   "pool": "memory",
+   "line": "Che cena ha fatto mia sorella?\nQuando ha fatto cena mia sorella?\nChi ha fatto cena mia sorella?\nCosa ha mangiato mia sorella?",
+   "prompt": 115,
+   "out": 39,
+   "s": 1.08
+  },
+  "m81": {
+   "pool": "memory",
+   "line": "Che cena salta mia sorella?\nQuando ci vediamo?\nA pranzo o a cena?\nMia sorella salta la cena.",
+   "prompt": 121,
+   "out": 33,
+   "s": 0.91
+  },
+  "m82": {
+   "pool": "memory",
+   "line": "What time does the train to Milano leave?\nWhen does the train to Milano leave?\nWhat is the train to Milano leaving at?\nWhat is the train to Milano leaving on?",
+   "prompt": 127,
+   "out": 41,
+   "s": 1.13
+  },
+  "m83": {
+   "pool": "memory",
+   "line": "What time does the train leave?\nDid the user correct the time?\nWhat is the new departure time?\nIs the train leaving at 8:10?",
+   "prompt": 133,
+   "out": 38,
+   "s": 1.05
+  },
+  "m84": {
+   "pool": "memory",
+   "line": "What is the mother's birthday?\nWhen is the mother's birthday?\nWhat is the date of the mother's birthday?\nWhat is the mother's birthday?",
+   "prompt": 115,
+   "out": 37,
+   "s": 1.02
+  },
+  "m85": {
+   "pool": "memory",
+   "line": "Che compleanno ha avuto mia madre?\nQuando \u00e8 il compleanno di mia madre?\nMi sbagliavo sul compleanno di mia madre?\nIl compleanno di mia madre \u00e8 il 21 maggio.",
+   "prompt": 124,
+   "out": 46,
+   "s": 1.26
+  },
+  "m86": {
+   "pool": "memory",
+   "line": "Chi ha comprato una moto?\nLa riunione con i genitori degli studenti e' in aula 12.\nChe moto ha comprato mio cugino?\nChi ha comprato una moto?",
+   "prompt": 121,
+   "out": 45,
+   "s": 1.24
+  },
+  "m87": {
+   "pool": "memory",
+   "line": "Che aula ha cambiato mio cugino?\nChi ha cambiato aula?\nHa cambiato aula mio cugino?\nLa riunione con i genitori \u00e8 in aula magna.",
+   "prompt": 121,
+   "out": 38,
+   "s": 1.04
+  },
+  "m88": {
+   "pool": "memory",
+   "line": "Chi arriva in stazione?\nA che ora arriva Marta?\nDove arriva Marta?\nQuando arriva Marta?",
+   "prompt": 115,
+   "out": 26,
+   "s": 0.72
+  },
+  "m89": {
+   "pool": "memory",
+   "line": "What did Marta lose?\nWhen does the train arrive?\nWho lost the train?\nWhat time does the train arrive?",
+   "prompt": 121,
+   "out": 29,
+   "s": 0.8
+  },
+  "m90": {
+   "pool": "memory",
+   "line": "Devo restituire il libro in biblioteca il 2 dicembre?\nChi deve restituire il libro in biblioteca il 2 dicembre?\nQuando devo restituire il libro in biblioteca?\nDevo restituire il libro in biblioteca il 2 dicembre?",
+   "prompt": 118,
+   "out": 54,
+   "s": 1.5
+  },
+  "m91": {
+   "pool": "memory",
+   "line": "Che cosa ha rinnovato il mio prestito?\nQuando devo restituire il libro?\nChi ha rinnovato il prestito?\nQuando devo restituire il libro?",
+   "prompt": 124,
+   "out": 36,
+   "s": 0.99
+  },
+  "m92": {
+   "pool": "memory",
+   "line": "What is the sister's city?\nWhere does my sister live?\nWhat is the sister's city?\nWhat city does my sister live in?",
+   "prompt": 117,
+   "out": 34,
+   "s": 0.95
+  },
+  "m93": {
+   "pool": "memory",
+   "line": "What is your best friend's name?\nWho is your best friend?\nWhat is your best friend's name?\nWho is your best friend?",
+   "prompt": 117,
+   "out": 34,
+   "s": 0.94
+  },
+  "m94": {
+   "pool": "memory",
+   "line": "Che Davide si \u00e8 trasferito a Lisbona?\nPerch\u00e9 Davide si \u00e8 trasferito a Lisbona?\nDove si \u00e8 trasferito Davide?\nPer lavoro ha trasferito Davide?",
+   "prompt": 118,
+   "out": 42,
+   "s": 1.17
+  },
+  "m95": {
+   "pool": "memory",
+   "line": "What is the name of the person mentioned in the note?\nWhat is the birthday of Davide?\nWhat is the name of the person who bought a motorbike?\nWhat is the name of the person who bought a motorbike?",
+   "prompt": 115,
+   "out": 51,
+   "s": 1.4
+  },
+  "m96": {
+   "pool": "memory",
+   "line": "What is the name of the person mentioned in the note?\nWhat is the birthday of Giulia?\nWhat is the name of the person who bought a motorbike?\nWhat is the name of the person who bought a motorbike?",
+   "prompt": 115,
+   "out": 51,
+   "s": 1.44
+  },
+  "m97": {
+   "pool": "memory",
+   "line": "What is the contact person for Acme?\nWho is the contact person for Acme?\nWhat is the name of the contact person for Acme?\nWho is the contact person for Acme?",
+   "prompt": 121,
+   "out": 45,
+   "s": 1.24
+  },
+  "m98": {
+   "pool": "memory",
+   "line": "Perch\u00e9 vuoi regalarle un corso di ceramica?\nPer il compleanno di mia madre.\nVoglio regalarle un corso di ceramica.\nPer il compleanno di mia madre.",
+   "prompt": 123,
+   "out": 45,
+   "s": 1.23
+  },
+  "m99": {
+   "pool": "memory",
+   "line": "Rocco deve fare il vaccino a gennaio.\nQuando deve fare il vaccino Rocco?\nChi deve fare il vaccino a gennaio?\nRocco deve fare il vaccino a gennaio.",
+   "prompt": 116,
+   "out": 44,
+   "s": 1.21
+  },
+  "m100": {
+   "pool": "memory",
+   "line": "Che vitamina ha prescritto la dottoressa Bianchi?\nChi ha prescritto la vitamina D?\nHa prescritto la dottoressa Bianchi la vitamina D?\nLa dottoressa Bianchi mi ha prescritto la vitamina D.",
+   "prompt": 121,
+   "out": 56,
+   "s": 1.54
+  },
+  "m101": {
+   "pool": "memory",
+   "line": "What is Giulia's profession?\nWhere does Giulia work?\nWhat is her job title?\nWhat city does she work in?",
+   "prompt": 114,
+   "out": 30,
+   "s": 0.83
+  },
+  "m102": {
+   "pool": "memory",
+   "line": "Chi ha due figli?\nChi ha due figli, Tommaso e Irene?\nChi ha due figli, Tommaso e Irene?\nChi ha due figli, Tommaso e Irene?",
+   "prompt": 117,
+   "out": 44,
+   "s": 1.21
+  },
+  "m103": {
+   "pool": "memory",
+   "line": "What is the language of the note?\nWhere is the person going?\nWho is the person going with?\nWhat is the person saying?",
+   "prompt": 113,
+   "out": 33,
+   "s": 0.93
+  },
+  "m104": {
+   "pool": "memory",
+   "line": "What is Marta's job?\nWho is Marta's math teacher?\nWhat is Marta's relationship to the writer?\nWhat is Marta's name?",
+   "prompt": 120,
+   "out": 34,
+   "s": 0.94
+  },
+  "m105": {
+   "pool": "memory",
+   "line": "Chi ha fissato il collegio docenti?\nQuando \u00e8 fissato il collegio docenti?\nChi ha fissato il collegio docenti?\nPer quale data \u00e8 fissato il collegio docenti?",
+   "prompt": 121,
+   "out": 44,
+   "s": 1.21
+  },
+  "m106": {
+   "pool": "memory",
+   "line": "What phone does my brother have?\nHow old is my brother?\nWhere does my brother live?\nWhat is my brother's favorite color?",
+   "prompt": 118,
+   "out": 33,
+   "s": 0.91
+  },
+  "m107": {
+   "pool": "memory",
+   "line": "Chiara ha il compleanno il 9 ottobre.\nQual \u00e8 il nome della sorella?\nQuando \u00e8 il compleanno di Chiara?\nChiara ha il compleanno il 9 ottobre.",
+   "prompt": 122,
+   "out": 44,
+   "s": 1.21
+  },
+  "m108": {
+   "pool": "memory",
+   "line": "Chi ha comprato una moto?\nIl gatto di Giulia si chiama Mochi.\nHa comprato una moto mio cugino Piero.\nIl gatto di Giulia si chiama Mochi.",
+   "prompt": 117,
+   "out": 46,
+   "s": 1.27
+  },
+  "m109": {
+   "pool": "memory",
+   "line": "What is the name of the doctor?\nWho is the doctor?\nWhat is the father's doctor?\nWhat is the doctor's name?",
+   "prompt": 122,
+   "out": 33,
+   "s": 0.93
+  },
+  "m110": {
+   "pool": "memory",
+   "line": "What laptop does my sister use?\nDoes my sister use a MacBook Air?\nWhat is my sister's computer?\nIs my sister using a MacBook Air?",
+   "prompt": 118,
+   "out": 36,
+   "s": 0.99
+  },
+  "m111": {
+   "pool": "memory",
+   "line": "Chi ha comprato una moto?\nChi ha comprato una moto?\nChi ha comprato una moto?\nChi ha comprato una moto?",
+   "prompt": 116,
+   "out": 34,
+   "s": 0.94
+  },
+  "m112": {
+   "pool": "memory",
+   "line": "What city does my mother live in?\nWhere does my mother live?\nWhat is my mother's city?\nWhere is my mother's home?",
+   "prompt": 116,
+   "out": 34,
+   "s": 0.93
+  },
+  "m113": {
+   "pool": "memory",
+   "line": "Chi ha comprato una moto?\nRocco, il cane di mia sorella, non pu\u00f2 mangiare cereali.\nHa comprato una moto mio cugino Piero?\nNon pu\u00f2 mangiare cereali il cane di mia sorella Rocco?",
+   "prompt": 124,
+   "out": 54,
+   "s": 1.48
+  },
+  "m114": {
+   "pool": "memory",
+   "line": "What is the name of the episode?\nWhat did the user ask about?\nWhere did the user go?\nWhat is the file name?",
+   "prompt": 132,
+   "out": 33,
+   "s": 0.91
+  },
+  "m115": {
+   "pool": "memory",
+   "line": "What did the agent read?\nWhere did the agent read it?\nWho did the agent read aloud to?\nWhat was the content of the note?",
+   "prompt": 129,
+   "out": 35,
+   "s": 0.96
+  },
+  "m116": {
+   "pool": "memory",
+   "line": "What is the episode number?\nWho is the user?\nWhat file is being shown?\nWhat is the content of the file?",
+   "prompt": 122,
+   "out": 31,
+   "s": 0.86
+  },
+  "m117": {
+   "pool": "memory",
+   "line": "What is the location of the shopping list?\nWhere is the shopping list located?\nWhat file contains the shopping list?\nWhat is the path of the shopping list?",
+   "prompt": 122,
+   "out": 38,
+   "s": 1.06
+  },
+  "m118": {
+   "pool": "memory",
+   "line": "What did the user add to /home/todo.md?\nThe user added two items to /home/todo.md.\nWhat is the episode number?\nEpisode 44.\nWhat did the user do?\nThe user added two items to /home/todo.md.",
+   "prompt": 121,
+   "out": 58,
+   "s": 1.59
+  },
+  "m119": {
+   "pool": "memory",
+   "line": "What is the location of the recipes?\nWhere are the recipes located?\nWhat is the path to the recipes?\nWhere can I find the recipes?",
+   "prompt": 116,
+   "out": 35,
+   "s": 0.96
+  },
+  "m120": {
+   "pool": "memory",
+   "line": "What did the agent run?\nWhat was the output of hello.lua?\nWhere was hello.lua located?\nWhat did the agent show?",
+   "prompt": 123,
+   "out": 32,
+   "s": 0.88
+  },
+  "m121": {
+   "pool": "memory",
+   "line": "What did the agent write to the printer?\nWhere did the agent write the printer details?\nWho wrote the printer details?\nWhat file did the agent write to?",
+   "prompt": 124,
+   "out": 38,
+   "s": 1.05
+  },
+  "m122": {
+   "pool": "memory",
+   "line": "What did you put in the file?\nWhere did you put the ideas?\nWhat file did you use?\nDid you save the ideas?",
+   "prompt": 115,
+   "out": 33,
+   "s": 0.91
+  },
+  "m123": {
+   "pool": "memory",
+   "line": "What did the agent print?\nWhat file did the agent print?\nWhat command did the agent use?\nWhat was the output of the agent?",
+   "prompt": 120,
+   "out": 34,
+   "s": 0.94
+  },
+  "m124": {
+   "pool": "memory",
+   "line": "Non sopporto il coriandolo.\nNon mettermelo mai nelle ricette.",
+   "prompt": 122,
+   "out": 20,
+   "s": 0.56
+  },
+  "m125": {
+   "pool": "memory",
+   "line": "Che ora ti svegli?\nQuando vai a letto?\nQuando ti svegli?\nQuando vai a letto?",
+   "prompt": 126,
+   "out": 27,
+   "s": 0.74
+  },
+  "m126": {
+   "pool": "memory",
+   "line": "How often do you water the basil?\nWhere do you water the basil?\nWhen do you water the basil?\nWhy do you forget to water the basil?",
+   "prompt": 117,
+   "out": 37,
+   "s": 1.01
+  },
+  "m127": {
+   "pool": "memory",
+   "line": "Chi ha comprato una moto?\nLa mia squadra del cuore \u00e8 il Bologna.\nHo l'abbonamento allo stadio.\nMio cugino Piero ha comprato una moto.",
+   "prompt": 125,
+   "out": 43,
+   "s": 1.18
+  },
+  "m128": {
+   "pool": "memory",
+   "line": "What is the allergy?\nWhat is the medication?\nWhat is the action?\nWhat is the person?",
+   "prompt": 118,
+   "out": 26,
+   "s": 0.72
+  },
+  "m129": {
+   "pool": "memory",
+   "line": "Che cosa ha paura di fare mio cugino?\nIn quale modo si comporta mio cugino?\nQual \u00e8 il posto che mio cugino sceglie?\nCome si chiama mio cugino?",
+   "prompt": 124,
+   "out": 48,
+   "s": 1.31
+  },
+  "m130": {
+   "pool": "memory",
+   "line": "Who has the spare house keys?\nWhere are the spare house keys?\nWho has the spare house keys?\nWhere are the spare house keys?",
+   "prompt": 119,
+   "out": 34,
+   "s": 0.93
+  },
+  "m131": {
+   "pool": "memory",
+   "line": "Che cosa mi piace fare la mattina presto?\nQuando mi piace correre?\nPerch\u00e9 mi piace correre?\nCosa mi piace fare prima del lavoro?",
+   "prompt": 117,
+   "out": 37,
+   "s": 1.02
+  },
+  "m132": {
+   "pool": "memory",
+   "line": "What time do you drink decaf?\nDo you drink decaf after 4 pm?\nWhen do you drink decaf?\nDo you drink decaf after 4?",
+   "prompt": 116,
+   "out": 40,
+   "s": 1.11
+  },
+  "m133": {
+   "pool": "memory",
+   "line": "Chi ha comprato una moto?\nMy cousin Piero bought a motorbike.\nChi ha comprato una moto?\nMy cousin Piero bought a motorbike.\nChi ha comprato una moto?\nMy cousin Piero bought a motorbike.\nChi ha comprato una moto?\nMy cousin Piero bought a motorbike.\nChi ha comprato una moto?\nMy cousin Piero bought a motorbike.\nChi ha comprato una moto?\nMy cousin Piero",
+   "prompt": 119,
+   "out": 96,
+   "s": 2.63
+  },
+  "m134": {
+   "pool": "memory",
+   "line": "What is your shoe size?\nHow many shoes do you have?\nWhat is your phone number?\nWhat is your shoe size?",
+   "prompt": 117,
+   "out": 31,
+   "s": 0.85
+  },
+  "m135": {
+   "pool": "memory",
+   "line": "Who has a spare charger for my e-bike?\nWhat is the name of the person who has a spare charger for my e-bike?\nWhat does the note say about my neighbour Franco?\nWhat is the content of the note about my neighbour Franco?",
+   "prompt": 119,
+   "out": 57,
+   "s": 1.56
+  },
+  "m136": {
+   "pool": "memory",
+   "line": "What did the user say?\nWhat did the agent say?\nWhat happened in episode 49?\nWhat did the user say and the agent say?",
+   "prompt": 120,
+   "out": 36,
+   "s": 0.99
+  },
+  "m137": {
+   "pool": "memory",
+   "line": "What is the episode number?\nWho asked the questions?\nWhat was the agent's response?\nWhat is the content of the note?",
+   "prompt": 122,
+   "out": 32,
+   "s": 0.88
+  },
+  "f:/notes/todo.txt#0": {
+   "pool": "files",
+   "line": "Come si chiama il file?\nQual \u00e8 la prima cosa da fare?\nQual \u00e8 la seconda cosa da fare?\nQual \u00e8 la terza cosa da fare?\nQual \u00e8 la quarta cosa da fare?\nQual \u00e8 la quinta cosa da fare?\nQual \u00e8 la sesta cosa da fare?\nQual \u00e8 la settima cosa da fare?\nQual \u00e8 l'ultima cosa da fare?\nQual \u00e8 la prima cosa da fare?\nQual \u00e8 la seconda cosa da",
+   "prompt": 164,
+   "out": 96,
+   "s": 2.61
+  },
+  "f:/notes/spesa.txt#0": {
+   "pool": "files",
+   "line": "Che cosa \u00e8 nella lista della spesa?\nQuali prodotti sono elencati?\nQual \u00e8 il contenuto del file?",
+   "prompt": 151,
+   "out": 27,
+   "s": 0.75
+  },
+  "f:/notes/idee.md#0": {
+   "pool": "files",
+   "line": "Quale gioco di carte in Lua per ringzero?\nChe database usa per il consumo elettrico?\nCome si traduce il manuale?",
+   "prompt": 156,
+   "out": 31,
+   "s": 0.85
+  },
+  "f:/home/todo.md#0": {
+   "pool": "files",
+   "line": "What is the status of the backup photos task?\nWhat is the status of the router firmware update?\nWhat is the status of the dentist booking?",
+   "prompt": 151,
+   "out": 34,
+   "s": 0.94
+  },
+  "f:/home/ricetta_carbonara.txt#0": {
+   "pool": "files",
+   "line": "Che cosa serve per la carbonara?\nQuanto pesano gli ingredienti?\nCome si prepara il guanciale?\nCosa si usa per la pasta?",
+   "prompt": 206,
+   "out": 37,
+   "s": 1.02
+  },
+  "f:/home/meeting_acme.md#0": {
+   "pool": "files",
+   "line": "What is the new export format for Acme?\nWhen is the next call scheduled?\nWhat is the new deadline?",
+   "prompt": 178,
+   "out": 28,
+   "s": 0.77
+  },
+  "f:/home/viaggio_giappone.md#0": {
+   "pool": "files",
+   "line": "Quando partirai?\nDove vai?\nQuanto costa il pass?",
+   "prompt": 179,
+   "out": 19,
+   "s": 0.53
+  },
+  "f:/etc/hostname#0": {
+   "pool": "files",
+   "line": "What is the hostname of this system?\nWhat is the IP address of this system?\nWhat is the operating system running on this system?\nWhat is the user account associated with this system?",
+   "prompt": 126,
+   "out": 43,
+   "s": 1.22
+  },
+  "f:/etc/os-release#0": {
+   "pool": "files",
+   "line": "What is the name of this system?\nWhat is the version of this system?\nWhat is the ID of this system?\nWhat is the pretty name of this system?",
+   "prompt": 152,
+   "out": 39,
+   "s": 1.09
+  },
+  "f:/demo/data.json#0": {
+   "pool": "files",
+   "line": "What OS is running on this system?\nWhat version of the software is installed?\nWhich models are available in this environment?\nWhat applications are installed on this machine?",
+   "prompt": 263,
+   "out": 38,
+   "s": 1.05
+  },
+  "f:/demo/hello.js#0": {
+   "pool": "files",
+   "line": "How do I run the demo?\nWhat is the Fibonacci function doing?\nWhat is the average age of the people?\nWhat is the output of the script?",
+   "prompt": 308,
+   "out": 37,
+   "s": 1.02
+  },
+  "f:/demo/hello.lua#0": {
+   "pool": "files",
+   "line": "What is the purpose of the `ringzero` demo?\nHow many words are in the list?\nWhat is the result of `fib(20)`?\nWhat file was written to by the script?",
+   "prompt": 439,
+   "out": 47,
+   "s": 1.28
+  },
+  "f:/demo/stats.py#0": {
+   "pool": "files",
+   "line": "What is the purpose of this script?\nHow many people are in the dataset?\nWhat is the mean age of the people?\nWhich city has the most people?\nWhat is the oldest person's name?\nWhich email domains are the most common?\nWhat file is written to the output?",
+   "prompt": 358,
+   "out": 65,
+   "s": 1.82
+  },
+  "f:/home/stampante.txt#0": {
+   "pool": "files",
+   "line": "Che modello di stampante ha l'ufficio?\nQual \u00e8 l'indirizzo IP della stampante?\nQuando \u00e8 stato comprato il toner?",
+   "prompt": 164,
+   "out": 34,
+   "s": 0.94
+  },
+  "f:/demo/people.csv#r0": {
+   "pool": "files",
+   "line": "What is the name of the person in the file?\nWhat city is Anna Rossi from?\nWhat is Anna Rossi's email address?\nWhat is Anna Rossi's age?",
+   "prompt": 145,
+   "out": 39,
+   "s": 1.07
+  },
+  "f:/demo/people.csv#r1": {
+   "pool": "files",
+   "line": "What is the name of the person in the file?\nWhat city is Marco from?\nWhat is Marco's age?\nWhat is Marco's email address?",
+   "prompt": 145,
+   "out": 36,
+   "s": 0.99
+  },
+  "f:/demo/people.csv#r2": {
+   "pool": "files",
+   "line": "What is the name of the person in the file?\nWhat city is Giulia Verdi from?\nWhat is Giulia Verdi's email address?\nWhat is Giulia Verdi's age?",
+   "prompt": 146,
+   "out": 39,
+   "s": 1.08
+  },
+  "f:/demo/people.csv#r3": {
+   "pool": "files",
+   "line": "What is the name of the person in the file?\nWhat city is Luca Neri from?\nWhat is Luca Neri's email address?\nWhat is Luca Neri's age?",
+   "prompt": 148,
+   "out": 42,
+   "s": 1.15
+  },
+  "f:/demo/people.csv#r4": {
+   "pool": "files",
+   "line": "What is the name of the first person listed?\nWhat city is Sara Gallo from?\nWhat is Sara Gallo's email address?\nWhat is the age of the second person listed?",
+   "prompt": 145,
+   "out": 43,
+   "s": 1.18
+  },
+  "f:/home/spese_novembre.csv#r0": {
+   "pool": "files",
+   "line": "Che spesa ha fatto la Coop?\nQuanto ha costato la spesa?\nQual \u00e8 la data della spesa?",
+   "prompt": 155,
+   "out": 27,
+   "s": 0.75
+  },
+  "f:/home/spese_novembre.csv#r1": {
+   "pool": "files",
+   "line": "Che carburante usa l'auto?\nQuanto costa la benzina?\nQual \u00e8 la data del costo?\nQual \u00e8 il valore in euro?",
+   "prompt": 155,
+   "out": 35,
+   "s": 0.97
+  },
+  "f:/home/spese_novembre.csv#r2": {
+   "pool": "files",
+   "line": "Che costo ha la cena fuori?\nQual \u00e8 la voce del mese?\nQuanto costa la cena fuori?",
+   "prompt": 154,
+   "out": 26,
+   "s": 0.72
+  },
+  "f:/home/spese_novembre.csv#r3": {
+   "pool": "files",
+   "line": "Che costo ha la bolletta luce?\nQual \u00e8 la voce del file?\nQuanto costa la bolletta luce?\nQual \u00e8 il valore della voce?",
+   "prompt": 156,
+   "out": 38,
+   "s": 1.05
+  },
+  "f:/home/spese_novembre.csv#r4": {
+   "pool": "files",
+   "line": "Che costo ha il libro?\nQual \u00e8 la voce spesa?\nQuanto costa la spesa?",
+   "prompt": 154,
+   "out": 23,
+   "s": 0.64
+  },
+  "f:/home/spese_novembre.csv#r5": {
+   "pool": "files",
+   "line": "Che spesa ha fatto la Coop?\nQuanto ha costato la spesa?\nQuando \u00e8 stata fatta la spesa?",
+   "prompt": 155,
+   "out": 27,
+   "s": 0.75
+  }
+ }
+}
