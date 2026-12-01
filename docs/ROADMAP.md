@@ -5,8 +5,11 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-01.
 ```text
 
 📋 Tasks (Tree View)
+✓ 🟠 Memory: index-time question keys + Instruct query prefix + BM25 RRF
 ○ 🟠 Multi-step end-to-end task benchmark, judged on the final disk state
-│   └── ✓ 🟠 Systemist v2: on-policy data from eval failures (chained, ask_user, unasked writes), retrain 2B and 4B [blocked by T125]
+│   ├── ✓ 🟠 Systemist v2: on-policy data from eval failures (chained, ask_user, unasked writes), retrain 2B and 4B [blocked by T125]
+│   │   └── ○ 🟢 Systemist data round: near-miss declines and no-call variants (with SFT control)
+│   └── ○ 🟠 Spike: gate before the turn + intent field + nullable args (no retrain) [blocked by T125]
 ✓ 🟠 Settings survive an upgrade (persist !set values as a file)
 ✓ 🟠 Memory recall: LLM rerank of the top-k embedder hits (spike)
 ✓ 🟠 Prepare the 0.1.2 release package (no publishing)
@@ -158,5 +161,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-01.
 ✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
 ○ 🔵 Jetson bare-metal: parked (stage 0 QEMU test, then USB boot) [E7]
 
-ℹ️ 125 task(s) shown
+ℹ️ 128 task(s) shown
 ```
