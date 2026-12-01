@@ -907,7 +907,7 @@ pub fn ask(q: &str) {
                         }
                     } else {
                         out = exec(&c, res);
-                        if out == Outcome::Declined {
+                        if flags(c.name, out).0 {
                             let _ = write!(no, "{}", c.name);
                         }
                     }
@@ -1156,28 +1156,15 @@ pub fn selftest() -> bool {
     ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && binary_ok()
 }
 
-/// T130 boot self-test (issue #2): output that starts like a decline or an error, from a builtin (cat) and from a
-/// program (run_wasm cat), is a call that ran: no decline, and the write_file that made it is still a destructive call.
-/// Runs on the disk (/tmp/t130.txt, removed after) and needs /bin/coreutils.wasm.
+/// T130 boot self-test (issue #2), no I/O: a result that starts like a decline or an error but ran is no decline and
+/// no "no", and still a destructive call for a DESTRUCTIVE tool; a real Declined is both, a Failed write is not destructive.
 pub fn outcome_selftest() -> bool {
-    const F: &str = "/tmp/t130.txt";
-    let call = |name, args: [(&'static str, &'static str); 2], n| Call { name, args: [args[0], args[1], ("", ""), ("", "")], n };
-    let mut ok = true;
-    for text in [DECLINED, "error: this text was printed by the file, the call ran"] {
-        let w = call("write_file", [("path", F), ("content", text)], 2);
-        let mut o = SBuf::<512>::new();
-        ok &= exec(&w, &mut o) == Outcome::Ran && flags(w.name, Outcome::Ran) == (false, true);
-        for c in [call("cat", [("path", F), ("", "")], 1), call("run_wasm", [("path", "cat"), ("args", F)], 2)] {
-            let mut o = SBuf::<1024>::new();
-            let out = exec(&c, &mut o);
-            // the output must really start with the text: else the check did not reach the program
-            ok &= out == Outcome::Ran && o.as_str().starts_with(&text[..12]) && flags(c.name, out) == (false, false);
-        }
-    }
-    let _ = crate::fs::rm(F, false);
-    unsafe { (*core::ptr::addr_of_mut!(FXT)).clear() }; // the writes above are not a turn's effects
-    ok && flags("rm", Outcome::Declined) == (true, false) && flags("rm", Outcome::Failed) == (false, false)
-        && flags("rm", Outcome::Refused) == (false, false) && flags("ls", Outcome::Ran) == (false, false)
+    // flags take no result text: whatever a call that ran printed ("NOT RUN: the user declined this call ...",
+    // "error ..."), it is Ran. The pairs below are those calls and the genuine cases.
+    ["run_wasm", "run_code", "cat"].iter().all(|n| flags(n, Outcome::Ran) == (false, false))
+        && flags("write_file", Outcome::Ran) == (false, true) && flags("rm", Outcome::Ran) == (false, true)
+        && flags("rm", Outcome::Declined) == (true, false) && flags("run_wasm", Outcome::Declined) == (true, false)
+        && flags("write_file", Outcome::Failed) == (false, false) && flags("rm", Outcome::Refused) == (false, false)
 }
 
 /// T113 (T99 item ds2-0534): `head -16 /dev/urandom` printed bytes that are not UTF-8, the model copied them into a

@@ -10,8 +10,8 @@ guards saw a decline. A write_file whose result started with "error" would not h
   (the y/N answer, the validator, the steered and repeated-call checks, the tool's own error).
 - `ask` sets the turn's declined, "no" and destructive flags from the outcome only. The text the model sees is
   unchanged.
-- A boot self-test writes a file that starts with the NOT RUN text, then one that starts with "error", reads each with
-  cat and with run_wasm cat, and checks that no read counts as a decline and that the writes count as destructive.
+- A boot self-test with no I/O checks the turn flags per outcome: a call that ran (whatever it printed) is no decline and
+  no "no", rm and write_file that ran are destructive, a declined call is declined, a failed write is not destructive.
 
 ## Impact
 - kernel/src/agent.rs (Outcome, exec, fs_tool, ask, outcome_selftest), kernel/src/main.rs (boot line).

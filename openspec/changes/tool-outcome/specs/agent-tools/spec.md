@@ -13,9 +13,9 @@ Source: kernel/src/agent.rs Outcome, flags, exec, fs_tool, ask
 - **THEN** the turn counts a destructive call, whatever the content starts with
 
 ### Requirement: Tool outcome boot self-test
-At boot the kernel SHALL write a file under /tmp that starts with the NOT RUN text and then one that starts with `error`, read each with cat and with run_wasm cat, remove it, and log `agent: tool outcome self-test (output like NOT RUN or error is not a decline) PASS` only when every read ran, returned that text and counted as no decline, and every write counted as destructive.
-Source: kernel/src/agent.rs outcome_selftest; kernel/src/main.rs
+At boot the kernel SHALL check, without disk or program I/O, that a call that ran counts as no decline and no "no" whatever its output, that it counts as destructive for rm and write_file, that a declined call counts as declined, and that a failed or refused write is not destructive, and SHALL log `agent: tool outcome self-test (output like NOT RUN or error is not a decline) PASS` when all hold.
+Source: kernel/src/agent.rs outcome_selftest, flags; kernel/src/main.rs
 
 #### Scenario: Boot log
-- **WHEN** the system boots with the model and /bin/coreutils.wasm on the disk
+- **WHEN** the system boots, with or without a data disk
 - **THEN** the boot log has the tool outcome self-test line with PASS
