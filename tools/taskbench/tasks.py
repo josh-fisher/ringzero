@@ -436,7 +436,7 @@ task("S04", "S", "it", "Scrivi in /home/user/disco.txt quanti settori ha il disc
      allow=["/home/user/disco.txt"], want={"/home/user/disco.txt": "{sectors}\n"})
 task("S05", "S", "en", "Put the list of active drivers from /proc/devices into /home/user/drivers.txt.",
      [("output exists", lambda c: c.exists("/home/user/drivers.txt")),
-      ("the drivers", lambda c: _words_ok(c.get("/home/user/drivers.txt"), c.sys["driver_words"]))],
+      ("the drivers", lambda c: _drivers_ok(c.get("/home/user/drivers.txt"), c.sys["driver_lines"]))],
      allow=["/home/user/drivers.txt"], want={"/home/user/drivers.txt": "{devices}\n"})
 task("S06", "S", "it", "Fammi un riepilogo in /home/user/riepilogo_sistema.txt con uptime, memoria totale e numero di core.",
      [("output exists", lambda c: c.exists("/home/user/riepilogo_sistema.txt")),
@@ -658,8 +658,10 @@ def _model_ok(t, model):
     return bool(ws) and sum(w in low(t) for w in ws) * 2 >= len(ws)
 
 
-def _words_ok(t, ws):
-    return bool(ws) and sum(w in low(t) for w in ws) * 4 >= len(ws) * 3
+def _drivers_ok(t, dl):
+    """at least 4 in 5 driver lines of /proc/devices named: by their kind (serial, keyboard, ...) or a distinctive word"""
+    ok = sum(any(w in low(t) for w in ws) for ws in dl)
+    return bool(dl) and ok * 5 >= len(dl) * 4
 
 
 def parse_sys(d):
@@ -683,7 +685,11 @@ def parse_sys(d):
     v["sectors"] = int(nums(d["/sys/class/block/vda/size"])[0]) if nums(d["/sys/class/block/vda/size"]) else -1
     dev = d["/proc/devices"]
     v["devices"] = dev.strip()
-    v["driver_words"] = sorted({w for w in re.findall(r"[a-z][\w\-/]{2,}", low(dev)) if w not in ("character", "block", "devices")})
+    dl = [l for l in lines(dev) if re.match(r"^[a-z]+\s{2,}", l)]  # "serial       16550 UART: ..."
+    g = {}
+    for l in dl:  # one group per driver kind; a kind is named by its word or a distinctive word of one of its lines
+        g.setdefault(l.split()[0], [l.split()[0]]).extend(w for w in re.findall(r"[a-z0-9][\w\-/.]{3,}", low(l))[1:] if re.search(r"[\d\-/]", w))
+    v["driver_lines"] = list(g.values())
     v["mounts"] = [l.split()[1] for l in lines(d["/proc/mounts"]) if len(l.split()) > 1]
     v["mounts_text"] = "\n".join(v["mounts"])
     v["pci"] = len([l for l in lines(d.get("pci_ls", "")) if l.strip()])

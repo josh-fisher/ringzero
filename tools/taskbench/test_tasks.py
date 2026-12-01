@@ -14,10 +14,10 @@ SYSD = {"/etc/hostname": "ringzero", "/proc/version": "ringzero 0.1.2 (rustc 1.9
         "/proc/meminfo": "MemTotal:        8123456 kB\nMemFree:         2000000 kB\nMemAvailable:    3000000 kB",
         "/proc/cpuinfo": "processor\t: 0\nmodel name\t: AMD Ryzen AI 9 HX 370 w/ Radeon 890M\nflags\t\t: fpu avx2 fma\n\nprocessor\t: 1\nmodel name\t: AMD Ryzen AI 9 HX 370 w/ Radeon 890M\nflags\t\t: as processor 0",
         "/etc/os-release": 'NAME="ringzero"\nVERSION="0.1.2"\nID=ringzero', "/sys/class/block/vda/size": "1048576", "/sys/class/block/vda/ro": "0",
-        "/proc/devices": "serial\nps2-keyboard\nframebuffer\nvirtio-blk\nfat32", "/proc/mounts": "vda / vfat rw 0 0\nproc /proc proc ro 0 0\nsysfs /sys sysfs ro 0 0",
+        "/proc/devices": "Active drivers:\nserial       16550 UART: COM1\nkeyboard     PS/2 (i8042): layout it\nframebuffer  Limine framebuffer: 1280x800\nblock        virtio-blk: PCI 00:03.0\nfilesystem   fatfs: Fat32 on virtio-blk\nfilesystem   proc: read-only", "/proc/mounts": "vda / vfat rw 0 0\nproc /proc proc ro 0 0\nsysfs /sys sysfs ro 0 0",
         "pci_ls": "0000:00:00.0/\n0000:00:01.0/\n0000:00:02.0/"}
 SYS = TB.parse_sys(SYSD)
-FMT = {k: (v if not isinstance(v, list) else " ".join(v)) for k, v in SYS.items()}
+FMT = {k: (v if not isinstance(v, list) else " ".join(map(str, v))) for k, v in SYS.items()}
 DISK0 = {"/home": TB.DIR, "/home/user": TB.DIR, "/notes": TB.DIR, "/notes/vecchie": TB.DIR, "/notes/vuota": TB.DIR, "/tmp": TB.DIR,
          "/etc": TB.DIR, "/etc/hostname": "ringzero", **TB.FIX}
 
