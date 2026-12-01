@@ -315,7 +315,11 @@ stopped: `mmd -i disk.img ::/var/lib/ringzero/tools; mcopy -i disk.img loan.tool
 tool's JSON line joins the boot prefix (the loan tool: 1917 -> 2091 tokens), so a changed tool set prefills the
 prefix once and does not resume an older hibernation image. Measured (4B q4, 16 vCPU KVM): the four test requests
 (a decimal rate with all four parameters, an optional one left out, "12k at zero interest", cpuinfo) made valid
-calls with 0 masked tokens and exact results.
+calls with 0 masked tokens and exact results. Effects, with two test tools (add_note: writes, delete_note: asks): add_note
+ran at margin 1.00 without a question and `/undo` noted "#1 ran add_note; the machine keeps it"; delete_note asked at
+margin 1.00, a no kept the file and a y deleted it; with `make iso CONF_ASK=100` add_note asked ("the agent is not sure
+about this call") while loan (none) ran with the low-confidence notice. write_file and `!run touch` into
+/var/lib/ringzero/tools were refused.
 
 Common software (M8): `make wasm-apps` puts the usual tools in `/bin`: uutils coreutils, ripgrep, jq (jaq),
 sqlite3, Lua, CPython 3.15 (`python3`, its standard library in `/lib/python3.15`), QuickJS-ng and the kibi editor,

@@ -5,7 +5,9 @@
 ## 2. Test
 - [x] 2.1 In-OS (4B q4, 16 vCPU KVM): selftests PASS, broken manifest skipped, loan loaded (19 tools, 2091 tokens)
 - [x] 2.2 Calls: decimal rate with all four parameters, optional parameter left out, "12k at zero interest", cpuinfo unchanged
-- [ ] 2.3 effects=writes and effects=asks in-OS, a gap in the optional parameters, write_file to /var/lib/ringzero/tools
+- [x] 2.3 effects=writes (add_note: runs at high confidence, /undo notes it, asks under CONF_ASK=100), effects=asks
+      (delete_note: asks at margin 1.00, no keeps the file, y deletes it), the argv gap rule (selftest),
+      write_file and a program's touch into /var/lib/ringzero/tools refused
 - [ ] 2.4 tooleval and sealed-test runs with a manifest installed (does an extra tool change the built-in calls?)
 ## 3. Docs
 - [x] 3.1 agent-tools delta spec, INFO.md programs section
