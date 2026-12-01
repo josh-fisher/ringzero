@@ -291,6 +291,32 @@ or fetches the test programs (rztest, uutils coreutils, ripgrep, QuickJS-ng) and
 disk with mtools. Speed: about 10x slower than native on a CPU bench. Results:
 [docs/M5B_WASI_RESULT.md](docs/M5B_WASI_RESULT.md).
 
+Typed program tools (branch typed-program-tools, OpenSpec change `typed-program-tools`): a manifest
+`/var/lib/ringzero/tools/NAME.tool` turns a WASI program into a tool with typed parameters next to the built-in ones.
+The model calls it against its schema (`loan(amount=450000, rate_percent=5.75, years=25)`), the grammar holds the
+call to it as for the built-in tools, and the kernel runs `/bin/PROGRAM.wasm` in the sandbox with the values as argv
+in manifest order: no command line for the model to write or quote. The manifest is key=value lines, read once at
+boot (at most 8 tools, 4 parameters each); a bad one is skipped with a `tools: ... skipped: REASON` log line:
+
+```
+name=loan
+program=loan                     # /bin/loan.wasm (default: the name)
+effects=none                     # none | writes (low-confidence calls ask) | asks (every call asks y/N)
+description=Loan and mortgage calculator: the monthly payment and total interest of a fixed-rate loan; ...
+param=amount number required the amount borrowed
+param=rate_percent number required yearly interest rate in percent, e.g. 6.5
+param=years number required length of the loan in years
+param=extra_per_month number optional extra paid every month on top of the payment
+```
+
+Types: number (decimal, `-?digits[.digits]`), integer, string, path, enum(a|b|c). Only the user installs a tool: the
+agent's file tools refuse `/var/lib/ringzero` and programs can only read it (install with mtools while the guest is
+stopped: `mmd -i disk.img ::/var/lib/ringzero/tools; mcopy -i disk.img loan.tool ::/var/lib/ringzero/tools/`). Each
+tool's JSON line joins the boot prefix (the loan tool: 1917 -> 2091 tokens), so a changed tool set prefills the
+prefix once and does not resume an older hibernation image. Measured (4B q4, 16 vCPU KVM): the four test requests
+(a decimal rate with all four parameters, an optional one left out, "12k at zero interest", cpuinfo) made valid
+calls with 0 masked tokens and exact results.
+
 Common software (M8): `make wasm-apps` puts the usual tools in `/bin`: uutils coreutils, ripgrep, jq (jaq),
 sqlite3, Lua, CPython 3.15 (`python3`, its standard library in `/lib/python3.15`), QuickJS-ng and the kibi editor,
 plus the demo inputs in `/demo`. From the shell a program has the console as its terminal: REPLs (`!run python3`,

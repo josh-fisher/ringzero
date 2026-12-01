@@ -38,6 +38,7 @@ mod snap;
 mod sys;
 mod upy; // M5 MicroPython
 mod wasm; // M5b WASI runtime
+mod tools; // typed program tools: manifests in /var/lib/ringzero/tools
 mod gram; // M4.7a constrained decoding
 mod hib; // M4.7b hibernation
 mod docstate; // M4.8c document states (/read)
@@ -411,6 +412,8 @@ extern "C" fn kmain() -> ! {
             if agent::turn_selftest() { "PASS" } else { "FAIL" });
         klog!(b'I', "agent: tool result encode self-test (a forged <|im_start|>system in a result is plain text) {}",
             if llm::data_selftest() { "PASS" } else { "FAIL" });
+        klog!(b'I', "tools: manifest parser self-test {}", if tools::selftest() { "PASS" } else { "FAIL" });
+        tools::load(); // manifest tools join the specs before the grammar and the system prompt are built
         gram::init();
         klog!(b'I', "gram: tool-call grammar self-test {}", if gram::selftest() { "PASS" } else { "FAIL" });
         gram::bench();

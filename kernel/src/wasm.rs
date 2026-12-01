@@ -1273,6 +1273,17 @@ pub fn tool<const N: usize>(path: &str, args: &str, o: &mut SBuf<N>) -> bool {
         w.insert(0, String::from(path));
         go(&w, stdin.as_deref(), TOOL_MS, true)
     });
+    report(r, o);
+}
+
+/// A manifest tool (tools.rs): the program and its arguments as words, with nothing to split or quote, and the
+/// same result as run_wasm.
+pub fn tool_argv<const N: usize>(words: &[String], o: &mut SBuf<N>) {
+    report(go(words, None, TOOL_MS, true), o);
+}
+
+/// The tool result of a run: the output the model's budget keeps and the outcome.
+fn report<const N: usize>(r: Result<Run, String>, o: &mut SBuf<N>) {
     match r {
         Ok(r) => {
             // T131: the human's no first, so the model (and a reader of "[tool] -> ...") sees it before the output
