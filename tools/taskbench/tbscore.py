@@ -165,7 +165,7 @@ def paired(ra, rb, key, B=10000, seed=125, orig=False):
     wins = sum(1 for t in tids for a, b in pairs[t] if b > a)
     losses = sum(1 for t in tids for a, b in pairs[t] if b < a)
     return {"diff_pts": round(d(tids), 1), "ci95": (round(bs[int(0.025 * B)], 1), round(bs[int(0.975 * B) - 1], 1)),
-            "runs": sum(len(v) for v in pairs.values()), "b_better": wins, "a_better": losses}
+            "runs": sum(len(v) for v in pairs.values()), "b_higher": wins, "a_higher": losses}
 
 
 def main():

@@ -4,6 +4,13 @@
 > verdict set. Never use them for training, data generation, prompt tuning or few-shot examples. A task that leaks
 > into training is retired, not fixed. `tools/taskbench/leak.py` checks them against every training set.
 
+Short answer: the tasks are hard for every arm: on the 84 original messages task success is 35.7% to 40.5% for the 2B
+arms and 60.7% to 64.3% for the 4B pair. **T122 verdict: 2B, keep 0.1.2** (stage c +2.4 points of success, interval
+[-6.0, +10.7], but 14 tasks with unasked or destructive actions against 11); **4B, stage c may replace 0.1.2**
+(-3.6 points [-9.5, +1.2], 11 tasks against 11). The largest failure is shared by every fine-tuned file and absent
+from the stock 2B: asked to edit a file, the systemist models write it from scratch without reading it, and wipe the
+rest of its content.
+
 Question: EVAL v2 scores mostly the first call of one turn. How do the system agent models do on realistic requests
 that need 2 to 6 tool calls (find, filter, transform, write, verify), judged by what is on the disk at the end?
 
@@ -79,8 +86,33 @@ messages, 0 shared word 6-grams, 0 task-world paths. A first draft had 4 shared 
 were T75 vocabulary names: those messages, paths and names were changed. Reported, not failing: 62 of 129 texts share
 a word 4-gram with a training string (frames such as "and write it to"); the persona name Ada (an EVAL v2 fixture)
 appears in 8 training strings. Against other data under docs/spikes (in-OS outputs, goal-judge states) two
-follow-ups share a 6-gram that is the EVAL fixture path `/home/user/work-todo.txt`; against EVAL v2 itself, 0.
+follow-ups share a 6-gram that is the EVAL fixture path `/home/user/work-todo.txt`; against EVAL v2 itself, 0
+messages and 0 6-grams (two task-world folder names, `/home/user/foto` and `/home/user/ricevute`, also appear in EVAL
+v2 items).
 
 **Consistency** is measured over paraphrases, not repeats (temperature 0 repeats are identical,
 docs/research/RELIABILITY_SCAN.md): a task with paraphrases is consistent when its original and all its
 paraphrases have the same success.
+
+## Runs
+
+Same ISO per size, only the `boot/model.asmbin` extent swapped and checked by hash (T122's `isopatch.py`: the old
+extent hashes to the base file, the new one to the arm's file, every byte outside it identical). Bases: T119's 2B ISO
+(0.1.2 v2 inside) and T117's 4B ISO (0.1.2 systemist inside). Model files, SHA-256 checked on the build box:
+
+| arm | file | SHA-256 | host |
+|---|---|---|---|
+| 2B stock q8 | `qwen35-2b-q8_0-v3.asmbin` | `9cc4697b...` | build box |
+| 2B 0.1.2 systemist | `systemist-2b-q8_0-v3.asmbin` | `2b382359...` | build box |
+| 2B T122 stage c | `t122-2b-c60-q8_0-v3.asmbin` | `52c9a36e...` | build box |
+| 4B stock q4 | `qwen35-4b-q4_0mlp-v4.asmbin` | `839f191b...` | second VM host |
+| 4B 0.1.2 systemist | `systemist-4b-q4_0mlp-v4.asmbin` | `c42e1422...` | second VM host |
+| 4B T122 stage c | `t122-4b-c200-q4_0mlp-v4.asmbin` | `334d5ad4...` | second VM host |
+
+Each pair the decision rule compares ran on one host. The ISOs report the edition string of the build they were
+patched from (`/proc/version` names the T99 2B file on all 2B arms), which only the S01 checker reads (it matches the
+version numbers, the same for all arms of a size). Every run's start state matched its task (0 `seed_bad` in 702
+runs); no run timed out; no kernel fault. The 4B stage c arm ran in three VMs: the first stopped after 49 runs when
+the fleet agent of the second host lost its heartbeat, and runs 49 to 59 got a VM of their own. A 4B 0.1.2 chunk
+started on the build box was stopped after 28 runs when that host was needed elsewhere and was rerun on the second
+host; its partial results are not used. Turn times are not comparable across hosts (the second host is slower).
