@@ -360,7 +360,7 @@ extern "C" fn kmain() -> ! {
     fault::boot_save(); // T112: a fault dump the previous boot left in RAM goes to /var/lib/ringzero/crash/last.txt
     upy::init(); // M5: MicroPython heap + stack, before the snapshot pool takes the arena
     wasm::init(); // M5b: the wasm memory slot, same reason
-    klog!(b'I', "wasm: command-line splitter self-test {}", if wasm::selftest() { "PASS" } else { "FAIL" });
+    klog!(b'I', "wasm: command-line splitter and data-tree rename self-test {}", if wasm::selftest() { "PASS" } else { "FAIL" });
     klog!(b'I', "wasm: change gate self-test (an agent run asks before its first change, a read-write open does not) {}",
         if wasm::gate_selftest() { "PASS" } else { "FAIL" });
     let (gb, gr, ga) = fault::guards();

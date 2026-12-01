@@ -456,6 +456,19 @@ fn data_ro(p: &str) -> R {
     }
 }
 
+/// A rename moves a whole tree: renaming /var (or /var/lib) away, staging a copy with other contents and renaming
+/// it back would replace /var/lib/ringzero (its stores, the boot cache, the tool manifests) without naming a path
+/// under it. So a rename may not move the root or an ancestor of /var/lib/ringzero either.
+fn data_tree(p: &str) -> R {
+    data_ro(p)?;
+    let rel = fs::check(p).map_err(|_| INVAL)?;
+    let lib = "var/lib/ringzero";
+    if rel.is_empty() || (rel.len() < lib.len() && lib[..rel.len()].eq_ignore_ascii_case(rel) && lib.as_bytes()[rel.len()] == b'/') {
+        return Err(ACCES);
+    }
+    Ok(())
+}
+
 /// FAT mtime (fs.rs packing, local time from the RTC) -> ns since the epoch.
 fn ns(mt: u32) -> u64 {
     fs::unix_of(mt) * 1_000_000_000
@@ -825,8 +838,8 @@ fn path_rename(c: &mut C, fd: i32, op: u32, ol: u32, fd2: i32, np: u32, nl: u32)
     let (m, h) = mh(c)?;
     let from = h.resolve(fd, guest_str(m, op, ol)?)?;
     let to = h.resolve(fd2, guest_str(m, np, nl)?)?;
-    data_ro(&from)?;
-    data_ro(&to)?;
+    data_tree(&from)?;
+    data_tree(&to)?;
     h.drop_handles(&from, None);
     h.drop_handles(&to, None);
     let src_dir = fs::entry(&from).map_err(errno)?.0;
@@ -1381,4 +1394,7 @@ pub fn selftest() -> bool {
         && split("a 'b").is_err()
         && split("a \"b").is_err()
         && split("a <").is_err()
+        // renames: not the data tree, its ancestors or the root; neighbours and the rest of the disk are free
+        && ["/var/lib/ringzero/tools/x.tool", "/var/lib/ringzero", "/var/lib", "/VAR", "/var", "/"].iter().all(|p| data_tree(p).is_err())
+        && ["/var/lib/other", "/var/libx", "/notes/a.txt", "/varx"].iter().all(|p| data_tree(p).is_ok())
 }
