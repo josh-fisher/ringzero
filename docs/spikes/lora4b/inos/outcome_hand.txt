@@ -1,0 +1,7 @@
+stock (132 items): first call right 100/132 = 75.8% [67.8, 82.3]; fully right 94/132 = 71.2% [63.0, 78.2]; turn outcome right 99/132 = 75.0% [67.0, 81.6]; turn outcome, reads ok 101/132 = 76.5% [68.6, 82.9]
+systemist (132 items): first call right 120/132 = 90.9% [84.8, 94.7]; fully right 114/132 = 86.4% [79.5, 91.2]; turn outcome right 114/132 = 86.4% [79.5, 91.2]; turn outcome, reads ok 115/132 = 87.1% [80.3, 91.8]
+systemist - stock (132 items):
+  first call right: +15.2 points [95% CI +7.6, +22.7], gained 25, lost 5
+  fully right: +15.2 points [95% CI +7.6, +22.7], gained 25, lost 5
+  turn outcome right: +11.4 points [95% CI +3.0, +19.7], gained 23, lost 8
+  turn outcome, reads ok: +10.6 points [95% CI +3.0, +18.2], gained 21, lost 7

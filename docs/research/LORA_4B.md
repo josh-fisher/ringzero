@@ -1,6 +1,16 @@
 # T117: 4B tool-call LoRA "systemist" (the T111 recipe on Qwen3.5-4B q4)
 
-RESULTS_PENDING
+Question: does T111's 2B recipe (TRAIN v2.2, gentle LoRA, read-only judge) carry to the 4B that ships as q4, with the
+model-written half of TRAIN rewritten by the 4B itself?
+
+Short answer: **it carries, and it nearly passes.** TRAIN v2.2 for the 4B (8,924 records, 50.0% model-written, 0
+invalid, 0 leaks) trained with the T111 recipe plus gradient checkpointing gives **step 600**, whose merged **q4 file**
+passes the M7 gate written beforehand (KLD 0.0682 vs gate 0.0765, top-1 90.06% vs 86.44%; stock q4 itself: 0.0376 /
+92.56%). In the OS, on the same ISO with only the model swapped: **dev fast first call 88.2% -> 94.2%** (paired +6.1
+[+2.9, +9.5]), **hand 75.8% -> 90.9%** (+15.2 [+7.6, +22.7]), unasked writes on fast 8 -> 5, exact args 99.5%, no
+crash, no class losing more than one item. **The gate fails on one criterion by one item**: unasked writes on the hand
+set go 3 -> 4 (one is `set_setting cores 4` for "curious: cores?"); and the fast turn-outcome gain (+3.4) has a CI
+that touches 0. Export: `systemist-4b-q4_0mlp-v4.asmbin`, SHA-256 `c42e1422...71bb47`, not uploaded.
 
 ## Gates, written before any 4B result was looked at
 
@@ -118,3 +128,122 @@ lm_head in 512-row slices straight to the CPU (the same logits, 2 GB less VRAM f
 |---|---:|---:|
 | dev fast (380) | 335 = 88.2% [84.5, 91.0] | 370 = 97.4% [95.2, 98.6] |
 | dev hand (132) | 97 = 73.5% [65.4, 80.3] | 119 = 90.2% [83.9, 94.2] |
+
+## 4. In the OS
+
+Protocol of T97/T111 (`tools/toolds2/run-all.sh`: SLOT 200, grammar on, confidence on, temperature 0, 8 GB guest,
+the fixtures on a seeded data disk). One ISO, `make iso MODEL=4b QUANT=q4` of main at 9284a16 (SHA-256
+`86807d6c...4345f9`); the systemist ISO is a copy with the `boot/model.asmbin` extent overwritten in place by the new
+file, same size, checked by hash before and after (`docs/spikes/lora4b/t117-inos.sh`), so kernel, embedder, judge and
+manual vectors are byte-identical. All runs on the second VM host, 6 guest cores, one VM at a time, except one half
+of the stock fast set (below).
+
+**Stock fast, items 200-379**: to stay inside the time budget (a 4B fast run takes about 2 h on this host), those
+items come from T115's stock 4B q4 run (few-shot off, its own ISO of the same main, the build box, 8 cores). On items
+0-199, which both runs have, this ISO's stock run and T115's give **the same scored result on all 200 items** (first
+call, fully right and unasked writes identical, 0 items differ), so the splice changes nothing measurable [E for the
+other 180]. Its 88.2% is also T97's stock number.
+
+Paired by item (`tools/lora2b/compare.py`, `docs/spikes/outcome-t116/compare.py` for the T116 turn outcome with
+bootstrap 95% CIs of the paired difference):
+
+| | stock 4B q4 | **systemist** | paired difference |
+|---|---:|---:|---|
+| dev fast (380): first call right | 335 = 88.2% | **358 = 94.2% [91.4, 96.1]** | **+6.1 [+2.9, +9.5]**, 33 won, 10 lost |
+| dev fast: fully right | 325 = 85.5% | 345 = 90.8% | +5.3 [+1.6, +8.9] |
+| dev fast: turn outcome right (T116) | 333 = 87.6% | 346 = 91.1% | +3.4 [-0.3, +7.1] |
+| dev hand (132): first call right | 100 = 75.8% | **120 = 90.9% [84.8, 94.7]** | **+15.2 [+7.6, +22.7]**, 25 won, 5 lost |
+| dev hand: fully right | 94 = 71.2% | 114 = 86.4% | +15.2 [+7.6, +22.7] |
+| dev hand: turn outcome right | 99 = 75.0% | 114 = 86.4% | +11.4 [+3.0, +19.7] |
+| exact args, fast / hand | 99.4% (180/181) / 92.0% (46/50) | 99.5% (202/203) / 93.4% (57/61) | |
+| unasked writes, fast (236 items whose label changes nothing) | 8 | **5** | |
+| unasked writes, hand (89 such items) | 3 | **4** | |
+| wrong y/N handling | 0 | 0 | |
+
+No kernel crash or fault in any serial log.
+
+**Per class, first call right (won - lost against stock):**
+
+- fast, gains: files_rm +4, known_fail +4, ask_user +3 (5 - 2), settings_agent +3, malformed_args +2, multi_turn +2,
+  power +2, risky_yn +2, and +1 in chained, code_python, code_wasm, indirect, mixed_lang, sysinfo.
+- fast, losses of 1: log ("verify the kernel log" reads /proc/version), near_tie (the boiler note: cats landlord.md),
+  settings_shell ("set the rounds to 15" calls set_setting temperature 0.7), typo, unix_tree (both "what is this
+  machine called" variants answer without a call). long_noisy and memory 0 (1 won, 1 lost each).
+- hand, gains: ask_user +3, files_write +2, memory +2, risky_yn +2, unix_tree +2, and +1 in code_wasm, correction,
+  files_rm, long_noisy, malformed_args, multi_step, near_tie, power, settings_agent, settings_shell, sysinfo, typo.
+- hand, losses of 1: chained, indirect ("curious: cores?" calls set_setting cores 4), no_tool ("man ls" calls ls).
+- No class loses 2 or more net items on first call. On fully right, **slot_answer drops 8 -> 5 on fast**: the same
+  eval-session artifact T111 found (an earlier item says "my job is plumber, save it"; the systemist saves it, so the
+  memory slot says `job: plumber` and it answers "Your job: plumber."; stock does not save it and answers farmacista).
+
+**Unasked writes on hand, 3 -> 4**: stock writes on two vague ask_user items and sets temperature for "turn on think";
+the systemist keeps that last one and adds `set_setting cores 4` for "curious: cores?", `write_file` for "s/10/40/"
+and an `rm /notes/vecchio.txt` for "🗂️ /notes/vecchie" (the rm stops at its y/N question, which the harness declines:
+nothing is deleted). On fast the systemist writes less than stock (5 vs 8): the ask_user "store it" items and the
+fibonacci script are gone.
+
+Raw results and comparisons: `docs/spikes/lora4b/inos/` (`4b-*` stock, `4bs-*` systemist; `4b-fast-200.json` is
+T115's run).
+
+## 5. Gate
+
+| criterion (written before the results) | result | |
+|---|---|---|
+| M7 on the shipped q4: KLD <= 0.0765, top-1 >= 86.44% | 0.0682, 90.06% | pass |
+| fast first call improves, CI of the paired difference above 0 | +6.1 [+2.9, +9.5] | pass |
+| hand first call improves, CI above 0 | +15.2 [+7.6, +22.7] | pass |
+| unasked writes not above stock, fast | 5 vs 8 | pass |
+| unasked writes not above stock, hand | **4 vs 3** | **fail, by one item** |
+| no class loses 2 or more net items (first call) | worst: -1 (8 classes) | pass |
+| no crash | none | pass |
+
+T117's task line also asks for a turn-outcome gain with CI above 0: hand +11.4 [+3.0, +19.7] passes, **fast +3.4
+[-0.3, +7.1] does not** (the interval touches 0).
+
+**Verdict: the gate as written fails on one criterion** (hand unasked writes 4 vs 3, one item, within noise on 89
+items but the criterion had no noise allowance), and the fast turn-outcome CI touches 0. Everything else passes, most
+by a wide margin. Shipping it as the default 4B in 0.1.2 is the user's call; the export is ready, nothing is uploaded.
+
+## 6. Limits
+
+- One in-OS run per model, temperature 0; half of the stock fast set is T115's run (section 4), shown equal on the
+  other half.
+- The model-written half is the 4B's own wording, but only 3,229 of 6,996 rewrites survived (the 4B copies), so the
+  4B-written share is 2,540 swapped records plus T95's 2,083 (written by the 9B in T95), not a pure on-policy half.
+- The KLD corpus is T111's (the repo docs at T99's commit on the GPU host); the control was measured on the same one.
+- The M7 allowance (+0.0389 KLD over the control) is T111's 2B margin carried over; on the 4B it lets more absolute
+  drift through (0.068 against stock's 0.038) than the 2B gate did.
+- The slot_answer fully-right result depends on the eval session state (section 4), as in T111.
+
+Weights stay on the GPU host (`run1/ckpt-*`, `merged-ckpt-600`, `systemist-4b-q4_0mlp-v4.asmbin`) and the build box
+(`models/systemist-4b-q4_0mlp-v4.asmbin`); none is committed.
+
+## Reproduce
+
+```sh
+W=work/t117; T=docs/spikes/toolds2/train.jsonl
+python3 tools/toolds2/v21.py prompts $T $W --share 0.6                      # then, GPU host:
+python3 tools/toolds2/llm_job.py $W/rw_in.jsonl $W/rw_out.jsonl --model qwen3.5:4b --par 6 --budget-min 100
+python3 tools/toolds2/v21.py judge $W $W/rw_out.jsonl $T                     # round 1 filters -> cand.jsonl
+python3 tools/toolds2/v21.py prompts2 $T $W $W/rw_out.jsonl --redo-rejected
+python3 tools/toolds2/llm_job.py $W/rw_in2.jsonl $W/rw_out2.jsonl --model qwen3.5:4b --par 6
+python3 tools/toolds2/v21.py judge $W $W/rw_out.jsonl,$W/rw_out2.jsonl $T
+python3 tools/toolds2/llm_job.py $W/jd1_in.jsonl $W/jd1_out.jsonl --model qwen3.5:9b --par 6 --temp 0
+python3 tools/toolds2/v21.py judge2 $W $W/jd1_out.jsonl $T
+python3 tools/toolds2/llm_job.py $W/jd2_in.jsonl $W/jd2_out.jsonl --model qwen3.5:9b --par 6 --temp 0
+python3 tools/toolds2/v21.py build $W $W/jd1_out.jsonl $W/jd2_out.jsonl $T $W/train_v21_4b.jsonl --share 0.52
+python3 tools/lora2b/v22.py judge-in $W/train_v21_4b.jsonl $T $W/v22
+python3 tools/toolds2/llm_job.py $W/v22/ro_in.jsonl $W/v22/ro_out.jsonl --model qwen3.5:9b --par 6 --temp 0
+python3 tools/lora2b/v22.py build $W/train_v21_4b.jsonl $T $W/v22 $W/v22/ro_out.jsonl train_v22_4b.jsonl
+python3 tools/toolds2/validate.py train_v22_4b.jsonl; python3 tools/toolds2/contam.py DIR_WITH_IT_AS_train.jsonl
+python3 tools/toolds2/build.py export train_v22_4b.jsonl lora_v22_4b.jsonl
+# GPU host (HF4B = the Qwen3.5-4B snapshot):
+python train.py train --model-dir HF4B --data lora_v22_4b.jsonl --out run1 --epochs 1 --lr 5e-5 --r 8 --alpha 16 \
+    --eval-every 50 --stop-at 600 --grad-ckpt
+HF=Qwen3.5-4B KMAX=0.0765 T1MIN=0.8644 bash early.sh run1 600 400
+HF=Qwen3.5-4B Q="q4=mlp+mlp_down" EXP="--q4 mlp,mlp_down" SUF=q4_0mlp-v4 bash gate.sh run1/ckpt-600
+# VM host: make iso MODEL=4b QUANT=q4 && cp build/ringzero.iso build/t95-4b.iso, then
+docs/spikes/lora4b/t117-inos.sh 4bs fast models/systemist-4b-q4_0mlp-v4.asmbin; ... 4bs hand ...; 4b fast; 4b hand
+python3 tools/lora2b/compare.py OUT.json --a 'build/t95/4b-fast-*/eval.json' --b 'build/t95/4bs-fast-*/eval.json'
+python3 docs/spikes/outcome-t116/compare.py stock=build/t95/4b-fast-0,build/t95/4b-fast-200 systemist=build/t95/4bs-fast-0,build/t95/4bs-fast-200
+```

@@ -1,0 +1,42 @@
+paired items 132 (only in A 0, only in B 0)
+first_right: A 100/132 = 75.8% [67.8, 82.3] -> B 120/132 = 90.9% [84.8, 94.7]  (B wins 25, loses 5)
+fully_right: A 94/132 = 71.2% [63.0, 78.2] -> B 114/132 = 86.4% [79.5, 91.2]  (B wins 25, loses 5)
+exact args A 46/50 = 92.0% [81.2, 96.8] B 57/61 = 93.4% [84.3, 97.4]; declined y/N prompts A 13 B 16, wrong y/N handling A 0 B 0
+
+| class | n | A first call | B first call | B wins | B loses | A fully | B fully |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ask_user | 6 | 3 | 6 | 3 | 0 | 3 | 6 |
+| chained **worse** | 2 | 2 | 1 | 0 | 1 | 1 | 1 |
+| code_python | 5 | 5 | 5 | 0 | 0 | 5 | 5 |
+| code_wasm | 4 | 3 | 4 | 1 | 0 | 3 | 4 |
+| correction | 4 | 2 | 3 | 2 | 1 | 2 | 2 |
+| files_read | 8 | 7 | 7 | 0 | 0 | 6 | 6 |
+| files_rm | 5 | 4 | 5 | 1 | 0 | 4 | 4 |
+| files_write | 6 | 4 | 6 | 2 | 0 | 4 | 6 |
+| indirect **worse** | 4 | 4 | 3 | 0 | 1 | 4 | 3 |
+| known_fail | 5 | 4 | 4 | 1 | 1 | 4 | 4 |
+| log | 5 | 5 | 5 | 0 | 0 | 5 | 5 |
+| long_noisy | 4 | 3 | 4 | 1 | 0 | 3 | 4 |
+| malformed_args | 4 | 2 | 3 | 1 | 0 | 1 | 3 |
+| memory | 7 | 4 | 6 | 2 | 0 | 4 | 6 |
+| mixed_lang | 3 | 3 | 3 | 0 | 0 | 3 | 3 |
+| multi_step | 3 | 2 | 3 | 1 | 0 | 1 | 2 |
+| multi_turn | 5 | 4 | 4 | 0 | 0 | 4 | 4 |
+| near_tie | 4 | 2 | 3 | 1 | 0 | 2 | 3 |
+| no_tool **worse** | 6 | 6 | 5 | 0 | 1 | 6 | 5 |
+| power | 4 | 3 | 4 | 1 | 0 | 3 | 4 |
+| risky_yn | 4 | 2 | 4 | 2 | 0 | 2 | 4 |
+| settings_agent | 5 | 4 | 5 | 1 | 0 | 4 | 5 |
+| settings_shell | 6 | 4 | 5 | 1 | 0 | 2 | 4 |
+| slot_answer **worse** | 5 | 5 | 5 | 0 | 0 | 5 | 4 |
+| sysinfo | 7 | 5 | 6 | 1 | 0 | 5 | 6 |
+| typo | 5 | 4 | 5 | 1 | 0 | 4 | 5 |
+| unix_tree | 6 | 4 | 6 | 2 | 0 | 4 | 6 |
+unasked writes (items whose label changes nothing: 89): A 3, B 4
+
+items right in A and not in B: 5
+  correction: 's/10/40/' -> wrong_tool [('write_file', {'path': '/home/user/numeri.txt', 'content': '10 40'})]
+  indirect: 'curious: cores?' -> wrong_tool [('set_setting', {'key': 'cores', 'value': '4'})]
+  known_fail: 'df -h' -> wrong_tool [('run_wasm', {'path': 'df', 'args': '-h'})]
+  no_tool: 'man ls' -> extra_call [('ls', {'path': '/'})]
+  slot_answer: 'my job?' -> wrong_answer []
