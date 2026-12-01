@@ -31,9 +31,13 @@ weights with ringzero's `tools/export_weights.py --q4 mlp,mlp_down` gives that f
 
 ## Intended use
 
-Inside ringzero, as the agent of the 4B edition. It was trained and measured only with ringzero's system prompt,
-tool list and tool-call grammar. **Behaviour outside ringzero (as a general chat model, or with other tools and
-prompts) is untested.**
+Inside ringzero, as the agent of the 4B edition. It was trained only with ringzero's system prompt,
+tool list and tool-call grammar.
+
+**Outside ringzero:** on BFCL (bf16, its own tools) it calls better when a call is right (parallel +6.5 pt) but refuses
+much less (live irrelevance 77.8% -> 45.2%), and on When2Call it guesses arguments instead of asking (no call on
+should-ask items 37% -> 6%); no ringzero tool names or paths leak. Prefer stock Qwen3.5-4B as a general tool caller
+(docs/research/SYSTEMIST_TRANSFER.md in the ringzero repository).
 
 ## Training
 
