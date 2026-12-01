@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """q4_kld.py (ringzero M7): quality of the engine's weight formats vs the HF model, on CPU.
 
@@ -149,4 +150,7 @@ for pi, plan in enumerate(a.plans.split(";")):
               f"top1 {100 * r[c]['top1']:.1f}% PPL ref {r[c]['ppl_ref']:.3f} quant {r[c]['ppl_q']:.3f}", flush=True)
     res[plan] = r
 if a.out:
-    json.dump(dict(model=a.model_dir, ref=a.ref_dir or a.model_dir, dtype=a.dtype, len=a.len, long_len=a.long_len, results=res), open(a.out, "w"), indent=1)
+    def _pub(d):  # results are committed to a public repo: no host paths, the HF repo id when the dir is a hub snapshot
+        m = re.search(r"models--([^/]+)--([^/]+)/snapshots", d or "")
+        return f"{m.group(1)}/{m.group(2)}" if m else os.path.basename(os.path.normpath(d or ""))
+    json.dump(dict(model=_pub(a.model_dir), ref=_pub(a.ref_dir or a.model_dir), dtype=a.dtype, len=a.len, long_len=a.long_len, results=res), open(a.out, "w"), indent=1)
