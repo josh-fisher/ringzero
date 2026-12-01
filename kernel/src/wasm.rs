@@ -1146,7 +1146,9 @@ fn run(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> 
         limits: StoreLimitsBuilder::new().memory_size(unsafe { CAP }).build(),
         args: core::iter::once(z(&argv0)).chain(words[1..].iter().map(|a| z(a))).collect(),
         // PYTHON_BASIC_REPL: CPython's new REPL needs termios; trying it first costs 9 s of imports
-        env: ["HOME=/", "PWD=/", "PATH=/bin", "TERM=dumb", "PYTHON_BASIC_REPL=1"].iter().map(|e| z(e)).collect(),
+        // T131: an agent run does not write bytecode caches, which would ask y/N for a read-only python3 script
+        env: ["HOME=/", "PWD=/", "PATH=/bin", "TERM=dumb", "PYTHON_BASIC_REPL=1", "PYTHONDONTWRITEBYTECODE=1"][..5 + capture as usize]
+            .iter().map(|e| z(e)).collect(),
         fds: vec![Some(stdin_fd), Some(Fd::Con), Some(Fd::Con), Some(Fd::Dir(String::from("/"), true))],
         t0,
         epoch_ns: crate::sys::unix_time() * 1_000_000_000,
