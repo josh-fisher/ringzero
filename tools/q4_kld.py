@@ -1,4 +1,3 @@
-import re
 #!/usr/bin/env python3
 """q4_kld.py (ringzero M7): quality of the engine's weight formats vs the HF model, on CPU.
 
@@ -14,7 +13,7 @@ Usage: q4_kld.py --model-dir HF --dtype bf16 --plans "q8;q4;q4=mlp+mlp_down" --w
 --ref-dir HF2 (T99): the reference of pass 1 is another model (a fine-tune against its base); plan "none" scores the
 model-dir weights as they are (no fake quantization). --device cuda runs both passes on a GPU.
 """
-import argparse, glob, json, os, sys, time
+import argparse, glob, json, os, re, sys, time
 import numpy as np
 
 ap = argparse.ArgumentParser()
