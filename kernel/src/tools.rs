@@ -60,6 +60,8 @@ struct Tool {
 }
 
 static mut TOOLS: Vec<Tool> = Vec::new();
+/// The manifests load() skipped, with the reason: (path, why). /proc/tools lists them.
+static mut SKIPPED: Vec<(String, String)> = Vec::new();
 /// The built-in specs followed by the manifest tools' specs; empty until load().
 static mut ALL: Vec<Spec> = Vec::new();
 
@@ -86,6 +88,15 @@ pub fn effects(name: &str) -> Option<Effects> {
     tools().iter().find(|t| t.name == name).map(|t| t.effects)
 }
 
+fn skipped() -> &'static [(String, String)] {
+    unsafe { &*core::ptr::addr_of!(SKIPPED) }
+}
+
+fn skip(path: &str, why: String) {
+    klog!(b'W', "tools: {} skipped: {}", path, why);
+    unsafe { (*core::ptr::addr_of_mut!(SKIPPED)).push((String::from(path), why)) };
+}
+
 fn leak(s: &str) -> &'static str {
     Box::leak(String::from(s).into_boxed_str())
 }
@@ -105,7 +116,7 @@ pub fn load() {
     for f in files {
         let path = format!("{}/{}", DIR, f);
         if loaded.len() == MAX_TOOLS {
-            klog!(b'W', "tools: {} skipped: at most {} manifest tools", path, MAX_TOOLS);
+            skip(&path, format!("at most {} manifest tools", MAX_TOOLS));
             continue;
         }
         let r = crate::fs::read(&path, 0, FILE_MAX).map_err(String::from).and_then(|(b, size)| {
@@ -128,7 +139,7 @@ pub fn load() {
                     t.params.len(), t.effects);
                 loaded.push(t);
             }
-            Err(e) => klog!(b'W', "tools: {} skipped: {}", path, e),
+            Err(e) => skip(&path, e),
         }
     }
     if loaded.is_empty() {
@@ -318,6 +329,38 @@ fn argv(t: &Tool, args: &[(&str, &str)]) -> Result<Vec<String>, String> {
         }
     }
     Ok(words)
+}
+
+/// The type as the manifest writes it.
+fn ty_name(t: &Ty) -> String {
+    match t {
+        Ty::Num => String::from("number"),
+        Ty::Int => String::from("integer"),
+        Ty::Path => String::from("path"),
+        Ty::Str(a) if !a.is_empty() => format!("enum({})", a.join("|")),
+        _ => String::from("string"),
+    }
+}
+
+/// /proc/tools: what load() found at boot. The tools (name, program, effects, parameters), then the manifests that
+/// were skipped and why. Plain "key: value" lines like the other /proc files.
+pub fn proc(o: &mut String) {
+    let _ = writeln!(o, "tools: {} loaded, {} skipped (at most {} manifest tools, from {}/NAME.tool, read at boot)", tools().len(),
+        skipped().len(), MAX_TOOLS, DIR);
+    for t in tools() {
+        let _ = write!(o, "tool: {}\n  program: /bin/{}.wasm\n  effects: {}\n  parameters:", t.name, t.program,
+            match t.effects { Effects::None => "none", Effects::Writes => "writes", Effects::Asks => "asks" });
+        if t.params.is_empty() {
+            o.push_str(" none");
+        }
+        for (n, ty, req) in t.params {
+            let _ = write!(o, "\n    {} {} {}", n, ty_name(ty), if *req { "required" } else { "optional" });
+        }
+        o.push('\n');
+    }
+    for (path, why) in skipped() {
+        let _ = writeln!(o, "skipped: {}: {}", path, why);
+    }
 }
 
 /// What the tool's effects= lets its program do to files (wasm::Gate).
