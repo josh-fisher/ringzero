@@ -31,7 +31,10 @@ use alloc::vec::Vec;
 use core::fmt::Write;
 
 pub const DIR: &str = "/var/lib/ringzero/tools";
-/// Each tool adds its JSON line (about 100 tokens) to the boot prefix that every conversation starts from.
+/// Each tool adds its JSON line to the boot prefix that every conversation starts from: about 130 tokens for a short
+/// manifest, about 190 for a long one (measured), so 8 tools are 1 to 1.5k tokens and a few seconds at boot when the
+/// prefix cache misses. gram::open builds the candidate set of a tool name as a u32 bit mask over the built-in tools
+/// plus these: going past 14 manifest tools needs that mask widened (u64) first.
 const MAX_TOOLS: usize = 8;
 /// agent::Call keeps 4 arguments.
 const MAX_PARAMS: usize = 4;
