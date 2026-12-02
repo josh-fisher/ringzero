@@ -6,7 +6,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-02.
 
 📋 Tasks (Tree View)
 ✓ 🔴 SECURITY issue #4: agent-run programs change data without y/N (prompt injection) + special tokens from tool output
-○ 🟠 write_file over an existing file: read-before-overwrite guard (edits wipe files)
+✓ 🟠 write_file over an existing file: read-before-overwrite guard (edits wipe files)
 ✓ 🟠 Structured tool outcome instead of 'NOT RUN'/'error' text sniffing (issue #2)
 ✓ 🟠 Memory: index-time question keys + Instruct query prefix + BM25 RRF
 ✓ 🟠 Multi-step end-to-end task benchmark, judged on the final disk state
@@ -20,6 +20,8 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-02.
 │   └── ✓ 🟢 Systemist outside ringzero: public tool-calling benchmark, stock vs systemist (2B, 4B)
 ✓ 🟠 2B systemist: fix the chained regression (7 to 5 of 9 fast) before 0.1.2
 ✓ 🟠 LoRA 4B systemist: tool-call fine-tune of Qwen3.5-4B (q4) for the 0.1.2 release
+○ 🟢 Refactor ringzero .asmbin v4 (Qwen3.5 Q4) into upstream v3 + Q4 flags
+│   └── ○ 🔵 Compare upstream Q4_K (#64) against our q4_0mlp on the 4B [blocked by T133]
 ✓ 🟢 Eval PR #1 typed program tools: built-in calls with 0 vs 3 manifests installed
 ✓ 🔴 Release fixes from the user's manual test [E1]
 │   └── ✓ 🔴 Beta release (today, 2026-11-27) [E1]
@@ -165,5 +167,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-02.
 ✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
 ○ 🔵 Jetson bare-metal: parked (stage 0 QEMU test, then USB boot) [E7]
 
-ℹ️ 132 task(s) shown
+ℹ️ 134 task(s) shown
 ```
