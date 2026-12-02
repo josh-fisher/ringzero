@@ -1040,9 +1040,10 @@ pub fn man_slot(q: &str, o: &mut String) {
     crate::dlog!("slot (how-to): manual line = {} tok, built in {} ms", tokens(o), smp::tsc_to_us(smp::rdtsc() - t0) / 1000);
 }
 
+/// The slot's token count: the slot is data in the prompt (T131), encoded without special tokens.
 fn tokens(t: &str) -> usize {
     static mut TK: [u32; 2048] = [0; 2048];
-    llm::encode(t.as_bytes(), unsafe { &mut *core::ptr::addr_of_mut!(TK) })
+    llm::encode_plain(t.as_bytes(), unsafe { &mut *core::ptr::addr_of_mut!(TK) })
 }
 
 /// The memory slot for the first user message of a conversation (or after a compaction): facts, newest

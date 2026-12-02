@@ -69,7 +69,7 @@ Two Pythons. MicroPython is built in: `!py CODE` runs one line (`!py 17*23`), `!
 
 ## Running WASI programs
 Asked as: how do I run a program, come lancio un programma, eseguire un wasm, run a command, coreutils
-`!run NAME [ARGS] [< FILE]` (the same as `!wasm`) runs a WASI program from the disk: NAME is `/bin/NAME.wasm`, otherwise a coreutils tool (`!run ls -l /`, `!run wc -l < /notes/todo.txt`). `"..."` keeps spaces in an argument, `< FILE` is the input. 60 s budget, Ctrl-C stops it. The agent has the same programs through its `run_wasm` tool.
+`!run NAME [ARGS] [< FILE]` (the same as `!wasm`) runs a WASI program from the disk: NAME is `/bin/NAME.wasm`, otherwise a coreutils tool (`!run ls -l /`, `!run wc -l < /notes/todo.txt`). `"..."` keeps spaces in an argument, `< FILE` is the input. 60 s budget, Ctrl-C stops it. The agent has the same programs through its `run_wasm` tool. A program the agent runs asks y/N before it changes files (writes, creates, deletes, renames, makes a folder), once per run: answer n and it changes nothing. Read-only runs (wc, rg, jq, a sqlite3 SELECT) and `!run` from the shell never ask.
 
 ## Programs in /bin
 Asked as: how do I list the programs in /bin, quali programmi ci sono, which programs are installed, programmi installati
