@@ -10,6 +10,7 @@
 // M8: a shell run has the console as its terminal: stdin is typed lines (REPLs), /dev/tty is raw input (editors),
 // isatty() is true. Open files keep their fatfs handle. The agent's output is cut to TOK_CAP tokens. A kernel
 // heap running low stops the run instead of the kernel.
+use crate::agent::Outcome;
 use crate::log::SBuf;
 use crate::{console, fs, klog, println, shell, smp};
 use alloc::{format, string::String, vec, vec::Vec};
@@ -60,6 +61,8 @@ static mut NEXT_POLL: u64 = 0;
 static mut WHY: Why = Why::None;
 /// T131: the human said no to this agent run's first change (read by tool for the Declined outcome).
 static mut DENIED: bool = false;
+/// A run of an effects=none tool tried to change a file (tools.rs): refused with EACCES, no question asked.
+static mut NO_EFFECTS: bool = false;
 /// T132: the human said yes to a change in this agent turn (the turn gate in agent.rs, or a run's y/N): later
 /// agent runs of the turn change files without asking again. agent::ask clears it at the start of a turn.
 pub static mut TURN_YES: bool = false;
@@ -177,11 +180,12 @@ struct Host {
 
 /// T131 (issue #4): a program the agent runs asks y/N before its first change to the filesystem, once per run.
 #[derive(Clone, Copy, PartialEq)]
-enum Gate {
+pub(crate) enum Gate {
     Shell, // `!run` from the shell: the human typed the command, no question
     Ask,   // an agent run, nothing changed yet
     Yes,
     No,
+    Never, // a manifest tool with effects=none: any change fails with EACCES, nothing is asked
 }
 
 /// T131: does opening a file change it? Only a truncate or a create does. Opening for writing alone does not:
@@ -321,7 +325,10 @@ impl Host {
             self.gate = if yes { Gate::Yes } else { Gate::No };
             unsafe { (DENIED, TURN_YES) = (!yes, TURN_YES || yes) };
         }
-        if self.gate == Gate::No { Err(ACCES) } else { Ok(()) }
+        if self.gate == Gate::Never {
+            unsafe { NO_EFFECTS = true };
+        }
+        if matches!(self.gate, Gate::No | Gate::Never) { Err(ACCES) } else { Ok(()) }
     }
     fn new_fd(&mut self, f: Fd) -> u32 {
         match self.fds.iter().skip(3).position(|f| f.is_none()) {
@@ -1110,7 +1117,7 @@ pub fn split(s: &str) -> Result<(Vec<String>, Option<String>), &'static str> {
     Ok((words, stdin))
 }
 
-fn run(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> Result<Run, String> {
+fn run(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool, gate: Gate) -> Result<Run, String> {
     if unsafe { CAP } == 0 {
         return Err("the WASI runtime is off (no arena memory at boot)".into());
     }
@@ -1155,6 +1162,7 @@ fn run(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> 
         DROPPED = 0;
         WHY = Why::None;
         DENIED = false;
+        NO_EFFECTS = false;
         DEADLINE = t0 + smp::us_to_tsc(budget_ms * 1000);
         NEXT_POLL = 0;
     }
@@ -1188,7 +1196,7 @@ fn run(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> 
         line: Vec::new(),
         last_cr: false,
         prog: argv0.clone(),
-        gate: gate_for(capture),
+        gate,
     };
     let mut store = Store::new(&engine, host);
     store.limiter(|h| &mut h.limits);
@@ -1230,14 +1238,14 @@ fn run(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> 
 }
 
 /// run() on the private stack (upy::on_stack), with the log line; capture is reset after.
-fn go(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool) -> Result<Run, String> {
+fn go(words: &[String], stdin: Option<&str>, budget_ms: u64, capture: bool, gate: Gate) -> Result<Run, String> {
     let mut r = Err(String::new());
     let mut ctx = SBuf::<160>::new();
     words.iter().for_each(|x| {
         let _ = write!(ctx, " {}", x);
     });
     let _ctx = crate::fault::Ctx::set(crate::fault::Slot::Run, format_args!("wasm{}", ctx.as_str()));
-    crate::upy::on_stack(&mut || r = run(words, stdin, budget_ms, capture));
+    crate::upy::on_stack(&mut || r = run(words, stdin, budget_ms, capture, gate));
     unsafe { CAPTURE = false };
     let mut l = SBuf::<300>::new();
     let _ = write!(l, "wasm {}: ", words[0]);
@@ -1258,7 +1266,7 @@ pub fn shell_cmd(arg: &str) {
         Ok(x) => x,
         Err(e) => return println!("[wasm] {}", e),
     };
-    match go(&words, stdin.as_deref(), SHELL_MS, false) {
+    match go(&words, stdin.as_deref(), SHELL_MS, false, gate_for(false)) {
         Ok(r) => {
             let mut o = SBuf::<320>::new();
             r.status(&mut o, SHELL_MS);
@@ -1284,25 +1292,30 @@ pub fn tool<const N: usize>(path: &str, args: &str, o: &mut SBuf<N>) -> bool {
             w.remove(0);
         }
         w.insert(0, String::from(path));
-        go(&w, stdin.as_deref(), TOOL_MS, true)
+        go(&w, stdin.as_deref(), TOOL_MS, true, gate_for(true))
     });
-    report(r, o);
+    report(r, o) == Outcome::Declined
 }
 
 /// A manifest tool (tools.rs): the program and its arguments as words, with nothing to split or quote, and the
-/// same result as run_wasm.
-pub fn tool_argv<const N: usize>(words: &[String], o: &mut SBuf<N>) {
-    report(go(words, None, TOOL_MS, true), o);
+/// same result as run_wasm. `gate` is what the tool's effects= allows (Never, Ask or Yes). The outcome: Failed when the
+/// module did not start (too big, not wasm, link or instantiate error), Declined when the human said no to its first
+/// change, Ran otherwise.
+pub(crate) fn tool_argv<const N: usize>(words: &[String], gate: Gate, o: &mut SBuf<N>) -> Outcome {
+    report(go(words, None, TOOL_MS, true, gate), o)
 }
 
-/// The tool result of a run: the output the model's budget keeps and the outcome.
-fn report<const N: usize>(r: Result<Run, String>, o: &mut SBuf<N>) {
+/// The tool result of a run: the output the model's budget keeps, and its T130 outcome.
+fn report<const N: usize>(r: Result<Run, String>, o: &mut SBuf<N>) -> Outcome {
     match r {
         Ok(r) => {
             // T131: the human's no first, so the model (and a reader of "[tool] -> ...") sees it before the output
             if unsafe { DENIED } {
                 let _ = write!(o, "NOT ALLOWED: the user answered no, so the program was not allowed to change files. Nothing was \
                     changed. Do not run it again; tell the user it was not done. The program's output:\n");
+            } else if unsafe { NO_EFFECTS } {
+                let _ = write!(o, "NOT ALLOWED: this tool declared effects=none, so the program may not change files; it tried to. \
+                    Nothing was changed. Do not run it again; tell the user this tool cannot change files. The program's output:\n");
             }
             let out = unsafe { &*core::ptr::addr_of!(OUT) };
             let all = out.as_str().trim_end().as_bytes();
@@ -1325,13 +1338,13 @@ fn report<const N: usize>(r: Result<Run, String>, o: &mut SBuf<N>) {
                 }
             };
             o.push(b"]");
-            return unsafe { DENIED };
+            return if unsafe { DENIED } { Outcome::Declined } else { Outcome::Ran };
         }
         Err(e) => {
             let _ = write!(o, "error: {}", e);
         }
     }
-    false
+    Outcome::Failed
 }
 
 /// M8: how many bytes of `b` fit in TOK_CAP tokens of the loaded model's tokenizer (all of it when they fit),
@@ -1376,7 +1389,10 @@ pub fn gate_selftest() -> bool {
         gate,
     };
     let may = |g| host(g).may_change(|| String::from("change /shop.db"));
-    gate_for(true) == Gate::Ask && gate_for(false) == Gate::Shell
+    // effects=none: a change fails with EACCES without a question, and the run is marked
+    let never = unsafe { NO_EFFECTS = false; may(Gate::Never) == Err(ACCES) && NO_EFFECTS };
+    unsafe { NO_EFFECTS = false };
+    never && gate_for(true) == Gate::Ask && gate_for(false) == Gate::Shell
         && !open_changes(false, false) && open_changes(true, false) && open_changes(false, true)
         && lock_dir("/shop.db.lock") && lock_dir("/a.LOCK") && !lock_dir("/shop.db") && !lock_dir(".lock") && !lock_dir("/caffè")
         && may(Gate::Shell).is_ok() && may(Gate::Yes).is_ok() && may(Gate::No) == Err(ACCES)

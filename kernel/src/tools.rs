@@ -11,8 +11,10 @@
 // (the notes on the right are not part of the format: a value runs to the end of its line, '#' included)
 //   name=loan                       tool name: a-z, 0-9, _ (at most 24 bytes), not a built-in tool's name
 //   program=loan                    exactly /bin/PROGRAM.wasm (default: the name); missing = the call fails
-//   effects=none                    none (computes only) | writes (changes files: a low-confidence call asks)
-//                                   | asks (every call asks y/N, like rm)
+//   effects=none                    none (computes only: a change to a file fails with EACCES, nothing is asked)
+//                                   | writes (may change files: the run asks y/N at its first change, as run_wasm's
+//                                   T131 gate does, whatever the confidence of the call)
+//                                   | asks (asks y/N before every run, like rm; a yes covers the run's changes)
 //   description=...                 what the tool does, for the model (one line, at most 400 bytes)
 //   param=NAME TYPE required|optional DESCRIPTION
 //                                   TYPE: number (-?digits[.digits]), integer, string, path, enum(a|b|c)
@@ -318,10 +320,21 @@ fn argv(t: &Tool, args: &[(&str, &str)]) -> Result<Vec<String>, String> {
     Ok(words)
 }
 
+/// What the tool's effects= lets its program do to files (wasm::Gate).
+fn gate(e: Effects) -> crate::wasm::Gate {
+    match e {
+        Effects::None => crate::wasm::Gate::Never,
+        Effects::Writes => crate::wasm::Gate::Ask,
+        Effects::Asks => crate::wasm::Gate::Yes, // the y/N before the run was this answer
+    }
+}
+
 /// Run manifest tool `name` with the call's arguments (validated against its spec by agent::validate).
 /// The T130 outcome, set here and never read from the program's output: Refused = the arguments or the name were
-/// refused and nothing ran; Failed = the declared module is missing, nothing ran; Declined = the user answered no to an
-/// effects=asks tool; Ran = the program started (any exit code, any output text).
+/// refused and nothing ran; Failed = the declared module is missing or did not start (not wasm, too big, link or
+/// instantiate error, no _start), nothing ran; Declined = the user answered no to an effects=asks tool before the
+/// run, or to an effects=writes tool's first change (T131: the program changed nothing); Ran = the program started
+/// (any exit code, any output text; an effects=none program that tried to change a file got EACCES and is Ran).
 pub fn exec<const N: usize>(name: &str, args: &[(&str, &str)], o: &mut SBuf<N>) -> Outcome {
     let Some(t) = tools().iter().find(|t| t.name == name) else { return Outcome::Refused };
     let words = match argv(t, args) {
@@ -343,8 +356,7 @@ pub fn exec<const N: usize>(name: &str, args: &[(&str, &str)], o: &mut SBuf<N>) 
             return Outcome::Declined;
         }
     }
-    crate::wasm::tool_argv(&words, o);
-    Outcome::Ran
+    crate::wasm::tool_argv(&words, gate(t.effects), o)
 }
 
 /// Boot self-test: a manifest parses into the expected spec and JSON line; malformed ones are refused.
@@ -383,5 +395,8 @@ pub fn selftest() -> bool {
             && argv(&t, &[("c", "3"), ("b", "2"), ("a", "x")]).is_ok_and(|w| w == ["/bin/t.wasm", "x", "2", "3"]),
         Err(_) => false,
     };
-    ok1 && ok2 && ok3 && bad.iter().all(|b| parse(b, &[]).is_err())
+    // effects= -> what the program may do to files
+    use crate::wasm::Gate;
+    let ok4 = gate(Effects::None) == Gate::Never && gate(Effects::Writes) == Gate::Ask && gate(Effects::Asks) == Gate::Yes;
+    ok1 && ok2 && ok3 && ok4 && bad.iter().all(|b| parse(b, &[]).is_err())
 }

@@ -838,17 +838,15 @@ const ASKS: [&str; 4] = ["rm", "poweroff", "reboot", "forget"];
 /// in a manual test, their names split the margin; below the line they now run with the notice like read-only tools).
 const ASK_LOW: [&str; 4] = ["write_file", "mkdir", "set_setting", "remember"];
 
-// The same three lists with the manifest tools (tools.rs) placed by their effects= line: none is a read-only tool,
-// writes is like write_file (a low-confidence call asks), asks is like rm (it asks y/N itself).
+// The same lists with the manifest tools (tools.rs) placed by their effects= line: none is a read-only tool (its
+// program may not change files), writes changes files (the program's T131 gate asks at its first change, so a
+// low-confidence call has no second question: ASK_LOW holds the built-in tools only), asks is like rm (it asks y/N itself).
 fn fx(name: &str) -> bool {
     use crate::tools::Effects;
     FX.contains(&name) || crate::tools::effects(name).is_some_and(|e| e != Effects::None)
 }
 fn asks(name: &str) -> bool {
     ASKS.contains(&name) || crate::tools::effects(name) == Some(crate::tools::Effects::Asks)
-}
-fn ask_low(name: &str) -> bool {
-    ASK_LOW.contains(&name) || crate::tools::effects(name) == Some(crate::tools::Effects::Writes)
 }
 
 /// T28 bands of a call's smallest decision margin (gram.rs, docs/T28_RESULT.md): at or above CONF_HI run, from
@@ -892,7 +890,7 @@ fn conf_line(name: &str) -> Option<Band> {
         Band::High => "run",
         Band::Mid => "run (middle band, logged)",
         Band::Low if asks(name) => "ask (the tool asks y/N itself)",
-        Band::Low if !ask_low(name) => "run (low-confidence notice: check the result)",
+        Band::Low if !ASK_LOW.contains(&name) => "run (low-confidence notice: check the result)",
         Band::Low => "ask y/N",
     };
     let mut l = SBuf::<240>::new();
@@ -1083,7 +1081,7 @@ pub fn ask(q: &str) {
                         let size = p.as_deref().filter(|_| c.name == "write_file").and_then(|p| crate::fs::stat(p).ok())
                             .and_then(|(dir, k)| (!dir).then_some(k));
                         let gq = turn.question(c.name, p.as_deref().unwrap_or(""), arg(&c, "key").unwrap_or(""), size);
-                        let low = band == Some(Band::Low) && ask_low(c.name);
+                        let low = band == Some(Band::Low) && ASK_LOW.contains(&c.name);
                         let q = match &gq {
                             Some(g) => Some(g.as_str()),
                             None if low => Some("\n[confidence] the agent is not sure about this call. Run it?"),
