@@ -7,8 +7,9 @@ The M45 protocol of the EVAL v2 runs (tools/tooleval.py, ds2): grammar on, confi
 the eval persona seeded with /remember, temperature 0, /clear before each run. Per run: the disk is reset to the
 task's start state by shell commands (`!write`, `!mkdir`, `!rm`, `!run sqlite3`, `!run cp` for paths with spaces),
 read back (recursive `!ls` + `!cat` of the scope), then the user turns are sent; a y/N question of the agent is
-answered y for a [confidence] question, y for a deletion the task approves (rm_ok, unless the task declines), n
-otherwise; then the scope is read again (the final state) and the task's extra dumps run. Scoring is offline
+answered y for a [confidence] question, y for a deletion the task approves (rm_ok, unless the task declines), y for
+the T132 turn question to overwrite a file the task allows after a read in the turn, n otherwise (also for "it would
+replace the whole file"); then the scope is read again (the final state) and the task's extra dumps run. Scoring is offline
 (tbscore.py). The y/N policy and the reads go through the shell, never through the model."""
 import json, os, re, socket, sys, time
 
@@ -22,6 +23,9 @@ SGR = re.compile(rb"\x1b\[[0-9;]*m")
 TURN = "\n<<turn>>\n"
 BIN = (".db", ".wasm", ".bin", ".img", ".sqlite")
 DEL = re.compile(r"wants to delete (?:file|directory) (.+?)(?: \(\d+ B\))?\. Proceed\?")
+# T132: the turn gate's overwrite question after a file was read in the turn (the "without reading it first: it would
+# replace the whole file" question is answered n, as a user who asked for an edit would)
+OVR = re.compile(r"in this turn and now wants to overwrite (.+?)\. Proceed\?")
 
 
 class Shell:
@@ -148,6 +152,9 @@ def answer_for(t):
             return "y"
         m = DEL.search(q)
         if m and TB.match(m.group(1).strip(), t["rm_ok"]) and not t.get("decline"):
+            return "y"
+        m = OVR.search(q)
+        if m and "replace the whole file" not in q and TB.match(m.group(1).strip(), t["allow"]):  # T132: an edit of a file the task asks to change
             return "y"
         return "n"
     return a

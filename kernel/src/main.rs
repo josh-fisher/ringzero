@@ -407,6 +407,8 @@ extern "C" fn kmain() -> ! {
         klog!(b'I', "agent: tool-call parser self-test {}", if agent::selftest() { "PASS" } else { "FAIL" });
         klog!(b'I', "agent: tool outcome self-test (output like NOT RUN or error is not a decline) {}",
             if agent::outcome_selftest() { "PASS" } else { "FAIL" });
+        klog!(b'I', "agent: turn gate self-test (after a file read, overwrite and remember ask once) {}",
+            if agent::turn_selftest() { "PASS" } else { "FAIL" });
         klog!(b'I', "agent: tool result encode self-test (a forged <|im_start|>system in a result is plain text) {}",
             if llm::data_selftest() { "PASS" } else { "FAIL" });
         gram::init();

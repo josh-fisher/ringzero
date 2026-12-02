@@ -60,6 +60,9 @@ static mut NEXT_POLL: u64 = 0;
 static mut WHY: Why = Why::None;
 /// T131: the human said no to this agent run's first change (read by tool for the Declined outcome).
 static mut DENIED: bool = false;
+/// T132: the human said yes to a change in this agent turn (the turn gate in agent.rs, or a run's y/N): later
+/// agent runs of the turn change files without asking again. agent::ask clears it at the start of a turn.
+pub static mut TURN_YES: bool = false;
 
 #[derive(Clone, Copy, PartialEq)]
 enum Why {
@@ -308,12 +311,15 @@ impl Host {
     /// T131: before a change in an agent run, the y/N (once per run; a no fails this and every later change with
     /// EACCES). `what` names the change: "change /shop.db". The time at the prompt is added to the deadline.
     fn may_change(&mut self, what: impl FnOnce() -> String) -> R {
+        if self.gate == Gate::Ask && unsafe { TURN_YES } {
+            self.gate = Gate::Yes; // T132: the human already said yes to a change in this turn
+        }
         if self.gate == Gate::Ask {
             let t0 = smp::rdtsc();
             let yes = shell::confirm(&format!("\n[agent] {} wants to change files (first: {}). Allow?", self.prog, what()));
             unsafe { DEADLINE += smp::rdtsc() - t0 };
             self.gate = if yes { Gate::Yes } else { Gate::No };
-            unsafe { DENIED = !yes };
+            unsafe { (DENIED, TURN_YES) = (!yes, TURN_YES || yes) };
         }
         if self.gate == Gate::No { Err(ACCES) } else { Ok(()) }
     }
