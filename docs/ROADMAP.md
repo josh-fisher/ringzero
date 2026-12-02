@@ -1,14 +1,17 @@
 # Roadmap
 
-Generated from the mycelium plan (`myc list --all`), 2026-12-01.
+Generated from the mycelium plan (`myc list --all`), 2026-12-02.
 
 ```text
 
 📋 Tasks (Tree View)
+✓ 🔴 SECURITY issue #4: agent-run programs change data without y/N (prompt injection) + special tokens from tool output
+○ 🟠 write_file over an existing file: read-before-overwrite guard (edits wipe files)
+✓ 🟠 Structured tool outcome instead of 'NOT RUN'/'error' text sniffing (issue #2)
 ✓ 🟠 Memory: index-time question keys + Instruct query prefix + BM25 RRF
 ✓ 🟠 Multi-step end-to-end task benchmark, judged on the final disk state
-│   ├── ○ 🟠 Systemist v2: on-policy data from eval failures (chained, ask_user, unasked writes), retrain 2B and 4B
-│   │   └── ○ 🟢 Systemist data round: near-miss declines and no-call variants (with SFT control) [blocked by T122]
+│   ├── ✓ 🟠 Systemist v2: on-policy data from eval failures (chained, ask_user, unasked writes), retrain 2B and 4B
+│   │   └── ○ 🟢 Systemist data round: near-miss declines and no-call variants (with SFT control)
 │   └── ○ 🟠 Spike: gate before the turn + intent field + nullable args (no retrain)
 ✓ 🟠 Settings survive an upgrade (persist !set values as a file)
 ✓ 🟠 Memory recall: LLM rerank of the top-k embedder hits (spike)
@@ -17,6 +20,7 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-01.
 │   └── ✓ 🟢 Systemist outside ringzero: public tool-calling benchmark, stock vs systemist (2B, 4B)
 ✓ 🟠 2B systemist: fix the chained regression (7 to 5 of 9 fast) before 0.1.2
 ✓ 🟠 LoRA 4B systemist: tool-call fine-tune of Qwen3.5-4B (q4) for the 0.1.2 release
+✓ 🟢 Eval PR #1 typed program tools: built-in calls with 0 vs 3 manifests installed
 ✓ 🔴 Release fixes from the user's manual test [E1]
 │   └── ✓ 🔴 Beta release (today, 2026-11-27) [E1]
 │       ├── ✓ 🟢 After the beta: tell llm.asm and ProbeLogits authors about ringzero [E1]
@@ -161,5 +165,5 @@ Generated from the mycelium plan (`myc list --all`), 2026-12-01.
 ✓ 🟢 Jetson spike: arm/ engine on the Xavier NX + bare-metal boot feasibility [E7]
 ○ 🔵 Jetson bare-metal: parked (stage 0 QEMU test, then USB boot) [E7]
 
-ℹ️ 128 task(s) shown
+ℹ️ 132 task(s) shown
 ```
