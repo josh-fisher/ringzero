@@ -20,8 +20,11 @@ also moves a step toward the roadmap item "Tools as capabilities in ring 3".
   same output budget and result line as run_wasm. An optional parameter left out ends the arguments; a later one
   given after a gap is an error for the model.
 - New parameter type `number` (Ty::Num): the grammar takes `-?digits[.digits]` (Ty::Int plus one '.' after a digit).
-- Effects place the tool in the confidence rules: none as a read-only tool, writes like write_file (a low-confidence
-  call asks), asks like rm (every call asks y/N).
+- Effects say what the program may change, through the T131 change gate of programs the agent runs (issue #4): none
+  fails any change with EACCES, writes asks y/N at the first change of every run (a yes earlier in the turn covers
+  it), asks asks y/N before every run and its yes covers the run's changes. A module that does not start is Failed.
+- `/proc/tools` lists the loaded tools and the skipped manifests with the reason.
+- A specific refusal for `/var/lib/ringzero/tools`: tool manifests are installed by the user, not by the agent.
 - Only the user installs a tool: `/var/lib/ringzero` is out of reach of the agent's file tools and read-only for
   programs, so neither the model nor a program can add a tool or change its description.
 
@@ -30,4 +33,6 @@ also moves a step toward the roadmap item "Tools as capabilities in ring 3".
   lists); kernel/src/gram.rs (specs(), Ty::Num); kernel/src/wasm.rs (tool_argv, report); kernel/src/main.rs (boot).
 - The boot prefix grows by each manifest's JSON line (the loan tool: 174 tokens); a changed tool set misses the boot
   cache and the hibernation key once, as any prefix change does.
-- Specs: agent-tools. Docs: INFO.md (programs section). Not yet: MANUAL.md, README.md, ARCHITECTURE.md, the site.
+- 8 tools are 1 to 1.5k tokens (about 130 per short manifest, 190 per long one) and a few seconds at boot on a cache
+  miss. More than 14 manifest tools need gram::open's u32 mask widened.
+- Specs: agent-tools. Docs: INFO.md, MANUAL.md (three sections), README.md, ARCHITECTURE.md (diagram). Not yet: the site.

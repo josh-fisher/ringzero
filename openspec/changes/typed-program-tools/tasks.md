@@ -16,4 +16,12 @@
 - [x] manifest tools return the T130 outcome from tools::exec (issue #2); no output-text check, no "(program output) " prefix
 ## 3. Docs
 - [x] 3.1 agent-tools delta spec, INFO.md programs section
-- [ ] 3.2 MANUAL.md, README.md, ARCHITECTURE.md, site, /help (a command to list the loaded tools)
+- [x] 3.2 MANUAL.md, README.md, ARCHITECTURE.md
+- [ ] 3.3 site
+## 4. Maintainer review (PR #1, 2026-12-02)
+- [x] 4.1 /proc/tools: loaded tools and skipped manifests with the reason
+- [x] 4.2 docs: MANUAL.md, README.md, ARCHITECTURE.md diagram
+- [x] 4.3 a specific refusal for /var/lib/ringzero/tools
+- [x] 4.4 effects through the T131 gate (none: EACCES, writes: first change, asks: before the run); docs notes on overlap and asks
+- [x] 4.5 prompt cost next to MAX_TOOLS; the u32 mask limit at 14 manifest tools
+- [x] 4.6 a module that does not start is Failed, not Ran (CodeRabbit)

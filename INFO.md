@@ -302,7 +302,7 @@ boot (at most 8 tools, 4 parameters each); a bad one is skipped with a `tools: .
 name=loan
 # exactly /bin/loan.wasm (default: the name)
 program=loan
-# none | writes (low-confidence calls ask) | asks (every call asks y/N)
+# none (a change to a file fails, nothing is asked) | writes (y/N at the program's first change) | asks (y/N before every run)
 effects=none
 description=Loan and mortgage calculator: the monthly payment and total interest of a fixed-rate loan; ...
 param=amount number required the amount borrowed
@@ -323,8 +323,10 @@ prefix once and does not resume an older hibernation image. Measured (4B q4, 16 
 (a decimal rate with all four parameters, an optional one left out, "12k at zero interest", cpuinfo) made valid
 calls with 0 masked tokens and exact results. Effects, with two test tools (add_note: writes, delete_note: asks): add_note
 ran at margin 1.00 without a question and `/undo` noted "#1 ran add_note; the machine keeps it"; delete_note asked at
-margin 1.00, a no kept the file and a y deleted it; with `make iso CONF_ASK=100` add_note asked ("the agent is not sure
-about this call") while loan (none) ran with the low-confidence notice. write_file and `!run touch` into
+margin 1.00, a no kept the file and a y deleted it. After the T131 gate (issue #4) the effects are what the program may do
+to files: none fails any change with EACCES and says so, writes asks at the program's first change on every run (a yes
+earlier in the turn covers it), asks asks before the run and its yes covers the run's changes. `cat /proc/tools` lists the
+loaded tools and the skipped manifests with the reason. write_file and `!run touch` into
 /var/lib/ringzero/tools were refused.
 
 Common software (M8): `make wasm-apps` puts the usual tools in `/bin`: uutils coreutils, ripgrep, jq (jaq),
