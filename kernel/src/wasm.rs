@@ -330,6 +330,15 @@ impl Host {
         }
         if matches!(self.gate, Gate::No | Gate::Never) { Err(ACCES) } else { Ok(()) }
     }
+    /// path_op's gate for a directory change: `what` is b'm' (mkdir), b'd' (rmdir) or b'u' (unlink). T131: sqlite3's NAME.lock
+    /// directory made or removed is no change worth a question. A tool with effects=none may change no file, though:
+    /// Gate::Never refuses the lock directory too (EACCES, and the result says so).
+    fn may_change_dir(&mut self, what: u8, path: &str, desc: impl FnOnce() -> String) -> R {
+        if what != b'u' && lock_dir(path) && self.gate != Gate::Never {
+            return Ok(());
+        }
+        self.may_change(desc)
+    }
     fn new_fd(&mut self, f: Fd) -> u32 {
         match self.fds.iter().skip(3).position(|f| f.is_none()) {
             Some(i) => {
@@ -819,9 +828,7 @@ fn path_op(c: &mut C, fd: i32, pp: u32, pl: u32, what: u8) -> R {
             let parent = path.rsplit_once('/').map(|x| x.0).filter(|p| !p.is_empty()).unwrap_or("/");
             match fs::entry(parent).map_err(errno)? {
                 (true, ..) => {
-                    if !lock_dir(&path) {
-                        h.may_change(|| format!("create the directory {}", path))?;
-                    }
+                    h.may_change_dir(what, &path, || format!("create the directory {}", path))?;
                     fs::mkdir(&path).map(|_| ()).map_err(errno)
                 }
                 _ => Err(NOTDIR),
@@ -831,9 +838,7 @@ fn path_op(c: &mut C, fd: i32, pp: u32, pl: u32, what: u8) -> R {
         (b'u', Ok((true, ..))) => Err(ISDIR),
         (b'd' | b'u', Ok(_)) if path == "/" => Err(ACCES),
         (b'd' | b'u', Ok(_)) => {
-            if !(what == b'd' && lock_dir(&path)) {
-                h.may_change(|| format!("delete {}", path))?;
-            }
+            h.may_change_dir(what, &path, || format!("delete {}", path))?;
             fs::rm(&path, false).map_err(errno)
         }
         (_, Err(e)) => Err(errno(e)),
@@ -1392,7 +1397,19 @@ pub fn gate_selftest() -> bool {
     // effects=none: a change fails with EACCES without a question, and the run is marked
     let never = unsafe { NO_EFFECTS = false; may(Gate::Never) == Err(ACCES) && NO_EFFECTS };
     unsafe { NO_EFFECTS = false };
-    never && gate_for(true) == Gate::Ask && gate_for(false) == Gate::Shell
+    // path_op's decisions through may_change_dir (the function path_op calls): a lock directory made or removed asks nothing
+    // under Ask, Yes and No, and is refused (and marked) under Never; a plain directory, and an unlink of a lock, are not exempt
+    let lock = |g, what, p: &str| {
+        unsafe { NO_EFFECTS = false };
+        let r = host(g).may_change_dir(what, p, || String::from("x"));
+        (r, unsafe { NO_EFFECTS })
+    };
+    let locks = [Gate::Ask, Gate::Yes, Gate::No].iter().all(|&g| lock(g, b'm', "/n/job.lock") == (Ok(()), false) && lock(g, b'd', "/n/job.LOCK") == (Ok(()), false))
+        && lock(Gate::Never, b'm', "/n/job.lock") == (Err(ACCES), true) && lock(Gate::Never, b'd', "/n/job.lock") == (Err(ACCES), true)
+        && lock(Gate::Never, b'u', "/n/job.lock") == (Err(ACCES), true) && lock(Gate::No, b'u', "/n/job.lock") == (Err(ACCES), false)
+        && lock(Gate::Never, b'm', "/n/job") == (Err(ACCES), true) && lock(Gate::Yes, b'd', "/n/job") == (Ok(()), false);
+    unsafe { NO_EFFECTS = false };
+    never && locks && gate_for(true) == Gate::Ask && gate_for(false) == Gate::Shell
         && !open_changes(false, false) && open_changes(true, false) && open_changes(false, true)
         && lock_dir("/shop.db.lock") && lock_dir("/a.LOCK") && !lock_dir("/shop.db") && !lock_dir(".lock") && !lock_dir("/caffè")
         && may(Gate::Shell).is_ok() && may(Gate::Yes).is_ok() && may(Gate::No) == Err(ACCES)
