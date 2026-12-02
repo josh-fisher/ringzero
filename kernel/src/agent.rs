@@ -661,10 +661,15 @@ fn fs_tool<const N: usize>(c: &Call, o: &mut SBuf<N>, fx: &mut SBuf<160>) -> Res
     use crate::{fidx, fs};
     let p = fs::canon(arg(c, "path").unwrap_or(""))?;
     // T55: ringzero's own data changes only through remember and forget
-    let lib = "/var/lib/ringzero";
-    if matches!(c.name, "write_file" | "mkdir" | "rm") && p.len() >= lib.len() && p[..lib.len()].eq_ignore_ascii_case(lib)
-        && matches!(p.as_bytes().get(lib.len()), None | Some(b'/')) {
-        return Err("permission denied: ringzero's own data (use remember and forget)");
+    let under = |dir: &str| p.len() >= dir.len() && p[..dir.len()].eq_ignore_ascii_case(dir)
+        && matches!(p.as_bytes().get(dir.len()), None | Some(b'/'));
+    if matches!(c.name, "write_file" | "mkdir" | "rm") && under("/var/lib/ringzero") {
+        // the tool manifests (tools.rs) get their own text: the remember/forget hint sent the model into forget loops
+        return Err(if under(crate::tools::DIR) {
+            "permission denied: tool manifests are installed by the user, not by the agent. Tell the user; do not try again"
+        } else {
+            "permission denied: ringzero's own data (use remember and forget)"
+        });
     }
     let mut note = |what: &str| {
         let _ = write!(fx, "{}{} {}", if fx.n > 0 { ", " } else { "" }, what, p);
