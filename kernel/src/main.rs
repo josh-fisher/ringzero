@@ -403,6 +403,8 @@ extern "C" fn kmain() -> ! {
         klog!(b'I', "bench: 64-token decode, prompt \"Explain how a CPU cache works in 3 concise sentences.\"");
         llm::bench();
         klog!(b'I', "agent: tool-call parser self-test {}", if agent::selftest() { "PASS" } else { "FAIL" });
+        klog!(b'I', "agent: tool outcome self-test (output like NOT RUN or error is not a decline) {}",
+            if agent::outcome_selftest() { "PASS" } else { "FAIL" });
         gram::init();
         klog!(b'I', "gram: tool-call grammar self-test {}", if gram::selftest() { "PASS" } else { "FAIL" });
         gram::bench();

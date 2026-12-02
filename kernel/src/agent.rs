@@ -478,7 +478,26 @@ const FILES: [(&str, &str); 4] = [("meminfo", "/proc/meminfo"), ("cpuinfo", "/pr
 /// Tool calls of the current turn that changed the machine (printed by /undo, which cannot revert them).
 static mut FXT: SBuf<160> = SBuf::new();
 
-fn exec<const N: usize>(c: &Call, o: &mut SBuf<N>) {
+/// T130 (issue #2): what the kernel did with a call, set by the code that decided it. ask reads it, never the result
+/// text, which a program (run_wasm, run_code, cat of a file) can make start with "NOT RUN" or "error".
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum Outcome {
+    /// the tool ran (a program: it started, whatever it printed or returned)
+    Ran,
+    /// the kernel did not run it (malformed, unknown, steered, repeated after a hint)
+    Refused,
+    /// the human answered no
+    Declined,
+    /// the tool failed before it changed anything (bad path, unknown key, refused value)
+    Failed,
+}
+
+/// The turn flags a call sets: (the human said no, a DESTRUCTIVE call ran).
+fn flags(name: &str, o: Outcome) -> (bool, bool) {
+    (o == Outcome::Declined, o == Outcome::Ran && DESTRUCTIVE.contains(&name))
+}
+
+fn exec<const N: usize>(c: &Call, o: &mut SBuf<N>) -> Outcome {
     let fx = unsafe { &mut *core::ptr::addr_of_mut!(FXT) };
     match c.name {
         // T55: the information tools answer with the file that holds the state
@@ -514,6 +533,7 @@ fn exec<const N: usize>(c: &Call, o: &mut SBuf<N>) {
                 if c.name == "poweroff" { sys::poweroff() } else { sys::reboot() }
             }
             let _ = write!(o, "{} The machine stays on.", DECLINED);
+            return Outcome::Declined;
         }
         // memory goes through agentd: the kernel validates, dedups and logs every change
         "recall" => crate::agentd::recall(arg(c, "query").unwrap_or(""), o),
@@ -522,7 +542,10 @@ fn exec<const N: usize>(c: &Call, o: &mut SBuf<N>) {
                 let _ = write!(fx, "{}remember {}", if fx.n > 0 { ", " } else { "" }, arg(c, "key").unwrap_or(""));
                 o.push(m.as_bytes());
             }
-            Err(e) => o.push(e.as_bytes()),
+            Err(e) => {
+                o.push(e.as_bytes());
+                return Outcome::Failed;
+            }
         },
         "forget" => {
             let k = arg(c, "key").unwrap_or("");
@@ -531,6 +554,7 @@ fn exec<const N: usize>(c: &Call, o: &mut SBuf<N>) {
             if !crate::agentd::facts().iter().any(|f| Some(f.key.as_str()) == crate::agentd::norm_key(k).as_deref()) {
                 if let Err(m) = crate::agentd::forget(k) {
                     o.push(m.as_bytes()); // unknown key: the error lists the saved keys, nothing is removed
+                    return Outcome::Failed;
                 }
             } else if shell::confirm(q.as_str()) {
                 match crate::agentd::forget(k) {
@@ -539,27 +563,33 @@ fn exec<const N: usize>(c: &Call, o: &mut SBuf<N>) {
                 let _ = write!(fx, "{}forget {}", if fx.n > 0 { ", " } else { "" }, k);
             } else {
                 let _ = write!(o, "{} The fact is kept.", DECLINED);
+                return Outcome::Declined;
             }
         }
         "ls" | "cat" | "write_file" | "mkdir" | "rm" => {
-            if let Err(e) = fs_tool(c, o, fx) {
+            return fs_tool(c, o, fx).unwrap_or_else(|e| {
                 let _ = write!(o, "error: {}", e);
-            }
+                Outcome::Failed
+            });
         }
+        // shortcut: a program that could not start (no such program, bad quoting) is Ran too, since no flag reads
+        // Failed for these two (not DESTRUCTIVE); make upy::tool and wasm::tool report it if one ever does
         "run_code" => crate::upy::tool(arg(c, "code").unwrap_or(""), o), // M5
         "run_wasm" => crate::wasm::tool(arg(c, "path").unwrap_or(""), arg(c, "args").unwrap_or(""), o), // M5b
         "set_setting" => {
             let (k, v) = (arg(c, "key").unwrap_or(""), arg(c, "value").unwrap_or(""));
-            if shell::set_setting(k, v, o) {
-                let _ = write!(fx, "{}set_setting {}={}", if fx.n > 0 { ", " } else { "" }, k, v);
+            if !shell::set_setting(k, v, o) {
+                return Outcome::Failed;
             }
+            let _ = write!(fx, "{}set_setting {}={}", if fx.n > 0 { ", " } else { "" }, k, v);
         }
-        _ => {}
+        _ => return Outcome::Refused,
     }
+    Outcome::Ran
 }
 
 /// The disk tools. Paths are checked by fs::check (absolute, no '..'); rm always asks the human.
-fn fs_tool<const N: usize>(c: &Call, o: &mut SBuf<N>, fx: &mut SBuf<160>) -> Result<(), &'static str> {
+fn fs_tool<const N: usize>(c: &Call, o: &mut SBuf<N>, fx: &mut SBuf<160>) -> Result<Outcome, &'static str> {
     use crate::{fidx, fs};
     let p = fs::canon(arg(c, "path").unwrap_or(""))?;
     // T55: ringzero's own data changes only through remember and forget
@@ -594,11 +624,11 @@ fn fs_tool<const N: usize>(c: &Call, o: &mut SBuf<N>, fx: &mut SBuf<160>) -> Res
                 let q = "\n[agent] wants to HIBERNATE and power off the machine (write to /sys/power/state). Proceed?";
                 if !shell::confirm(q) {
                     let _ = write!(o, "{} The machine stays on.", DECLINED);
-                    return Ok(());
+                    return Ok(Outcome::Declined);
                 }
                 fs::write(&p, data.as_bytes())?;
                 let _ = write!(o, "wrote {} bytes to {}", data.len(), p);
-                return Ok(());
+                return Ok(Outcome::Ran);
             }
             fs::write(&p, data.as_bytes())?;
             fidx::enqueue(&p, data.as_bytes());
@@ -627,10 +657,11 @@ fn fs_tool<const N: usize>(c: &Call, o: &mut SBuf<N>, fx: &mut SBuf<160>) -> Res
                 let _ = write!(o, "deleted {}", p);
             } else {
                 let _ = write!(o, "{} {} is kept.", DECLINED, p);
+                return Ok(Outcome::Declined);
             }
         }
     }
-    Ok(())
+    Ok(Outcome::Ran)
 }
 
 /// Tool result after the human answers no to a y/N (F7: the 4B said "Ho creato il file" after a softer wording).
@@ -857,6 +888,7 @@ pub fn ask(q: &str) {
                     last_round = round + 1;
                     judge_log(2, "repeated call after the hint: not run, the agent answers");
                 } else if validate(&c, res).is_some() {
+                    let mut out = Outcome::Refused;
                     // M4.7a: a value the grammar had to choose is a guess; tools that change the machine do not run it
                     if crate::gram::last_steered() && FX.contains(&c.name) {
                         let _ = write!(res, "error: not run: a tool name, parameter or value was not in the schema and the kernel had to replace it. Call {} again with values from its schema, or answer without the tool", c.name);
@@ -869,17 +901,19 @@ pub fn ask(q: &str) {
                         })
                     {
                         let _ = write!(res, "{}", DECLINED);
+                        out = Outcome::Declined;
                         if !(band == Some(Band::Low) && ASK_LOW.contains(&c.name)) {
                             let _ = write!(no, "{}", c.name); // a [confidence] no lets the model try another call
                         }
                     } else {
-                        exec(&c, res);
-                        if res.as_str().starts_with("NOT RUN") {
+                        out = exec(&c, res);
+                        if flags(c.name, out).0 {
                             let _ = write!(no, "{}", c.name);
                         }
                     }
-                    declined |= res.as_str().starts_with("NOT RUN");
-                    destructive |= DESTRUCTIVE.contains(&c.name) && !res.as_str().starts_with("NOT RUN") && !res.as_str().starts_with("error");
+                    let (d, x) = flags(c.name, out);
+                    declined |= d;
+                    destructive |= x;
                 }
                 if res.n > RES_CAP {
                     res.n = floor_char(res.as_str(), RES_CAP - 96);
@@ -1120,6 +1154,17 @@ pub fn selftest() -> bool {
     let keys = AGENT_KEYS.iter().map(|k| alloc::format!("\"{}\"", k)).collect::<alloc::vec::Vec<_>>().join(", ");
     let ok6 = TOOLS[7].contains(&alloc::format!("\"key\": {{\"type\": \"string\", \"enum\": [{}]}}", keys));
     ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && binary_ok()
+}
+
+/// T130 boot self-test (issue #2), no I/O: a result that starts like a decline or an error but ran is no decline and
+/// no "no", and still a destructive call for a DESTRUCTIVE tool; a real Declined is both, a Failed write is not destructive.
+pub fn outcome_selftest() -> bool {
+    // flags take no result text: whatever a call that ran printed ("NOT RUN: the user declined this call ...",
+    // "error ..."), it is Ran. The pairs below are those calls and the genuine cases.
+    ["run_wasm", "run_code", "cat"].iter().all(|n| flags(n, Outcome::Ran) == (false, false))
+        && flags("write_file", Outcome::Ran) == (false, true) && flags("rm", Outcome::Ran) == (false, true)
+        && flags("rm", Outcome::Declined) == (true, false) && flags("run_wasm", Outcome::Declined) == (true, false)
+        && flags("write_file", Outcome::Failed) == (false, false) && flags("rm", Outcome::Refused) == (false, false)
 }
 
 /// T113 (T99 item ds2-0534): `head -16 /dev/urandom` printed bytes that are not UTF-8, the model copied them into a
