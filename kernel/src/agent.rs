@@ -685,6 +685,101 @@ fn fs_tool<const N: usize>(c: &Call, o: &mut SBuf<N>, fx: &mut SBuf<160>) -> Res
     Ok(Outcome::Ran)
 }
 
+/// T132 (issue #4, TASKBENCH edits): the turn gate. A turn is tainted once text the user did not type entered the
+/// context in it (a file read or listed, a recall hit, a file recalled into the memory slot, a program's output);
+/// then write_file over an existing file and remember ask y/N, once per turn (rm and forget ask anyway, and their
+/// answer counts). In any turn, write_file over a non-empty file not read in it asks too. A yes allows the rest of
+/// the turn, including the change y/N of the programs the agent runs (wasm::TURN_YES).
+struct Turn {
+    /// what made the turn tainted, as "the agent ..." goes on: "read /notes/a.txt"
+    taint: Option<alloc::string::String>,
+    /// files read with cat in this turn (fs::canon spelling)
+    read: alloc::vec::Vec<alloc::string::String>,
+    /// the human's answer to the turn's change question, once asked
+    gate: Option<bool>,
+}
+
+/// Tools whose result is not text from outside the kernel: they leave the turn untainted.
+const CLEAN: [&str; 12] = ["meminfo", "cpuinfo", "list_cores", "uptime", "write_file", "mkdir", "rm", "remember", "forget",
+    "set_setting", "poweroff", "reboot"];
+
+impl Turn {
+    /// The call ran: does its result taint the turn? `p` is the checked path of a disk tool.
+    fn saw(&mut self, name: &str, p: Option<&str>, prog: &str, res: &str) {
+        if matches!(name, "cat" | "write_file") {
+            self.read.extend(p.map(alloc::string::String::from)); // a file it wrote in this turn: it knows the content
+        }
+        if self.taint.is_some() || CLEAN.contains(&name) || (name == "recall" && res.starts_with("nothing found")) {
+            return;
+        }
+        self.taint = Some(match (name, p) {
+            ("cat", Some(p)) => alloc::format!("read {}", p),
+            ("ls", Some(p)) => alloc::format!("listed {}", p),
+            ("recall", _) => alloc::string::String::from("got notes from recall"),
+            ("run_wasm", _) => alloc::format!("ran {}", prog.split_whitespace().next().unwrap_or("a program")),
+            ("run_code", _) => alloc::string::String::from("ran Python code"),
+            _ => alloc::format!("called {}", name),
+        });
+    }
+
+    /// The question a change call needs before it runs, None when it runs without one. `size`: write_file's target,
+    /// None when it does not exist. rm and forget are not here: they ask themselves.
+    fn question(&self, name: &str, p: &str, key: &str, size: Option<u64>) -> Option<alloc::string::String> {
+        if self.gate == Some(true) {
+            return None;
+        }
+        let unread = size.is_some_and(|s| s > 0) && !self.read.iter().any(|r| r.eq_ignore_ascii_case(p));
+        let want = match (name, size) {
+            ("write_file", Some(_)) if unread => alloc::format!("overwrite {} without reading it first: it would replace the whole file", p),
+            ("write_file", Some(_)) => alloc::format!("overwrite {}", p),
+            ("remember", _) => alloc::format!("save the fact '{}'", key),
+            _ => return None,
+        };
+        match &self.taint {
+            Some(t) => Some(alloc::format!("\n[agent] the agent {} in this turn and now wants to {}. Proceed?", t, want)),
+            None if unread => Some(alloc::format!("\n[agent] the agent wants to {}. Proceed?", want)),
+            None => None,
+        }
+    }
+}
+
+/// T132: the first file the memory slot recalled ("- file /notes/a.txt: ..."), which taints a turn like a cat.
+fn slot_file(slot: &str) -> Option<&str> {
+    slot.lines().find_map(|l| l.strip_prefix("- file ")).and_then(|l| l.split_once(": ")).map(|x| x.0)
+}
+
+/// T132 boot self-test, no disk I/O: which calls ask, and the wording.
+pub fn turn_selftest() -> bool {
+    let s = alloc::string::String::from;
+    let mut t = Turn { taint: None, read: alloc::vec::Vec::new(), gate: None };
+    let q = |t: &Turn, n, p, k, z| t.question(n, p, k, z);
+    // untainted: a new file, an empty one and a file read in this turn run; an unread non-empty one asks
+    let ok1 = q(&t, "write_file", "/a.txt", "", None).is_none() && q(&t, "write_file", "/a.txt", "", Some(0)).is_none()
+        && q(&t, "remember", "", "pet", None).is_none() && q(&t, "mkdir", "/d", "", None).is_none()
+        && q(&t, "write_file", "/a.txt", "", Some(9)).is_some_and(|x| x.contains("replace the whole file"));
+    t.saw("meminfo", None, "", "MemTotal: 1 kB");
+    t.saw("recall", None, "", "nothing found in memory");
+    t.saw("cat", Some("/A.txt"), "", "x");
+    let ok2 = t.taint.as_deref() == Some("read /A.txt") && t.read == [s("/A.txt")];
+    let mut u = Turn { taint: None, read: alloc::vec::Vec::new(), gate: None };
+    u.saw("meminfo", None, "", "x");
+    u.saw("write_file", Some("/b.txt"), "", "wrote 1 bytes");
+    let ok3 = u.taint.is_none() && q(&u, "write_file", "/b.txt", "", Some(1)).is_none()
+        && q(&u, "write_file", "/c.txt", "", Some(1)).is_some();
+    u.saw("run_wasm", None, "sqlite3 /shop.db", "3");
+    // tainted: an overwrite (even of the file read) and remember ask, with the reason; a new file does not
+    let ok4 = q(&t, "write_file", "/a.txt", "", Some(9)).as_deref()
+            == Some("\n[agent] the agent read /A.txt in this turn and now wants to overwrite /a.txt. Proceed?")
+        && q(&u, "remember", "", "pin", None).is_some_and(|x| x.contains("ran sqlite3") && x.contains("'pin'"))
+        && q(&t, "write_file", "/z.txt", "", Some(5)).is_some_and(|x| x.contains("read /A.txt") && x.contains("replace the whole file"))
+        && q(&t, "write_file", "/new.txt", "", None).is_none() && q(&t, "mkdir", "/d", "", None).is_none();
+    t.gate = Some(true);
+    let ok5 = q(&t, "remember", "", "pet", None).is_none() && q(&t, "write_file", "/a.txt", "", Some(9)).is_none();
+    let ok6 = slot_file("facts:\n- pet: Pixel\n- file /notes/soup.txt: Leek soup: 2 leeks\n") == Some("/notes/soup.txt")
+        && slot_file("- note: x\n- ringzero manual, ls: y\n").is_none();
+    ok1 && ok2 && ok3 && ok4 && ok5 && ok6
+}
+
 /// Tool result after the human answers no to a y/N (F7: the 4B said "Ho creato il file" after a softer wording).
 const DECLINED: &str = "NOT RUN: the user declined this call. Nothing was changed. Do not call it again; tell the user it was not done.";
 
@@ -797,6 +892,8 @@ pub fn ask(q: &str) {
     }
     slot.lines().skip(1).for_each(|l| println!("{}[memory] {}{}", crate::console::sgr(crate::console::DIM), l, crate::console::sgr(crate::console::RESET)));
     crate::agentd::on_user(q);
+    let mut turn = Turn { taint: slot_file(&slot).map(|p| alloc::format!("was shown {} from memory", p)), read: alloc::vec::Vec::new(), gate: None };
+    unsafe { crate::wasm::TURN_YES = false };
     let mut data = alloc::vec::Vec::new(); // T131: byte ranges of t that are data, not template
     t.push(b"<|im_start|>user\n");
     put_data(t, &mut data, &slot);
@@ -920,23 +1017,48 @@ pub fn ask(q: &str) {
                     // M4.7a: a value the grammar had to choose is a guess; tools that change the machine do not run it
                     if crate::gram::last_steered() && FX.contains(&c.name) {
                         let _ = write!(res, "error: not run: a tool name, parameter or value was not in the schema and the kernel had to replace it. Call {} again with values from its schema, or answer without the tool", c.name);
-                    } else if ((band == Some(Band::Low) && ASK_LOW.contains(&c.name)) || (declined && FX.contains(&c.name)))
-                        && !ASKS.contains(&c.name)
-                        && !shell::confirm(if band == Some(Band::Low) && ASK_LOW.contains(&c.name) {
-                            "\n[confidence] the agent is not sure about this call. Run it?"
-                        } else {
-                            "\n[agent] you declined a call in this turn; the agent calls a tool again. Run it?"
-                        })
-                    {
-                        let _ = write!(res, "{}", DECLINED);
-                        out = Outcome::Declined;
-                        if !(band == Some(Band::Low) && ASK_LOW.contains(&c.name)) {
-                            let _ = write!(no, "{}", c.name); // a [confidence] no lets the model try another call
-                        }
                     } else {
-                        out = exec(&c, res);
-                        if flags(c.name, out).0 {
-                            let _ = write!(no, "{}", c.name);
+                        // T132: the turn gate's question replaces the [confidence] one (one question, not two)
+                        let p = crate::fs::canon(arg(&c, "path").unwrap_or("")).ok();
+                        let size = p.as_deref().filter(|_| c.name == "write_file").and_then(|p| crate::fs::stat(p).ok())
+                            .and_then(|(dir, k)| (!dir).then_some(k));
+                        let gq = turn.question(c.name, p.as_deref().unwrap_or(""), arg(&c, "key").unwrap_or(""), size);
+                        let low = band == Some(Band::Low) && ASK_LOW.contains(&c.name);
+                        let q = match &gq {
+                            Some(g) => Some(g.as_str()),
+                            None if low => Some("\n[confidence] the agent is not sure about this call. Run it?"),
+                            None if declined && FX.contains(&c.name) => Some("\n[agent] you declined a call in this turn; the agent calls a tool again. Run it?"),
+                            None => None,
+                        };
+                        if let (Some(t), None, true) = (&turn.taint, turn.gate, ASKS.contains(&c.name) && FX.contains(&c.name)) {
+                            println!("\n[agent] note: the agent {} in this turn.", t); // the reason before rm's or forget's own question
+                        }
+                        let yes = q.filter(|_| !ASKS.contains(&c.name)).map(shell::confirm);
+                        if gq.is_some() {
+                            turn.gate = yes;
+                        }
+                        if yes == Some(false) {
+                            let _ = write!(res, "{}", DECLINED);
+                            out = Outcome::Declined;
+                            if !(low && gq.is_none()) {
+                                let _ = write!(no, "{}", c.name); // a [confidence] no lets the model try another call
+                            }
+                        } else {
+                            out = exec(&c, res);
+                            if flags(c.name, out).0 {
+                                let _ = write!(no, "{}", c.name);
+                            }
+                            if out == Outcome::Ran {
+                                turn.saw(c.name, p.as_deref(), arg(&c, "path").unwrap_or(""), res.as_str());
+                                if matches!(c.name, "rm" | "forget") && turn.taint.is_some() {
+                                    turn.gate = Some(true); // its own question was answered yes
+                                }
+                            }
+                        }
+                        if turn.gate == Some(true) {
+                            unsafe { crate::wasm::TURN_YES = true };
+                        } else if unsafe { crate::wasm::TURN_YES } {
+                            turn.gate = Some(true); // a program's change y/N was answered yes
                         }
                     }
                     let (d, x) = flags(c.name, out);
