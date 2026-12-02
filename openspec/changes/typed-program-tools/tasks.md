@@ -11,10 +11,9 @@
 - [ ] 2.4 tooleval and sealed-test runs with a manifest installed (does an extra tool change the built-in calls?)
 ## 2b. Review (CodeRabbit on PR #1)
 - [x] exact /bin/PROGRAM.wasm and a missing-module error; JSON line and total prompt budget; number form;
-      enum characters, at most 32 values, no duplicates; /undo list from tools::Outcome; INFO example comments
+      enum characters, at most 32 values, no duplicates; /undo list from the outcome; INFO example comments
 - [x] WASI rename refuses /, /var and /var/lib (staged-copy swap of /var/lib/ringzero)
-- [x] program output that starts with "NOT RUN" gets "(program output) " (manifest tools)
-- [ ] ask's decline detection from a structured outcome for every tool: separate issue (pre-existing, all tools)
+- [x] manifest tools return the T130 outcome from tools::exec (issue #2); no output-text check, no "(program output) " prefix
 ## 3. Docs
 - [x] 3.1 agent-tools delta spec, INFO.md programs section
 - [ ] 3.2 MANUAL.md, README.md, ARCHITECTURE.md, site, /help (a command to list the loaded tools)

@@ -644,13 +644,13 @@ fn exec<const N: usize>(c: &Call, o: &mut SBuf<N>) -> Outcome {
         }
         // manifest tools (tools.rs): the program runs in the WASI sandbox with the call's values as its arguments
         // /undo's list gets every call whose program ran (exit 0 or not: it may have changed files before failing),
-        // never a refused or declined one
+        // never a refused, failed or declined one. The outcome comes from tools::exec, not from the program's output.
         name => {
-            if crate::tools::exec(name, &c.args[..c.n], o) == crate::tools::Outcome::Ran
-                && crate::tools::effects(name).is_some_and(|e| e != crate::tools::Effects::None)
-            {
+            let out = crate::tools::exec(name, &c.args[..c.n], o);
+            if out == Outcome::Ran && crate::tools::effects(name).is_some_and(|e| e != crate::tools::Effects::None) {
                 let _ = write!(fx, "{}{}", if fx.n > 0 { ", " } else { "" }, name);
             }
+            return out;
         }
     }
     Outcome::Ran

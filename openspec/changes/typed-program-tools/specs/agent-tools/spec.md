@@ -49,12 +49,16 @@ Source: kernel/src/gram.rs G::step; kernel/src/agent.rs validate
 - **THEN** the call is `loan(amount=450000, rate_percent=5.75, years=25, extra_per_month=300)`
 
 ### Requirement: Manifest tools run in the WASI sandbox
-A call of a manifest tool SHALL run exactly `/bin/PROGRAM.wasm` with the call's values as its arguments in manifest order, with the time budget, output budget and result line of run_wasm. A missing module SHALL return an error to the model and run no other program. Output that starts with "NOT RUN" SHALL get the prefix "(program output) ", so it never reads as the user's no.
-Source: kernel/src/tools.rs exec, argv; kernel/src/wasm.rs tool_argv, report
+A call of a manifest tool SHALL run exactly `/bin/PROGRAM.wasm` with the call's values as its arguments in manifest order, with the time budget, output budget and result line of run_wasm. A missing module SHALL return an error to the model and run no other program. The call's outcome (ran, refused, declined, failed) SHALL be set by the kernel code that decided it, as for the built-in tools: Ran when the program started (any exit code, any output text), Refused for arguments that cannot be passed in order, Failed for a missing module, Declined when the user answers no to an effects=asks tool.
+Source: kernel/src/tools.rs exec, argv; kernel/src/agent.rs Outcome, exec; kernel/src/wasm.rs tool_argv, report
 
 #### Scenario: The program is missing
 - **WHEN** the manifest dice is installed without `/bin/dice.wasm` and the agent calls `dice(sides=6)`
 - **THEN** the result is `error: the tool dice needs /bin/dice.wasm, which is not on the disk`
+
+#### Scenario: A program prints the decline text
+- **WHEN** a manifest tool's program prints `NOT RUN: the user declined this call`
+- **THEN** the result is that text as printed, the outcome is Ran, and the turn goes on without a "no"
 
 #### Scenario: Optional parameter left out
 - **WHEN** the user asks for the monthly payment of a 300,000 loan at 6.5% over 30 years

@@ -19,7 +19,7 @@
 //                                   (at most 32 values, printable ASCII without spaces or '<'); at most 4
 //                                   parameters, in argument order, required ones first
 // A tool's JSON line is at most 2048 bytes and all of them together fit agent::manifest_room().
-use crate::agent::{Spec, Ty};
+use crate::agent::{Outcome, Spec, Ty};
 use crate::klog;
 use crate::log::SBuf;
 use alloc::boxed::Box;
@@ -47,19 +47,6 @@ pub enum Effects {
     None,
     Writes,
     Asks,
-}
-
-/// What a call of exec did: /undo's list and the refusal handling go by this, not by the result text.
-#[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Outcome {
-    /// not a manifest tool
-    NotManifest,
-    /// the arguments or the program were refused: nothing ran
-    Refused,
-    /// the user answered no to an effects=asks tool: nothing ran
-    Declined,
-    /// the program ran (any exit code)
-    Ran,
 }
 
 struct Tool {
@@ -332,9 +319,11 @@ fn argv(t: &Tool, args: &[(&str, &str)]) -> Result<Vec<String>, String> {
 }
 
 /// Run manifest tool `name` with the call's arguments (validated against its spec by agent::validate).
-/// false = `name` is not a manifest tool.
+/// The T130 outcome, set here and never read from the program's output: Refused = the arguments or the name were
+/// refused and nothing ran; Failed = the declared module is missing, nothing ran; Declined = the user answered no to an
+/// effects=asks tool; Ran = the program started (any exit code, any output text).
 pub fn exec<const N: usize>(name: &str, args: &[(&str, &str)], o: &mut SBuf<N>) -> Outcome {
-    let Some(t) = tools().iter().find(|t| t.name == name) else { return Outcome::NotManifest };
+    let Some(t) = tools().iter().find(|t| t.name == name) else { return Outcome::Refused };
     let words = match argv(t, args) {
         Ok(w) => w,
         Err(e) => {
@@ -345,7 +334,7 @@ pub fn exec<const N: usize>(name: &str, args: &[(&str, &str)], o: &mut SBuf<N>) 
     // exactly the declared module: wasm::program would take /bin/NAME (no .wasm) first, or coreutils when it is missing
     if !crate::fs::entry(&words[0]).is_ok_and(|(dir, _, _)| !dir) {
         let _ = write!(o, "error: the tool {} needs {}, which is not on the disk", name, words[0]);
-        return Outcome::Refused;
+        return Outcome::Failed;
     }
     if t.effects == Effects::Asks {
         let q = format!("\n[agent] wants to run the tool {} ({}). Proceed?", name, words[1..].join(" "));
@@ -355,13 +344,6 @@ pub fn exec<const N: usize>(name: &str, args: &[(&str, &str)], o: &mut SBuf<N>) 
         }
     }
     crate::wasm::tool_argv(&words, o);
-    // agent::ask reads a result that starts with "NOT RUN" as the user's no: the program's own text must not
-    if o.as_str().starts_with("NOT RUN") {
-        let s = String::from(o.as_str());
-        o.clear();
-        o.push(b"(program output) ");
-        o.push(s.as_bytes());
-    }
     Outcome::Ran
 }
 
