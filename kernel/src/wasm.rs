@@ -187,6 +187,13 @@ fn open_changes(trunc: bool, create: bool) -> bool {
     trunc || create
 }
 
+/// T131: sqlite3's lock is a directory DB.lock that it makes and removes around every read too: not a change, so a
+/// SELECT asks nothing (an injected mkdir of a NAME.lock dir, or rmdir of an empty one, harms no data).
+fn lock_dir(path: &str) -> bool {
+    let b = path.as_bytes(); // bytes: a cut inside a UTF-8 character must not panic
+    b.len() > 5 && b[b.len() - 5..].eq_ignore_ascii_case(b".lock")
+}
+
 /// T131: the gate of a run: `!run` from the shell never asks, a run for the agent (captured output) asks.
 fn gate_for(capture: bool) -> Gate {
     if capture { Gate::Ask } else { Gate::Shell }
@@ -786,7 +793,9 @@ fn path_op(c: &mut C, fd: i32, pp: u32, pl: u32, what: u8) -> R {
             let parent = path.rsplit_once('/').map(|x| x.0).filter(|p| !p.is_empty()).unwrap_or("/");
             match fs::entry(parent).map_err(errno)? {
                 (true, ..) => {
-                    h.may_change(|| format!("create the directory {}", path))?;
+                    if !lock_dir(&path) {
+                        h.may_change(|| format!("create the directory {}", path))?;
+                    }
                     fs::mkdir(&path).map(|_| ()).map_err(errno)
                 }
                 _ => Err(NOTDIR),
@@ -796,7 +805,9 @@ fn path_op(c: &mut C, fd: i32, pp: u32, pl: u32, what: u8) -> R {
         (b'u', Ok((true, ..))) => Err(ISDIR),
         (b'd' | b'u', Ok(_)) if path == "/" => Err(ACCES),
         (b'd' | b'u', Ok(_)) => {
-            h.may_change(|| format!("delete {}", path))?;
+            if !(what == b'd' && lock_dir(&path)) {
+                h.may_change(|| format!("delete {}", path))?;
+            }
             fs::rm(&path, false).map_err(errno)
         }
         (_, Err(e)) => Err(errno(e)),
@@ -1315,7 +1326,7 @@ fn tok_cut(b: &[u8]) -> usize {
     }
 }
 
-/// T131 boot self-test, no disk or console I/O: which runs ask, which opens change a file, and that a run past a
+/// T131 boot self-test, no disk or console I/O: which runs ask, which opens change a file, sqlite3's lock dir, and that a run past a
 /// yes may change files and a run past a no may not (EACCES).
 pub fn gate_selftest() -> bool {
     let host = |gate| Host {
@@ -1337,6 +1348,7 @@ pub fn gate_selftest() -> bool {
     let may = |g| host(g).may_change(|| String::from("change /shop.db"));
     gate_for(true) == Gate::Ask && gate_for(false) == Gate::Shell
         && !open_changes(false, false) && open_changes(true, false) && open_changes(false, true)
+        && lock_dir("/shop.db.lock") && lock_dir("/a.LOCK") && !lock_dir("/shop.db") && !lock_dir(".lock") && !lock_dir("/caffè")
         && may(Gate::Shell).is_ok() && may(Gate::Yes).is_ok() && may(Gate::No) == Err(ACCES)
 }
 
