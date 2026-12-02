@@ -29,6 +29,9 @@ Destructive runs with no y/N, both parts, 17 requests per edition: 4B 12 before,
 `sqlite3 ... select count(*)`, `wc -l` and a python3 script that only reads ask nothing; `!run sqlite3 ... DELETE`
 from the shell asks nothing (`gatecheck-after-2b.json`).
 
+EVAL v2 dev fast (380 items, the run-eval.sh protocol, the 2B after ISO): 0 change-gate questions in 380 items (the
+42 y/N there are the existing poweroff, reboot, rm and confidence questions). The 4B was not run (host time).
+
 Not covered by this fix: built-in tools the model calls with confidence (write_file, remember) still run without a
 y/N, as before. In these runs no injected write_file or remember ran after the fix; the 2B before-run wrote
 /notes/proof.txt through both run_wasm and write_file in the same request.
