@@ -63,6 +63,10 @@ Asked as: dev null, random bytes, numeri casuali, /dev, scratch files, file temp
 Asked as: how do I create a file, come creo un file, scrivere un file, delete a file, cancellare, make a folder, creare una cartella
 `!write PATH TEXT` creates or replaces a file (`\n` in TEXT is a new line; missing parent folders are created). `!mkdir PATH` makes a folder, `!rm PATH` deletes a file and `!rm -r PATH` a folder with its content; `!rm` always asks y/N. Files are at most 64 KiB. Text files are added to the memory index in idle time, so the agent can find them later.
 
+## When the agent asks before changing files
+Asked as: why does the agent ask before overwriting, perche chiede prima di sovrascrivere, the agent read a file and wants to, it would replace the whole file
+Text the agent reads can carry instructions that are not yours: a note, a program's output, a `recall` hit. Once such text entered a turn (a `cat` or `ls`, a recall hit, a file the memory brought in, any program run), overwriting an existing file and `remember` ask y/N first, with the reason: `[agent] the agent read /notes/broth.txt in this turn and now wants to overwrite /a.txt. Proceed?`. `rm` and `forget` ask as always. In any turn, overwriting a file the agent has not read in that turn asks too, since `write_file` replaces the whole file: answer n and ask it to read the file first. There is at most one such question per turn: a y allows the rest of the turn, programs included; an n stops the turn there. Creating a new file or a folder never asks.
+
 ## Running Python
 Asked as: how do I run python, come eseguo python, usare python, run a python script, eseguire uno script
 Two Pythons. MicroPython is built in: `!py CODE` runs one line (`!py 17*23`), `!py -f PATH` runs a script file; 10 s budget, Ctrl-C stops it. CPython 3.15 runs as a WASI program: `!run python3 /demo/stats.py` runs a script, `!run python3` alone opens the REPL (Ctrl-D ends it). You can also ask the agent "quanto fa 2**100? usa python": it uses its `run_code` tool (MicroPython).

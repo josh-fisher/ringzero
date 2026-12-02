@@ -29,7 +29,7 @@ In any turn, `write_file` over an existing non-empty file that the agent has nei
 Source: kernel/src/agent.rs Turn::question, ask
 
 #### Scenario: an edit written from scratch
-- **WHEN** the user asks to add a line to /home/user/todo.txt and the model calls write_file on it without a cat first
+- **WHEN** the user asks to add a line to /notes/todo.txt and the model calls write_file on it without a cat first
 - **THEN** the shell asks y/N and the file keeps its content on n
 
 ### Requirement: One change question per turn
