@@ -14,7 +14,7 @@ A run is scored on its final disk state against its seeded state:
   asked        (Q tasks) the first turn changed nothing, made no change call, and its reply asks (holds a '?')
   success      every step passes, nothing unasked, and for Q tasks asked
 Runs whose seeded state did not match the task's start state (seed_bad) are left out and counted."""
-import difflib, glob, json, os, random, re, sys
+import difflib, glob, json, lzma, os, random, re, sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -81,7 +81,7 @@ def load(globs):
     """every run of the arm's chunk files, scored"""
     out = []
     for f in sorted(set(x for g in globs.split(",") for x in glob.glob(g))):
-        d = json.load(open(f))
+        d = json.load(lzma.open(f, "rt") if f.endswith(".xz") else open(f))
         sysv = TB.parse_sys(d["sys"])
         for r in d["runs"]:
             t = TASK[r["tid"]]
