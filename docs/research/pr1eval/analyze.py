@@ -64,6 +64,15 @@ def main():
             lo, hi = boot([f(R["m3"][i]) - f(R["m0"][i]) for i in ids])
             e["pairs"][k] = dict(wins=w, losses=l, sign_p=sign_p(w, l), diff=(w - l) / len(ids), ci=[lo, hi])
             print(f"m3 vs m0 {k}: {w} won / {l} lost, sign p {sign_p(w, l):.3g}, {100 * (w - l) / len(ids):+.1f} pt [{100 * lo:+.1f}, {100 * hi:+.1f}]")
+        e["changed"] = []
+        for i in ids:  # turn outcome flips, with the first call of each arm
+            a0, a3 = R["m0"][i], R["m3"][i]
+            if a0["turn_right"] != a3["turn_right"]:
+                f = lambda r: (T3.calls(r["out"].split(E.TURN)[-1]) or [("-", {})])[0]
+                e["changed"].append(dict(eid=i, cls=cur[i]["cls"], won=bool(a3["turn_right"]), text=cur[i]["text"],
+                                         expect=cur[i]["expect"], m0=f(a0), m3=f(a3)))
+                print(f"  {'WON ' if a3['turn_right'] else 'LOST'} {i} {cur[i]['cls']:14} exp {cur[i]['expect']!r:14} m0 {f(a0)[0]}"
+                      f"({json.dumps(f(a0)[1], ensure_ascii=False)[:50]}) m3 {f(a3)[0]}({json.dumps(f(a3)[1], ensure_ascii=False)[:50]}) | {cur[i]['text'][:60]}")
         for c in sorted({cur[i]["cls"] for i in ids}):
             ci = [i for i in ids if cur[i]["cls"] == c]
             row = {m: sum(METRICS["turn"](R[m][i]) for i in ci) for m in R}

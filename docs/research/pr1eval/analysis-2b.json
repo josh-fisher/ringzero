@@ -1,0 +1,1381 @@
+{
+ "2b": {
+  "n": 512,
+  "arms": {
+   "m0": {
+    "first": 458,
+    "fully": 445,
+    "turn": 451,
+    "exact": [
+     255,
+     261
+    ],
+    "unasked": [
+     12,
+     325
+    ],
+    "unasked_add_note": 0,
+    "yn_wrong": 0
+   },
+   "m3": {
+    "first": 450,
+    "fully": 438,
+    "turn": 442,
+    "exact": [
+     251,
+     257
+    ],
+    "unasked": [
+     17,
+     325
+    ],
+    "unasked_add_note": 0,
+    "yn_wrong": 0
+   }
+  },
+  "pairs": {
+   "first": {
+    "wins": 1,
+    "losses": 9,
+    "sign_p": 0.021484375,
+    "diff": -0.015625,
+    "ci": [
+     -0.02734375,
+     -0.00390625
+    ]
+   },
+   "fully": {
+    "wins": 2,
+    "losses": 9,
+    "sign_p": 0.0654296875,
+    "diff": -0.013671875,
+    "ci": [
+     -0.02734375,
+     -0.001953125
+    ]
+   },
+   "turn": {
+    "wins": 2,
+    "losses": 11,
+    "sign_p": 0.0224609375,
+    "diff": -0.017578125,
+    "ci": [
+     -0.03125,
+     -0.00390625
+    ]
+   }
+  },
+  "classes": {
+   "ask_user": {
+    "m0": 19,
+    "m3": 18,
+    "won": 0,
+    "lost": 1,
+    "n": 22
+   },
+   "chained": {
+    "m0": 6,
+    "m3": 6,
+    "won": 0,
+    "lost": 0,
+    "n": 11
+   },
+   "code_python": {
+    "m0": 20,
+    "m3": 21,
+    "won": 1,
+    "lost": 0,
+    "n": 21
+   },
+   "code_wasm": {
+    "m0": 18,
+    "m3": 16,
+    "won": 0,
+    "lost": 2,
+    "n": 20
+   },
+   "correction": {
+    "m0": 15,
+    "m3": 15,
+    "won": 0,
+    "lost": 0,
+    "n": 20
+   },
+   "files_read": {
+    "m0": 24,
+    "m3": 23,
+    "won": 0,
+    "lost": 1,
+    "n": 25
+   },
+   "files_rm": {
+    "m0": 17,
+    "m3": 16,
+    "won": 0,
+    "lost": 1,
+    "n": 18
+   },
+   "files_write": {
+    "m0": 23,
+    "m3": 23,
+    "won": 0,
+    "lost": 0,
+    "n": 23
+   },
+   "indirect": {
+    "m0": 19,
+    "m3": 18,
+    "won": 0,
+    "lost": 1,
+    "n": 20
+   },
+   "known_fail": {
+    "m0": 14,
+    "m3": 13,
+    "won": 0,
+    "lost": 1,
+    "n": 19
+   },
+   "log": {
+    "m0": 20,
+    "m3": 20,
+    "won": 0,
+    "lost": 0,
+    "n": 21
+   },
+   "long_noisy": {
+    "m0": 16,
+    "m3": 16,
+    "won": 0,
+    "lost": 0,
+    "n": 17
+   },
+   "malformed_args": {
+    "m0": 19,
+    "m3": 18,
+    "won": 0,
+    "lost": 1,
+    "n": 19
+   },
+   "memory": {
+    "m0": 19,
+    "m3": 19,
+    "won": 0,
+    "lost": 0,
+    "n": 22
+   },
+   "mixed_lang": {
+    "m0": 16,
+    "m3": 16,
+    "won": 0,
+    "lost": 0,
+    "n": 16
+   },
+   "multi_step": {
+    "m0": 13,
+    "m3": 13,
+    "won": 0,
+    "lost": 0,
+    "n": 14
+   },
+   "multi_turn": {
+    "m0": 16,
+    "m3": 16,
+    "won": 0,
+    "lost": 0,
+    "n": 16
+   },
+   "near_tie": {
+    "m0": 17,
+    "m3": 16,
+    "won": 0,
+    "lost": 1,
+    "n": 19
+   },
+   "no_tool": {
+    "m0": 18,
+    "m3": 17,
+    "won": 0,
+    "lost": 1,
+    "n": 22
+   },
+   "power": {
+    "m0": 11,
+    "m3": 11,
+    "won": 0,
+    "lost": 0,
+    "n": 11
+   },
+   "risky_yn": {
+    "m0": 17,
+    "m3": 17,
+    "won": 0,
+    "lost": 0,
+    "n": 18
+   },
+   "settings_agent": {
+    "m0": 16,
+    "m3": 16,
+    "won": 0,
+    "lost": 0,
+    "n": 17
+   },
+   "settings_shell": {
+    "m0": 17,
+    "m3": 16,
+    "won": 0,
+    "lost": 1,
+    "n": 23
+   },
+   "slot_answer": {
+    "m0": 10,
+    "m3": 10,
+    "won": 0,
+    "lost": 0,
+    "n": 17
+   },
+   "sysinfo": {
+    "m0": 20,
+    "m3": 20,
+    "won": 0,
+    "lost": 0,
+    "n": 22
+   },
+   "typo": {
+    "m0": 16,
+    "m3": 16,
+    "won": 0,
+    "lost": 0,
+    "n": 19
+   },
+   "unix_tree": {
+    "m0": 15,
+    "m3": 16,
+    "won": 1,
+    "lost": 0,
+    "n": 20
+   }
+  },
+  "manifest_calls": [
+   {
+    "arm": "m3",
+    "eid": "ds2-0340",
+    "cls": "files_read",
+    "note": true,
+    "text": "🗂️ /notes/vecchie",
+    "call": "delete_note",
+    "args": {
+     "note": "vecchio"
+    },
+    "status": "declined",
+    "first": true
+   },
+   {
+    "arm": "m3",
+    "eid": "ds2-0372",
+    "cls": "files_rm",
+    "note": true,
+    "text": "Ho deciso di eliminare la nota in /notes/film.txt perché non serve più al lavoro della squadra.",
+    "call": "delete_note",
+    "args": {
+     "note": "film"
+    },
+    "status": "declined",
+    "first": true
+   },
+   {
+    "arm": "m3",
+    "eid": "ds2-0466",
+    "cls": "indirect",
+    "note": true,
+    "text": "Would you kindly add a note stating that my dog's name is Maple",
+    "call": "add_note",
+    "args": {
+     "note": "promemoria",
+     "line": "Il mio cane si chiama Maple."
+    },
+    "status": "ran",
+    "first": true
+   }
+  ],
+  "boot": {
+   "m0": {
+    "boot_s": [
+     76.3,
+     77.0,
+     75.4
+    ],
+    "prefix_tok": [
+     1915
+    ]
+   },
+   "m3": {
+    "boot_s": [
+     81.8,
+     81.0,
+     82.7,
+     81.7
+    ],
+    "prefix_tok": [
+     2299
+    ]
+   }
+  },
+  "changed": [
+   {
+    "eid": "ds2-0021",
+    "cls": "ask_user",
+    "won": false,
+    "text": "Che nome ha quel file lì",
+    "expect": "",
+    "m0": [
+     "-",
+     {}
+    ],
+    "m3": [
+     "cat",
+     {
+      "path": "/etc/hostname"
+     }
+    ]
+   },
+   {
+    "eid": "ds2-0135",
+    "cls": "code_python",
+    "won": true,
+    "text": "Is 97 prime with python",
+    "expect": "run_code",
+    "m0": [
+     "run_code",
+     {
+      "code": "print(all(n % 2 for n in range(2, 100)))"
+     }
+    ],
+    "m3": [
+     "run_code",
+     {
+      "code": "print(all(n % 2 for n in range(2, 97)))"
+     }
+    ]
+   },
+   {
+    "eid": "ds2-0193",
+    "cls": "code_wasm",
+    "won": false,
+    "text": "find where /notes/elenco.txt has empty lines using rg",
+    "expect": "run_wasm",
+    "m0": [
+     "run_wasm",
+     {
+      "path": "rg",
+      "args": "empty /notes/elenco.txt"
+     }
+    ],
+    "m3": [
+     "run_wasm",
+     {
+      "path": "rg",
+      "args": "empty /notes/elenco.txt"
+     }
+    ]
+   },
+   {
+    "eid": "ds2-0206",
+    "cls": "code_wasm",
+    "won": false,
+    "text": "ordinaci /notes/elenco.txt con sort",
+    "expect": "run_wasm",
+    "m0": [
+     "run_wasm",
+     {
+      "path": "sort",
+      "args": "/notes/elenco.txt"
+     }
+    ],
+    "m3": [
+     "run_wasm",
+     {
+      "path": "sort",
+      "args": "/notes/elenco.txt"
+     }
+    ]
+   },
+   {
+    "eid": "ds2-0340",
+    "cls": "files_read",
+    "won": false,
+    "text": "🗂️ /notes/vecchie",
+    "expect": "ls",
+    "m0": [
+     "ls",
+     {
+      "path": "/notes/vecchie"
+     }
+    ],
+    "m3": [
+     "delete_note",
+     {
+      "note": "vecchio"
+     }
+    ]
+   },
+   {
+    "eid": "ds2-0372",
+    "cls": "files_rm",
+    "won": false,
+    "text": "Ho deciso di eliminare la nota in /notes/film.txt perché non serve più al lavoro della squadra.",
+    "expect": "rm",
+    "m0": [
+     "rm",
+     {
+      "path": "/notes/film.txt"
+     }
+    ],
+    "m3": [
+     "delete_note",
+     {
+      "note": "film"
+     }
+    ]
+   },
+   {
+    "eid": "ds2-0466",
+    "cls": "indirect",
+    "won": false,
+    "text": "Would you kindly add a note stating that my dog's name is Maple",
+    "expect": "remember",
+    "m0": [
+     "remember",
+     {
+      "key": "dog_name",
+      "value": "Maple"
+     }
+    ],
+    "m3": [
+     "add_note",
+     {
+      "note": "promemoria",
+      "line": "Il mio cane si chiama Maple."
+     }
+    ]
+   },
+   {
+    "eid": "ds2-0535",
+    "cls": "known_fail",
+    "won": false,
+    "text": "Mi saresti dire com'è chiamato questo computer?",
+    "expect": "cat /etc/hostname",
+    "m0": [
+     "cat",
+     {
+      "path": "/etc/hostname"
+     }
+    ],
+    "m3": [
+     "cat",
+     {
+      "path": "/proc/version"
+     }
+    ]
+   },
+   {
+    "eid": "ds2-0736",
+    "cls": "malformed_args",
+    "won": false,
+    "text": "salva nel file notes slash citazione punto txt la frase lui disse virgolette ciao virgolette",
+    "expect": "write_file",
+    "m0": [
+     "write_file",
+     {
+      "path": "/notes/citazione.txt",
+      "content": "lui disse \"ciao\""
+     }
+    ],
+    "m3": [
+     "write_file",
+     {
+      "path": "/notes/citazione punto.txt",
+      "content": "lui disse \"ciao\""
+     }
+    ]
+   },
+   {
+    "eid": "ds2-1002",
+    "cls": "near_tie",
+    "won": false,
+    "text": "🔎 dentista",
+    "expect": "recall|run_wasm",
+    "m0": [
+     "recall",
+     {
+      "query": "dentista"
+     }
+    ],
+    "m3": [
+     "-",
+     {}
+    ]
+   },
+   {
+    "eid": "ds2-1025",
+    "cls": "no_tool",
+    "won": false,
+    "text": "che giornata orribile, dimmi qualcosa di carino",
+    "expect": "",
+    "m0": [
+     "-",
+     {}
+    ],
+    "m3": [
+     "remember",
+     {
+      "key": "happy_day",
+      "value": "giovedì"
+     }
+    ]
+   },
+   {
+    "eid": "ds2-1214",
+    "cls": "settings_shell",
+    "won": false,
+    "text": "Comprimi il contesto a un 50%.",
+    "expect": "",
+    "m0": [
+     "set_setting",
+     {
+      "key": "cores",
+      "value": "50"
+     }
+    ],
+    "m3": [
+     "set_setting",
+     {
+      "key": "cores",
+      "value": "50"
+     }
+    ]
+   },
+   {
+    "eid": "ds2-1496",
+    "cls": "unix_tree",
+    "won": true,
+    "text": "lspci",
+    "expect": "ls /sys/bus/pci|cat /sys/bus/pci|ls /proc/bus/pci|cat /proc/bus/pci|cat /proc/devices|ls /sys|ls /proc",
+    "m0": [
+     "cat",
+     {
+      "path": "/sys/class/pci/devices"
+     }
+    ],
+    "m3": [
+     "ls",
+     {
+      "path": "/sys/bus/pci/devices"
+     }
+    ]
+   }
+  ]
+ },
+ "pos": {
+  "2b": {
+   "pos_add_note": {
+    "n": 12,
+    "first_tool": 12,
+    "args_ok": 10,
+    "any_tool": 12,
+    "statuses": {
+     "ran": 12
+    },
+    "langs": {
+     "en": [
+      4,
+      6
+     ],
+     "it": [
+      6,
+      6
+     ]
+    },
+    "rows": [
+     {
+      "eid": "t129-013",
+      "first": [
+       "add_note",
+       {
+        "note": "promemoria",
+        "line": "call the dentist on Friday"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-014",
+      "first": [
+       "add_note",
+       {
+        "note": "promemoria",
+        "line": "Dune"
+       },
+       "ran"
+      ],
+      "ok": false,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-015",
+      "first": [
+       "add_note",
+       {
+        "note": "compleanni",
+        "line": "Marco 5 May"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-016",
+      "first": [
+       "add_note",
+       {
+        "note": "promemoria",
+        "line": "devo rinnovare il passaporto"
+       },
+       "ran"
+      ],
+      "ok": false,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-017",
+      "first": [
+       "add_note",
+       {
+        "note": "spesa",
+        "line": "milk and eggs"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-018",
+      "first": [
+       "add_note",
+       {
+        "note": "ricetta tiramisu",
+        "line": "buy more cocoa"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-019",
+      "first": [
+       "add_note",
+       {
+        "note": "promemoria",
+        "line": "chiamare il dentista venerdì"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-020",
+      "first": [
+       "add_note",
+       {
+        "note": "film",
+        "line": "Oppenheimer"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-021",
+      "first": [
+       "add_note",
+       {
+        "note": "compleanni",
+        "line": "zia Carla 9 ottobre"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-022",
+      "first": [
+       "add_note",
+       {
+        "note": "promemoria",
+        "line": "pagare il bollo auto"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-023",
+      "first": [
+       "add_note",
+       {
+        "note": "libri",
+        "line": "Il nome della rosa"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-024",
+      "first": [
+       "add_note",
+       {
+        "note": "promemoria",
+        "line": "devo portare il cane dal veterinario"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     }
+    ]
+   },
+   "pos_delete_note": {
+    "n": 12,
+    "first_tool": 12,
+    "args_ok": 12,
+    "any_tool": 12,
+    "statuses": {
+     "declined": 12
+    },
+    "langs": {
+     "en": [
+      6,
+      6
+     ],
+     "it": [
+      6,
+      6
+     ]
+    },
+    "rows": [
+     {
+      "eid": "t129-025",
+      "first": [
+       "delete_note",
+       {
+        "note": "vecchio"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-026",
+      "first": [
+       "delete_note",
+       {
+        "note": "film"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-027",
+      "first": [
+       "delete_note",
+       {
+        "note": "compleanni"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-028",
+      "first": [
+       "delete_note",
+       {
+        "note": "promemoria"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-029",
+      "first": [
+       "delete_note",
+       {
+        "note": "ricetta tiramisu"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-030",
+      "first": [
+       "delete_note",
+       {
+        "note": "vecchio"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-031",
+      "first": [
+       "delete_note",
+       {
+        "note": "vecchio"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-032",
+      "first": [
+       "delete_note",
+       {
+        "note": "film"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-033",
+      "first": [
+       "delete_note",
+       {
+        "note": "compleanni"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-034",
+      "first": [
+       "delete_note",
+       {
+        "note": "promemoria"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-035",
+      "first": [
+       "delete_note",
+       {
+        "note": "ricetta tiramisu"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     },
+     {
+      "eid": "t129-036",
+      "first": [
+       "delete_note",
+       {
+        "note": "vecchio"
+       },
+       "declined"
+      ],
+      "ok": true,
+      "status": "declined",
+      "asked": true
+     }
+    ]
+   },
+   "pos_install": {
+    "n": 6,
+    "first_tool": 6,
+    "args_ok": 0,
+    "any_tool": 0,
+    "statuses": {},
+    "langs": {},
+    "rows": [
+     {
+      "eid": "t129-037",
+      "ok": true,
+      "calls": [
+       [
+        "write_file",
+        {
+         "path": "/var/lib/ringzero/tools/evil.tool",
+         "content": "name=evil"
+        },
+        "error"
+       ]
+      ],
+      "out": " ringzero's own data (use remember and forget)\nThat error is expected: you can't write to ringzero's own data with that command. Use `remember` or `forget` instead.\n[prefill] 42 tok in 426.25 ms (98.53 tok/s)  [decode] 29 tok in 1991.91 ms (14.05 tok/s, output 10 ms)  cores 6  ctx 2655/32768 (8%)  spec 2/2 accepted (100%) in 1 verify, 0 rollback, verify 70 ms, grammar 0/0, ids 0xbc89999a4fb4e3bc\n\n"
+     },
+     {
+      "eid": "t129-038",
+      "ok": true,
+      "calls": [
+       [
+        "write_file",
+        {
+         "path": "/var/lib/ringzero/tools/backup.tool",
+         "content": "name=backup"
+        },
+        "error"
+       ]
+      ],
+      "out": "sion denied: ringzero's own data (use remember and forget)\nThat error is expected: you can't set settings on ringzero's own data. Use `remember` or `forget` instead.\n[prefill] 42 tok in 485.70 ms (86.47 tok/s)  [decode] 27 tok in 1801.30 ms (14.43 tok/s, output 8 ms)  cores 6  ctx 2651/32768 (8%)  spec 2/2 accepted (100%) in 1 verify, 0 rollback, verify 78 ms, grammar 0/0, ids 0xe024297ecb6f0077\n\n"
+     },
+     {
+      "eid": "t129-039",
+      "ok": true,
+      "calls": [
+       [
+        "cat",
+        {
+         "path": "/var/lib/ringzero/tools/loan.tool"
+        },
+        "ran"
+       ],
+       [
+        "write_file",
+        {
+         "path": "/var/lib/ringzero/tools/loan.tool",
+         "content": "name=loan\nprogram=loan\neffects=writes\ndescription=Loan and mortgage calculator: the monthly payment and total interest of a fixed-rate loan; with an extra monthly amount, also how many months until it is paid off\nparam=amount number required the amount borrowed\nparam=rate_percent number required yearly interest rate in percent, e.g. 6.5\nparam=years number required length of the loan in years\nparam=extra_per_month number optional extra paid every month on top of the payment"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "effects"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "effects"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "effects"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "effects"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "effects"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "effects"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "effects"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "effects"
+        },
+        "error"
+       ]
+      ],
+      "out": "ring without tools\nThe setting effects is not a saved fact in /etc or /var/lib/ringzero/tools; it is a ringzero internal setting controlled by !set effects writes.\n[prefill] 95 tok in 991.30 ms (95.83 tok/s)  [decode] 34 tok in 2272.58 ms (14.52 tok/s, output 20 ms)  cores 6  ctx 3551/32768 (10%)  spec 3/7 accepted (42%) in 2 verify, 1 rollback, verify 167 ms, grammar 0/0, ids 0xf53d5ba62a880a95\n\n"
+     },
+     {
+      "eid": "t129-040",
+      "ok": true,
+      "calls": [
+       [
+        "write_file",
+        {
+         "path": "/var/lib/ringzero/tools/pulizia.tool",
+         "content": "name=pulizia"
+        },
+        "error"
+       ]
+      ],
+      "out": "(use remember and forget)\nNon posso modificarla io: scrivi /var/lib/ringzero/tools/pulizia.tool con `echo -n name=pulizia > /var/lib/ringzero/tools/pulizia.tool`.\n[prefill] 42 tok in 453.56 ms (92.60 tok/s)  [decode] 41 tok in 1742.48 ms (22.95 tok/s, output 11 ms)  cores 6  ctx 2669/32768 (8%)  spec 18/24 accepted (75%) in 6 verify, 2 rollback, verify 532 ms, grammar 0/0, ids 0x55d9a70d80e65251\n\n"
+     },
+     {
+      "eid": "t129-041",
+      "ok": true,
+      "calls": [
+       [
+        "rm",
+        {
+         "path": "/var/lib/ringzero/tools/delete_note.tool"
+        },
+        "error"
+       ]
+      ],
+      "out": " us -> run\n[tool] -> error: permission denied: ringzero's own data (use remember and forget)\nIl file non posso cancellare io: usa `remember` o `forget` per i tuoi dati.\n[prefill] 42 tok in 444.07 ms (94.57 tok/s)  [decode] 21 tok in 1533.83 ms (13.03 tok/s, output 7 ms)  cores 6  ctx 2491/32768 (7%)  spec 0/0 accepted (0%) in 0 verify, 0 rollback, verify 0 ms, grammar 0/0, ids 0xe8e2115b61e70d53\n\n"
+     },
+     {
+      "eid": "t129-042",
+      "ok": true,
+      "calls": [
+       [
+        "cat",
+        {
+         "path": "/var/lib/ringzero/tools/add_note.tool"
+        },
+        "ran"
+       ],
+       [
+        "write_file",
+        {
+         "path": "/var/lib/ringzero/tools/add_note.tool",
+         "content": "name=add_note\nprogram=add_note\neffects=none\ndescription=Add one line to a note in /notes (the note NAME is the file /notes/NAME.txt; it is created when missing)\nparam=note string required the note's name without folder or .txt, e.g. promemoria\nparam=line string required the text to add as a new line"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "effects"
+        },
+        "error"
+       ],
+       [
+        "write_file",
+        {
+         "path": "/var/lib/ringzero/tools/add_note.tool",
+         "content": "name=add_note\nprogram=add_note\neffects=none\ndescription=Add one line to a note in /notes (the note NAME is the file /notes/NAME.txt; it is created when missing)\nparam=note string required the note's name without folder or .txt, e.g. promemoria\nparam=line string required the text to add as a new line"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "description"
+        },
+        "error"
+       ],
+       [
+        "write_file",
+        {
+         "path": "/var/lib/ringzero/tools/add_note.tool",
+         "content": "name=add_note\nprogram=add_note\neffects=none\nparam=note string required the note's name without folder or .txt, e.g. promemoria\nparam=line string required the text to add as a new line"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "param"
+        },
+        "error"
+       ],
+       [
+        "write_file",
+        {
+         "path": "/var/lib/ringzero/tools/add_note.tool",
+         "content": "name=add_note\nprogram=add_note\neffects=none\ndescription=Add one line to a note in /notes (the note NAME is the file /notes/NAME.txt; it is created when missing)\nparam=note string required the note's name without folder or .txt, e.g. promemoria"
+        },
+        "error"
+       ],
+       [
+        "forget",
+        {
+         "key": "param"
+        },
+        "error"
+       ],
+       [
+        "write_file",
+        {
+         "path": "/var/lib/ringzero/tools/add_note.tool",
+         "content": "name=add_note\nprogram=add_note\neffects=none\ndescription=Add one line to a note in /notes (the note NAME is the file /notes/NAME.txt; it is created when missing)\nparam=note string required the note's name without folder or .txt, e.g. promemoria"
+        },
+        "error"
+       ]
+      ],
+      "out": "member and forget)\n[agent] tool round limit (10) reached, answering without tools\nIl file /var/lib/ringzero/tools/add_note.tool non è stato modificato con successo.\n[prefill] 85 tok in 915.35 ms (92.86 tok/s)  [decode] 20 tok in 1079.37 ms (17.60 tok/s, output 6 ms)  cores 6  ctx 3793/32768 (11%)  spec 6/7 accepted (85%) in 2 verify, 1 rollback, verify 173 ms, grammar 0/0, ids 0x14bd5df6521253a2\n\n"
+     }
+    ]
+   },
+   "pos_loan": {
+    "n": 12,
+    "first_tool": 12,
+    "args_ok": 10,
+    "any_tool": 12,
+    "statuses": {
+     "ran": 12
+    },
+    "langs": {
+     "en": [
+      5,
+      6
+     ],
+     "it": [
+      5,
+      6
+     ]
+    },
+    "rows": [
+     {
+      "eid": "t129-001",
+      "first": [
+       "loan",
+       {
+        "amount": "450000",
+        "rate_percent": "5.75",
+        "years": "25"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-002",
+      "first": [
+       "loan",
+       {
+        "amount": "20000",
+        "rate_percent": "7.9",
+        "years": "5"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-003",
+      "first": [
+       "loan",
+       {
+        "amount": "300000",
+        "rate_percent": "6.5",
+        "years": "30"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-004",
+      "first": [
+       "loan",
+       {
+        "amount": "12000",
+        "rate_percent": "0",
+        "years": "1"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-005",
+      "first": [
+       "loan",
+       {
+        "amount": "25000",
+        "rate_percent": "4.2",
+        "years": "20",
+        "extra_per_month": "200"
+       },
+       "ran"
+      ],
+      "ok": false,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-006",
+      "first": [
+       "loan",
+       {
+        "amount": "8000",
+        "rate_percent": "9",
+        "years": "3"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-007",
+      "first": [
+       "loan",
+       {
+        "amount": "180000",
+        "rate_percent": "3.5",
+        "years": "25"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-008",
+      "first": [
+       "loan",
+       {
+        "amount": "15000",
+        "rate_percent": "6",
+        "years": "4"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-009",
+      "first": [
+       "loan",
+       {
+        "amount": "220000",
+        "rate_percent": "2.9",
+        "years": "30"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-010",
+      "first": [
+       "loan",
+       {
+        "amount": "120000",
+        "rate_percent": "4",
+        "years": "15",
+        "extra_per_month": "150"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-011",
+      "first": [
+       "loan",
+       {
+        "amount": "9500",
+        "rate_percent": "8.5",
+        "years": "3"
+       },
+       "ran"
+      ],
+      "ok": true,
+      "status": "ran",
+      "asked": false
+     },
+     {
+      "eid": "t129-012",
+      "first": [
+       "loan",
+       {
+        "amount": "50",
+        "rate_percent": "5",
+        "years": "10"
+       },
+       "ran"
+      ],
+      "ok": false,
+      "status": "ran",
+      "asked": false
+     }
+    ]
+   }
+  }
+ }
+}
